@@ -1,0 +1,2553 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 2,
+    "key": "l2",
+    "title": "数列极限",
+    "chapterId": "ch1",
+    "sourceFile": "第2讲_数列极限_v3.html",
+    "outputFile": "第2讲_数列极限.html",
+    "description": "掌握数列极限的概念与性质，熟练运用夹逼准则与单调有界准则两大核心工具，理解海涅定理（归结原则）作为数列极限与函数极限的桥梁。"
+  },
+  "hero": {
+    "watermark": "02",
+    "eyebrow": "考研数学基础 30 讲 · 高等数学分册",
+    "label": "第 2 讲",
+    "title": "数列极限",
+    "subtitle": "掌握<b>数列极限</b>的概念与性质，熟练运用<b>夹逼准则</b>与<b>单调有界准则</b>两大核心工具，理解<b>海涅定理</b>（归结原则）作为数列极限与函数极限的桥梁。",
+    "meta": [
+      "考题：证明数列极限的存在性",
+      "题型：选择题、填空题、解答题",
+      "重难点：海涅定理 · 夹逼准则 · 单调有界准则"
+    ]
+  },
+  "toc": [
+    {
+      "href": "#top",
+      "cls": "",
+      "html": "总目标与考情"
+    },
+    {
+      "href": "#s0",
+      "cls": "",
+      "html": "<span class=\"ch-no\">导</span> 知识结构总览"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s1",
+      "cls": "",
+      "html": "<span class=\"ch-no\">01</span> 数列的概念"
+    },
+    {
+      "href": "#s1-1",
+      "cls": "l2",
+      "html": "子列"
+    },
+    {
+      "href": "#s1-2",
+      "cls": "l2",
+      "html": "等差与等比"
+    },
+    {
+      "href": "#s1-3",
+      "cls": "l2",
+      "html": "单调与有界"
+    },
+    {
+      "href": "#s1-4",
+      "cls": "l2",
+      "html": "常见前 n 项和"
+    },
+    {
+      "href": "#s1-5",
+      "cls": "l2",
+      "html": "(1+1/n)ⁿ"
+    },
+    {
+      "href": "#e1",
+      "cls": "l4",
+      "html": "例 2.1"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s2",
+      "cls": "",
+      "html": "<span class=\"ch-no\">02</span> 数列极限的定义"
+    },
+    {
+      "href": "#s2-1",
+      "cls": "l2",
+      "html": "ε-N 定义"
+    },
+    {
+      "href": "#s2-2",
+      "cls": "l2",
+      "html": "子列收敛"
+    },
+    {
+      "href": "#e2",
+      "cls": "l4",
+      "html": "例 2.2"
+    },
+    {
+      "href": "#e3",
+      "cls": "l4",
+      "html": "例 2.3"
+    },
+    {
+      "href": "#e4",
+      "cls": "l4",
+      "html": "例 2.4"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s3",
+      "cls": "",
+      "html": "<span class=\"ch-no\">03</span> 收敛数列的性质"
+    },
+    {
+      "href": "#e5",
+      "cls": "l4",
+      "html": "例 2.5"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s4",
+      "cls": "",
+      "html": "<span class=\"ch-no\">04</span> 极限四则运算"
+    },
+    {
+      "href": "#e6",
+      "cls": "l4",
+      "html": "例 2.6"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s5",
+      "cls": "",
+      "html": "<span class=\"ch-no\">05</span> 海涅定理"
+    },
+    {
+      "href": "#e7",
+      "cls": "l4",
+      "html": "例 2.7"
+    },
+    {
+      "href": "#e8",
+      "cls": "l4",
+      "html": "例 2.8"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s6",
+      "cls": "",
+      "html": "<span class=\"ch-no\">06</span> 夹逼准则"
+    },
+    {
+      "href": "#s6-1",
+      "cls": "l2",
+      "html": "放缩方法"
+    },
+    {
+      "href": "#s6-2",
+      "cls": "l2",
+      "html": "重要不等式"
+    },
+    {
+      "href": "#s6-3",
+      "cls": "l2",
+      "html": "压缩映射"
+    },
+    {
+      "href": "#e9",
+      "cls": "l4",
+      "html": "例 2.9"
+    },
+    {
+      "href": "#e10",
+      "cls": "l4",
+      "html": "例 2.10"
+    },
+    {
+      "href": "#e11",
+      "cls": "l4",
+      "html": "例 2.11"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s7",
+      "cls": "",
+      "html": "<span class=\"ch-no\">07</span> 单调有界准则"
+    },
+    {
+      "href": "#s7-1",
+      "cls": "l2",
+      "html": "单调性证明"
+    },
+    {
+      "href": "#e12",
+      "cls": "l4",
+      "html": "例 2.12"
+    },
+    {
+      "href": "#e13",
+      "cls": "l4",
+      "html": "例 2.13"
+    },
+    {
+      "href": "#e14",
+      "cls": "l4",
+      "html": "例 2.14"
+    },
+    {
+      "href": "#e15",
+      "cls": "l4",
+      "html": "例 2.15"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s8",
+      "cls": "",
+      "html": "<span class=\"ch-no\">08</span> 收敛速度"
+    },
+    {
+      "href": "#e16",
+      "cls": "l4",
+      "html": "例 2.16"
+    },
+    {
+      "href": "#e17",
+      "cls": "l4",
+      "html": "例 2.17"
+    },
+    {
+      "href": "#e18",
+      "cls": "l4",
+      "html": "例 2.18"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#sf",
+      "cls": "",
+      "html": "<span class=\"ch-no\">速</span> 公式与方法汇总"
+    },
+    {
+      "href": "#hw",
+      "cls": "",
+      "html": "<span class=\"ch-no\">题</span> 基础习题精练"
+    },
+    {
+      "href": "#h1",
+      "cls": "l4",
+      "html": "2.1"
+    },
+    {
+      "href": "#h2",
+      "cls": "l4",
+      "html": "2.2"
+    },
+    {
+      "href": "#h3",
+      "cls": "l4",
+      "html": "2.3"
+    },
+    {
+      "href": "#h4",
+      "cls": "l4",
+      "html": "2.4"
+    },
+    {
+      "href": "#h5",
+      "cls": "l4",
+      "html": "2.5"
+    },
+    {
+      "href": "#h6",
+      "cls": "l4",
+      "html": "2.6"
+    },
+    {
+      "href": "#h7",
+      "cls": "l4",
+      "html": "2.7"
+    },
+    {
+      "href": "#h8",
+      "cls": "l4",
+      "html": "2.8"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "l2-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l2-card-001",
+      "title": "考题、题型、目标与重难点",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>考题、题型、目标与重难点</h2>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-tbl-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "考",
+        "secLabel": "总目标与考情"
+      }
+    },
+    {
+      "id": "l2-tbl-001",
+      "type": "table",
+      "parent": "l2-card-001",
+      "order": 0,
+      "anchor": "l2-tbl-001",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table class=\"goals mlp-goals\">\n          <tr><th>考题</th><td>证明数列极限的存在性</td></tr>\n          <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>\n          <tr><th>目标</th>\n            <td>① 理解数列极限的概念；<br>\n            ② 掌握数列极限的性质及四则运算规则；<br>\n            ③ 掌握数列极限存在的两个准则，并会利用它们求极限</td></tr>\n          <tr><th>重难点</th><td>① 海涅定理的应用；② 通过放缩利用夹逼准则求极限；③ 单调有界准则证明极限存在</td></tr>\n        </table>"
+        }
+      ],
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l2-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "sourceAnchor": "s0",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>知识结构总览</h2>\n        <p>本讲围绕数列极限两大核心准则展开：</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-map-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "导",
+        "secLabel": "知识结构"
+      }
+    },
+    {
+      "id": "l2-map-001",
+      "type": "map-box",
+      "parent": "l2-s0",
+      "order": 0,
+      "anchor": "l2-map-001",
+      "title": "知识地图",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <p><b>基础知识：</b></p>\n          <ul>\n            <li>数列的概念（子列、等差/等比数列、单调数列、有界数列、常见前n项和）</li>\n            <li>数列极限的 ε-N 定义</li>\n            <li>收敛数列的性质（唯一性、有界性、保号性）</li>\n            <li>极限四则运算规则</li>\n          </ul>\n          <p><b>重要定理与工具：</b></p>\n          <ul>\n            <li>海涅定理（归结原则）—— 数列极限与函数极限的桥梁</li>\n            <li>夹逼准则 —— 常用放缩法、重要不等式、压缩映射原理</li>\n            <li>单调有界准则 —— 单调增加有上界 / 单调减少有下界</li>\n          </ul>\n          <p><b>深入理解：</b></p>\n          <ul>\n            <li>数列极限定义不体现收敛速度</li>\n            <li>收敛速度问题的三种情况（高阶、同阶、低阶）</li>\n          </ul>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "数列的概念",
+      "sourceAnchor": "s1",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>数列的概念</h2>\n        <p>对每个 $ n \\in \\mathbb{N}_+ $，如果按照某一法则，对应着一个确定的实数 $ x_n $，这些实数 $ x_n $ 按照下标 $ n $ 从小到大排列得到的一个序列</p>\n        $$ x_{1},x_{2},x_{3},\\cdots,x_{n},\\cdots $$\n        <p>就叫作数列，简记为数列 $ \\{x_{n}\\} $。数列中的每一个数叫作数列的项，第n项 $ x_{n} $ 叫作数列的一般项（或通项）。</p>\n        <p>在几何上，数列 $ \\{x_{n}\\} $ 可看作数轴上的一个动点，它依次取数轴上的点 $ x_{1}, x_{2}, x_{3}, \\cdots, x_{n}, \\cdots $。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-002"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h3 id=\"s1-1\">(1) 子列</h3>\n        <p>从数列 $ \\{a_{n}\\} $: $ a_{1}, a_{2}, \\cdots, a_{n}, \\cdots $ 中选取无穷多项，并按原来的先后顺序组成新的数列，称新数列为原数列的子列，记为</p>\n        $$ \\{a_{n_{k}}\\}\\colon a_{n_{1}},a_{n_{2}},\\cdots,a_{n_{k}},\\cdots, $$\n        <p>其中下标 $ n_{1} $, $ n_{2} $, $ \\cdots $, $ n_{k} $, $ \\cdots $ 为正整数。</p>\n        <p>例如，若 $ n_{k}(k=1,2,\\cdots) $ 分别取 2k 和 2k-1，则得到数列 $ \\{a_{n}\\} $ 的两个子列</p>\n        $$ \\{a_{2k}\\}\\colon a_{2},a_{4},\\cdots,a_{2k},\\cdots;\\quad\\{a_{2k-1}\\}\\colon a_{1},a_{3},\\cdots,a_{2k-1},\\cdots, $$\n        <p>这两个子列的项在原数列中交错出现。</p>\n\n        <h3 id=\"s1-2\">(2) 等差数列</h3>\n        <p>首项为 $ a_{1} $，公差为 $ d(d \\neq 0) $ 的数列 $ a_{1}, a_{1} + d, a_{1} + 2d, \\cdots, a_{1} + (n-1)d, \\cdots $。</p>\n        <ul>\n          <li>① 通项公式 $ a_{n}=a_{1}+(n-1)d $</li>\n          <li>② 前 n 项的和 $ S_{n}=\\frac{n}{2}[2a_{1}+(n-1)d]=\\frac{n}{2}(a_{1}+a_{n}) $</li>\n        </ul>\n\n        <h4>(3) 等比数列</h4>\n        <p>首项为 $ a_{1} $，公比为 $ r(r \\neq 0) $ 的数列 $ a_{1}, a_{1}r, a_{1}r^{2}, \\cdots, a_{1}r^{n-1}, \\cdots $。</p>\n        <ul>\n          <li>① 通项公式 $ a_{n}=a_{1}r^{n-1} $</li>\n          <li>② 前 n 项的和 $ S_{n}=\\begin{cases}na_{1},&amp;r=1,\\\\\\dfrac{a_{1}(1-r^{n})}{1-r},&amp;r\\neq1.\\end{cases} $</li>\n          <li>③ 常用 $ 1 + r + r^{2} + \\cdots + r^{n-1} = \\frac{1 - r^{n}}{1 - r} (r \\neq 1) $</li>\n        </ul>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h3 id=\"s1-3\">(4) 单调数列</h3>\n        <p>若对所有正整数 $ n $，有 $ a_{n+1} \\geq a_n (a_{n+1} \\leq a_n) $，则称数列 $ \\{a_n\\} $ 为单调不减（不增）数列。将 $ \\geq (\\leq) $ 换成 $ &gt;(&lt;) $，则称为单调递增（递减）数列。单调递增数列与单调递减数列统称为<b>单调数列</b>。</p>\n\n        <h4>(5) 有界数列</h4>\n        <p>若对所有正整数 $ n $，存在正实数 $ M $，有 $ |a_n| \\leq M $，则称数列 $ \\{a_n\\} $ 为<b>有界数列</b>。</p>\n        <p><b>证明数列有界的几种方法：</b></p>\n        <ul>\n          <li>① 找 M，使得 $ |a_n| \\leq M $；</li>\n          <li>② 放缩法；</li>\n          <li>③ 找最值；</li>\n          <li>④ 基本不等式法。</li>\n        </ul>\n\n        <h3 id=\"s1-4\">(6) 一些常见数列前 n 项的和</h3>\n        <p>① $ \\sum_{k=1}^{n}k=1+2+3+\\cdots+n=\\dfrac{n(n+1)}{2} $</p>\n        <p>② $ \\sum_{k=1}^{n}k^{2}=1^{2}+2^{2}+3^{2}+\\cdots+n^{2}=\\dfrac{n(n+1)(2n+1)}{6} $</p>\n        <p>③ $ \\sum_{k=1}^{n}\\frac{1}{k(k+1)}=\\frac{1}{1\\times2}+\\frac{1}{2\\times3}+\\frac{1}{3\\times4}+\\cdots+\\frac{1}{n(n+1)}=\\frac{n}{n+1} $</p>\n        $$ \\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{1}{k(k+1)}=\\lim_{n\\to\\infty}\\frac{n}{n+1}=1 $$\n\n        <h3 id=\"s1-5\">(7) 一个重要数列 $ \\left\\{\\left(1+\\dfrac{1}{n}\\right)^{n}\\right\\} $ 的结论</h3>\n        <ul>\n          <li>① 单调递增有上界。</li>\n          <li>② $ \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e $。</li>\n        </ul>\n\n        <p>当 $ n $ 无限增大时 (即 $ n \\to \\infty $ 时)，对应的 $ x_n = f(n) $ 是否能无限接近于某个确定的数值，这就是我们接下来要研究的<b>数列极限</b>。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e1"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "01",
+        "secLabel": "第一章"
+      }
+    },
+    {
+      "id": "l2-note-001",
+      "type": "note",
+      "parent": "l2-s1",
+      "order": 0,
+      "anchor": "l2-note-001",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong> 数列一定有无穷多项。"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l2-note-002",
+      "type": "note",
+      "parent": "l2-s1",
+      "order": 1,
+      "anchor": "l2-note-002",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <p><b>数列的本质是\"整标函数\"：</b>数列 $ \\{x_{n}\\} $ 可看作自变量为正整数n的函数</p>\n            $$ x_{n}=f(n),n\\in\\mathbf{N}_{+}. $$\n            <p>当自变量 n 依次取 1, 2, 3, … 一切正整数时，对应的函数值就排列成数列 $ \\{x_{n}\\} $。</p>\n          "
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l2-note-003",
+      "type": "note",
+      "parent": "l2-s1",
+      "order": 2,
+      "anchor": "l2-note-003",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注</b> 这两个求和公式针对的是前n项和，即有限项和。有限项和不会发散，收敛和发散的概念，只在无穷项时会涉及。当讨论无限项和时，需要使用无穷级数理论。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l2-e1",
+      "type": "example",
+      "parent": "l2-s1",
+      "order": 3,
+      "anchor": "e1",
+      "title": "例 2.1",
+      "sourceAnchor": "e1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-001"
+        }
+      ],
+      "label": "例 2.1",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>设 $ 0 \\lt x_1 \\lt 3 $, $ x_{n+1} = \\sqrt{x_n(3 - x_n)} $ ( $ n=1, 2, \\cdots $), 证明数列 $ \\{x_n\\} $ 有界。</p>\n          "
+    },
+    {
+      "id": "l2-ans-001",
+      "type": "answer",
+      "parent": "l2-e1",
+      "order": 0,
+      "anchor": "l2-ans-001",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>针对 $ \\sqrt{A(B-A)} $ 形的式子，可以使用基本不等式。</div>\n              <p><b>证：</b>因为 $ 0 \\lt x_{1} \\lt 3 $，所以 $ x_{1}, 3 - x_{1} $ 均为正数，从而</p>\n              $$ 0\\lt x_{2}=\\sqrt{x_{1}(3-x_{1})}\\leq\\frac{x_{1}+3-x_{1}}{2}=\\frac{3}{2}. $$\n              <p>设 $ 0 \\lt x_k \\leq \\frac{3}{2}(k \\gt 1) $，则 $ 0 \\lt x_{k+1} = \\sqrt{x_k(3 - x_k)} \\leq \\frac{1}{2}(x_k + 3 - x_k) = \\frac{3}{2} $，由数学归纳法知，对任意正整数 $ n \\gt 1 $，都有 $ 0 \\lt x_n \\leq \\frac{3}{2} $，即数列 $ \\{x_n\\} $ 有界。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "数列极限的定义",
+      "sourceAnchor": "s2",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>数列极限的定义</h2>\n\n        <h3 id=\"s2-1\">ε-N 定义</h3>\n        <p>设 $ \\{x_n\\} $ 为一数列，若存在常数 $ a $，对于任意的 $ \\varepsilon&gt;0 $（不论它多么小），总存在正整数 $ N $，使得当 $ n&gt;N $ 时，$ |x_n-a|&lt;\\varepsilon $ 恒成立，则称常数 $ a $ 是数列 $ \\{x_n\\} $ 的极限，或者称数列 $ \\{x_n\\} $ 收敛于 $ a $，记为</p>\n        $$ \\lim_{n\\to\\infty}x_{n}=a \\quad \\text{或} \\quad x_{n}\\to a\\ (n\\to\\infty). $$\n        <p>（指 $ n\\to+\\infty $，且是\"离散\"着趋于正无穷的）</p>\n        <p>如果不存在这样的常数 a，就说数列 $ \\{x_{n}\\} $ 是发散的。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-004"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h3 id=\"s2-2\">(4) 数列收敛与其子列收敛的关系</h3>\n        <p><b>定理 1</b> 若数列 $ \\{a_{n}\\} $ 收敛，则其任何子列 $ \\{a_{n_{k}}\\} $ 也收敛，且 $ \\lim_{k\\to\\infty}a_{n_{k}}=\\lim_{n\\to\\infty}a_{n} $。</p>\n        <p><b>推论：</b>$ \\lim_{n\\to\\infty}a_n=a\\Leftrightarrow\\lim_{k\\to\\infty}a_{2k}=a $ 且 $ \\lim_{k\\to\\infty}a_{2k-1}=a $。</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e2"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e3"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e4"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "02",
+        "secLabel": "第二章"
+      }
+    },
+    {
+      "id": "l2-note-004",
+      "type": "note",
+      "parent": "l2-s2",
+      "order": 0,
+      "anchor": "l2-note-004",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <p><b>注</b></p>\n            <p>(1) 数列极限的定义是比较难的一个考点，但是卷面上不会考证明的解答题，基本只在选择题和填空题里面考对它的理解。</p>\n            <p>(2) 数列极限与函数极限是极限的两个基本类型，二者虽然有联系，但是也有着很大的区别。比如对于唯一性而言，数列极限与函数极限是相同的，二者的极限都具有唯一性。对于有界性而言，二者是有区别的，函数极限的有界性强调的是局部有界性，也就是在某个邻域上有界，而数列极限的有界性指的是全局有界性，即对数列中的任意一项都有 $ |a_n| \\leq M $。对于保号性而言，函数极限强调的也是局部保号性，即在某个邻域上是保号的，而数列极限虽然没有强调局部保号性，但是也要强调存在正整数 $ N $，当 $ n &gt; N $ 时才有 $ a_n &gt; 0 $（或  $ &lt;0 $）。</p>\n            <p>(3) 常用的语言：</p>\n            <p>① $ \\lim_{n \\to \\infty} x_n = a \\Leftrightarrow $ 任意 $ \\varepsilon &gt; 0 $，存在 $ N \\in \\mathbb{N}_+ $，当 $ n &gt; N $ 时，恒有 $ |x_n - a| &lt; \\varepsilon $，且当 $ a = 0 $ 时，称 $ x_n $ 为 $ n \\to \\infty $ 时的无穷小量。</p>\n            <p>a. 与函数极限的定义作对比：$ \\lim_{x \\to +\\infty} f(x) = a \\Leftrightarrow $ 任意 $ \\varepsilon &gt; 0 $，存在 $ X &gt; 0 $，当 $ x &gt; X $ 时，恒有 $ |f(x) - a| &lt; \\varepsilon $。</p>\n            <p>b. 定义中的 $ n &gt; N $，N 未必只能取整数，因为 n &gt; 10000 和 n &gt; 10000.1 表达的意思是一样的。</p>\n            <p>② $ \\lim_{n \\to \\infty} x_n = \\infty \\Leftrightarrow $ 任意 $ x &gt; 0 $，存在 $ N \\in \\mathbb{N}_+ $，当 $ n &gt; N $ 时，恒有 $ |x_n| &gt; x $。此时称 $ x_n $ 为 $ n \\to \\infty $ 时的无穷大量。</p>\n          "
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l2-note-005",
+      "type": "note",
+      "parent": "l2-s2",
+      "order": 1,
+      "anchor": "l2-note-005",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <p><b>注</b> $ \\lim_{k\\to+\\infty}a_{3k}=\\lim_{k\\to+\\infty}a_{3k+1}=a $，推不出 $ \\lim_{n\\to\\infty}a_n=a $。因为 $ a_{3k+2} $ 缺失。</p>\n            <p>此定理为我们提供了一个判断数列发散的方法：对于一个数列 $ \\{a_n\\} $，如果能找到一个发散的子列，则原数列一定发散；如果能找到至少两个收敛的子列，但它们收敛到不同极限，则原数列也一定发散。</p>\n            <p>如 $ \\left\\{n^{(-1)^n}\\right\\} $，详见例 2.3。</p>\n            <p>再例如，对于数列 $ \\left\\{(-1)^{n}\\right\\}: -1,1,-1,1,\\cdots,(-1)^{n},\\cdots $，我们找到其收敛的子列 $ \\left\\{(-1)^{2k}\\right\\}:1,1,\\cdots,1,\\cdots $；$ \\left\\{(-1)^{2k-1}\\right\\}:-1,-1,\\cdots,-1,\\cdots $，它们的极限分别为1和-1，所以原数列发散。</p>\n          "
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l2-e2",
+      "type": "example",
+      "parent": "l2-s2",
+      "order": 2,
+      "anchor": "e2",
+      "title": "例 2.2",
+      "sourceAnchor": "e2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-002"
+        }
+      ],
+      "label": "例 2.2",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>证明：若 $ \\lim_{n\\to\\infty}a_n=A $，则 $ \\lim_{n\\to\\infty}|a_n|=|A| $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-002",
+      "type": "answer",
+      "parent": "l2-e2",
+      "order": 0,
+      "anchor": "l2-ans-002",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>证明 $ \\lim_{n \\to \\infty} |a_n| = |A| $，关键是要找到 $ ||a_n| - |A|| $ 与 $ |a_n - A| $ 的关系，这时就要联想到三角不等式。</div>\n              <p><b>证：</b>因为 $ \\lim_{n \\to \\infty} a_n = A $，所以对任意正数 $ \\varepsilon $，存在正整数 N，当 n &gt; N 时，有 $ \\left|a_{n}-A\\right|&lt;\\varepsilon $。</p>\n              <p>又由不等式 $ ||a|-|b|| \\leq |a-b| $，有 $ \\left||a_{n}|-|A|\\right|\\leq\\left|a_{n}-A\\right|&lt;\\varepsilon $。</p>\n              <p>故 $ \\lim_{n\\to\\infty}\\left|a_{n}\\right|=\\left|A\\right| $。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-006"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-006",
+      "type": "note",
+      "parent": "l2-ans-002",
+      "order": 0,
+      "anchor": "l2-note-006",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n                  <p><b>注</b></p>\n                  <p>(1) 此命题反过来不对，如取 $ a_n = (-1)^n $，则 $ \\lim_{n \\to \\infty} |(-1)^n| = 1 $。但 $ \\lim_{n \\to \\infty} (-1)^n $ 不存在。</p>\n                  <p>(2) 在本题中若 $ A=0 $，则 $ ||a_n|-|A||=||a_n|-0|=|a_n-0| $，即有 $ \\lim_{n\\to\\infty}a_n=0\\Leftrightarrow\\lim_{n\\to\\infty}|a_n|=0 $，这个结论常用。由 $ 0 \\leq \\left| \\frac{\\sin n}{n^2} \\right| \\leq \\frac{1}{n^2} $，得 $ \\lim_{n \\to \\infty} \\left| \\frac{\\sin n}{n^2} \\right| = 0 $，故 $ \\lim_{n \\to \\infty} \\frac{\\sin n}{n^2} = 0 $。</p>\n                  <p>一般地，若要证 $ \\lim_{n \\to \\infty} a_n = 0 $，可转化为证 $ \\lim_{n \\to \\infty} |a_n| = 0 $，由于 $ |a_n| \\geq 0 $，若使用夹逼准则，便省了一半的力气，只需找到一个数列 $ \\{b_n\\} $ 满足 $ |a_n| \\leq b_n $，且 $ \\lim_{n \\to \\infty} b_n = 0 $ 即可。</p>\n                  <p>(3) 此结论对函数亦成立，即若 $ \\lim_{x \\to x_0} f(x) = A $，则 $ \\lim_{x \\to x_0} |f(x)| = |A| $，而反之不成立。但 $ \\lim_{x \\to x_0} f(x) = 0 \\Leftrightarrow \\lim_{x \\to x_0} |f(x)| = 0 $。</p>\n                "
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-e3",
+      "type": "example",
+      "parent": "l2-s2",
+      "order": 3,
+      "anchor": "e3",
+      "title": "例 2.3",
+      "sourceAnchor": "e3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-003"
+        }
+      ],
+      "label": "例 2.3",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>证明数列 $ \\left\\{n^{(-1)^{n}}\\right\\} $ 极限不存在。</p>\n          "
+    },
+    {
+      "id": "l2-ans-003",
+      "type": "answer",
+      "parent": "l2-e3",
+      "order": 0,
+      "anchor": "l2-ans-003",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <p><b>证：</b>从数列</p>\n              $$ \\left\\{n^{(-1)^{n}}\\right\\}:\\frac{1}{1},2,\\frac{1}{3},4,\\frac{1}{5},6,\\cdots,\\frac{1}{2n-1},2n,\\cdots $$\n              <p>中选取一个子列 $ \\{2n\\} $: 2, 4, $ \\cdots $, 2n, $ \\cdots $，该数列不是有界数列，由收敛数列的性质（有界性）的逆否命题知该子列发散，因此，由\"收敛数列的任何子列也收敛\"的逆否命题知，原数列极限不存在。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-007"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-007",
+      "type": "note",
+      "parent": "l2-ans-003",
+      "order": 0,
+      "anchor": "l2-note-007",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注</b> 该数列存在收敛的子列 $ \\left\\{\\frac{1}{2n-1}\\right\\} $:1, $ \\frac{1}{3} $, $ \\frac{1}{5} $, $ \\cdots $, $ \\frac{1}{2n-1} $, $ \\cdots $，但原数列发散。这说明一个数列的某个子列收敛并不能保证原数列收敛。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-e4",
+      "type": "example",
+      "parent": "l2-s2",
+      "order": 4,
+      "anchor": "e4",
+      "title": "例 2.4",
+      "sourceAnchor": "e4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-004"
+        }
+      ],
+      "label": "例 2.4",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n            <p>设 $ x_n = \\begin{cases} \\dfrac{n^2 + \\sqrt{n}}{n}, &amp; n \\text{为正奇数}, \\\\ \\dfrac{1}{n}, &amp; n \\text{为正偶数}, \\end{cases} $ 则当 $ n \\to \\infty $ 时，变量 $ x_n $ 为（ ）。<br>\n            (A) 无穷大量　(B) 无穷小量　(C) 有界变量但不是无穷小量　(D) 无界变量但不是无穷大量</p>\n          "
+    },
+    {
+      "id": "l2-ans-004",
+      "type": "answer",
+      "parent": "l2-e4",
+      "order": 0,
+      "anchor": "l2-ans-004",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>选 (D)。</div>\n              </div>\n              <p><b>解：</b></p>\n              $$ \\lim_{n\\to\\infty}x_{2n}=\\lim_{n\\to\\infty}\\frac{1}{2n}=0, $$\n              $$ \\lim_{n\\to\\infty}x_{2n-1}=\\lim_{n\\to\\infty}\\frac{(2n-1)^2+\\sqrt{2n-1}}{2n-1}=+\\infty, $$\n              <p>可知 $ \\lim_{n \\to \\infty} x_{2n} \\neq \\lim_{n \\to \\infty} x_{2n-1} $，因此 $ \\lim_{n \\to \\infty} x_n $ 不存在，且当 $ n \\to \\infty $ 时，$ \\{x_n\\} $ 既不是无穷大量，也不是无穷小量，它是无界变量，故选 (D)。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-s3",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s3",
+      "title": "收敛数列的性质",
+      "sourceAnchor": "s3",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>收敛数列的性质</h2>\n\n        <p><b>定理 2（唯一性）</b> 给出数列 $ \\left\\{x_{n}\\right\\} $，若 $ \\lim_{n\\to\\infty}x_{n}=a $（存在），则 a 是唯一的。</p>\n        <p><b>定理 3（有界性）</b> 若数列 $ \\{x_{n}\\} $ 极限存在，则数列 $ \\{x_{n}\\} $ 有界。</p>\n        <p><b>定理 4（保号性）</b> 设 $ \\lim_{n\\to\\infty}x_n=a&gt;b $，则存在 N&gt;0，当 n&gt;N 时，有 $ x_n&gt;b $。（&lt;）若数列 $ \\{x_n\\} $ 从某项起有 $ x_n\\geq b $，且 $ \\lim_{n\\to\\infty}x_n=a $，则 $ a\\geq b $，其中 b 为任意实数。常考 b=0 的情形。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e5"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "03",
+        "secLabel": "第三章"
+      }
+    },
+    {
+      "id": "l2-fbox-001",
+      "type": "fbox",
+      "parent": "l2-s3",
+      "order": 0,
+      "anchor": "l2-fbox-001",
+      "title": "脱帽与戴帽解法",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">脱帽与戴帽解法</div>\n          <p><b>脱帽解法：</b>$ \\lim_{n\\to\\infty}x_n&gt;a\\Rightarrow x_n&gt;a $（严格不等）。如 $ \\lim_{n\\to\\infty}x_{n}&gt;1\\Rightarrow x_{n}&gt;1 $。</p>\n          <p><b>戴帽解法：</b>$ x_{n} \\geqslant a \\Rightarrow \\lim_{n \\to \\infty} x_{n} \\geqslant a $（非严格不等）。如 $ x_{n}&gt;-1\\Longrightarrow\\lim_{n\\to\\infty}x_{n}\\geq-1 $（若极限存在）。</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-e5",
+      "type": "example",
+      "parent": "l2-s3",
+      "order": 1,
+      "anchor": "e5",
+      "title": "例 2.5",
+      "sourceAnchor": "e5",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-005"
+        }
+      ],
+      "label": "例 2.5",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>已知 $ a_n = 1 - \\frac{(-1)^n}{n} $ ( $ n = 1, 2, \\cdots $)，则 $ \\{a_n\\} $（ ）。<br>\n            (A) 有最大值，有最小值　(B) 有最大值，没有最小值<br>\n            (C) 没有最大值，有最小值　(D) 没有最大值，没有最小值</p>\n          "
+    },
+    {
+      "id": "l2-ans-005",
+      "type": "answer",
+      "parent": "l2-e5",
+      "order": 0,
+      "anchor": "l2-ans-005",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>选 (A)。</div>\n              </div>\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>写出开头几项：$ 1+\\frac{1}{1} $，$ 1-\\frac{1}{2} $，$ 1+\\frac{1}{3} $，…，观察规律，发现在\"1\"的附近摆动。</div>\n              <p><b>解：</b>$ \\lim_{n \\to \\infty} a_n = 1 $, $ a_1 = 2 &gt; 1 $, $ a_2 = 1 - \\frac{1}{2} &lt; 1 $。由于 $ \\lim_{n \\to \\infty} (a_n - a_1) &lt; 0 $，则存在 $ N_1 &gt; 0 $，当 $ n &gt; N_1 $ 时，$ a_n &lt; a_1 $。又由于 $ \\lim_{n \\to \\infty} (a_n - a_2) &gt; 0 $，则存在 $ N_2 &gt; 0 $，当 $ n &gt; N_2 $ 时，$ a_n &gt; a_2 $。取 $ N = \\max\\{N_1, N_2\\} $，当 $ n &gt; N $ 时，$ a_n $ 不可能是最大、最小值，故前有限项必存在最大、最小值。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-008"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-008",
+      "type": "note",
+      "parent": "l2-ans-005",
+      "order": 0,
+      "anchor": "l2-note-008",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注</b> (1) 最值是比较出来的。(2) 此题用保号性说明了 n &gt; N 后的项没有资格参与比较，故前有限项必有最大、最小值。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-s4",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "s4",
+      "title": "极限四则运算规则",
+      "sourceAnchor": "s4",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>极限四则运算规则</h2>\n        <p>设 $ \\lim_{n\\to\\infty}x_n=a,\\ \\lim_{n\\to\\infty}y_n=b $，则</p>\n        <ul>\n          <li>(1) $ \\lim_{n \\to \\infty} (x_n \\pm y_n) = a \\pm b $；</li>\n          <li>(2) $ \\lim_{n \\to \\infty} x_n y_n = ab $；</li>\n          <li>(3) 若 $ b \\neq 0 $，则 $ \\lim_{n \\to \\infty} \\frac{x_n}{y_n} = \\frac{a}{b} $。</li>\n        </ul>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e6"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "04",
+        "secLabel": "第四章"
+      }
+    },
+    {
+      "id": "l2-note-009",
+      "type": "note",
+      "parent": "l2-s4",
+      "order": 0,
+      "anchor": "l2-note-009",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注</b> 四则运算规则可以推广至有限个数列情形。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l2-e6",
+      "type": "example",
+      "parent": "l2-s4",
+      "order": 1,
+      "anchor": "e6",
+      "title": "例 2.6",
+      "sourceAnchor": "e6",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-006"
+        }
+      ],
+      "label": "例 2.6",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>设 $ \\lim_{n\\to\\infty}(a_n+b_n)=1 $，$ \\lim_{n\\to\\infty}(a_n-b_n)=3 $，则（ ）。<br>\n            (A) $ \\left\\{a_{n}\\right\\} $ 极限存在，$ \\left\\{b_{n}\\right\\} $ 极限不存在<br>\n            (B) $ \\left\\{a_{n}\\right\\} $ 极限存在，$ \\left\\{b_{n}\\right\\} $ 极限存在<br>\n            (C) $ \\left\\{a_{n}\\right\\} $ 极限不存在，$ \\left\\{b_{n}\\right\\} $ 极限不存在<br>\n            (D) $ \\left\\{a_{n}\\right\\} $ 极限不存在，$ \\left\\{b_{n}\\right\\} $ 极限存在</p>\n          "
+    },
+    {
+      "id": "l2-ans-006",
+      "type": "answer",
+      "parent": "l2-e6",
+      "order": 0,
+      "anchor": "l2-ans-006",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>选 (B)。</div>\n              </div>\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>对于数列极限的计算，可简记如下：存在 ± 存在 = 存在；存在 ± 不存在 = 不存在；不存在 ± 不存在 = 不确定。</div>\n              <p><b>解：</b>令 $ u_n = a_n + b_n $, $ v_n = a_n - b_n $, 则 $ \\lim_{n \\to \\infty} u_n = 1 $, $ \\lim_{n \\to \\infty} v_n = 3 $。由极限四则运算规则知, $ \\{u_n + v_n\\} $ 和 $ \\{u_n - v_n\\} $ 均存在极限, 且有</p>\n              $$ \\lim_{n\\to\\infty}(u_{n}+v_{n})=1+3=4,\\quad \\lim_{n\\to\\infty}(u_{n}-v_{n})=1-3=-2. $$\n              <p>又 $ a_{n}=\\frac{1}{2}(u_{n}+v_{n}) $，$ b_{n}=\\frac{1}{2}(u_{n}-v_{n}) $，所以 $ \\{a_{n}\\} $ 和 $ \\{b_{n}\\} $ 的极限均存在，且有</p>\n              $$ \\lim_{n\\to\\infty}a_{n}=2,\\quad\\lim_{n\\to\\infty}b_{n}=-1. $$\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-010"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-010",
+      "type": "note",
+      "parent": "l2-ans-006",
+      "order": 0,
+      "anchor": "l2-note-010",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注</b> $ \\lim_{n \\to \\infty} (a_n + b_n) $ 存在，并不意味着 $ \\lim_{n \\to \\infty} a_n $ 和 $ \\lim_{n \\to \\infty} b_n $ 均存在。例如 $ \\lim_{n \\to \\infty} [\\sin n + (-\\sin n)] = 0 $，但 $ \\lim_{n \\to \\infty} \\sin n $ 与 $ \\lim_{n \\to \\infty} (-\\sin n) $ 均不存在。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-s5",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "s5",
+      "title": "海涅定理（归结原则）",
+      "sourceAnchor": "s5",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>海涅定理（归结原则）</h2>\n        <p>在有的题目中，计算数列极限是极其困难的，这个时候我们就可以使用海涅定理，将原来的数列极限转化成函数极限，转换成函数极限后，有很多工具可以使用，比如洛必达法则、泰勒公式、等价无穷小代换等，计算出函数极限后，根据海涅定理，就可以得出数列极限的值，这是极限计算中一个非常重要的考点。比如</p>\n        $$ \\lim_{n\\to\\infty}\\frac{\\ln n}{n}=\\lim_{x\\to+\\infty}\\frac{\\ln x}{x}=\\lim_{x\\to+\\infty}\\frac{\\frac{1}{x}}{1}=0. $$\n        <p>这道题是一个非常典型的利用海涅定理将数列极限转化为函数极限的例子，之所以要这样操作，是因为题目中用到了洛必达法则，但是<b>数列极限是不能用洛必达法则的</b>，因为我们把数列理解成一个下标为整数的函数，所以它是一个一个离散的点，不能求导，但是通过海涅定理将它转化成函数极限之后，便可以求导，于是可以使用洛必达法则，进而由函数极限的值得到数列极限的值。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-002"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-011"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e7"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e8"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "05",
+        "secLabel": "第五章"
+      }
+    },
+    {
+      "id": "l2-fbox-002",
+      "type": "fbox",
+      "parent": "l2-s5",
+      "order": 0,
+      "anchor": "l2-fbox-002",
+      "title": "海涅定理（归结原则）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">海涅定理（归结原则）</div>\n          <p>设 $ f(x) $ 在 $ \\mathring{U}(x_0,\\delta) $ 内有定义，则 $ \\lim_{x\\to x_0}f(x)=A $ 存在 $ \\Leftrightarrow $ 对任何 $ \\mathring{U}(x_0,\\delta) $ 内以 $ x_0 $ 为极限的数列 $ \\left\\{x_n\\right\\}(x_n\\neq x_0) $，极限 $ \\lim_{n\\to\\infty}f(x_n)=A $ 存在。</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-note-011",
+      "type": "note",
+      "parent": "l2-s5",
+      "order": 1,
+      "anchor": "l2-note-011",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <p><b>注</b> 众所周知，虽然数列极限与函数极限是分别独立定义的，但是<b>海涅定理是联系数列极限与函数极限的桥梁</b>。它指出：在极限存在的条件下，函数极限和数列极限可以相互转化。有些考生可能没有听说过这个定理，但是在不知不觉中我们已经使用它了。</p>\n            <p>常考：</p>\n            <p>① 当 $ x \\to 0 $ 时，取 $ x_n = \\frac{1}{n} $，即若 $ \\lim_{x \\to 0} f(x) = A $，则 $ \\lim_{n \\to \\infty} f\\left(\\frac{1}{n}\\right) = A $。</p>\n            <p>② 当 $ x \\to +\\infty $ 时，取 $ x_n = n $，即若 $ \\lim_{x \\to +\\infty} f(x) = A $，则 $ \\lim_{n \\to \\infty} f(n) = A $。</p>\n            <p>③ 当 $ x_n \\to a $，且 $ x_n \\ne a $ 时，若 $ \\lim_{x \\to a} f(x) = A $，则 $ \\lim_{n \\to \\infty} f(x_n) = A $。</p>\n          "
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l2-e7",
+      "type": "example",
+      "parent": "l2-s5",
+      "order": 2,
+      "anchor": "e7",
+      "title": "例 2.7",
+      "sourceAnchor": "e7",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-007"
+        }
+      ],
+      "label": "例 2.7",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n            <p>当 $ x\\to0 $ 时，$ \\frac{1}{x}\\sin\\frac{1}{x} $ 是（ ）。<br>\n            (A) 无穷大量　(B) 无界量，但不是无穷大量<br>\n            (C) 有界量，但不是无穷小量　(D) 无穷小量</p>\n          "
+    },
+    {
+      "id": "l2-ans-007",
+      "type": "answer",
+      "parent": "l2-e7",
+      "order": 0,
+      "anchor": "l2-ans-007",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>选 (B)。</div>\n              </div>\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>$ \\infty \\cdot \\sin \\infty $ 型，使用归结原则。</div>\n              <p><b>解：</b>设 $ f(x)=\\frac{1}{x}\\sin\\frac{1}{x} $，若取 $ x_n=\\frac{1}{n\\pi}\\to0,n\\to\\infty $，则 $ f(x_n)=n\\pi\\cdot\\sin(n\\pi)=0 $，于是 $ \\lim_{n\\to\\infty}f(x_n)=0 $；若取 $ x_n'=\\frac{1}{\\left(2n+\\frac{1}{2}\\right)\\pi}\\to0,n\\to\\infty $，则 $ f(x_n')=\\left(2n+\\frac{1}{2}\\right)\\pi\\to+\\infty,n\\to\\infty $。根据归结原则，极限 $ \\lim_{x\\to0}\\frac{1}{x}\\sin\\frac{1}{x} $ 不存在，且当 $ x\\to0 $ 时，$ \\frac{1}{x}\\sin\\frac{1}{x} $ 是无界量，但不是无穷大量。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-012"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-012",
+      "type": "note",
+      "parent": "l2-ans-007",
+      "order": 0,
+      "anchor": "l2-note-012",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n                  <p><b>注</b> 令 $ f(x)=\\begin{cases}x^{2}, &amp; x \\text{ 是有理数}, \\\\ 0, &amp; x \\text{ 是无理数},\\end{cases} $ 事实上，$ f(x)=x^{2}D(x) $，其中 $ D(x)=\\begin{cases}1, &amp; x \\text{ 是有理数}, \\\\ 0, &amp; x \\text{ 是无理数},\\end{cases} $ 为狄利克雷函数。有如下结论：</p>\n                  <p>(1) $ f(x) $ 在 x=0 处连续（无穷小量×有界量=无穷小量）。</p>\n                  <p>(2) 当 $ x_{0} \\neq 0 $ 时，$ f(x) $ 一定不连续（使用归结原则：当 x 分别取有理数列和无理数列时，极限不同，故极限不存在）。</p>\n                  <p>以上例子说明 $ f(x) $ 在一点处连续，并不意味着 $ f(x) $ 在这点的附近连续。</p>\n                "
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-e8",
+      "type": "example",
+      "parent": "l2-s5",
+      "order": 3,
+      "anchor": "e8",
+      "title": "例 2.8",
+      "sourceAnchor": "e8",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-008"
+        }
+      ],
+      "label": "例 2.8",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n            <p>求 $ \\lim_{n\\to\\infty}\\sqrt[n]{\\left(\\cos\\frac{1}{\\sqrt{n}}\\right)^{n^2}} $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-008",
+      "type": "answer",
+      "parent": "l2-e8",
+      "order": 0,
+      "anchor": "l2-ans-008",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>$ e^{-\\frac{1}{2}} $。</div>\n              </div>\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>\"$ 1^\\infty $\" 型极限，使用等价代换 $ u^v \\sim e^{v(u-1)} $。</div>\n              <p><b>解：</b>$ \\lim_{n \\to \\infty} \\sqrt[n]{\\left(\\cos \\frac{1}{\\sqrt{n}}\\right)^{n^2}} = \\lim_{n \\to \\infty} \\left(\\cos \\frac{1}{\\sqrt{n}}\\right)^n = e^{\\lim_{n \\to \\infty} n \\ln\\left(\\cos \\frac{1}{\\sqrt{n}}\\right)} $。</p>\n              <p>因</p>\n              $$ \\begin{aligned}\\lim_{x\\to+\\infty}x\\ln\\left(\\cos\\frac{1}{\\sqrt{x}}\\right)&amp;=\\lim_{x\\to+\\infty}x\\ln\\left(1+\\cos\\frac{1}{\\sqrt{x}}-1\\right)\\\\&amp;=\\lim_{x\\to+\\infty}x\\left(\\cos\\frac{1}{\\sqrt{x}}-1\\right)\\\\&amp;=\\lim_{x\\to+\\infty}x\\bullet\\left[-\\frac{1}{2}\\left(\\frac{1}{\\sqrt{x}}\\right)^{2}\\right]=-\\frac{1}{2},\\end{aligned} $$\n              <p>故由归结原则知，$ \\lim_{n\\to\\infty}n\\ln\\left(\\cos\\frac{1}{\\sqrt{n}}\\right)=-\\frac{1}{2} $，即原式 $ = e^{-\\frac{1}{2}} $。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-013"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-013",
+      "type": "note",
+      "parent": "l2-ans-008",
+      "order": 0,
+      "anchor": "l2-note-013",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n                  <p><b>注</b> 当 $ n \\to \\infty $ 时，若 $ \\left(1 + \\frac{1}{n}\\right)^n - e $ 与 $ \\frac{a}{n} $ 是等价无穷小，则 $ a = -\\frac{e}{2} $。</p>\n                  <p>解：由例 1.24 知，$ (1+x)^{\\frac{1}{x}}-\\mathrm{e}\\sim-\\frac{\\mathrm{e}}{2}x(x\\rightarrow0^{+}) $。$ \\rightarrow \\left(1+\\frac{1}{n}\\right)^{n}-\\mathrm{e}\\sim-\\frac{\\mathrm{e}}{2}\\cdot\\frac{1}{n}(n\\rightarrow\\infty) $。这里 $ x=\\frac{1}{n} $，当 $ n \\to \\infty $ 时，$ x \\to 0^{+} $。</p>\n                "
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-s6",
+      "type": "card",
+      "parent": null,
+      "order": 7,
+      "anchor": "s6",
+      "title": "夹逼准则",
+      "sourceAnchor": "s6",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>夹逼准则</h2>\n        <p>如果数列 $ \\{x_{n}\\} $，$ \\{y_{n}\\} $ 及 $ \\{z_{n}\\} $ 满足下列条件：</p>\n        <ul>\n          <li>① 从某项起，即存在 $ n_0 \\in \\mathbb{N}_+ $，当 $ n &gt; n_0 $ 时，$ y_n \\leq x_n \\leq z_n $；</li>\n          <li>② $ \\lim_{n \\to \\infty} y_n = a $, $ \\lim_{n \\to \\infty} z_n = a $。</li>\n        </ul>\n        <p>则数列 $ \\{x_{n}\\} $ 的极限存在，且 $ \\lim_{n\\to\\infty}x_{n}=a $。</p>\n\n        <h3 id=\"s6-1\">放缩的常用方法</h3>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-014"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h4>(1) 利用简单的放大与缩小</h4>\n        <p>针对<b>无穷项相加</b>：</p>\n        $$ n\\bullet u_{\\min}\\leq u_{1}+u_{2}+\\cdots+u_{n}\\leq n\\bullet u_{\\max}, $$\n        <p>当 $ u_{i}\\geq0 $ 时，针对<b>有限项相加</b>：</p>\n        $$ 1\\cdot u_{\\max}\\leq u_{1}+u_{2}+\\cdots+u_{n}\\leq n\\cdot u_{\\max}. $$\n\n        <h3 id=\"s6-2\">(2) 利用重要不等式</h3>\n        <p>① 设 $ a, b $ 为实数，则 $ |a \\pm b| \\leq |a| + |b| $；$ ||a| - |b|| \\leq |a - b| $。推广为 n 个实数的情形：$ |a_{1}\\pm a_{2}\\pm\\cdots\\pm a_{n}|\\leq|a_{1}|+|a_{2}|+\\cdots+|a_{n}| $。</p>\n\n        <p>② a. $ \\sqrt{ab}\\leq\\dfrac{a+b}{2}\\leq\\sqrt{\\dfrac{a^{2}+b^{2}}{2}}(a,b\\geq0) $；还有 $ |ab| \\leq \\dfrac{a^2 + b^2}{2} $，例如，若 $ u_n &gt; 0 $，则 $ \\dfrac{u_n}{n} = u_n \\cdot \\dfrac{1}{n} \\leq \\dfrac{u_n^2 + \\frac{1}{n^2}}{2} $。</p>\n        <p>　 b. $ \\sqrt[3]{abc} \\leq \\dfrac{a+b+c}{3} \\leq \\sqrt{\\dfrac{a^2+b^2+c^2}{3}} (a, b, c \\geq 0) $。</p>\n\n        <p>③ 设 $ a\\geqslant b\\geqslant0 $，则 $ \\left\\{\\begin{array}{l} \\text{当 } m&gt;0 \\text{ 时，} a^{m}\\geqslant b^{m} \\\\ \\text{当 } m&lt;0 \\text{ 时，} a^{m}\\leqslant b^{m}. \\end{array}\\right. $</p>\n\n        <p>④ 若 $ 0 &lt; a &lt; x &lt; b, 0 &lt; c &lt; y &lt; d $，则 $ \\dfrac{c}{b} &lt; \\dfrac{y}{x} &lt; \\dfrac{d}{a} $。考研中考过：当 $ n\\pi &lt; x &lt; (n+1)\\pi $, $ 2n &lt; S(x) &lt; 2(n+1) $ 时，$ \\dfrac{2n}{(n+1)\\pi} &lt; \\dfrac{S(x)}{x} &lt; \\dfrac{2(n+1)}{n\\pi} $。</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-015"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p>⑤ $ \\sin x &lt; x &lt; \\tan x \\left(0 &lt; x &lt; \\dfrac{\\pi}{2}\\right) $。</p>\n        <p>⑥ $ \\sin x &lt; x (x &gt; 0) $。考研中考过：当 $ x_{n}&gt;0 $ 时，$ x_{n+1}=\\sin x_{n}&lt;x_{n} $，故 $ \\{x_{n}\\} $ 单调减少。</p>\n        <p>⑦ 当 $ 0 &lt; x &lt; \\dfrac{\\pi}{4} $ 时，$ x &lt; \\tan x &lt; \\dfrac{4}{\\pi}x $。证明见习题 6.9。</p>\n        <p>⑧ 当 $ 0 &lt; x &lt; \\dfrac{\\pi}{2} $ 时，$ \\sin x &gt; \\dfrac{2}{\\pi}x $。证明见例 6.19。</p>\n        <p>⑨ $ \\arctan x \\leq x \\leq \\arcsin x (0 \\leq x \\leq 1) $。可考：当 $ x_{n}&gt;0 $ 时，$ x_{n+1}=\\arctan x_{n}&lt;x_{n} $，故 $ \\{x_{n}\\} $ 单调减少。</p>\n        <p>⑩ $ \\mathrm{e}^{x}\\geqslant x+1 $。可考：当 $ x_{n+1} = e^{x_n} - 1 $ 时，由 $ e^{x_n} - 1 \\geq x_n $，得 $ x_{n+1} \\geq x_n $，即 $ \\{x_n\\} $ 单调不减。</p>\n        <p>⑪ $ x - 1 \\geq \\ln x (x &gt; 0) $。可考：当 $ x_n &gt; 0 $ 时，若 $ x_{n+1} = \\ln x_n + 1 $，由 $ \\ln x_n + 1 \\leq x_n $，得 $ x_{n+1} \\leq x_n $，即 $ \\{x_n\\} $ 单调不增。</p>\n        <p>⑫ $ \\dfrac{1}{1+x} &lt; \\ln\\left(1 + \\dfrac{1}{x}\\right) &lt; \\dfrac{1}{x} (x &gt; 0) $ 或 $ \\dfrac{x}{1+x} &lt; \\ln(1+x) &lt; x (x &gt; 0) $。</p>\n\n        <h4>(3) 利用闭区间上连续函数必有最大值与最小值。</h4>\n\n        <h3 id=\"s6-3\">(4) 利用压缩映射原理（简化版）</h3>\n        <p><b>原理一：</b>对数列 $ \\{x_n\\} $，若存在常数 $ k (0 &lt; k &lt; 1) $，使得 $ |x_{n+1} - a| \\leq k|x_n - a| $，$ n=1, 2, \\cdots $，则 $ \\{x_n\\} $ 收敛于 $ a $。</p>\n        <p><b>证：</b>$ 0 \\leqslant |x_{n+1} - a| \\leqslant k |x_n - a| \\leqslant k^2 |x_{n-1} - a| \\leqslant \\cdots \\leqslant k^n |x_1 - a| $，由于 $ \\lim_{n \\to \\infty} k^n = 0 $，根据夹逼准则，有 $ \\lim_{n \\to \\infty} |x_{n+1} - a| = 0 $，即 $ \\{x_n\\} $ 收敛于 $ a $。</p>\n\n        <p><b>原理二：</b>对数列 $ \\{x_n\\} $，若 $ x_{n+1} = f(x_n) $，$ n=1,2,\\cdots $，$ f(x) $ 可导，$ a $ 是 $ f(x) = x $ 的唯一解，且对任意 $ x \\in \\mathbb{R} $，有 $ |f'(x)| \\leq k &lt; 1 $，则 $ \\{x_n\\} $ 收敛于 $ a $。</p>\n        <p><b>证：</b>$ \\left|x_{n+1}-a\\right|=\\left|f(x_n)-f(a)\\right| $ 拉格朗日中值定理 $ \\left|f'(\\xi)\\right|\\left|x_n-a\\right|\\leq k\\left|x_n-a\\right| $，其中 $ \\xi $ 介于 $ a $ 与 $ x_n $ 之间，由原理一，有 $ \\{x_n\\} $ 收敛于 $ a $。</p>\n\n        <h4>(5) 利用题设条件来推证（这往往是解答题的第1问）$ \\longrightarrow $ 例2.11</h4>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e9"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e10"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e11"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "06",
+        "secLabel": "第六章"
+      }
+    },
+    {
+      "id": "l2-note-014",
+      "type": "note",
+      "parent": "l2-s6",
+      "order": 0,
+      "anchor": "l2-note-014",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>已知方法：</b>未知方法（题设给出）。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l2-note-015",
+      "type": "note",
+      "parent": "l2-s6",
+      "order": 1,
+      "anchor": "l2-note-015",
+      "title": "tip",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <p><b>注例</b> 当 $ n \\leq x &lt; n+1 $ 时，$ 2n \\leq f(x) &lt; 2(n+1) $，则 $ \\lim_{x \\to +\\infty} \\frac{f(x)}{x} = 2 $。</p>\n            <p><b>解：</b>由于 $ \\frac{2n}{n+1} &lt; \\frac{f(x)}{x} &lt; \\frac{2(n+1)}{n} $，当 $ x \\to +\\infty $ 时，$ n \\to \\infty $，根据夹逼准则，得 $ \\lim_{x \\to +\\infty} \\frac{f(x)}{x} = 2 $。</p>\n          "
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l2-e9",
+      "type": "example",
+      "parent": "l2-s6",
+      "order": 2,
+      "anchor": "e9",
+      "title": "例 2.9",
+      "sourceAnchor": "e9",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-009"
+        }
+      ],
+      "label": "例 2.9",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>$ \\lim_{n \\to \\infty} \\left( \\frac{1}{n^2 + n + 1} + \\frac{2}{n^2 + n + 2} + \\cdots + \\frac{n}{n^2 + n + n} \\right) = \\underline{\\qquad} $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-009",
+      "type": "answer",
+      "parent": "l2-e9",
+      "order": 0,
+      "anchor": "l2-ans-009",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>$ \\dfrac{1}{2} $。</div>\n              </div>\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>分母不一样不能相加减，通分又太复杂，故可以利用放缩将分母化成相同的。需要注意：分母越大，分数越小。把分母写成一样的：小 $ \\leq \\sum_{i=1}^{n}\\frac{i}{n^{2}+n+i}\\leq  $大。</div>\n              <p><b>解：</b>分子不变，将分母放缩成相同的，则</p>\n              $$ \\frac{n(n+1)}{2(n^{2}+n+n)}\\leq\\frac{1}{n^{2}+n+1}+\\frac{2}{n^{2}+n+2}+\\cdots+\\frac{n}{n^{2}+n+n}\\leq\\frac{n(n+1)}{2(n^{2}+n+1)} $$\n              <p>又 $ \\lim_{n \\to \\infty} \\frac{n(n+1)}{2(n^2 + n+1)} = \\lim_{n \\to \\infty} \\frac{n(n+1)}{2(n^2 + n + n)} = \\frac{1}{2} $，所以根据夹逼准则，原式 $ = \\frac{1}{2} $。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-e10",
+      "type": "example",
+      "parent": "l2-s6",
+      "order": 3,
+      "anchor": "e10",
+      "title": "例 2.10",
+      "sourceAnchor": "e10",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-010"
+        }
+      ],
+      "label": "例 2.10",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n            <p>求极限 $ \\lim_{n \\to \\infty} \\sqrt[n]{a_1^n + a_2^n + \\cdots + a_m^n} $，其中 $ a_i (i=1,2,\\cdots,m) $ 都是非负数。</p>\n          "
+    },
+    {
+      "id": "l2-ans-010",
+      "type": "answer",
+      "parent": "l2-e10",
+      "order": 0,
+      "anchor": "l2-ans-010",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>$ \\max\\{a_{1},a_{2},\\cdots,a_{m}\\} $。</div>\n              </div>\n              <p><b>解：</b>设 $ a = \\max\\{a_1, a_2, \\cdots, a_m\\} $，则</p>\n              $$ a^{n}\\leqslant a_{1}^{n}+a_{2}^{n}+\\cdots+a_{m}^{n}\\leqslant m\\bullet a^{n}, $$\n              <p>即 $ a \\leqslant \\sqrt[n]{a_1^n + a_2^n + \\cdots + a_m^n} \\leqslant a \\cdot m^{\\frac{1}{n}} $，且 $ \\lim_{n \\to \\infty} m^{\\frac{1}{n}} = 1 $。故 <b>\"找带头大哥\"</b></p>\n              $$ \\lim_{n\\to\\infty}\\sqrt[n]{a_{1}^{n}+a_{2}^{n}+\\cdots+a_{m}^{n}}=\\max\\{a_{1},a_{2},\\cdots,a_{m}\\}. $$\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-016"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-016",
+      "type": "note",
+      "parent": "l2-ans-010",
+      "order": 0,
+      "anchor": "l2-note-016",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n                  <p><b>注</b> 这是一个结论，应当记住。</p>\n                  <p>如当 $ 0 &lt; a &lt; b $ 时，$ \\lim_{n \\to \\infty} (a^{-n} + b^{-n})^{\\frac{1}{n}} = \\frac{1}{a} $。</p>\n                  <p>又如当 $ 0 \\leq x \\leq \\frac{\\pi}{2} $ 时，</p>\n                  $$ \\lim_{n\\to\\infty}\\sqrt[n]{\\sin^{n}x+\\cos^{n}x}=\\left\\{\\begin{array}{ll}\\cos x,&amp;0\\leq x\\leq\\frac{\\pi}{4},\\\\ \\sin x,&amp;\\frac{\\pi}{4}\\lt x\\leq\\frac{\\pi}{2}.\\end{array}\\right. $$\n                  <p>再如 $ \\lim_{n \\to \\infty} \\sqrt[n]{1 + |x|^3 n} = \\begin{cases} 1, &amp; |x| \\leq 1, \\\\ |x|^3, &amp; |x| &gt; 1. \\end{cases} $</p>\n                "
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-e11",
+      "type": "example",
+      "parent": "l2-s6",
+      "order": 4,
+      "anchor": "e11",
+      "title": "例 2.11",
+      "sourceAnchor": "e11",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-011"
+        }
+      ],
+      "label": "例 2.11",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n            <p>设 $ 0 &lt; a_{n} &lt; \\frac{\\pi}{2} $, $ 0 &lt; b_{n} &lt; \\frac{\\pi}{2} $, $ \\cos a_{n} - a_{n} = \\cos b_{n} $，且 $ \\lim_{n \\to \\infty} b_{n} = 0 $，求 $ \\lim_{n \\to \\infty} a_{n} $, $ \\lim_{n \\to \\infty} \\frac{a_{n}}{b_{n}^{2}} $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-011",
+      "type": "answer",
+      "parent": "l2-e11",
+      "order": 0,
+      "anchor": "l2-ans-011",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>$ \\lim_{n\\to\\infty}a_{n}=0 $；$ \\lim_{n\\to\\infty}\\frac{a_{n}}{b_{n}^{2}} = \\frac{1}{2} $。</div>\n              </div>\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>(1) 分清约束式、关系式和定义式；(2) 做一至两步的逆运算；(3) 联想一些经典形式。</div>\n              <p><b>解：</b></p>\n              $$ \\cos a_{n}-\\cos b_{n}=a_{n}\\gt 0 $$\n              <p>（由于 $ \\cos x $ 在 $ \\left(0,\\frac{\\pi}{2}\\right) $ 内是减函数）</p>\n              $$ 0\\lt a_{n}\\lt b_{n} $$\n              $$ \\lim_{n\\to\\infty}a_{n}=0, $$\n              $$ \\lim_{n\\to\\infty}\\frac{a_{n}}{b_{n}^{2}}=\\lim_{n\\to\\infty}\\frac{\\sqrt{1-\\cos b_{n}}}{b_{n}^{2}}\\cdot\\frac{a_{n}}{1-\\cos b_{n}}=\\frac{1}{2}\\lim_{n\\to\\infty}\\frac{a_{n}}{1-\\cos a_{n}+a_{n}}=\\frac{1}{2}\\lim_{n\\to\\infty}\\frac{1}{\\frac{1-\\cos a_{n}}{a_{n}}+1}=\\frac{1}{2}. $$\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-s7",
+      "type": "card",
+      "parent": null,
+      "order": 8,
+      "anchor": "s7",
+      "title": "单调有界准则",
+      "sourceAnchor": "s7",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>单调有界准则</h2>\n        <p>单调有界准则是讨论数列极限存在的两个最重要的准则之一，另一个是夹逼准则。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p>单调有界准则其实包含两种情况（涉及不等关系，是数学中的难点）：</p>\n        <ul>\n          <li>第1种情况：数列单调增加并且有上界；</li>\n          <li>第2种情况：数列单调减少并且有下界。</li>\n        </ul>\n        <p>在这两种情况下数列极限都是存在的。使用的时候需要注意，当证明出来数列单调增加时，只需要再去证明数列有上界即可，无须再去证明有下界；同样如果证明出来数列有上界，则只需要再去证明数列单调增加即可，第二种情况同理。</p>\n\n        <p>记：$ x_{n} \\leqslant x_{n+1} \\leqslant a $，则 $ \\lim_{n \\to \\infty} x_{n} $ 存在。<br>\n        $ a \\leq x_{n+1} \\leq x_n $，则 $ \\lim_{n \\to \\infty} x_n $ 存在。</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-017"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h3 id=\"s7-1\">证明数列 $ \\left\\{x_{n}\\right\\} $ 单调性的常用方法</h3>\n        <ul>\n          <li><b>★ a.</b> 作差法（用得较多）：$ x_{n+1}-x_n &gt; 0 $ 或 $ \\frac{x_{n+1}}{x_n} &gt; 1 $（同号）。</li>\n          <li><b>b.</b> 利用数学归纳法：① 验 $ n=1 $ 成立；② 设 n=k 成立；③ 证 $ n=k+1 $ 成立。</li>\n        </ul>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-018"
+        },
+        {
+          "k": "html",
+          "html": "\n        <ul>\n          <li><b>c.</b> 利用重要不等式（见夹逼准则的注(2)）。→用得不多。</li>\n          <li><b>d.</b> $ x_{n}-x_{n-1} $ 与 $ x_{n-1}-x_{n-2} $ 同号，则 $ \\{x_{n}\\} $ 单调。</li>\n          <li><b>★ e.</b> 利用结论：$ x_{n+1} = f(x_n) (n=1,2,\\cdots) $，$ x_n \\in $ 区间 $ I $。</li>\n        </ul>\n        <p><b>若 $ f'(x)&gt;0 $</b>，$ x\\in $ 区间 $ I $，则数列 $ \\left\\{x_{n}\\right\\} $ 单调，且</p>\n        $$ \\left\\{\\begin{array}{l} \\text{当 } x_{2}\\gt x_{1} \\text{ 时，数列}\\left\\{x_{n}\\right\\}\\text{单调增加}, \\\\ \\text{当 } x_{2}\\lt x_{1} \\text{ 时，数列}\\left\\{x_{n}\\right\\}\\text{单调减少}.\\end{array}\\right. $$\n        <p><b>若 $ f'(x)&lt;0 $</b>，$ x\\in $ 区间 $ I $，则数列 $ \\left\\{x_{n}\\right\\} $ <b>不单调</b>（$ f(x) $ 单调减少 → 数列不单调）。可以通过例题帮助理解结论。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e12"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e13"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e14"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e15"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "07",
+        "secLabel": "第七章"
+      }
+    },
+    {
+      "id": "l2-fbox-003",
+      "type": "fbox",
+      "parent": "l2-s7",
+      "order": 0,
+      "anchor": "l2-fbox-003",
+      "title": "单调有界准则",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">单调有界准则</div>\n          <p>单调有界数列必有极限，即若数列 $ \\{x_n\\} $ 单调增加(减少)且有上界(下界)，则 $ \\lim_{n \\to \\infty} x_n $ 存在。</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-note-017",
+      "type": "note",
+      "parent": "l2-s7",
+      "order": 1,
+      "anchor": "l2-note-017",
+      "title": "tip",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>学会用结论即可。不必去证明准则本身。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l2-note-018",
+      "type": "note",
+      "parent": "l2-s7",
+      "order": 2,
+      "anchor": "l2-note-018",
+      "title": "tip",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <p><b>一题一练</b> 设 $ c = 2\\ln(1+b) $, $ b &gt; a &gt; 0 $，且 $ a $ 是方程 $ x-2\\ln(1+x) = 0 $ 的唯一非零解，证明 $ c &gt; a $。</p>\n            <p><b>分析：</b>由题知，$ c=2\\ln(1+b) $，$ a=2\\ln(1+a) $。令 $ f(x)=2\\ln(1+x) $，$ f'(x)=\\frac{2}{1+x} $，则当 x&gt;0 时，$ f(x) $ 单调递增。由 b&gt;a&gt;0，得 $ 2\\ln(1+b)&gt;2\\ln(1+a) $，故 c&gt;a。</p>\n            <p><b>一题一练</b> 设单调递减数列 $ \\{x_n\\} $ 满足 $ x_{n+1} = 2\\ln(1+x_n) $, $ n=1,2,\\cdots $, $ x_1 &gt; a &gt; 0 $, 且 $ a $ 是 $ x-2\\ln(1+x)=0 $ 的唯一非零解。证明 $ \\{x_{n}\\} $ 收敛。</p>\n            <p><b>分析：</b>① 验：$ x_{1}&gt;a&gt;0 $；② 设：$ x_{k}&gt;a&gt;0 $；③ 证：$ x_{k+1}&gt;a&gt;0 $。$ x_{k+1}=2\\ln(1+x_{k}),\\quad2\\ln(1+a)=a. $ 由于 $ f(x)=2\\ln(1+x) $ 在 x&gt;0 时单调递增，因此 $ 2\\ln(1+x_k)&gt;2\\ln(1+a) $，故 $ x_{k+1}&gt;a $，于是 $ \\{x_n\\} $ 有下界。再由 $ \\{x_n\\} $ 单调递减，知 $ \\{x_n\\} $ 收敛。</p>\n          "
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l2-e12",
+      "type": "example",
+      "parent": "l2-s7",
+      "order": 3,
+      "anchor": "e12",
+      "title": "例 2.12",
+      "sourceAnchor": "e12",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-012"
+        }
+      ],
+      "label": "例 2.12",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n            <p>设 $ 0 \\lt x_{1} \\lt 3 $, $ x_{n+1} = \\sqrt{x_{n}(3 - x_{n})} $ ( $ n = 1, 2, \\cdots $), 证明数列 $ \\{x_{n}\\} $ 的极限存在, 并求此极限。</p>\n          "
+    },
+    {
+      "id": "l2-ans-012",
+      "type": "answer",
+      "parent": "l2-e12",
+      "order": 0,
+      "anchor": "l2-ans-012",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>$ \\lim_{n\\to\\infty}x_n = \\dfrac{3}{2} $。</div>\n              </div>\n              <div class=\"analysis mlp-analysis\"><b>分析：</b>证明这种由递推形式给出的数列的收敛性，一般都是根据\"单调有界数列必收敛\"这一准则进行证明；在证明了极限存在的前提下再求极限。</div>\n              <p><b>证：</b>由例 2.1 知数列 $ \\{x_n\\} $ 是有界的，对任意正整数 $ n&gt;1 $，都有 $ 0&lt;x_n\\leq\\frac{3}{2} $（重要不等式 $ \\sqrt{ab}\\leq\\frac{a+b}{2}(a,b&gt;0) $）。</p>\n              <p>再证明 $ \\{x_{n}\\} $ 单调：当 n&gt;1 时，</p>\n              $$ \\begin{aligned}x_{n+1}-x_{n}&amp;=\\sqrt{x_{n}(3-x_{n})}-x_{n}=\\sqrt{x_{n}}(\\sqrt{3-x_{n}}-\\sqrt{x_{n}})\\\\&amp;=\\frac{2\\sqrt{x_{n}}\\left(\\frac{3}{2}-x_{n}\\right)}{\\sqrt{3-x_{n}}+\\sqrt{x_{n}}}=\\frac{3-2x_{n}}{\\sqrt{3-x_{n}}+\\sqrt{x_{n}}}\\geq0,\\end{aligned} $$\n              <p>（分子有理化，再由 $ x_{n}\\leq\\frac{3}{2} $ 得 $ 3-2x_{n}\\geq0 $）</p>\n              <p>即 $ x_{n+1} \\geqslant x_n (n &gt; 1) $，所以数列 $ \\left\\{x_n\\right\\} (n &gt; 1) $ 是单调增加的。</p>\n              <p>根据单调有界数列必有极限的准则知 $ \\lim_{n\\to\\infty}x_n $ 存在，设其为 a，则（对题干等式两边取极限）</p>\n              $$ a=\\lim_{n\\to\\infty}x_{n}=\\lim_{n\\to\\infty}\\sqrt{x_{n-1}(3-x_{n-1})}=\\sqrt{a(3-a)} $$\n              <p>解得 $ a=\\frac{3}{2} $ 或 $ a=0 $（舍去）。由于 $ \\{x_{n}\\} $ 单调增加，且 $ x_{n}&gt;0 $，故 $ a&gt;0 $。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-e13",
+      "type": "example",
+      "parent": "l2-s7",
+      "order": 4,
+      "anchor": "e13",
+      "title": "例 2.13",
+      "sourceAnchor": "e13",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-013"
+        }
+      ],
+      "label": "例 2.13",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>设 $ x_{n+1} = f(x_n) $，则以下命题正确的是（ ）。</p>\n            <p>① 若 $ f(x) $ 单调增加，且 $ x_{1}&lt;x_{2} $，则数列 $ \\{x_{n}\\} $ 单调增加</p>\n            <p>② 若 $ f(x) $ 单调增加，且 $ x_{1}&gt;x_{2} $，则数列 $ \\{x_{n}\\} $ 单调减少</p>\n            <p>③ 若 $ f(x) $ 单调减少，且 $ x_{1}&lt;x_{2} $，则数列 $ \\{x_{n}\\} $ 单调增加</p>\n            <p>④ 若 $ f(x) $ 单调减少，且 $ x_{1}&gt;x_{2} $，则数列 $ \\{x_{n}\\} $ 单调减少</p>\n          "
+    },
+    {
+      "id": "l2-ans-013",
+      "type": "answer",
+      "parent": "l2-e13",
+      "order": 0,
+      "anchor": "l2-ans-013",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>应选 (A)（即①和②都正确；但该题为多选题？原文中只标注了(A)，理解见例 2.15 的注）。</div>\n              </div>\n              <p>对上述命题逐个分析：</p>\n              <p>对于①，若 $ f(x) $ 单调增加，且 $ x_1 &lt; x_2 $，$ x_2 = f(x_1) $，$ x_3 = f(x_2) $，则 $ f(x_1) &lt; f(x_2) $，即 $ x_2 &lt; x_3 $，又 $ x_3 = f(x_2) $，$ x_4 = f(x_3) $，此时 $ f(x_2) &lt; f(x_3) $，即 $ x_3 &lt; x_4 $，$ \\cdots $，依次类推，便知数列 $ \\{x_n\\} $ 越来越大，即单调增加。</p>\n              <p>对于②，若 $ f(x) $ 单调增加，且 $ x_1 &gt; x_2 $，同上推理知 $ x_2 &gt; x_3 &gt; x_4 &gt; \\cdots $，即单调减少。</p>\n              <p>对于③，若 $ f(x) $ 单调减少，且 $ x_1 &lt; x_2 $，则 $ x_2 &gt; x_3 &lt; x_4 &gt; \\cdots $，是<b>摆动</b>的，不单调。</p>\n              <p>对于④，若 $ f(x) $ 单调减少，且 $ x_1 &gt; x_2 $，则 $ x_2 &lt; x_3 &gt; x_4 &lt; \\cdots $，是<b>摆动</b>的，不单调。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-e14",
+      "type": "example",
+      "parent": "l2-s7",
+      "order": 5,
+      "anchor": "e14",
+      "title": "例 2.14",
+      "sourceAnchor": "e14",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-014"
+        }
+      ],
+      "label": "例 2.14",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n            <p>(1) 证明方程 $ x = 2\\ln(1+x) $ 在 $ (0, +\\infty) $ 内有唯一实根 $ \\xi $；<br>\n            (2) 对于 (1) 中的 $ \\xi $，任取 $ x_1 &gt; \\xi $，定义 $ x_{n+1} = 2\\ln(1 + x_n) $，$ n = 1, 2, \\cdots $，证明 $ \\lim_{n \\to \\infty} x_n $ 存在，并求其值。</p>\n          "
+    },
+    {
+      "id": "l2-ans-014",
+      "type": "answer",
+      "parent": "l2-e14",
+      "order": 0,
+      "anchor": "l2-ans-014",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>$ \\lim_{n\\to\\infty}x_n = \\xi $。</div>\n              </div>\n              <p><b>证 (1)：</b>令 $ F(x) = x - 2\\ln(1 + x) $, x &gt; 0，则</p>\n              $$ F^{\\prime}(x)=1-\\frac{2}{1+x}=\\frac{x-1}{1+x}\\xlongequal{\\text{令}}0, $$\n              <p>得 x=1 是 $ (0, +\\infty) $ 内的唯一驻点，且当 0 &lt; x &lt; 1 时，$ F'(x) &lt; 0 $，$ F(x) $ 单调递减；当 x &gt; 1 时，$ F'(x) &gt; 0 $，$ F(x) $ 单调递增。</p>\n              <p>又 $ F(0)=0 $，$ F(1)=1-2\\ln2&lt;0 $，$ F(+\\infty)=\\lim_{x\\to+\\infty}[x-2\\ln(1+x)]=+\\infty&gt;0 $，故 $ F(x) $ 在 $ (0,1) $ 内无零点，在 $ (1,+\\infty) $ 上有唯一零点，因此原方程在 $ (0,+\\infty) $ 内有唯一实根 $ \\xi $。</p>\n              <p><b>证 (2)：</b>由 (1) 得 $ \\xi = 2 \\ln(1 + \\xi) $，$ \\xi &gt; 0 $。令 $ x_{n+1} = f(x_n) $，$ f(x) = 2 \\ln(1 + x) $。</p>\n              <p>① 验：$ x_{1}&gt;x_{2}&gt;\\xi $。$ x_{2}=2\\ln(1+x_{1}),\\ 2\\ln(1+\\xi)=\\xi $。因为 $ x_1-2\\ln(1+x_1)&gt;0 $，故 $ x_1&gt;2\\ln(1+x_1)=x_2&gt;2\\ln(1+\\xi)=\\xi $。</p>\n              <p>② 设：$ x_{k-1}&gt;x_k&gt;\\xi $。</p>\n              <p>③ 证：$ x_{k}&gt;x_{k+1}&gt;\\xi $。由 ② 知，</p>\n              $$ x_{k+1}=2\\ln(1+x_{k})\\gt 2\\ln(1+\\xi)=\\xi, $$\n              $$ x_{k}=2\\ln(1+x_{k-1})\\gt 2\\ln(1+x_{k})=x_{k+1}. \\quad(\\ln(1+x)\\ \\text{为增函数}) $$\n              <p>故得证 $ x_{k}&gt;x_{k+1}&gt;\\xi $。</p>\n              <p>综上，$ \\{x_{n}\\} $ 单调递减有下界，于是 $ \\lim_{n\\to\\infty}x_{n} $ 存在，记为 a。在 $ x_{n+1}=2\\ln(1+x_n) $ 两边取极限，有 $ a=2\\ln(1+a) $。又由(1)知，$ \\xi $ 是 $ x=2\\ln(1+x) $ 在 $ (0,+\\infty) $ 内的唯一实根，故 $ a=\\xi $。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-019"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-019",
+      "type": "note",
+      "parent": "l2-ans-014",
+      "order": 0,
+      "anchor": "l2-note-019",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n                  <p><b>注</b> 题目解答过程需要背诵。</p>\n                  <p><b>引申：</b>若题目改为 $ x_{1}&lt;\\xi $，则数列单调增加有上界。</p>\n                "
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-e15",
+      "type": "example",
+      "parent": "l2-s7",
+      "order": 6,
+      "anchor": "e15",
+      "title": "例 2.15",
+      "sourceAnchor": "e15",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-015"
+        }
+      ],
+      "label": "例 2.15",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n            <p>(1) 证明方程 $ x = \\cos x $ 在 $ \\left(0, \\frac{\\pi}{3}\\right) $ 内有唯一实根 a；<br>\n            (2) 设 $ -1 \\leq x_1 \\leq 1 $，定义 $ x_{n+1} = \\cos x_n $，$ n=1,2,\\cdots $，证明 $ \\lim_{n \\to \\infty} x_n $ 存在，且极限值就是 (1) 中的 $ a $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-015",
+      "type": "answer",
+      "parent": "l2-e15",
+      "order": 0,
+      "anchor": "l2-ans-015",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>$ \\lim_{n\\to\\infty}x_n = a $（其中 $ a=\\cos a $）。</div>\n              </div>\n              <p><b>证 (1)：</b>令 $ F(x) = \\cos x - x $，$ x \\in \\left(0, \\frac{\\pi}{3}\\right) $，则</p>\n              $$ F(0)=1\\gt 0,\\quad F\\left(\\frac{\\pi}{3}\\right)=\\frac{1}{2}-\\frac{\\pi}{3}\\lt 0, $$\n              <p>且 $ F'(x) = -\\sin x - 1 \\lt 0 $，故 $ F(x) $ 单调递减，于是存在唯一的 $ a \\in \\left(0, \\frac{\\pi}{3}\\right) $，使得 $ F(a) = 0 $，即 $ a = \\cos a $，方程在 $ \\left(0, \\frac{\\pi}{3}\\right) $ 内有唯一实根 a。</p>\n              <p><b>证 (2)：</b>由题知，$ x_{n+1} = \\cos x_n $，由于 $ -1 \\leq x_1 \\leq 1 $，则 $ x_{n+1} = \\cos x_n \\leq 1 $，且 $ x_{n+1} = \\cos x_n \\gt 0 $，故 $ 0 \\lt x_n \\leq 1 \\lt \\frac{\\pi}{3} $，$ n \\gt 1 $。</p>\n              <p>令 $ f(x)=\\cos x $，显然 $ f(x) $ 在 $ \\left(0,\\frac{\\pi}{3}\\right) $ 内单调减少，于是 $ \\{x_{n}\\} $ 不单调，下面直接考虑 $ \\left|x_{n+1}-a\\right| $。</p>\n              $$ \\begin{aligned}|x_{n+1}-a|&amp;=\\left|\\cos x_{n}-\\cos a\\right|\\\\&amp;=\\left|-\\sin\\xi\\right|\\bullet\\left|x_{n}-a\\right|\\quad\\text{（拉格朗日中值定理）}\\\\&amp;\\leq\\frac{\\sqrt{3}}{2}\\bullet\\left|x_{n}-a\\right|\\quad(\\sin\\frac{\\pi}{3})\\\\&amp;\\leq\\left(\\frac{\\sqrt{3}}{2}\\right)^{2}\\left|x_{n-1}-a\\right|\\\\&amp;\\quad\\vdots\\quad\\text{（压缩映射）}\\\\&amp;\\leq\\left(\\frac{\\sqrt{3}}{2}\\right)^{n}\\left|x_{1}-a\\right|,\\end{aligned} $$\n              <p>其中 $ \\xi $ 介于 a 与 $ x_n $ 之间，当 $ n \\to \\infty $ 时，$ \\left(\\frac{\\sqrt{3}}{2}\\right)^n |x_1 - a| \\to 0 $，故由夹逼准则，有 $ x_{n+1} \\to a $，即 $ \\lim_{n \\to \\infty} x_n = a $。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-020"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-020",
+      "type": "note",
+      "parent": "l2-ans-015",
+      "order": 0,
+      "anchor": "l2-note-020",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注</b> 当 $ f'(x)&lt;0 $ 时数列不单调，此时可考虑压缩映射方法。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-s8",
+      "type": "card",
+      "parent": null,
+      "order": 9,
+      "anchor": "s8",
+      "title": "$ \\{x_n\\} $ 收敛于 $ a $ 的速度问题",
+      "sourceAnchor": "s8",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>$ \\{x_n\\} $ 收敛于 $ a $ 的速度问题</h2>\n        <p>设数列 $ \\{x_n\\} $，$ \\{y_n\\} $ 在 $ n \\to \\infty $ 的过程中同时趋于 a，记 $ u_n = |x_n - a| $，$ v_n = |y_n - a| $，$ I = \\lim_{n \\to \\infty} \\frac{u_n}{v_n} $，且当 $ n \\to \\infty $ 时，$ u_n $ 和 $ v_n $ 都是无穷小量，则有</p>\n        <ul>\n          <li>若 $ I=0 $，则说明 $ x_{n} $ 的收敛速度比 $ y_{n} $ 的收敛速度快；（高阶）</li>\n          <li>若 $ I=b $ (b 为大于零的常数)，则说明 $ x_{n} $ 的收敛速度是 $ y_{n} $ 的 $ \\frac{1}{b} $ 倍；（同阶）</li>\n          <li>若 $ I=\\infty $，则说明 $ x_{n} $ 的收敛速度比 $ y_{n} $ 的收敛速度慢。（低阶）</li>\n        </ul>\n        <p>如：$ x_{n}=\\frac{1}{n},y_{n}=\\frac{1}{\\sqrt{n}},\\lim_{n\\to\\infty}x_{n}=\\lim_{n\\to\\infty}y_{n}=0 $，故 $ I=\\lim_{n\\to\\infty}\\frac{\\left|\\frac{1}{n}-0\\right|}{\\left|\\frac{1}{\\sqrt{n}}-0\\right|}=0 $，于是 $ x_{n} $ 比 $ y_{n} $ 收敛于 0 的速度快。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-021"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e16"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e17"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-e18"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "08",
+        "secLabel": "第八章"
+      }
+    },
+    {
+      "id": "l2-note-021",
+      "type": "note",
+      "parent": "l2-s8",
+      "order": 0,
+      "anchor": "l2-note-021",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>核心要点</b> 数列极限定义为 $ \\lim_{n \\to \\infty} x_n = a \\Leftrightarrow $ 任意 $ \\varepsilon &gt; 0 $，存在 $ N &gt; 0 $，当 $ n &gt; N $ 时，恒有 $ |x_n - a| &lt; \\varepsilon $。此定义中<b>不体现收敛速度</b>，这是命制选择题的理论依据。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l2-e16",
+      "type": "example",
+      "parent": "l2-s8",
+      "order": 1,
+      "anchor": "e16",
+      "title": "例 2.16",
+      "sourceAnchor": "e16",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-016"
+        }
+      ],
+      "label": "例 2.16",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>\"对任意给定的 $ k \\in \\mathbb{N}_+ $，总存在正整数 $ N $，当 $ n &gt; N $ 时，恒有 $ |x_n - a| \\leq \\frac{1}{2^k} $\" 是数列 $ \\{x_n\\} $ 收敛于 $ a $ 的（ ）。<br>\n            (A) 充分不必要条件　(B) 必要不充分条件　(C) 充分必要条件　(D) 既不充分也不必要条件</p>\n          "
+    },
+    {
+      "id": "l2-ans-016",
+      "type": "answer",
+      "parent": "l2-e16",
+      "order": 0,
+      "anchor": "l2-ans-016",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>选 (C)。</div>\n              </div>\n              <p><b>解：</b>对于任意给定的 $ k \\in \\mathbb{N}_+ $，$ \\frac{1}{2^k} $ 可为任意小的正数，记 $ \\frac{1}{2^k} = \\varepsilon &gt; 0 $，则该题干说法是 $ \\{x_n\\} $ 收敛于 $ a $ 的充分必要条件。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-e17",
+      "type": "example",
+      "parent": "l2-s8",
+      "order": 2,
+      "anchor": "e17",
+      "title": "例 2.17",
+      "sourceAnchor": "e17",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-017"
+        }
+      ],
+      "label": "例 2.17",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>\"存在正整数 N，当 $ n \\geq N $ 时，恒有 $ |x_n - a| \\leq \\frac{1}{n} $\" 是数列 $ \\{x_n\\} $ 收敛于 $ a $ 的（ ）。<br>\n            (A) 充分不必要条件　(B) 必要不充分条件　(C) 充分必要条件　(D) 既不充分也不必要条件</p>\n          "
+    },
+    {
+      "id": "l2-ans-017",
+      "type": "answer",
+      "parent": "l2-e17",
+      "order": 0,
+      "anchor": "l2-ans-017",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>选 (A)。</div>\n              </div>\n              <p><b>解：</b>如果存在正整数 $ N $，当 $ n \\geq N $ 时，恒有 $ |x_n - a| \\leq \\frac{1}{n} $，那么任意的 $ \\varepsilon &gt; 0 $，取 $ n = \\max\\left\\{N, \\left[\\frac{1}{\\varepsilon}\\right] + 1\\right\\} $，则 $ |x_n - a| \\leq \\frac{1}{n} &lt; \\varepsilon $，所以数列 $ \\{x_n\\} $ 收敛于 $ a $。</p>\n              <p>反之，取 $ x_n = a + \\frac{1}{\\sqrt{n}} $，则数列 $ \\{x_n\\} $ 收敛于 $ a $，但\"存在正整数 $ N $，当 $ n \\geq N $ 时，恒有 $ |x_n - a| \\leq \\frac{1}{n} $\" 并不成立。</p>\n              <p>综上，是充分不必要条件。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-022"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-022",
+      "type": "note",
+      "parent": "l2-ans-017",
+      "order": 0,
+      "anchor": "l2-note-022",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注</b> 对比本题与上一题，数列极限定义中的 $ \\varepsilon $ 可以被替换为<b>不依赖于 $ n $ 的任意小的正数</b>，即不能与 $ n $ 有关，否则相当于对收敛速度提出了要求。比如此题中，若 $ x_n=a+\\frac{1}{\\sqrt{n}} $，其收敛于 $ a $ 的速度是慢于 $ y_n=a+\\frac{1}{n} $ 的，于是存在正整数 $ N $，当 $ n\\geq N $ 时，$ |x_n-a|&gt;\\frac{1}{n} $，但不影响 $ \\lim_{n\\to\\infty}x_n=a $。总之，可作为 $ \\lim_{n\\to\\infty}x_n=a $ 的充分必要条件的命题中，<b>不能对收敛速度提要求</b>，因为数列极限定义中只体现收敛目标，不体现收敛速度。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l2-e18",
+      "type": "example",
+      "parent": "l2-s8",
+      "order": 3,
+      "anchor": "e18",
+      "title": "例 2.18",
+      "sourceAnchor": "e18",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-018"
+        }
+      ],
+      "label": "例 2.18",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <p>设 $ \\lim_{n \\to \\infty} a_n = a $，且 $ a \\neq 0 $，则当 $ n $ 充分大时，有（ ）。<br>\n            (A) $ |a_n| &gt; \\frac{|a|}{2} $　(B) $ |a_n| &lt; \\frac{|a|}{2} $　(C) $ a_n &gt; a - \\frac{1}{n} $　(D) $ a_n &lt; a + \\frac{1}{n} $</p>\n          "
+    },
+    {
+      "id": "l2-ans-018",
+      "type": "answer",
+      "parent": "l2-e18",
+      "order": 0,
+      "anchor": "l2-ans-018",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <span class=\"ans-badge mlp-ans-badge\">答案</span>\n                <div>选 (A)。</div>\n              </div>\n              <p><b>解：</b>对于选项 (A), (B)，由极限保号性，当 $ n \\to \\infty $ 时，显然有 $ |a_n| $ 与 $ |a| $ 无限靠近，故 $ |a_n| &gt; \\frac{|a|}{2} $，因此选项 (A) 正确，(B) 不正确。</p>\n              <p>对于选项 (C)，(D)，无论是 $ b_n = a - \\frac{1}{n} $，还是 $ c_n = a + \\frac{1}{n} $，当 $ n \\to \\infty $ 时，$ b_n $，$ c_n $ 均收敛于 $ a $，但它们都提出了收敛的速度，而 $ \\lim_{n \\to \\infty} a_n = a $ 并不知其收敛速度，所以 $ a_n $ 与 $ b_n $，$ c_n $ 的大小关系显然都不能确定，故选项 (C)，(D) 都不正确。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l2-note-023"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-note-023",
+      "type": "note",
+      "parent": "l2-ans-018",
+      "order": 0,
+      "anchor": "l2-note-023",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注</b> 此题亦可举反例，但回顾过往，若一道选择题是通过别人给的反例，用排除法获得答案的，那么你要问问自己，为什么是这样的反例？我举得出这样的反例吗？若这两个问题均无法回答，此题要考什么就根本无从说起，做与不做，几乎无异。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l2-sf",
+      "type": "card",
+      "parent": null,
+      "order": 10,
+      "anchor": "sf",
+      "title": "核心公式与方法速查",
+      "sourceAnchor": "sf",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>核心公式与方法速查</h2>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-004"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-006"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-007"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-008"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-010"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-fbox-011"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "速",
+        "secLabel": "速查手册"
+      }
+    },
+    {
+      "id": "l2-fbox-004",
+      "type": "fbox",
+      "parent": "l2-sf",
+      "order": 0,
+      "anchor": "l2-fbox-004",
+      "title": "① 常用数列前n项和",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">① 常用数列前n项和</div>\n          <p>$ \\sum_{k=1}^{n}k=\\dfrac{n(n+1)}{2} $；$ \\sum_{k=1}^{n}k^{2}=\\dfrac{n(n+1)(2n+1)}{6} $；</p>\n          <p>$ \\sum_{k=1}^{n}\\frac{1}{k(k+1)}=\\dfrac{n}{n+1} $</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-fbox-005",
+      "type": "fbox",
+      "parent": "l2-sf",
+      "order": 1,
+      "anchor": "l2-fbox-005",
+      "title": "② 数列极限 ε-N 定义",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">② 数列极限 ε-N 定义</div>\n          <p>$ \\lim_{n\\to\\infty}x_{n}=a\\Leftrightarrow\\forall\\varepsilon&gt;0,\\exists N\\in\\mathbb{N}_+,\\ n&gt;N\\Rightarrow|x_n-a|&lt;\\varepsilon $</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-fbox-006",
+      "type": "fbox",
+      "parent": "l2-sf",
+      "order": 2,
+      "anchor": "l2-fbox-006",
+      "title": "③ 子列收敛关系",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">③ 子列收敛关系</div>\n          <p>$ \\lim a_n=a\\Leftrightarrow\\lim a_{2k}=\\lim a_{2k-1}=a $</p>\n          <p>$ \\lim a_n=a\\Rightarrow\\lim |a_n|=|a| $（反之不成立）；$ \\lim a_n=0\\Leftrightarrow\\lim|a_n|=0 $</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-fbox-007",
+      "type": "fbox",
+      "parent": "l2-sf",
+      "order": 3,
+      "anchor": "l2-fbox-007",
+      "title": "④ 海涅定理（归结原则）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">④ 海涅定理（归结原则）</div>\n          <p>$ \\lim_{x\\to x_0}f(x)=A\\Leftrightarrow $ 对任何 $ x_n\\to x_0(x_n\\neq x_0) $，有 $ \\lim_{n\\to\\infty}f(x_n)=A $</p>\n          <p>常用于将数列极限转化为函数极限，使用洛必达法则等工具</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-fbox-008",
+      "type": "fbox",
+      "parent": "l2-sf",
+      "order": 4,
+      "anchor": "l2-fbox-008",
+      "title": "⑤ 夹逼准则 + 重要放缩",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">⑤ 夹逼准则 + 重要放缩</div>\n          <p>无穷项相加：$ n\\cdot u_{\\min}\\leq\\sum u_i\\leq n\\cdot u_{\\max} $</p>\n          <p>\"带头大哥\"结论：$ \\lim_{n\\to\\infty}\\sqrt[n]{a_1^n+\\cdots+a_m^n}=\\max\\{a_i\\} $</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-fbox-009",
+      "type": "fbox",
+      "parent": "l2-sf",
+      "order": 5,
+      "anchor": "l2-fbox-009",
+      "title": "⑥ 单调有界准则",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">⑥ 单调有界准则</div>\n          <p>单调增加 + 有上界 → 极限存在；单调减少 + 有下界 → 极限存在</p>\n          <p>证明单调性：作差法、数学归纳法、递推函数 $ f'(x)&gt;0 $ 时 $ x_2 $ 与 $ x_1 $ 大小定单调方向</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-fbox-010",
+      "type": "fbox",
+      "parent": "l2-sf",
+      "order": 6,
+      "anchor": "l2-fbox-010",
+      "title": "⑦ 压缩映射原理",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">⑦ 压缩映射原理</div>\n          <p>存在 $ 0&lt;k&lt;1 $ 使 $ |x_{n+1}-a|\\leq k|x_n-a| $，则 $ x_n\\to a $</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-fbox-011",
+      "type": "fbox",
+      "parent": "l2-sf",
+      "order": 7,
+      "anchor": "l2-fbox-011",
+      "title": "⑧ 收敛速度",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <div class=\"ftitle mlp-ftitle\">⑧ 收敛速度</div>\n          <p>数列极限定义不体现收敛速度。$ \\varepsilon $ 必须不依赖于 $ n $ 才能作为等价条件。</p>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l2-hw",
+      "type": "card",
+      "parent": null,
+      "order": 11,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "sourceAnchor": "hw",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>基础习题精练</h2>\n        <p>以下 8 道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-h1"
+        },
+        {
+          "k": "html",
+          "html": "\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-h2"
+        },
+        {
+          "k": "html",
+          "html": "\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-h3"
+        },
+        {
+          "k": "html",
+          "html": "\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-h4"
+        },
+        {
+          "k": "html",
+          "html": "\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-h5"
+        },
+        {
+          "k": "html",
+          "html": "\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-h6"
+        },
+        {
+          "k": "html",
+          "html": "\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-h7"
+        },
+        {
+          "k": "html",
+          "html": "\n        "
+        },
+        {
+          "k": "child",
+          "id": "l2-h8"
+        },
+        {
+          "k": "html",
+          "html": "\n      \n        <div class=\"signature\">整理自《考研数学基础 30 讲 · 高等数学分册》第 2 讲（第 81-103 页）</div>\n      "
+        }
+      ],
+      "data": {
+        "num": "题",
+        "secLabel": "基础习题"
+      }
+    },
+    {
+      "id": "l2-h1",
+      "type": "example",
+      "parent": "l2-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 2.1",
+      "sourceAnchor": "h1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-019"
+        }
+      ],
+      "label": "习题 2.1",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n            <p>设 $ \\lim_{n \\to \\infty} a_n = 0 $, $ \\lim_{n \\to \\infty} b_n = 1 $，则（ ）。<br>\n          (A) 对任意 n, $ a_{n} &lt; b_{n} $ 成立<br>\n          (B) 存在正整数 N，当 n &gt; N 时，总有 $ a_n &lt; b_n $<br>\n          (C) $ \\lim_{n\\to\\infty}\\frac{b_n}{a_n} $ 必定存在<br>\n          (D) $ \\lim_{n\\to\\infty}a_nb_n $ 可能不存在</p>\n          "
+    },
+    {
+      "id": "l2-ans-019",
+      "type": "answer",
+      "parent": "l2-h1",
+      "order": 0,
+      "anchor": "l2-ans-019",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <div class=\"answer-box mlp-answer-box\">\n              <span class=\"ans-badge mlp-ans-badge\">答案</span>\n              <div>选 (B)。</div>\n            </div>\n            <p><b>解：</b>数列极限的概念是描述变量在给定过程中的变化趋势，数列极限存在与否与前有限项的值无关，因此可以排除 (A)。</p>\n            <p>由于 $ \\lim_{n\\to\\infty}a_n=0,\\ \\lim_{n\\to\\infty}b_n=1 $，由极限四则运算规则可知 $ \\lim_{n\\to\\infty}a_n b_n $ 必定存在，$ \\lim_{n\\to\\infty}\\frac{b_n}{a_n} $ 不符合极限四则运算规则，由无穷小量的性质可知其肯定不存在。因此可以排除 (C)，(D)。故由排除法，应选 (B)。</p>\n          "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-h2",
+      "type": "example",
+      "parent": "l2-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 2.2",
+      "sourceAnchor": "h2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-020"
+        }
+      ],
+      "label": "习题 2.2",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n            <p>设数列 $ \\{x_{n}\\} $ 满足 $ x_{n}&gt;0 $，且 $ \\lim_{n\\to\\infty}\\frac{x_{n+1}}{x_n}=\\frac{1}{2} $，则（ ）。<br>\n          (A) $ \\lim_{n \\to \\infty} x_n = 0 $<br>\n          (B) $ \\lim_{n\\to\\infty}x_n $ 存在，但不为零<br>\n          (C) $ \\lim_{n\\to\\infty}x_n $ 不存在<br>\n          (D) $ \\lim_{n\\to\\infty}x_n $ 可能存在，也可能不存在</p>\n          "
+    },
+    {
+      "id": "l2-ans-020",
+      "type": "answer",
+      "parent": "l2-h2",
+      "order": 0,
+      "anchor": "l2-ans-020",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <div class=\"answer-box mlp-answer-box\">\n              <span class=\"ans-badge mlp-ans-badge\">答案</span>\n              <div>选 (A)。</div>\n            </div>\n            <p><b>解：</b>$ \\lim_{n \\to \\infty} \\frac{x_{n+1}}{x_n} = \\frac{1}{2} &lt; 1 $，由数列极限的保号性可知，存在正整数 N，当 n &gt; N 时，$ \\frac{x_{n+1}}{x_n} &lt; 1 $。又 $ x_n &gt; 0 $，于是 $ x_{n+1} &lt; x_n $。所以 $ \\{x_n\\} $ 单调递减且有下界，于是 $ \\lim_{n \\to \\infty} x_n $ 存在。</p>\n            <p>设 $ \\lim_{n\\to\\infty}x_n=A\\geq0 $。若 A&gt;0，此时 $ \\lim_{n\\to\\infty}\\frac{x_{n+1}}{x_n}=\\frac{\\lim_{n\\to\\infty}x_{n+1}}{\\lim_{n\\to\\infty}x_n}=\\frac{A}{A}=1 $，矛盾。于是 A=0，即 $ \\lim_{n\\to\\infty}x_n=0 $。</p>\n          "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-h3",
+      "type": "example",
+      "parent": "l2-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 2.3",
+      "sourceAnchor": "h3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-021"
+        }
+      ],
+      "label": "习题 2.3",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n            <p>$ \\lim_{n \\to \\infty} (\\sqrt{n + \\sqrt{n}} - \\sqrt{n - \\sqrt{n}}) = \\underline{\\qquad} $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-021",
+      "type": "answer",
+      "parent": "l2-h3",
+      "order": 0,
+      "anchor": "l2-ans-021",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <div class=\"answer-box mlp-answer-box\">\n              <span class=\"ans-badge mlp-ans-badge\">答案</span>\n              <div>$ 1 $。</div>\n            </div>\n            <p><b>解：</b>所给极限为 \"$ \\infty - \\infty $\" 型未定式，表达式中含有根式，可先将其变形，即</p>\n            $$ \\begin{aligned}&amp;\\lim_{n\\to\\infty}(\\sqrt{n+\\sqrt{n}}-\\sqrt{n-\\sqrt{n}})\\\\=&amp;\\lim_{n\\to\\infty}\\frac{(\\sqrt{n+\\sqrt{n}}-\\sqrt{n-\\sqrt{n}})(\\sqrt{n+\\sqrt{n}}+\\sqrt{n-\\sqrt{n}})}{\\sqrt{n+\\sqrt{n}}+\\sqrt{n-\\sqrt{n}}}\\\\=&amp;\\lim_{n\\to\\infty}\\frac{2\\sqrt{n}}{\\sqrt{n+\\sqrt{n}}+\\sqrt{n-\\sqrt{n}}}=\\lim_{n\\to\\infty}\\frac{2}{\\sqrt{1+\\frac{1}{\\sqrt{n}}}+\\sqrt{1-\\frac{1}{\\sqrt{n}}}}=1.\\end{aligned} $$\n          "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-h4",
+      "type": "example",
+      "parent": "l2-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 2.4",
+      "sourceAnchor": "h4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-022"
+        }
+      ],
+      "label": "习题 2.4",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n            <p>设 $ \\lim_{n \\to \\infty} \\frac{n^{99}}{n^k - (n-1)^k} $ 存在且不为零，则常数 $ k = \\underline{\\qquad} $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-022",
+      "type": "answer",
+      "parent": "l2-h4",
+      "order": 0,
+      "anchor": "l2-ans-022",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <div class=\"answer-box mlp-answer-box\">\n              <span class=\"ans-badge mlp-ans-badge\">答案</span>\n              <div>$ k = 100 $。</div>\n            </div>\n            <p><b>解：</b></p>\n            $$ \\begin{aligned}\\lim_{n\\to\\infty}\\frac{n^{99}}{n^{k}-(n-1)^{k}}&amp;=\\lim_{n\\to\\infty}\\frac{n^{99}}{n^{k}\\left[1-\\left(1-\\frac{1}{n}\\right)^{k}\\right]}\\\\&amp;=-\\lim_{n\\to\\infty}\\frac{n^{99-k}}{\\left(1-\\frac{1}{n}\\right)^{k}-1}=-\\lim_{n\\to\\infty}\\frac{n^{99-k}}{k\\left(-\\frac{1}{n}\\right)}=\\frac{1}{k}\\lim_{n\\to\\infty}n^{99-k+1}.\\end{aligned} $$\n            <p>由此可知，极限存在且不为零的充要条件是 99-k+1=0，即 k=100。</p>\n          "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-h5",
+      "type": "example",
+      "parent": "l2-hw",
+      "order": 4,
+      "anchor": "h5",
+      "title": "习题 2.5",
+      "sourceAnchor": "h5",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-023"
+        }
+      ],
+      "label": "习题 2.5",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n            <p>$ \\lim_{n \\to \\infty} \\left( \\frac{1}{\\sqrt{n^2 + 1}} + \\frac{1}{\\sqrt{n^2 + 2}} + \\cdots + \\frac{1}{\\sqrt{n^2 + n}} \\right) = \\underline{\\qquad} $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-023",
+      "type": "answer",
+      "parent": "l2-h5",
+      "order": 0,
+      "anchor": "l2-ans-023",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <div class=\"answer-box mlp-answer-box\">\n              <span class=\"ans-badge mlp-ans-badge\">答案</span>\n              <div>$ 1 $。</div>\n            </div>\n            <p><b>解：</b>因为</p>\n            $$ \\frac{n}{\\sqrt{n^{2}+n}}\\leq\\sum_{i=1}^{n}\\frac{1}{\\sqrt{n^{2}+i}}\\leq\\frac{n}{\\sqrt{n^{2}+1}}, $$\n            <p>又 $ \\lim_{n\\to\\infty}\\frac{n}{\\sqrt{n^2+n}}=\\lim_{n\\to\\infty}\\frac{n}{\\sqrt{n^2+1}}=1 $，根据夹逼准则，所以原式 = 1。</p>\n          "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-h6",
+      "type": "example",
+      "parent": "l2-hw",
+      "order": 5,
+      "anchor": "h6",
+      "title": "习题 2.6",
+      "sourceAnchor": "h6",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-024"
+        }
+      ],
+      "label": "习题 2.6",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n            <p>$ \\lim_{n \\to \\infty} \\sqrt[n]{1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots + \\frac{1}{n}} = \\underline{\\qquad} $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-024",
+      "type": "answer",
+      "parent": "l2-h6",
+      "order": 0,
+      "anchor": "l2-ans-024",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <div class=\"answer-box mlp-answer-box\">\n              <span class=\"ans-badge mlp-ans-badge\">答案</span>\n              <div>$ 1 $。</div>\n            </div>\n            <p><b>解：</b>因为</p>\n            $$ 1\\leq\\sqrt[n]{1+\\frac{1}{2}+\\frac{1}{3}+\\cdots+\\frac{1}{n}}\\leq\\sqrt[n]{n}, $$\n            <p>而 $ \\lim_{n \\to \\infty} \\sqrt[n]{n} = 1 $，所以 $ \\lim_{n\\to\\infty}\\sqrt[n]{1+\\frac{1}{2}+\\frac{1}{3}+\\cdots+\\frac{1}{n}}=1 $。</p>\n          "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-h7",
+      "type": "example",
+      "parent": "l2-hw",
+      "order": 6,
+      "anchor": "h7",
+      "title": "习题 2.7",
+      "sourceAnchor": "h7",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-025"
+        }
+      ],
+      "label": "习题 2.7",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n            <p>设函数 $ f(x) $ 在 $ [a,b] $ 上连续，$ x_1, x_2, \\cdots, x_n $ 是 $ [a,b] $ 上的一个点列，求 $ \\lim_{n \\to \\infty} \\sqrt[n]{\\frac{1}{n} \\sum_{k=1}^{n} e^{f(x_k)}} $。</p>\n          "
+    },
+    {
+      "id": "l2-ans-025",
+      "type": "answer",
+      "parent": "l2-h7",
+      "order": 0,
+      "anchor": "l2-ans-025",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <div class=\"answer-box mlp-answer-box\">\n              <span class=\"ans-badge mlp-ans-badge\">答案</span>\n              <div>$ 1 $。</div>\n            </div>\n            <p><b>解：</b>本题考虑夹逼准则。由 $ f(x) $ 在 $ [a, b] $ 上连续，知 $ \\mathrm{e}^{f(x)} $ 在 $ [a, b] $ 上非负连续，且 $ 0 &lt; m \\leq \\mathrm{e}^{f(x)} \\leq M $，其中 M, m 分别为 $ \\mathrm{e}^{f(x)} $ 在 $ [a, b] $ 上的最大值和最小值，于是 $ 0 &lt; m \\leq \\frac{1}{n} \\sum_{k=1}^{n} \\mathrm{e}^{f(x_k)} \\leq M $，故</p>\n            $$ \\sqrt[n]{m}\\leqslant\\sqrt[n]{\\frac{1}{n}\\sum_{k=1}^{n}\\mathrm{e}^{f(x_{k})}}\\leqslant\\sqrt[n]{M}. $$\n            <p>又 $ \\lim_{n \\to \\infty} \\sqrt[n]{m} = \\lim_{n \\to \\infty} \\sqrt[n]{M} = 1 $，根据夹逼准则，得 $ \\lim_{n \\to \\infty} \\sqrt[n]{\\frac{1}{n} \\sum_{k=1}^{n} e^{f(x_k)}} = 1 $。</p>\n          "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l2-h8",
+      "type": "example",
+      "parent": "l2-hw",
+      "order": 7,
+      "anchor": "h8",
+      "title": "习题 2.8",
+      "sourceAnchor": "h8",
+      "content": [
+        {
+          "k": "child",
+          "id": "l2-ans-026"
+        }
+      ],
+      "label": "习题 2.8",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n            <p>设 $ x_{1}=2 $, $ x_{n}+(x_{n}-4)x_{n-1}=3(n=2,3,\\cdots) $，证明 $ \\lim_{n\\to\\infty}x_n $ 存在，并求其值。</p>\n          "
+    },
+    {
+      "id": "l2-ans-026",
+      "type": "answer",
+      "parent": "l2-h8",
+      "order": 0,
+      "anchor": "l2-ans-026",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <div class=\"answer-box mlp-answer-box\">\n              <span class=\"ans-badge mlp-ans-badge\">答案</span>\n              <div>$ \\lim_{n \\to \\infty} x_n = \\dfrac{3 + \\sqrt{21}}{2} $。</div>\n            </div>\n            <p><b>证明：</b>先证单调性。由 $ x_{n}+(x_{n}-4)x_{n-1}=3 $，得 $ x_{n}=\\frac{3+4x_{n-1}}{1+x_{n-1}} $，又 $ x_{1}=2 $，所以 $ x_{2}=\\frac{3+4\\times2}{1+2}=\\frac{11}{3} &gt; x_{1}&gt;0 $，假设 $ x_{k}&gt;x_{k-1}&gt;0 $ 成立，则</p>\n            $$ x_{k+1}-x_{k}=\\frac{3+4x_{k}}{1+x_{k}}-\\frac{3+4x_{k-1}}{1+x_{k-1}}=\\frac{x_{k}-x_{k-1}}{(1+x_{k})(1+x_{k-1})}\\gt 0, $$\n            <p>故 $ x_{k+1}&gt;x_{k} $，即数列 $ \\left\\{x_{n}\\right\\} $ 单调增加。</p>\n            <p>再证明其有界。因 $ x_{n}=\\frac{3+4x_{n-1}}{1+x_{n-1}}=3+\\frac{x_{n-1}}{1+x_{n-1}}&lt;3+1=4 $，所以数列 $ \\left\\{x_{n}\\right\\} $ 有上界。</p>\n            <p>由单调有界准则知 $ \\lim_{n \\to \\infty} x_n $ 存在。设 $ \\lim_{n \\to \\infty} x_n = A $，当 $ n \\to \\infty $ 时，由 $ x_n = \\frac{3 + 4x_{n-1}}{1 + x_{n-1}} $，得 $ A = \\frac{3 + 4A}{1 + A} $，解得 $ A = \\frac{3 \\pm \\sqrt{21}}{2} $，由题设，$ x_n &gt; x_1 &gt; 0 $，根据极限保号性可知 $ A &gt; 0 $，故 $ \\lim_{n \\to \\infty} x_n = \\frac{3 + \\sqrt{21}}{2} $。</p>\n          "
+        }
+      ],
+      "subtype": "fold"
+    }
+  ],
+  "missingFigures": []
+}

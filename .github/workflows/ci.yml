@@ -1,0 +1,92 @@
+# CI 流水线（TK-31 / TK-103 / TK-105 / TK-127）。
+# 静态检查（syntax + ESLint + 全量 Prettier 阻断）→ full-build-gate（gate:full：audit:local /
+# vendor:check / merge:check / build:dual / verify / build:all / test，见根 package.json 的 gate:full）。
+# 本地 prepush 跑 gate:local，是 gate:full 的声明子集（同一处脚本定义），不含 build/verify。
+# TK-103：协议包已 vendor 进仓（tools/vendor/dsh-typert-protocol，哈希清单见
+# tools/dev/local-dep-manifest.json），pnpm install --frozen-lockfile 在托管 CI 可解析，
+# full-build-gate 解封。过渡期本地 pre-push 钩子强制 npm test + audit:local（见 README.md）。
+# Stylelint 只对三份 CSS 源架门（TK-127）；W24（D-137）风格债清零后转阻断，并纳入
+# gate:local/gate:full（两处脚本由根 package.json 单点定义，本文件不另写清单）。
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  static-checks:
+    name: Static checks (syntax + ESLint + Prettier)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/dev/package-lock.json
+
+      # TK-105：按 tools/dev/package-lock.json 冻结安装，保证 lint 结论可复现
+      - name: Install dev toolchain (npm ci, tools/dev)
+        run: npm ci --prefix tools/dev --no-audit --no-fund
+
+      - name: Syntax gate (node --check 全量)
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Stylelint (CSS 源三门：base/pack×2，阻断)
+        run: npm run lint:css
+
+      # 全量检查由根 package.json 的 format:check 单点定义，覆盖 src、tests 与 tools/dev；
+      # 忽略清单见 .prettierignore。旧版增量 git-diff 路径已随格式债清偿移除。
+      - name: Prettier check (repository-wide, blocking)
+        run: npm run format:check
+
+  full-build-gate:
+    name: Build / verify / test gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # TK-92①：action 无 version 时从 package.json 的 packageManager 读版本，本仓无该字段
+      # 会直接抛错。版本钉在 action 的 with（12.23.0 = 生成 pnpm-lock.yaml 的版本），不再另加
+      # packageManager 字段——两处只能给一处。
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      # TK-92⑤：merge:check 与 build:client 经 createRequire 读 tools/dev/node_modules/acorn，
+      # 干净克隆上该目录不存在，merge:check 报 Cannot find module acorn。acorn 已写进
+      # tools/dev/package.json 的 dependencies，锁文件同步，按 lockfile 冻结安装。
+      - name: Install dev toolchain (npm ci, tools/dev)
+        run: npm ci --prefix tools/dev --no-audit --no-fund
+
+      # TK-85：CI 与本地 prepush 来自同一处脚本定义——根 package.json 的 gate:full（CI 口径）与
+      # gate:local（本地钩子口径，声明为 gate:full 的真子集，不含 build/verify/batch）。CI 只调
+      # gate:full 单步，步骤清单不在这份 yaml 里另写一份，避免两套定义漂移（D-#6 的根因）。
+      # gate:full = 6 个检查步（audit:local → vendor:check → merge:check → build:dual → verify →
+      # test）+ 2 个内容准备步（batch；build:all 在 test 前生成被忽略的 out/default 夹具）。
+      # TK-92②：Build 用 build:dual（写 out/samples），与 verify 默认读取路径对齐。
+      # TK-92⑦：test 里的 tk39/tk112/tk2 读真实 out/default 的 15 讲全量产物，单讲 build:dual 只建 l3；
+      # 故在 test 前跑 build:all 生成默认工作区。该目录被 .gitignore 忽略，必须从源重建。
+      - name: Gate (gate:full)
+        run: npm run gate:full

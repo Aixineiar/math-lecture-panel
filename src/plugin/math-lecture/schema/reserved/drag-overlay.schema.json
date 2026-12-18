@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "math-lecture-panel/reserved/drag-overlay/1.0.0",
+  "title": "多级拖拽覆盖层契约（预留，仅契约不实现拖拽逻辑）",
+  "description": "凡卡片级块皆可拖拽，可跨级 reparent。拖拽结果存 sidecar drag-overlay.json（见 schema/sidecar.schema.json 的 dragOverlayLecture），只改顺序与父级，不改块 id、不改显示标签。面板按覆盖层呈现，导出固化时才写回 HTML。占位形态为拖拽手柄，禁用态。",
+  "type": "object",
+  "required": ["schemaVersion", "lecture", "moves", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "lecture": { "type": "string", "pattern": "^l[0-9]+$" },
+    "moves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["blockId", "parent", "order"],
+        "additionalProperties": false,
+        "properties": {
+          "blockId": { "type": "string" },
+          "parent": {
+            "type": ["string", "null"],
+            "description": "目标父块 id，null 为顶层；允许跨级（如把 note 从 example 移入另一 card）"
+          },
+          "order": { "type": "integer", "minimum": 0, "description": "目标同级内的插入序号" }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["idInvariant", "labelInvariant", "acyclic", "containerOnly"],
+      "additionalProperties": false,
+      "properties": {
+        "idInvariant": { "const": true, "description": "拖拽不改块 id" },
+        "labelInvariant": { "const": true, "description": "例题编号（例3.5）保持原样，仅显示顺序变（验收 D6）" },
+        "acyclic": { "const": true, "description": "不得把块移入自身或其后代，应用前须检测环" },
+        "containerOnly": {
+          "const": true,
+          "description": "目标父块须为 container 类型（card/example/answer），见 block-types.json"
+        }
+      }
+    },
+    "apply": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "reparent-then-reorder",
+          "description": "先按 moves 改 parent，再对每个受影响父块的子块按 order 重排；未涉及的块保持规范顺序"
+        },
+        "reset": { "type": "string", "description": "清空本讲 moves 即恢复构建期规范顺序" }
+      }
+    }
+  }
+}

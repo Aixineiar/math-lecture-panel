@@ -1,0 +1,24 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+# 原始讲义是内容管线的只读上游，保留原件空白形态。
+[backup/pre-replace-*/original/*.html]
+trim_trailing_whitespace = false
+
+# 第三方协议包快照必须保持字节不变，由 local-dep-manifest 校验。
+[tools/vendor/**]
+insert_final_newline = false
+
+# 生成讲义保留正文渲染器的逐字输出；行尾统一 LF，空白由渲染器语义决定。
+[src/plugin/math-lecture/out/**/*.html]
+trim_trailing_whitespace = false

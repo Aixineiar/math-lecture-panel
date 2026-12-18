@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="6" y="8" width="52" height="48" rx="6" fill="#b5593a"/>
+  <path d="M32 14c-5-3-12-3-18-1v34c6-2 13-2 18 1 5-3 12-3 18-1V13c-6-2-13-2-18 1z" fill="#faf8f4"/>
+  <path d="M32 14v34" stroke="#b5593a" stroke-width="2"/>
+  <path d="M18 22h9M18 28h9M18 34h9M37 22h9M37 28h9M37 34h9" stroke="#d4835e" stroke-width="2" stroke-linecap="round"/>
+  <text x="32" y="52" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#faf8f4" text-anchor="middle">∫ dx</text>
+</svg>

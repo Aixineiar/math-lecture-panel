@@ -1,0 +1,47 @@
+out/
+# 自包含 npm 包的预构建 15 讲产物要与包一同发布（根 out/ 仍忽略）
+!src/plugin/math-lecture/out/
+!src/plugin/math-lecture/out/**
+tmp/
+node_modules/
+# 15 讲原件是内容管线上游（extract / batch / verify 的唯一可解析 sourceFile），须入库（TK-88 / TK-92③）。
+# 目录其余内容（archived-originals/ 与两份含本机绝对路径的清单 json）仍忽略。
+backup/pre-replace-*/*
+backup/batch-*/
+!backup/pre-replace-20261130-102442-867/
+backup/pre-replace-20261130-102442-867/*
+!backup/pre-replace-20261130-102442-867/original/
+backup/pre-replace-20261130-102442-867/original/*
+!backup/pre-replace-20261130-102442-867/original/*.html
+tests/.tmp/
+Thumbs.db
+.DS_Store
+
+# 运行时侧车状态（书签/标记/错题/进度），首次写入由 host 自动建信封
+data/sidecar/
+
+# verify/batch/perf 可再生成校验产物（手写 MD 记录不在此列）。
+# 例外：tk09-report-numbers.test.mjs 直读的三份报告基线（TK-92④）；仓内没有脚本产出它们，
+# 干净克隆上该测试 pass 0 / fail 2。
+src/template/verify/**/*.json
+!src/template/verify/perf/perf-paper.json
+!src/template/verify/perf/perf-host.json
+!src/template/verify/reports/report-paper.json
+
+# 本地落位的 dev 工具链依赖（见 tools/dev/package.json）
+tools/dev/node_modules/
+
+# 代码审查报告区与取证过程文件（不进版本库）
+.code-review/
+
+# Local-only hygiene: secrets, logs and scratch output must never be committed.
+.env
+.env.*
+!.env.example
+*.log
+*.tgz
+*.local
+node_modules/
+.deps/
+coverage/
+dist/

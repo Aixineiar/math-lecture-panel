@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "figures": [
+    {
+      "lecture": "l10",
+      "figure": "图10-1",
+      "variants": [],
+      "blockId": "l10-fig-001",
+      "caption": "",
+      "context": "分析：①求交点；②画图（见图10-1）；③套公式，做计算，得到 $A_n$ 的具体表达式；④代入 $A_n$，求极限。",
+      "references": 1
+    },
+    {
+      "lecture": "l10",
+      "figure": "图10-2",
+      "variants": [],
+      "blockId": "l10-fig-002",
+      "caption": "",
+      "context": "s} x=a(t-\\sin t), \\\\ y=a(1-\\cos t) \\end{cases}\\ (a>0)$ 的一拱（见图10-2）与 $x$ 轴所围平面图形的面积。",
+      "references": 1
+    },
+    {
+      "lecture": "l10",
+      "figure": "图10-3",
+      "variants": [],
+      "blockId": "l10-fig-003",
+      "caption": "",
+      "context": "解：如图10-3所示，利用对称性，所求图形面积是阴影部分面积的4倍。阴影部分的图形由射线 $\\theta=0$，$\\theta",
+      "references": 1
+    },
+    {
+      "lecture": "l10",
+      "figure": "图10-4",
+      "variants": [],
+      "blockId": "l10-fig-004",
+      "caption": "",
+      "context": "分析：①画图（如图10-4所示）；②套公式：$S = \\int_{0}^{+\\infty} e^{-x} |\\sin x| \\mathr",
+      "references": 1
+    }
+  ]
+}

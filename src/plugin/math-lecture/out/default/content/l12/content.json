@@ -1,0 +1,1677 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 12,
+    "key": "l12",
+    "title": "一元函数积分学的应用（三）—— 物理应用与经济应用",
+    "chapterId": "ch3",
+    "sourceFile": "第12讲-一元函数积分学的应用（三）-物理应用与经济应用.html",
+    "outputFile": "第12讲_一元函数积分学的应用（三）—— 物理应用与经济应用.html",
+    "description": "物理应用与经济应用"
+  },
+  "hero": {
+    "watermark": "12",
+    "eyebrow": "考研数学基础 30 讲 · 高等数学分册",
+    "label": "第 12 讲",
+    "title": "一元函数积分学的应用（三）",
+    "subtitle": "物理应用与经济应用",
+    "meta": [
+      "考题：物理/经济应用",
+      "题型：选择 · 填空 · 解答",
+      "重难点：静水压力 · 古鲁金 · 最大利润"
+    ]
+  },
+  "toc": [
+    {
+      "href": "#top",
+      "cls": "",
+      "html": "总目标与考情"
+    },
+    {
+      "href": "#s0",
+      "cls": "",
+      "html": "<span class=\"ch-no\">导</span> 知识结构总览"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s1",
+      "cls": "",
+      "html": "<span class=\"ch-no\">01</span> 物理应用（仅数一、数二）"
+    },
+    {
+      "href": "#s1-1",
+      "cls": "l2",
+      "html": "① 变力沿直线做功"
+    },
+    {
+      "href": "#e121",
+      "cls": "l4",
+      "html": "例 12.1（铁锤击铁钉）"
+    },
+    {
+      "href": "#s1-2",
+      "cls": "l2",
+      "html": "② 抽水做功"
+    },
+    {
+      "href": "#e122",
+      "cls": "l4",
+      "html": "例 12.2（倒圆锥形容器）"
+    },
+    {
+      "href": "#s1-3",
+      "cls": "l2",
+      "html": "③ 静水压力（水压力）"
+    },
+    {
+      "href": "#e123",
+      "cls": "l4",
+      "html": "例 12.3（等腰直角三角形平板）"
+    },
+    {
+      "href": "#s1-4",
+      "cls": "l2",
+      "html": "④ 引力"
+    },
+    {
+      "href": "#s2",
+      "cls": "",
+      "html": "<span class=\"ch-no\">02</span> 古鲁金第一定理（仅数一、数二）"
+    },
+    {
+      "href": "#s2-1",
+      "cls": "l2",
+      "html": "① \"三心\"的概念"
+    },
+    {
+      "href": "#s2-2",
+      "cls": "l2",
+      "html": "② 质心计算公式与力矩计算公式"
+    },
+    {
+      "href": "#s2-3",
+      "cls": "l2",
+      "html": "③ 古鲁金第一定理"
+    },
+    {
+      "href": "#e124",
+      "cls": "l4",
+      "html": "注例（圆绕直线旋转的表面积）"
+    },
+    {
+      "href": "#s3",
+      "cls": "",
+      "html": "<span class=\"ch-no\">03</span> 经济应用（仅数三）"
+    },
+    {
+      "href": "#s3-1",
+      "cls": "l2",
+      "html": "① 总成本 / 总收益 / 平均值"
+    },
+    {
+      "href": "#e125",
+      "cls": "l4",
+      "html": "例 12.4（最大利润）"
+    },
+    {
+      "href": "#sf",
+      "cls": "",
+      "html": "<span class=\"ch-no\">式</span> 公式汇总（核心公式速查）"
+    },
+    {
+      "href": "#hw",
+      "cls": "",
+      "html": "<span class=\"ch-no\">题</span> 基础习题精练"
+    },
+    {
+      "href": "#h1",
+      "cls": "l4",
+      "html": "12.1 平面板所受液压力"
+    },
+    {
+      "href": "#h2",
+      "cls": "l4",
+      "html": "12.2 平均单位收入"
+    },
+    {
+      "href": "#h3",
+      "cls": "l4",
+      "html": "12.3 半球形水池抽水做功"
+    },
+    {
+      "href": "#h4",
+      "cls": "l4",
+      "html": "12.4 需求函数与边际收益"
+    },
+    {
+      "href": "#snext",
+      "cls": "",
+      "html": "<span class=\"ch-no\">04</span> 下讲预告：第 13 讲"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "l12-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l12-card-001",
+      "title": "考题、题型、目标与重难点",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>考题、题型、目标与重难点</h2>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-tbl-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-001"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考情"
+      }
+    },
+    {
+      "id": "l12-tbl-001",
+      "type": "table",
+      "parent": "l12-card-001",
+      "order": 0,
+      "anchor": "l12-tbl-001",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table class=\"goals mlp-goals\">\n        <tr><th>考题</th><td>变力沿直线做功、抽水做功、静水压力、引力的求法（仅数一、数二），经济类题目求解（仅数三）</td></tr>\n        <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>\n        <tr><th>目标</th>\n          <td>① 掌握求解变力沿直线做功、抽水做功、静水压力、引力（仅数一、数二）；<br>\n          ② 掌握求解经济应用的题目（仅数三）。</td></tr>\n        <tr><th>重难点</th><td>静水压力的求法（仅数一、数二）</td></tr>\n      </table>"
+        }
+      ],
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l12-note-001",
+      "type": "note",
+      "parent": "l12-card-001",
+      "order": 1,
+      "anchor": "l12-note-001",
+      "title": "一句话",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>一句话</strong><p>\"<b>三步走</b>\"——<b>建系</b>（合理放置坐标，原点常取在水面/起点/对称轴），<b>取微元</b>（dW、dF、dP 写正确），<b>积分</b>（按层累加）。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "sourceAnchor": "s0",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>知识结构总览</h2>\n      <p>本讲按\"应用领域 → 微元法\"两条线组织：</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-map-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-002"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "导",
+        "secLabel": "OVERVIEW · 总览"
+      }
+    },
+    {
+      "id": "l12-map-001",
+      "type": "map-box",
+      "parent": "l12-s0",
+      "order": 0,
+      "anchor": "l12-map-001",
+      "title": "知识地图",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <p><b>三大学习模块：</b></p>\n        <ul>\n          <li><b>① 物理应用（仅数一、数二）</b>\n            <ul>\n              <li>变力沿直线做功：$W=\\displaystyle\\int_a^b F(x)\\,\\mathrm{d}x$</li>\n              <li>抽水做功：$W=\\rho g\\displaystyle\\int_a^b xA(x)\\,\\mathrm{d}x$（关键是 $A(x)$）</li>\n              <li>静水压力：$P=\\rho g\\displaystyle\\int_a^b x[f(x)-h(x)]\\,\\mathrm{d}x$（关键是宽度）</li>\n              <li>引力：把细棒切分为微元后积分</li>\n            </ul>\n          </li>\n          <li><b>② 古鲁金第一定理（仅数一、数二）</b>\n            <ul>\n              <li>\"三心\"：质心 / 重心 / 形心</li>\n              <li>质心公式：$\\bar x=\\dfrac{\\sum x_i m_i}{\\sum m_i}$，$\\bar y=\\dfrac{\\sum y_i m_i}{\\sum m_i}$</li>\n              <li>力矩公式：$M_y=\\sum x_i m_i$，$M_x=\\sum y_i m_i$</li>\n              <li>古鲁金第一定理：$A=2\\pi l\\cdot r(\\bar x,\\bar y)$</li>\n            </ul>\n          </li>\n          <li><b>③ 经济应用（仅数三）</b>\n            <ul>\n              <li>总成本 $C(Q)=\\displaystyle\\int_0^Q C'(t)\\,\\mathrm{d}t+C_0$（牛顿-莱布尼茨）</li>\n              <li>总收益 $R(Q)=\\displaystyle\\int_0^Q R'(t)\\,\\mathrm{d}t$</li>\n              <li>经济量平均值：$\\bar y=\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$</li>\n            </ul>\n          </li>\n        </ul>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-note-002",
+      "type": "note",
+      "parent": "l12-s0",
+      "order": 1,
+      "anchor": "l12-note-002",
+      "title": "引言",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>引言</strong><p>本讲主要讨论一元函数积分学在物理与经济方面的应用——变力做功、抽水做功、静水压力、引力（仅数一、数二）见例 12.1～12.3；古鲁金第一定理（仅数一、数二）见 ② ③ ；经济应用（仅数三）见例 12.4。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l12-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "物理应用（仅数学一、数学二）",
+      "sourceAnchor": "s1",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>物理应用（仅数学一、数学二）</h2>\n      <p>物理应用有四大经典问题：<b>变力做功、抽水做功、静水压力、引力</b>。共同方法是\"<b>建系 → 取微元 → 积分</b>\"，关键是<b>正确写出微元表达式</b>。</p>\n\n      <h3 id=\"s1-1\">① 变力沿直线做功</h3>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-e121"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s1-2\">② 抽水做功</h3>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-002"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-e122"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s1-3\">③ 静水压力（水压力）</h3>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-003"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-e123"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s1-4\">④ 引力</h3>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-004"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-005"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l12-fbox-001",
+      "type": "fbox",
+      "parent": "l12-s1",
+      "order": 0,
+      "anchor": "l12-fbox-001",
+      "title": "变力沿直线做功公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">变力沿直线做功公式</div>\n        <p>设方向沿 $x$ 轴正向的力函数为 $y=F(x)\\,(a\\leqslant x\\leqslant b)$，则物体沿 $x$ 轴从点 $a$ 移动到点 $b$ 时，变力 $F(x)$ 所做的功为\n        $$W=\\int_a^b F(x)\\,\\mathrm{d}x,$$\n        <b>功的微元</b> $\\mathrm{d}W=F(x)\\mathrm{d}x$（表示小矩形条的面积，从 $a$ 到 $b$ 进行累加，表示总功）。</p>\n        <p>▶ <b>几何解释：</b>几何上为曲边梯形的面积，物理上为变力沿直线做的功。</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-e121",
+      "type": "example",
+      "parent": "l12-s1",
+      "order": 1,
+      "anchor": "e121",
+      "title": "例 12.1",
+      "sourceAnchor": "e121",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-ans-001"
+        }
+      ],
+      "label": "例 12.1",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n用铁锤将一铁钉击入木板，设木板对铁钉的阻力与铁钉击入木板的深度成正比，在击第一次时，将铁钉击入木板 $1\\,\\mathrm{cm}$。如果铁锤每次击打做功相等，则第二锤可将铁钉又击入______$\\mathrm{cm}$。\n          "
+    },
+    {
+      "id": "l12-ans-001",
+      "type": "answer",
+      "parent": "l12-e121",
+      "order": 0,
+      "anchor": "l12-ans-001",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>① 翻译成数学语言 + 引入记号</div>\n<p>成正比：$f=kx$   阻力：$f$   深度：$x$<br>\n              功相等：$W_1=W_2$   第一次做的功：$W_1$   第二次做的功：$W_2$</p>\n            <p>② 取微元：$\\mathrm{d}W_1=kx\\,\\mathrm{d}x$，$\\mathrm{d}W_2=kx\\,\\mathrm{d}x$。<br>\n            ③ 积分：$W_1=\\displaystyle\\int_0^{x_1} kx\\,\\mathrm{d}x$，$W_2=\\displaystyle\\int_{x_1}^{x_2} kx\\,\\mathrm{d}x$。</p>\n            <p><b>解：</b>设第 $n$ 次击打后，铁钉击入木板的深度为 $x_n\\,\\mathrm{cm}$，第 $n$ 次击打时，铁锤所做的功为 $W_n\\,(n=1,2)$。</p>\n            <p>由题设，当铁钉击入木板的深度为 $x\\,\\mathrm{cm}$ 时，木板对铁钉的阻力的大小为 $kx$（$k$ 为常数），所以\n            $$W_1=\\int_0^{x_1} kx\\,\\mathrm{d}x=\\frac{k}{2}x_1^2,\\quad x_1=1,$$\n            $$W_2=\\int_{x_1}^{x_2} kx\\,\\mathrm{d}x=\\frac{k}{2}x_2^2-\\frac{k}{2}x_1^2,$$\n            又 $W_2=W_1$，从而 $\\dfrac{k}{2}x_2^2=2W_1=k$，于是 $x_2=\\sqrt 2$。</p>\n            <p>所以第二锤可将铁钉又击入 $(\\sqrt 2-1)\\,\\mathrm{cm}$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>应填 $(\\sqrt 2-1)\\,\\mathrm{cm}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fbox-002",
+      "type": "fbox",
+      "parent": "l12-s1",
+      "order": 2,
+      "anchor": "l12-fbox-002",
+      "title": "抽水做功公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">抽水做功公式</div>\n        <p>如图 12-2 所示，将容器中的水全部抽出所做的功为\n        $$W=\\rho g\\int_a^b xA(x)\\,\\mathrm{d}x,$$\n        其中 $\\rho$ 为水的密度，$g$ 为重力加速度。</p>\n        <p>功的微元 $\\mathrm{d}W=\\rho gxA(x)\\mathrm{d}x$ 为位于 $x$ 处厚度为 $\\mathrm{d}x$、水平截面面积为 $A(x)$ 的一层水被抽出（路程为 $x$）所做的功。</p>\n        <p>▶ <b>关键：</b>求解这类问题的关键是确定 $x$ 处的水平截面面积 $A(x)$，其余的量都是固定的。</p>\n        <p>▶ <b>微元拆解：</b>$\\mathrm{d}W=\\underbrace{\\rho gA(x)\\mathrm{d}x}_{\\text{力（重量）}}\\cdot\\underbrace{x}_{\\text{位移}}$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fig-001",
+      "type": "figure-placeholder",
+      "parent": "l12-s1",
+      "order": 3,
+      "anchor": "l12-fig-001",
+      "title": "图12-2",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-2"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-e122",
+      "type": "example",
+      "parent": "l12-s1",
+      "order": 4,
+      "anchor": "e122",
+      "title": "例 12.2",
+      "sourceAnchor": "e122",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-ans-002"
+        }
+      ],
+      "label": "例 12.2",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n有一倒圆锥形容器，高为 $a$，上底半径为 $b$，装满水。记水的密度为 $\\rho$，重力加速度为 $g$，则将容器中的水全部从容器顶部抽出所做的功为______。\n          "
+    },
+    {
+      "id": "l12-ans-002",
+      "type": "answer",
+      "parent": "l12-e122",
+      "order": 0,
+      "anchor": "l12-ans-002",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>① 建立坐标系（对称、顶在上方、高为正）；② 取微元 $\\mathrm{d}W=\\rho gA(x)\\mathrm{d}x$，其中 $A(x)=\\pi\\cdot\\dfrac{(a-x)^2 b^2}{a^2}$；③ 积分 $W=\\displaystyle\\int_0^a \\rho g\\pi x\\dfrac{(a-x)^2 b^2}{a^2}\\,\\mathrm{d}x$。</div>\n<p><b>解：</b>如图 12-3 所示，建立坐标系。在 $x$ 处的水平截面的半径 $r$ 满足 $\\dfrac{r}{b}=\\dfrac{a-x}{a}$，即\n            $$r=\\frac{b(a-x)}{a},$$\n            故截面面积\n            $$A(x)=\\pi r^2=\\pi\\cdot\\left[\\frac{b(a-x)}{a}\\right]^2=\\frac{b^2(a-x)^2\\pi}{a^2}.$$\n            所以将水全部抽出所做的功\n            $$W=\\rho g\\int_0^a xA(x)\\,\\mathrm{d}x=\\rho g\\int_0^a x\\,\\frac{b^2(a-x)^2\\pi}{a^2}\\,\\mathrm{d}x=\\frac{1}{12}\\rho g a^2 b^2\\pi.$$\n            </p>"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-002"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-003"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>应填 $\\dfrac{1}{12}\\rho g a^2 b^2\\pi$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fig-002",
+      "type": "figure-placeholder",
+      "parent": "l12-ans-002",
+      "order": 0,
+      "anchor": "l12-fig-002",
+      "title": "图12-3",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-3"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-note-003",
+      "type": "note",
+      "parent": "l12-ans-002",
+      "order": 1,
+      "anchor": "l12-note-003",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>：若容器是上下颠倒的正放圆锥（顶点在下），需相应调整 $A(x)$ 的表达式，积分区间与被积函数都会变化，但方法完全相同。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-fbox-003",
+      "type": "fbox",
+      "parent": "l12-s1",
+      "order": 5,
+      "anchor": "l12-fbox-003",
+      "title": "静水压力公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">静水压力公式</div>\n        <p>垂直浸没在水中的平板 $ABCD$（见图 12-4）的一侧受到的水压力为\n        $$P=\\rho g\\int_a^b x[f(x)-h(x)]\\,\\mathrm{d}x,$$\n        其中 $\\rho$ 为水的密度，$g$ 为重力加速度。</p>\n        <p>压力微元 $\\mathrm{d}P=\\rho gx[f(x)-h(x)]\\,\\mathrm{d}x$，即图中矩形条所受到的压力。$x$ 表示水深，$f(x)-h(x)$ 是矩形条的宽度，$\\mathrm{d}x$ 是矩形条的高度。</p>\n        <div class=\"note note-blue\"><div class=\"n-body mlp-note-body\"><strong>注意</strong><p>压强随水的深度的改变而改变（默认不说动水给的压力为静水压力）。<b>求解这类问题的关键是确定水深 $x$ 处的平板的宽度 $f(x)-h(x)$。</b></p></div></div>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fig-003",
+      "type": "figure-placeholder",
+      "parent": "l12-s1",
+      "order": 6,
+      "anchor": "l12-fig-003",
+      "title": "图12-4",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-4"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-e123",
+      "type": "example",
+      "parent": "l12-s1",
+      "order": 7,
+      "anchor": "e123",
+      "title": "例 12.3",
+      "sourceAnchor": "e123",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-ans-003"
+        }
+      ],
+      "label": "例 12.3",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n斜边长为 $2a$ 的等腰直角三角形平板铅直地沉没在水中，且斜边与水面相齐。记重力加速度为 $g$，水的密度为 $\\rho$，则该平板一侧所受的水压力为______。\n          "
+    },
+    {
+      "id": "l12-ans-003",
+      "type": "answer",
+      "parent": "l12-e123",
+      "order": 0,
+      "anchor": "l12-ans-003",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>建系、取微元、再积分即可。</div>\n<p><b>解：</b>如图 12-5 所示，该平板一侧所受的水压力为\n            $$P=\\int_0^a 2\\rho g(a-y)y\\,\\mathrm{d}y=2\\rho g\\int_0^a(ay-y^2)\\,\\mathrm{d}y=2\\rho g\\left(\\frac{a^3}{2}-\\frac{a^3}{3}\\right)=\\frac{1}{3}a^3\\rho g.$$\n            </p>"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-004"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-004"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>应填 $\\dfrac{1}{3}a^3\\rho g$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fig-004",
+      "type": "figure-placeholder",
+      "parent": "l12-ans-003",
+      "order": 0,
+      "anchor": "l12-fig-004",
+      "title": "图12-5",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-5"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-note-004",
+      "type": "note",
+      "parent": "l12-ans-003",
+      "order": 1,
+      "anchor": "l12-note-004",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>本题用 $y$ 作积分变量更方便。设 $y$ 为距水面下方的深度，则微元矩形条的<b>宽度</b>为 $2(a-y)$（等腰直角三角形在深度 $y$ 处的水平宽度），<b>高度</b>为 $\\mathrm{d}y$，故\n              $$\\mathrm{d}P=\\rho g\\cdot y\\cdot 2(a-y)\\,\\mathrm{d}y,$$\n              积分得 $P=\\displaystyle\\int_0^a \\rho g y\\cdot 2(a-y)\\,\\mathrm{d}y=\\dfrac{1}{3}a^3\\rho g$。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-fbox-004",
+      "type": "fbox",
+      "parent": "l12-s1",
+      "order": 8,
+      "anchor": "l12-fbox-004",
+      "title": "引力计算模型",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">引力计算模型</div>\n        <p>设有一长度为 $l$、线密度为常数 $\\mu$ 的细棒，在与细棒右端的距离为 $a$ 处有一质量为 $m$ 的质点 $M$（见图 12-6），已知引力常量为 $G$，则质点 $M$ 与细棒之间的引力的大小为\n        $$\\int_{-l}^{0}\\frac{Gm\\mu}{(a-x)^2}\\,\\mathrm{d}x.$$\n        </p>\n        <p>▶ <b>方法：</b>将细棒切分为微元 $\\mathrm{d}x$，质量 $\\mathrm{d}m=\\mu\\,\\mathrm{d}x$，按万有引力公式 $\\mathrm{d}F=\\dfrac{G\\cdot m\\cdot\\mu\\,\\mathrm{d}x}{(a-x)^2}$ 积分。</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fig-005",
+      "type": "figure-placeholder",
+      "parent": "l12-s1",
+      "order": 9,
+      "anchor": "l12-fig-005",
+      "title": "图12-6",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-6"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "古鲁金第一定理及其应用（仅数学一、数学二）",
+      "sourceAnchor": "s2",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>古鲁金第一定理及其应用（仅数学一、数学二）</h2>\n      <p>古鲁金（Pappus）第一定理是<b>几何量（面积）</b>与<b>力学量（力矩）</b>之间的桥梁。本节先明确\"<b>三心</b>\"概念，再给出质心、力矩的统一公式，最后推导古鲁金第一定理。</p>\n\n      <h3 id=\"s2-1\">① \"三心\"的概念</h3>\n      <p>首先要清楚<b>质心、重心、形心</b>三个概念：</p>\n      <ul>\n        <li><b>质心</b>：物体的质量分布中心，是物体的固有特性；</li>\n        <li><b>重心</b>：物体所受地球引力的重力分布中心，依赖于重力场；在均匀重力场下，<b>重心与质心重合</b>；</li>\n        <li><b>形心</b>：几何图形的分布中心，是固有几何量；当物体密度为常数时，<b>物体质心与其几何体形心重合</b>。</li>\n      </ul>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s2-2\">② 质心计算公式与力矩计算公式</h3>\n      <p>先看一个简单情形：</p>\n      <p>如图 12-7(a) 所示，设 $x_1$ 处质量为 $m_1$，$x_2$ 处质量为 $m_2$，问 $\\bar x$ 为何值时，系统平衡？</p>"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-006"
+        },
+        {
+          "k": "html",
+          "html": "\n      <p>由力矩相等，有 $(\\bar x-x_1)m_1g=(x_2-\\bar x)m_2g$，得\n      $$\\bar x=\\frac{x_1 m_1+x_2 m_2}{m_1+m_2}.$$\n      </p>\n      <p>推广至二维平面上有 $n$ 个质点的情形，如图 12-7(b) 所示，有\n      $$\\bar x=\\frac{\\sum\\limits_{i=1}^{n}x_i m_i}{\\sum\\limits_{i=1}^{n}m_i},\\quad \\bar y=\\frac{\\sum\\limits_{i=1}^{n}y_i m_i}{\\sum\\limits_{i=1}^{n}m_i},$$\n      其中 $M_y=\\sum x_i m_i$ 刻画系统绕 $y$ 轴旋转的趋势大小，称为<b>力矩</b>，$M_x$ 同理可解释。</p>\n\n      <p>进一步地，如图 12-8(a) 所示，质量系统对任一条直线 $L_0:ax+by+c=0$ 的力矩为\n      $$M_{L_0}=\\sum_{i=1}^{n}r_i m_i=\\sum_{i=1}^{n}\\frac{|ax_i+by_i+c|}{\\sqrt{a^2+b^2}}m_i.$$\n      </p>"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-007"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <p>当质量系统为连续可求长曲线段 $L:y=f(x)$ 时，如图 12-8(b) 所示，有\n      $$\\Delta m_i=\\rho(\\xi_i)\\Delta s_i,\\quad \\Delta M_{iL_0}=r_i\\rho(\\xi_i)\\Delta s_i,$$\n      故总力矩为\n      $$M_{L_0}=\\lim_{\\lambda\\to 0}\\sum_{i=1}^{n}\\Delta M_{iL_0}=\\lim_{\\lambda\\to 0}\\sum_{i=1}^{n}r_i\\rho(\\xi_i)\\Delta s_i=\\int_a^b\\frac{|ax+by+c|}{\\sqrt{a^2+b^2}}\\rho(x)\\,\\mathrm{d}s$$\n      $$=\\int_a^b\\frac{|ax+by+c|}{\\sqrt{a^2+b^2}}\\rho(x)\\sqrt{1+[f'(x)]^2}\\,\\mathrm{d}x.\\qquad(12\\text{-}1)$$\n      当 $\\rho=$ 常数时，则有\n      $$r(\\bar x,\\bar y)=\\frac{M_{L_0}}{M}=\\frac{\\displaystyle\\int_a^b\\frac{|ax+by+c|}{\\sqrt{a^2+b^2}}\\sqrt{1+[f'(x)]^2}\\,\\mathrm{d}x}{\\displaystyle\\int_a^b\\sqrt{1+[f'(x)]^2}\\,\\mathrm{d}x},\\qquad(12\\text{-}2)$$\n      其中 $r(\\bar x,\\bar y)$ 指形心 $(\\bar x,\\bar y)$ 到直线 $L_0$ 的距离。</p>\n\n      <h3 id=\"s2-3\">③ 古鲁金第一定理</h3>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-005"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-008"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-e124"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l12-note-005",
+      "type": "note",
+      "parent": "l12-s2",
+      "order": 0,
+      "anchor": "l12-note-005",
+      "title": "结论",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>结论</strong><p>在满足均匀重力场及均质条件下，<b>重心、质心、形心三心重合</b>。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-fig-006",
+      "type": "figure-placeholder",
+      "parent": "l12-s2",
+      "order": 1,
+      "anchor": "l12-fig-006",
+      "title": "图12-7",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-7"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-fig-007",
+      "type": "figure-placeholder",
+      "parent": "l12-s2",
+      "order": 2,
+      "anchor": "l12-fig-007",
+      "title": "图12-8",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-8"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-fbox-005",
+      "type": "fbox",
+      "parent": "l12-s2",
+      "order": 3,
+      "anchor": "l12-fbox-005",
+      "title": "古鲁金第一定理（Pappus 第一定理）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">古鲁金第一定理（Pappus 第一定理）</div>\n        <p>如图 12-9 所示，将曲线段 $L$ 任意切分成 $n$ 段，$\\Delta s_i\\,(i=1,2,\\cdots,n)$ 为每一小段的长度，在 $\\Delta s_i$ 上任取一点 $(\\xi_i,\\eta_i)$，记 $\\lambda=\\max\\{\\Delta s_i\\}$，则 $\\Delta s_i$ 绕直线 $L_0$ 旋转一周的侧面积为\n        $$\\Delta A_i=2\\pi r_i\\Delta s_i=2\\pi\\cdot\\frac{|a\\xi_i+b\\eta_i+c|}{\\sqrt{a^2+b^2}}\\Delta s_i,$$\n        故曲线段 $L$ 绕直线 $L_0$ 旋转一周的侧面积为\n        $$A=\\lim_{\\lambda\\to 0}\\sum_{i=1}^{n}\\Delta A_i=\\lim_{\\lambda\\to 0}\\sum_{i=1}^{n}2\\pi\\cdot\\frac{|a\\xi_i+b\\eta_i+c|}{\\sqrt{a^2+b^2}}\\Delta s_i$$\n        $$=\\int_a^b 2\\pi\\cdot\\frac{|ax+by+c|}{\\sqrt{a^2+b^2}}\\sqrt{1+[f'(x)]^2}\\,\\mathrm{d}x.\\qquad(12\\text{-}3)$$\n        与公式 (12-2) 比较，得\n        $$r(\\bar x,\\bar y)=\\frac{M_{L_0}}{M}=\\frac{2\\pi M_{L_0}}{2\\pi M}=\\frac{A}{2\\pi\\cdot l},$$\n        即\n        $$\\boxed{A=2\\pi l\\cdot r(\\bar x,\\bar y).}\\quad\\star$$\n        </p>\n        <p>▶ <b>公式解读：</b>$A$ 是旋转侧面积，$l$ 是曲线段 $L$ 的长度，$r(\\bar x,\\bar y)$ 是形心 $(\\bar x,\\bar y)$ 到旋转轴 $L_0$ 的距离。</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fig-008",
+      "type": "figure-placeholder",
+      "parent": "l12-s2",
+      "order": 4,
+      "anchor": "l12-fig-008",
+      "title": "图12-9",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-9"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-e124",
+      "type": "example",
+      "parent": "l12-s2",
+      "order": 5,
+      "anchor": "e124",
+      "title": "注例",
+      "sourceAnchor": "e124",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-ans-004"
+        }
+      ],
+      "label": "注例",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n曲线 $x^2+y^2=1$ 绕直线 $x=2$ 旋转一周所成的旋转体的表面积为______。\n          "
+    },
+    {
+      "id": "l12-ans-004",
+      "type": "answer",
+      "parent": "l12-e124",
+      "order": 0,
+      "anchor": "l12-ans-004",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>由古鲁金第一定理，有\n            $$A=2\\pi\\cdot l\\cdot r(\\bar x,\\bar y)=2\\pi\\cdot 2\\pi\\cdot 2=8\\pi^2.$$\n            </p>\n            "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-006"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$8\\pi^2$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-note-006",
+      "type": "note",
+      "parent": "l12-ans-004",
+      "order": 0,
+      "anchor": "l12-note-006",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>曲线 $x^2+y^2=1$ 的周长 $l=2\\pi$，圆心（形心）到直线 $x=2$ 的距离为 $2$，故旋转体（环面）的表面积为 $2\\pi\\times 2\\pi\\times 2=8\\pi^2$。这与直接用定积分计算的结果一致，但用古鲁金定理要简便得多。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-s3",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s3",
+      "title": "经济应用（仅数学三）",
+      "sourceAnchor": "s3",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>经济应用（仅数学三）</h2>\n      <p>经济应用中的核心公式与<b>牛顿-莱布尼茨公式</b>直接相关：把<b>边际量</b>（即变化率）作为被积函数，积分便得到<b>总量</b>。</p>\n\n      <h3 id=\"s3-1\">① 总成本 / 总收益 / 平均值</h3>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-006"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-e125"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "03",
+        "secLabel": "SECTION 03"
+      }
+    },
+    {
+      "id": "l12-fbox-006",
+      "type": "fbox",
+      "parent": "l12-s3",
+      "order": 0,
+      "anchor": "l12-fbox-006",
+      "title": "经济应用三大基本公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">经济应用三大基本公式</div>\n        <p>① <b>总成本</b> $C(Q)$、<b>边际成本</b> $C'(Q)$、<b>固定成本</b> $C_0$ 之间的关系为\n        $$C(Q)=\\int_0^Q C'(t)\\,\\mathrm{d}t+C_0.$$\n        </p>\n        <p>② <b>总收益</b> $R(Q)$ 与<b>边际收益</b> $R'(Q)$ 之间的关系为\n        $$R(Q)=\\int_0^Q R'(t)\\,\\mathrm{d}t.$$\n        </p>\n        <p>③ <b>经济量平均值</b>：\n        $$\\bar y=\\frac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x.$$\n        </p>\n        <div class=\"note tip\"><div class=\"n-body mlp-note-body\"><strong>注</strong><p>① 与 ② 本质上都是<b>牛顿-莱布尼茨公式</b>的\"经济学翻版\"——变上限积分 $\\displaystyle\\int_0^Q$ 相当于把 $0$ 到 $Q$ 之间所有\"边际贡献\"累加。</p></div></div>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-e125",
+      "type": "example",
+      "parent": "l12-s3",
+      "order": 1,
+      "anchor": "e125",
+      "title": "例 12.4",
+      "sourceAnchor": "e125",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-ans-005"
+        }
+      ],
+      "label": "例 12.4",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n已知某产品的边际成本为 $4+\\dfrac{x}{4}$（万元/单位），固定成本为 $1$ 万元，产品对价格的需求弹性为 $\\dfrac{p}{8-p}$，$p&gt;0$，产品最大需求量为 $8$，其中 $x$ 表示产量，$p$ 表示价格。求使产品取最大利润时的产量和价格。\n          "
+    },
+    {
+      "id": "l12-ans-005",
+      "type": "answer",
+      "parent": "l12-e125",
+      "order": 0,
+      "anchor": "l12-ans-005",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>翻译成数学语言 + 引入记号：\n            $$\\begin{cases}C'(x)=4+\\dfrac{x}{4},\\ C(0)=1,\\\\[4pt] -\\dfrac{p}{x}\\cdot\\dfrac{\\mathrm{d}x}{\\mathrm{d}p}=\\dfrac{p}{8-p},\\ x(0)=8.\\end{cases}$$</div>\n<p><b>解：</b>由 $C'(x)=4+\\dfrac{x}{4}$，$C(0)=1$，可得\n            $$C(x)=\\int_0^x C'(t)\\,\\mathrm{d}t+C(0)=4x+\\frac{x^2}{8}+1.$$\n            </p>\n            <p>又 $\\eta_0=\\dfrac{-p\\mathrm{d}x}{x\\mathrm{d}p}=\\dfrac{p}{8-p}$（注意：由经济意义知 $\\dfrac{p}{8-p}&gt;0$），故 $\\dfrac{\\mathrm{d}x}{x}=\\dfrac{\\mathrm{d}p}{p-8}$，可得\n            $$\\ln|x|=\\ln|p-8|+\\ln c.$$\n            </p>\n            <p>由 $x(0)=8$ 可得 $c=1$，所以 $x=8-p$，$R(x)=8x-x^2$。故\n            $$L(x)=R(x)-C(x)=(8x-x^2)-\\left(4x+\\frac{x^2}{8}+1\\right)$$\n            $$=-\\frac{9}{8}x^2+4x-1.$$\n            </p>\n            <p>令 $L'(x)=4-\\dfrac{9}{4}x=0$，可得 $x_0=\\dfrac{16}{9}$。</p>\n            <p>因为 $L''(x)=-\\dfrac{9}{4}\\lt 0$，所以 $x_0=\\dfrac{16}{9}$ 为最大值点，这时 $p=8-x_0=\\dfrac{56}{9}$。故当产量为 $\\dfrac{16}{9}$ 个单位，价格为 $\\dfrac{56}{9}$ 万元时，利润最大。</p>\n            "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-007"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>当产量为 $\\dfrac{16}{9}$ 个单位，价格为 $\\dfrac{56}{9}$ 万元时，利润最大。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-note-007",
+      "type": "note",
+      "parent": "l12-ans-005",
+      "order": 0,
+      "anchor": "l12-note-007",
+      "title": "经济意义",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>经济意义</strong><p>本题综合了<b>总成本公式</b>（变上限积分）、<b>需求弹性</b>（微分方程 $\\mathrm{d}\\ln x=\\mathrm{d}\\ln(p-8)$）与<b>利润最大化</b>（$L'(x)=0$ 且 $L''(x)\\lt 0$）三部分，是经济应用类题目的\"模板题\"。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-sf",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "sf",
+      "title": "核心公式速查",
+      "sourceAnchor": "sf",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>核心公式速查</h2>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-007"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-008"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-010"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-011"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-012"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-013"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-fbox-014"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "式",
+        "secLabel": "FORMULAS · 公式速查"
+      }
+    },
+    {
+      "id": "l12-fbox-007",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 0,
+      "anchor": "l12-fbox-007",
+      "title": "① 变力沿直线做功",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">① 变力沿直线做功</div>\n        <p>$W=\\displaystyle\\int_a^b F(x)\\,\\mathrm{d}x$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fbox-008",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 1,
+      "anchor": "l12-fbox-008",
+      "title": "② 抽水做功",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">② 抽水做功</div>\n        <p>$W=\\rho g\\displaystyle\\int_a^b xA(x)\\,\\mathrm{d}x$，其中 $\\mathrm{d}W=\\rho gA(x)\\mathrm{d}x\\cdot x$（力 × 位移）</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fbox-009",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 2,
+      "anchor": "l12-fbox-009",
+      "title": "③ 静水压力",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">③ 静水压力</div>\n        <p>$P=\\rho g\\displaystyle\\int_a^b x[f(x)-h(x)]\\,\\mathrm{d}x$，其中 $f(x)-h(x)$ 为水深 $x$ 处平板的宽度</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fbox-010",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 3,
+      "anchor": "l12-fbox-010",
+      "title": "④ 引力（细棒-质点）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">④ 引力（细棒-质点）</div>\n        <p>$F=\\displaystyle\\int_{-l}^{0}\\dfrac{Gm\\mu}{(a-x)^2}\\,\\mathrm{d}x$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fbox-011",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 4,
+      "anchor": "l12-fbox-011",
+      "title": "⑤ 质心坐标公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑤ 质心坐标公式</div>\n        <p>$\\bar x=\\dfrac{\\sum x_i m_i}{\\sum m_i}$，$\\bar y=\\dfrac{\\sum y_i m_i}{\\sum m_i}$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fbox-012",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 5,
+      "anchor": "l12-fbox-012",
+      "title": "⑥ 力矩公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑥ 力矩公式</div>\n        <p>$M_y=\\sum x_i m_i$，$M_x=\\sum y_i m_i$；对直线 $L_0:ax+by+c=0$：$M_{L_0}=\\sum r_i m_i$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fbox-013",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 6,
+      "anchor": "l12-fbox-013",
+      "title": "⑦ 古鲁金第一定理（重点）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑦ 古鲁金第一定理（重点）</div>\n        <p>$\\boxed{A=2\\pi l\\cdot r(\\bar x,\\bar y)}$，其中 $A$ 为旋转侧面积，$l$ 为曲线段长度，$r(\\bar x,\\bar y)$ 为形心到旋转轴的距离</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-fbox-014",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 7,
+      "anchor": "l12-fbox-014",
+      "title": "⑧ 总成本 / 总收益 / 平均值",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑧ 总成本 / 总收益 / 平均值</div>\n        <p>$C(Q)=\\displaystyle\\int_0^Q C'(t)\\,\\mathrm{d}t+C_0$；$R(Q)=\\displaystyle\\int_0^Q R'(t)\\,\\mathrm{d}t$；$\\bar y=\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l12-hw",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "sourceAnchor": "hw",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>基础习题精练</h2>\n      <p>以下 4 道习题覆盖本讲三大模块（物理应用、古鲁金、经济应用），建议独立完成后对照答案。</p>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-h1"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-h2"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-h3"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-h4"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "题",
+        "secLabel": "EXERCISES · 习题精练"
+      }
+    },
+    {
+      "id": "l12-h1",
+      "type": "example",
+      "parent": "l12-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 12.1",
+      "sourceAnchor": "h1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-fig-009"
+        },
+        {
+          "k": "child",
+          "id": "l12-ans-006"
+        }
+      ],
+      "label": "习题 12.1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数一、数二）由曲线 $y=f_1(x),y=f_2(x)$ 及直线 $x=a,x=b\\,(a\\lt b)$ 所围成的平面板铅直地浸入容重为 $r\\,(r=\\rho g$，表示单位体积液体的重力）的液体中，$x$ 轴铅直向下，液面与 $y$ 轴重合，如图 12-11 所示，平面板所受液压力为（ ）。<br>\n        (A) $\\displaystyle\\int_a^b x[f_2(x)-f_1(x)]\\,\\mathrm{d}x$   (B) $\\displaystyle\\int_a^b rx[f_1(x)-f_2(x)]\\,\\mathrm{d}x$<br>\n        (C) $\\displaystyle\\int_a^b r[f_2(x)-f_1(x)]\\,\\mathrm{d}x$   (D) $\\displaystyle\\int_a^b rx[f_2(x)-f_1(x)]\\,\\mathrm{d}x$\n          "
+    },
+    {
+      "id": "l12-fig-009",
+      "type": "figure-placeholder",
+      "parent": "l12-h1",
+      "order": 0,
+      "anchor": "l12-fig-009",
+      "title": "图12-11",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-11"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-ans-006",
+      "type": "answer",
+      "parent": "l12-h1",
+      "order": 1,
+      "anchor": "l12-ans-006",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>由图 12-12 可知，在 $[x,x+\\mathrm{d}x]$ 上液体对阴影部分的压力微元为\n        $$rx[f_2(x)-f_1(x)]\\,\\mathrm{d}x,$$\n        因此平面板所受液压力为\n        $$F=\\int_a^b rx[f_2(x)-f_1(x)]\\,\\mathrm{d}x,$$\n        故选 (D)。</p>"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-010"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>选 (D)。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fig-010",
+      "type": "figure-placeholder",
+      "parent": "l12-ans-006",
+      "order": 0,
+      "anchor": "l12-fig-010",
+      "title": "图12-12",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-12"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-h2",
+      "type": "example",
+      "parent": "l12-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 12.2",
+      "sourceAnchor": "h2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-ans-007"
+        }
+      ],
+      "label": "习题 12.2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数三）当某商品销售量为 $a$ 时，边际收入为 $R'(a)=200-\\dfrac{a}{50}$，则销售量为 $2\\,000$ 时的平均单位收入为______。\n          "
+    },
+    {
+      "id": "l12-ans-007",
+      "type": "answer",
+      "parent": "l12-h2",
+      "order": 0,
+      "anchor": "l12-ans-007",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>由题意可得，\n        $$\\bar R=\\frac{1}{2000}\\int_0^{2000}\\left(200-\\frac{a}{50}\\right)\\mathrm{d}a=\\frac{1}{2000}\\left(200a-\\frac{a^2}{100}\\right)\\Bigg|_0^{2000}=180.$$\n        </p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-008"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$180$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-note-008",
+      "type": "note",
+      "parent": "l12-ans-007",
+      "order": 0,
+      "anchor": "l12-note-008",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>本题中\"平均单位收入\"$\\bar R=\\dfrac{1}{2000}\\displaystyle\\int_0^{2000}R'(a)\\,\\mathrm{d}a=\\dfrac{R(2000)-R(0)}{2000}=\\dfrac{R(2000)}{2000}$，这正是\"总收益 / 总销售量\"的经济含义。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-h3",
+      "type": "example",
+      "parent": "l12-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 12.3",
+      "sourceAnchor": "h3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-ans-008"
+        }
+      ],
+      "label": "习题 12.3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数一、数二）有一半径为 $4\\,\\mathrm{m}$ 的半球形水池蓄满了水，现在要将水全部抽到距水池原水面 $6\\,\\mathrm{m}$ 高的水箱中，求需做多少功。（水的密度 $\\rho=1\\,000\\,\\mathrm{kg/m^3}$，重力加速度 $g=9.8\\,\\mathrm{m/s^2}$，$\\pi=3.14$）\n          "
+    },
+    {
+      "id": "l12-ans-008",
+      "type": "answer",
+      "parent": "l12-h3",
+      "order": 0,
+      "anchor": "l12-ans-008",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>如图 12-13 所示，建立坐标系。在 $y$ 处的水面面积为\n        $$\\pi(4^2-y^2)=\\pi(16-y^2),$$\n        在区间 $[y,y+\\mathrm{d}y]$ 上的体积微元为\n        $$\\pi(16-y^2)\\,\\mathrm{d}y,$$\n        提升此体积微元的水所需要的力的微元为\n        $$\\rho g\\pi(16-y^2)\\,\\mathrm{d}y,$$\n        其中 $\\rho=1\\,000\\,\\mathrm{kg/m^3}$，$g=9.8\\,\\mathrm{m/s^2}$，$\\pi=3.14$。提升到距原水面 $6\\,\\mathrm{m}$ 高处等于提升距离为 $(6-y)\\,\\mathrm{m}$，从而提升此微元的水需做功的微元为\n        $$(6-y)\\rho g\\pi(16-y^2)\\,\\mathrm{d}y,$$\n        所以将水全部提升至原水面上方 $6\\,\\mathrm{m}$ 处需做功为\n        $$W=\\int_{-4}^{0}(6-y)\\rho g\\pi(16-y^2)\\,\\mathrm{d}y=320\\pi\\rho g\\approx 9\\,847(\\mathrm{kJ}).$$\n        </p>"
+        },
+        {
+          "k": "child",
+          "id": "l12-fig-011"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$W=320\\pi\\rho g\\approx 9\\,847\\,\\mathrm{kJ}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fig-011",
+      "type": "figure-placeholder",
+      "parent": "l12-ans-008",
+      "order": 0,
+      "anchor": "l12-fig-011",
+      "title": "图12-13",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图12-13"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-h4",
+      "type": "example",
+      "parent": "l12-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 12.4",
+      "sourceAnchor": "h4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l12-ans-009"
+        }
+      ],
+      "label": "习题 12.4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数三）设某商品的最大需求量为 $1\\,200$ 件，该商品的需求函数 $Q=Q(p)$，需求弹性 $\\eta=\\dfrac{p}{120-p}\\,(\\eta\\gt 0)$，$p$ 为单价（单位：万元）。<br>\n        (1) 求需求函数的表达式；<br>\n        (2) 求 $p=100$ 万元时的边际收益，并说明其经济意义。\n          "
+    },
+    {
+      "id": "l12-ans-009",
+      "type": "answer",
+      "parent": "l12-h4",
+      "order": 0,
+      "anchor": "l12-ans-009",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>(1) 由题设\n        $$-\\frac{p}{Q}Q'=\\frac{p}{120-p},$$\n        所以 $\\displaystyle\\int\\dfrac{\\mathrm{d}Q}{Q}=-\\int\\dfrac{1}{120-p}\\,\\mathrm{d}p$，可得 $\\ln Q=\\ln(120-p)+\\ln C$，即 $Q=C(120-p)$。</p>\n        <p>又最大需求量为 $1\\,200$ 件，故 $C=10$，所以需求函数 $Q=1\\,200-10p$。</p>\n        <p>(2) 由 (1) 知，收益函数 $R=120Q-\\dfrac{1}{10}Q^2$，边际收益 $R'(Q)=120-\\dfrac{1}{5}Q$。</p>\n        <p>当 $p=100$ 时，$Q=200$，故当 $p=100$ 万元时的边际收益 $R'(200)=80$。其经济意义：当销售量为 $200$ 时，再增加一个单位的销售量，商品所得收益增加 $80$ 万元。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>(1) 需求函数 $Q=1\\,200-10p$；(2) $R'(200)=80$ 万元，其经济意义为：当销售量为 $200$ 时，再增加一个单位的销售量，商品所得收益增加 $80$ 万元。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-snext",
+      "type": "card",
+      "parent": null,
+      "order": 7,
+      "anchor": "snext",
+      "title": "下讲预告：第 13 讲 一元函数积分学的应用（四）",
+      "sourceAnchor": "snext",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>下讲预告：第 13 讲 一元函数积分学的应用（四）</h2>\n      <p><b>主题：</b>积分的几何应用与综合题</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-tbl-002"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l12-note-009"
+        },
+        {
+          "k": "html",
+          "html": "\n    \n        <div class=\"signature\">整理自《考研数学基础 30 讲 · 高等数学分册》第 12 讲 · 第 295–303 页</div>\n      "
+        }
+      ],
+      "data": {
+        "num": "预告",
+        "secLabel": "SECTION 08"
+      }
+    },
+    {
+      "id": "l12-tbl-002",
+      "type": "table",
+      "parent": "l12-snext",
+      "order": 0,
+      "anchor": "l12-tbl-002",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table class=\"goals mlp-goals\">\n        <tr><th>考题</th><td>用定积分求平面图形的面积、旋转体的体积与侧面积、平面曲线的弧长等几何量</td></tr>\n        <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>\n        <tr><th>目标</th><td>① 熟练用定积分解决面积、体积、弧长等几何问题；② 掌握综合题的解题策略</td></tr>\n        <tr><th>重难点</th><td>复杂平面图形的面积计算（需先画图判断积分区域）</td></tr>\n      </table>"
+        }
+      ],
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l12-note-009",
+      "type": "note",
+      "parent": "l12-snext",
+      "order": 1,
+      "anchor": "l12-note-009",
+      "title": "💡 学习建议",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>💡 学习建议</strong><p>本讲四个公式（变力做功、抽水做功、静水压力、引力）几乎可视为同一套\"微元法\"在不同物理背景下的具体应用——抓住\"<b>建系 → 取微元 → 积分</b>\"的核心思路，配以<b>古鲁金第一定理</b>这一神器（巧妙地把面积问题转化为求形心），很多题目都可迎刃而解。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    }
+  ],
+  "missingFigures": [
+    {
+      "lecture": "l12",
+      "figure": "图12-2",
+      "variants": [],
+      "blockId": "l12-fig-001",
+      "caption": "",
+      "context": "抽水做功公式 如图 12-2 所示，将容器中的水全部抽出所做的功为 $$W=\\rho g\\int_a^b xA(x)\\,\\mathrm{",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-3",
+      "variants": [],
+      "blockId": "l12-fig-002",
+      "caption": "",
+      "context": "解：如图 12-3 所示，建立坐标系。在 $x$ 处的水平截面的半径 $r$ 满足 $\\dfrac{r}{b}=\\dfrac{",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-4",
+      "variants": [],
+      "blockId": "l12-fig-003",
+      "caption": "",
+      "context": "静水压力公式 垂直浸没在水中的平板 $ABCD$（见图 12-4）的一侧受到的水压力为 $$P=\\rho g\\int_a^b x[f(x)-h(x)]\\,\\mathrm{d",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-5",
+      "variants": [],
+      "blockId": "l12-fig-004",
+      "caption": "",
+      "context": "解：如图 12-5 所示，该平板一侧所受的水压力为 $$P=\\int_0^a 2\\rho g(a-y)y\\,\\mathrm{d",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-6",
+      "variants": [],
+      "blockId": "l12-fig-005",
+      "caption": "",
+      "context": "长度为 $l$、线密度为常数 $\\mu$ 的细棒，在与细棒右端的距离为 $a$ 处有一质量为 $m$ 的质点 $M$（见图 12-6），已知引力常量为 $G$，则质点 $M$ 与细棒之间的引力的大小为 $$\\int_{-l}^{0}\\fra",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-7",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l12-fig-006",
+      "caption": "",
+      "context": "如图 12-7(a) 所示，设 $x_1$ 处质量为 $m_1$，$x_2$ 处质量为 $m_2$，问 $\\bar x$ ",
+      "references": 2
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-8",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l12-fig-007",
+      "caption": "",
+      "context": "进一步地，如图 12-8(a) 所示，质量系统对任一条直线 $L_0:ax+by+c=0$ 的力矩为 $$M_{L_0}=\\sum_",
+      "references": 2
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-9",
+      "variants": [],
+      "blockId": "l12-fig-008",
+      "caption": "",
+      "context": "古鲁金第一定理（Pappus 第一定理） 如图 12-9 所示，将曲线段 $L$ 任意切分成 $n$ 段，$\\Delta s_i\\,(i=1,2,\\cdots,n)",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-11",
+      "variants": [],
+      "blockId": "l12-fig-009",
+      "caption": "",
+      "context": "入容重为 $r\\,(r=\\rho g$，表示单位体积液体的重力）的液体中，$x$ 轴铅直向下，液面与 $y$ 轴重合，如图 12-11 所示，平面板所受液压力为（ ）。 (A) $\\displaystyle\\int_a^b x[f_2(x)",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-12",
+      "variants": [],
+      "blockId": "l12-fig-010",
+      "caption": "",
+      "context": "解：由图 12-12 可知，在 $[x,x+\\mathrm{d}x]$ 上液体对阴影部分的压力微元为 $$rx[f_2(x)-",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-13",
+      "variants": [],
+      "blockId": "l12-fig-011",
+      "caption": "",
+      "context": "解：如图 12-13 所示，建立坐标系。在 $y$ 处的水面面积为 $$\\pi(4^2-y^2)=\\pi(16-y^2),$$",
+      "references": 1
+    }
+  ]
+}

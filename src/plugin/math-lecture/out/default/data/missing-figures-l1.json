@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "figures": [
+    {
+      "lecture": "l1",
+      "figure": "图1-17",
+      "variants": [],
+      "blockId": "l1-fig-001",
+      "caption": "",
+      "context": "x)}$ 也是初等函数，如 $x > 0$ 时，$f(x) = x^x = e^{x\\ln x}$ 是初等函数，其图形如图 1-17 所示。具体作图过程见例 5.12。 等到学完工具后再画图，如 $x^{x}$，$x^{2x}$，$x^{3",
+      "references": 1
+    },
+    {
+      "lecture": "l1",
+      "figure": "图1-29",
+      "variants": [],
+      "blockId": "l1-fig-002",
+      "caption": "",
+      "context": "其图形如图1-29所示（锯齿形周期函数）。",
+      "references": 1
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "math-lecture-panel",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.7"
+  },
+  "description": "高数讲义面板插件：构建管线、内容源、DSH 插件 Host/Client",
+  "scripts": {
+    "extract": "node src/template/build/extract.mjs",
+    "build": "node src/template/build/build.mjs",
+    "verify": "node src/template/verify/verify.mjs",
+    "perf": "node src/template/verify/measure-perf.mjs",
+    "batch": "node src/template/verify/batch.mjs",
+    "style:compose": "node src/template/styles/compose-css.mjs",
+    "style:check": "node src/template/styles/compose-css.mjs --check",
+    "build:dual": "node src/template/build/build.mjs --dual --out out/samples",
+    "build:client": "node tools/dev/build-client.mjs --src-root src/plugin/math-lecture/src --package @aixineiar/math-lecture --out src/plugin/math-lecture/client.js",
+    "build:client:legacy": "node tools/dev/build-client.mjs",
+    "build:all": "node tools/dev/build-workspace.mjs --id default --name \"高数讲义\" --content src/content --out out",
+    "build:workspace": "node tools/dev/build-workspace.mjs",
+    "bundle:sync": "node tools/dev/sync-npm-bundle.mjs",
+    "merge:check": "node tools/dev/check-merged-package.mjs",
+    "vendor:sync": "node tools/dev/sync-host-vendor.mjs",
+    "vendor:check": "node tools/dev/sync-host-vendor.mjs --check",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "lint": "node tools/dev/node_modules/eslint/bin/eslint.js \"src/**/*.{js,mjs}\" --config eslint.config.mjs",
+    "lint:css": "node tools/dev/node_modules/stylelint/bin/stylelint.mjs \"src/template/styles/base.css\" \"src/template/styles/host/pack.css\" \"src/template/styles/lecture-paper/pack.css\" --config tools/dev/stylelint.config.mjs",
+    "format:check": "node tools/dev/node_modules/prettier/bin/prettier.cjs --check \"src/**/*.{js,mjs,css}\" \"tests/**/*.{js,mjs}\" \"tools/dev/**/*.{js,mjs}\" \"schema/**/*.json\" \"*.json\" \"*.mjs\" \".github/**/*.yml\" \"src/plugin/*/package.json\" \"src/plugin/math-lecture/locale/*.json\"",
+    "typecheck": "node tools/dev/check-syntax.mjs",
+    "osv": "node tools/dev/osv-scan.mjs",
+    "audit:local": "node tools/dev/check-local-dep.mjs",
+    "gate:full": "npm run audit:local && npm run vendor:check && npm run merge:check && npm run lint:css && npm run build:dual && npm run batch && npm run verify && npm run build:all && npm test",
+    "gate:local": "npm run lint:css && npm test && npm run merge:check && npm run audit:local",
+    "prepush": "npm run gate:local"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-typert-protocol": "file:tools/vendor/dsh-typert-protocol",
+    "katex": "0.19.1",
+    "node-html-parser": "6.1.13",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "puppeteer-core": "23.11.1",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "stylelint": "18.1.0",
+    "stylelint-config-standard": "41.1.0"
+  }
+}

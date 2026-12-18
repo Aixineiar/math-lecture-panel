@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "figures": [
+    {
+      "lecture": "l12",
+      "figure": "图12-2",
+      "variants": [],
+      "blockId": "l12-fig-001",
+      "caption": "",
+      "context": "抽水做功公式 如图 12-2 所示，将容器中的水全部抽出所做的功为 $$W=\\rho g\\int_a^b xA(x)\\,\\mathrm{",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-3",
+      "variants": [],
+      "blockId": "l12-fig-002",
+      "caption": "",
+      "context": "解：如图 12-3 所示，建立坐标系。在 $x$ 处的水平截面的半径 $r$ 满足 $\\dfrac{r}{b}=\\dfrac{",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-4",
+      "variants": [],
+      "blockId": "l12-fig-003",
+      "caption": "",
+      "context": "静水压力公式 垂直浸没在水中的平板 $ABCD$（见图 12-4）的一侧受到的水压力为 $$P=\\rho g\\int_a^b x[f(x)-h(x)]\\,\\mathrm{d",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-5",
+      "variants": [],
+      "blockId": "l12-fig-004",
+      "caption": "",
+      "context": "解：如图 12-5 所示，该平板一侧所受的水压力为 $$P=\\int_0^a 2\\rho g(a-y)y\\,\\mathrm{d",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-6",
+      "variants": [],
+      "blockId": "l12-fig-005",
+      "caption": "",
+      "context": "长度为 $l$、线密度为常数 $\\mu$ 的细棒，在与细棒右端的距离为 $a$ 处有一质量为 $m$ 的质点 $M$（见图 12-6），已知引力常量为 $G$，则质点 $M$ 与细棒之间的引力的大小为 $$\\int_{-l}^{0}\\fra",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-7",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l12-fig-006",
+      "caption": "",
+      "context": "如图 12-7(a) 所示，设 $x_1$ 处质量为 $m_1$，$x_2$ 处质量为 $m_2$，问 $\\bar x$ ",
+      "references": 2
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-8",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l12-fig-007",
+      "caption": "",
+      "context": "进一步地，如图 12-8(a) 所示，质量系统对任一条直线 $L_0:ax+by+c=0$ 的力矩为 $$M_{L_0}=\\sum_",
+      "references": 2
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-9",
+      "variants": [],
+      "blockId": "l12-fig-008",
+      "caption": "",
+      "context": "古鲁金第一定理（Pappus 第一定理） 如图 12-9 所示，将曲线段 $L$ 任意切分成 $n$ 段，$\\Delta s_i\\,(i=1,2,\\cdots,n)",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-11",
+      "variants": [],
+      "blockId": "l12-fig-009",
+      "caption": "",
+      "context": "入容重为 $r\\,(r=\\rho g$，表示单位体积液体的重力）的液体中，$x$ 轴铅直向下，液面与 $y$ 轴重合，如图 12-11 所示，平面板所受液压力为（ ）。 (A) $\\displaystyle\\int_a^b x[f_2(x)",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-12",
+      "variants": [],
+      "blockId": "l12-fig-010",
+      "caption": "",
+      "context": "解：由图 12-12 可知，在 $[x,x+\\mathrm{d}x]$ 上液体对阴影部分的压力微元为 $$rx[f_2(x)-",
+      "references": 1
+    },
+    {
+      "lecture": "l12",
+      "figure": "图12-13",
+      "variants": [],
+      "blockId": "l12-fig-011",
+      "caption": "",
+      "context": "解：如图 12-13 所示，建立坐标系。在 $y$ 处的水面面积为 $$\\pi(4^2-y^2)=\\pi(16-y^2),$$",
+      "references": 1
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mlp-pack="{{PACK}}" data-mlp-theme="light"{{THEME_ATTR}}>
+<!-- ══════════════════════════════════════════════════════════════════════
+     高数讲义面板 · chrome 骨架（{{PACK}}（{{PACK_LABEL}}））
+     ------------------------------------------------------------------
+     本文件是「页面骨架 + 注入槽位」，不含正文内容。构建脚本替换槽位后得到
+     单文件讲义。
+
+     槽位清单、替换语义、目录项写法见 ../README.md 第 3 节与 ../block-map.json
+     的 injection.slots 字段。此处不复述槽位令牌字面量，原因是：构建脚本按
+     字面量做字符串替换，注释里出现同一串字符会把正文与样式重复灌进注释。
+
+     主题约定：head 里的引导脚本把 localStorage 的主题值写进 html 的
+     data-mlp-theme / data-theme / data-ds-dark-theme 三个属性。面板经
+     postMessage 桥同步时改同一组属性即可，样式三种都认。
+
+     固定 UI 的 id 是阅读脚本的挂点：mlp-progress、mlp-theme-toggle、
+     mlp-pack-toggle（仅双风格文件显示）、mlp-back-to-top。正文容器为 main#mlp-main。
+     ══════════════════════════════════════════════════════════════════════ -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+
+<!-- 主题引导：首帧渲染前确定明暗，避免闪白。纯本地读写，无网络请求。 -->
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('mlp-theme') || localStorage.getItem('theme');
+    var dark = saved === 'dark' ||
+      (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var root = document.documentElement;
+    /* 明暗三属性写入单源镜像（TK-60）：与 src/shared/constants.mjs ROOT_THEME_WRITER 逐字一致，
+       tests/styles g5 门禁锁相等。引导脚本要在 reading-core 之前自包含定首帧，故留这份镜像。 */
+    var writeRootTheme = function(r,d){r.setAttribute("data-mlp-theme",d?"dark":"light");r.setAttribute("data-theme",d?"dark":"light");if(d){r.setAttribute("data-ds-dark-theme","");}else{r.removeAttribute("data-ds-dark-theme");}};
+    writeRootTheme(root, dark);
+    /* 风格包与明暗正交：只有双风格文件（声明了 data-mlp-packs）才按记忆切换，
+       单风格文件忽略已存的选择，避免切到另一套没有样式的包。 */
+    var pack = null;
+    try { pack = localStorage.getItem('mlp-pack'); } catch (e2) {}
+    if (root.hasAttribute('data-mlp-packs') && (pack === 'lecture-paper' || pack === 'host')) {
+      root.setAttribute('data-mlp-pack', pack);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<!-- 构建期附加样式（KaTeX 子集等）须排在风格包之前，风格包的公式间距与
+     横向滚动规则因此覆盖 KaTeX 默认值 -->
+{{HEAD_EXTRA}}
+
+<style>
+{{STYLE_CSS}}
+</style>
+</head>
+
+<body>
+<!-- 阅读进度条：宽度 100%，阅读脚本写 transform: scaleX(0..1) -->
+<div id="mlp-progress" role="presentation"></div>
+
+<!-- 明暗切换：阅读脚本绑定点击，切换 html 上的主题属性 -->
+<button id="mlp-theme-toggle" type="button" title="切换明暗" aria-label="切换明暗主题" aria-pressed="false"></button>
+
+<!-- 风格切换：双风格文件里由阅读脚本显示并绑定，单风格文件隐藏 -->
+<button id="mlp-pack-toggle" type="button" title="切换正文风格" aria-label="切换正文风格" aria-pressed="false"></button>
+
+<div class="mlp-wrap">
+
+  <!-- ══════ 页头 ══════ -->
+  <header class="mlp-hero" id="top">
+    <div class="mlp-hero-watermark" aria-hidden="true">{{LECTURE_NO}}</div>
+    <div class="mlp-hero-inner">
+      <p class="mlp-eyebrow">{{EYEBROW}}</p>
+      <h1>{{LECTURE_LABEL}}<span class="mlp-accent">{{LECTURE_TITLE}}</span></h1>
+      <p class="mlp-subtitle">{{SUBTITLE}}</p>
+      <div class="mlp-hero-meta">{{HERO_META}}</div>
+    </div>
+    <div class="mlp-hero-rule" aria-hidden="true"></div>
+  </header>
+
+  <div class="mlp-row">
+
+    <!-- ══════ 侧栏目录 ══════ -->
+    <aside class="mlp-sidebar" aria-label="目录">
+      <div class="mlp-sidebar-label">目录 · Contents</div>
+      {{TOC}}
+    </aside>
+
+    <!-- ══════ 正文 ══════ -->
+    <main class="mlp-main" id="mlp-main">
+{{CONTENT}}
+    </main>
+
+  </div>
+</div>
+
+<!-- 回到顶部：阅读脚本按滚动位置加 .is-shown -->
+<button id="mlp-back-to-top" type="button" title="回到顶部" aria-label="回到顶部"></button>
+
+{{FOOT_EXTRA}}
+</body>
+</html>

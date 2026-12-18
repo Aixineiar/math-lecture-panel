@@ -1,0 +1,28 @@
+# 依赖与产物不纳入格式化门禁
+node_modules/
+out/
+backup/
+data/
+tmp/
+.code-review/
+tools/dev/node_modules/
+
+# host vendor 为字节相等镜像（tk27 门禁锁定），不重复扫描
+src/plugin/host/vendor/
+
+# TK-168-B：math-lecture 单包 vendor 同为字节相等镜像（vendor:check 门禁锁定），不重复扫描
+src/plugin/math-lecture/vendor/
+
+# 生成 CSS 由 compose-css.mjs 产出，style:check 已锁定源/产物一致
+src/template/styles/generated/host/style.css
+src/template/styles/generated/dual.css
+src/template/styles/generated/lecture-paper/style.css
+
+# lock 文件由 pnpm 生成
+pnpm-lock.yaml
+
+# D38 配置（printWidth120/singleQuote）下基线既有格式债原 21 文件（D43 裁决，同 D41 先例）。
+# TK-168-A2 已清偿 19 项非 pack 债（prettier 重排＋AST 等价＋vendor 镜像同步刷新，D89 批次4口径；
+# reading-core.js 两处冻结注入镜像经 prettier-ignore 守卫逐字节保持，D122 裁决／D94 先例）；
+# 余 2 项 pack.css×2 已由 TK-169 S5 清偿（prettier 重排＋TK-62 棘轮基线 post-reformat 重算，D138 Q3），
+# 两条豁免行删除，全 src 纳入格式门禁。

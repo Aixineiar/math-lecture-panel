@@ -1,0 +1,519 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 7,
+    "key": "l7",
+    "title": "一元函数微分学的应用（三）—— 物理应用与经济应用",
+    "chapterId": "ch2",
+    "sourceFile": "第7讲 一元函数微分学的应用(三).html",
+    "outputFile": "第7讲_一元函数微分学的应用（三）—— 物理应用与经济应用.html",
+    "description": "物理应用与经济应用"
+  },
+  "blocks": [
+    {
+      "id": "l7-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l7-card-001",
+      "title": "考题、题型、目标与重难点",
+      "contentHash": "sha256:03a74a2403b68fed3c4c5da43c742d4a528091545772eb2755c4e48a31a1b304",
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考情"
+      }
+    },
+    {
+      "id": "l7-tbl-001",
+      "type": "table",
+      "parent": "l7-card-001",
+      "order": 0,
+      "anchor": "l7-tbl-001",
+      "title": "表格",
+      "contentHash": "sha256:4fdff3cc365ba13656ae18614ec1c9e1cbd068e6859e510b16a1f4db8406a078",
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l7-note-001",
+      "type": "note",
+      "parent": "l7-card-001",
+      "order": 1,
+      "anchor": "l7-note-001",
+      "title": "一句话",
+      "contentHash": "sha256:0f6dcb8ecdaaa05186312b1c63afc5182d13892f1d287da839d8fd196d96d872",
+      "subtype": "tip"
+    },
+    {
+      "id": "l7-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "contentHash": "sha256:2f5bc54f0bf644187d8235e13d95fb91c02108d6c51fcb4cbe578a51f5a0b550",
+      "sourceAnchor": "s0",
+      "data": {
+        "num": "导",
+        "secLabel": "OVERVIEW · 总览"
+      }
+    },
+    {
+      "id": "l7-map-001",
+      "type": "map-box",
+      "parent": "l7-s0",
+      "order": 0,
+      "anchor": "l7-map-001",
+      "title": "知识地图",
+      "contentHash": "sha256:6ceda5b55bd9adb90ce267f086e468e8c9cfb47f598558e86c29549954356ecd"
+    },
+    {
+      "id": "l7-note-002",
+      "type": "note",
+      "parent": "l7-s0",
+      "order": 1,
+      "anchor": "l7-note-002",
+      "title": "引言",
+      "contentHash": "sha256:d7222b995832345ce1ee9390d8b7b62c624321c6968857cedfb2c6994317c6e2",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "物理应用与相关变化率（仅数一、数二）",
+      "contentHash": "sha256:632fbeccfc675444700314811e4c49717c06c29218d5f7544573c524cf8d59d6",
+      "sourceAnchor": "s1",
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l7-note-003",
+      "type": "note",
+      "parent": "l7-s1",
+      "order": 0,
+      "anchor": "l7-note-003",
+      "title": "注",
+      "contentHash": "sha256:7d2dfb6659fa9e2664305243fb722937cbbe5ac4911f4ce2c322d7ae492a77a6",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-fbox-001",
+      "type": "fbox",
+      "parent": "l7-s1",
+      "order": 1,
+      "anchor": "l7-fbox-001",
+      "title": "方法总结（涉及相关变化率问题）",
+      "contentHash": "sha256:cdef0c06658f675cb3e1703ef22df2af0878dd9543e379e512f9209e4bd9e14a"
+    },
+    {
+      "id": "l7-e1",
+      "type": "example",
+      "parent": "l7-s1",
+      "order": 2,
+      "anchor": "e1",
+      "title": "例 7.1",
+      "contentHash": "sha256:669320aa3319bda30720c4d040f1bab01c3808c64a17afa6c701d2dfdb515c44",
+      "label": "例 7.1",
+      "sourceAnchor": "e1",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l7-ans-001",
+      "type": "answer",
+      "parent": "l7-e1",
+      "order": 0,
+      "anchor": "l7-ans-001",
+      "title": "解析",
+      "contentHash": "sha256:bf05ce91fbf6f5bdc0c362392eef98c94508ab448425c4945bde8f24cfec5ede",
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-note-004",
+      "type": "note",
+      "parent": "l7-ans-001",
+      "order": 0,
+      "anchor": "l7-note-004",
+      "title": "方法总结",
+      "contentHash": "sha256:437653c08f93fda99d51a04b11d8502db722c643386050f5f3ac6c4c863a18d5",
+      "subtype": "meth"
+    },
+    {
+      "id": "l7-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "复利与连续复利（仅数三）",
+      "contentHash": "sha256:8a059b35fb98818ea6a968a871e7de2cfa2eb6ff10c18eac564c3e143f58b620",
+      "sourceAnchor": "s2",
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l7-note-005",
+      "type": "note",
+      "parent": "l7-s2",
+      "order": 0,
+      "anchor": "l7-note-005",
+      "title": "注",
+      "contentHash": "sha256:696ba17ba1515d39a7ec5ac0b96c428d06b0564d9f77816f9f38394a5659a0c0",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-e2",
+      "type": "example",
+      "parent": "l7-s2",
+      "order": 1,
+      "anchor": "e2",
+      "title": "例 7.2",
+      "contentHash": "sha256:7017c0b5e76ef4edfe77b00b9dc4bff0410d73c7031a9e51d5e47f649a3dbc81",
+      "label": "例 7.2",
+      "sourceAnchor": "e2",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l7-ans-002",
+      "type": "answer",
+      "parent": "l7-e2",
+      "order": 0,
+      "anchor": "l7-ans-002",
+      "title": "解析",
+      "contentHash": "sha256:221a9ebe3d582bc53042778850cc9e62b9f242808c42f8f96061f6038f34eb77",
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-note-006",
+      "type": "note",
+      "parent": "l7-ans-002",
+      "order": 0,
+      "anchor": "l7-note-006",
+      "title": "注",
+      "contentHash": "sha256:40dc1dc161bf022d288d573c4449f56bb699e4441a0d0954fad22aaa978cc8bb",
+      "subtype": "tip"
+    },
+    {
+      "id": "l7-s3",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s3",
+      "title": "导数的经济应用（仅数三）",
+      "contentHash": "sha256:047b146280df6a236f05476fb1af732545ab1e3346069a264ba101d3f1bc2985",
+      "sourceAnchor": "s3",
+      "data": {
+        "num": "03",
+        "secLabel": "SECTION 03"
+      }
+    },
+    {
+      "id": "l7-note-007",
+      "type": "note",
+      "parent": "l7-s3",
+      "order": 0,
+      "anchor": "l7-note-007",
+      "title": "注",
+      "contentHash": "sha256:644aeff908419707a975b93e8d1d8550ec1121519b13f4c462fad49dede759fe",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-note-008",
+      "type": "note",
+      "parent": "l7-s3",
+      "order": 1,
+      "anchor": "l7-note-008",
+      "title": "注",
+      "contentHash": "sha256:53751ffe70ff3698b972a7bc86585e6f69d3362d972397923fb854e35136d0af",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-note-009",
+      "type": "note",
+      "parent": "l7-s3",
+      "order": 2,
+      "anchor": "l7-note-009",
+      "title": "注",
+      "contentHash": "sha256:4f6487fdaede0c2addea3489dad569a171ef01515c1ea313979e4d0e4cff4b7d",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-fbox-002",
+      "type": "fbox",
+      "parent": "l7-s3",
+      "order": 3,
+      "anchor": "l7-fbox-002",
+      "title": "核心结论（收益与需求弹性的关系）",
+      "contentHash": "sha256:d89f12bce21e0378befeaca5d0ac3be4cd43078a56fd656435f2773265e11296"
+    },
+    {
+      "id": "l7-e3",
+      "type": "example",
+      "parent": "l7-s3",
+      "order": 4,
+      "anchor": "e3",
+      "title": "例 7.3",
+      "contentHash": "sha256:acde16890435f106cf6589030fe6dc9bf4e8821899c66c6454687e0f9365ab91",
+      "label": "例 7.3",
+      "sourceAnchor": "e3",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l7-ans-003",
+      "type": "answer",
+      "parent": "l7-e3",
+      "order": 0,
+      "anchor": "l7-ans-003",
+      "title": "解析",
+      "contentHash": "sha256:d750ee4c7115f881a495f95b2918660b8c301691d2771c07511686c83b141f65",
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-e4",
+      "type": "example",
+      "parent": "l7-s3",
+      "order": 5,
+      "anchor": "e4",
+      "title": "例 7.4",
+      "contentHash": "sha256:095ff7af727ec64fcb91e81fa72059d921ac98a047714da1a923751098efe760",
+      "label": "例 7.4",
+      "sourceAnchor": "e4",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l7-ans-004",
+      "type": "answer",
+      "parent": "l7-e4",
+      "order": 0,
+      "anchor": "l7-ans-004",
+      "title": "解析",
+      "contentHash": "sha256:175ecec5595d34a43be904f83747bd6b8bdb0d76097783260f5cd23507766c0e",
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-e5",
+      "type": "example",
+      "parent": "l7-s3",
+      "order": 6,
+      "anchor": "e5",
+      "title": "例 7.5",
+      "contentHash": "sha256:6daca4f87ee000bda075f5bb8b61cca9a89bc2f5d9aaeb5474ba9f9f3be5ce72",
+      "label": "例 7.5",
+      "sourceAnchor": "e5",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l7-ans-005",
+      "type": "answer",
+      "parent": "l7-e5",
+      "order": 0,
+      "anchor": "l7-ans-005",
+      "title": "解析",
+      "contentHash": "sha256:daaa71a55003e13557cd5511356ba1b83639616e89c05994713475ca799742d0",
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-sf",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "sf",
+      "title": "核心公式速查",
+      "contentHash": "sha256:1863cb852af2ae1d1dfc55e9d5392003320213d32836547cbe28c44ab1c6a3e4",
+      "sourceAnchor": "sf",
+      "data": {
+        "num": "式",
+        "secLabel": "FORMULAS · 公式速查"
+      }
+    },
+    {
+      "id": "l7-fbox-003",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 0,
+      "anchor": "l7-fbox-003",
+      "title": "① 导数的物理意义",
+      "contentHash": "sha256:5908ac11a4f32c988849333b19d9902f2a52dcd67999fa6bb1d409194aca0223"
+    },
+    {
+      "id": "l7-fbox-004",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 1,
+      "anchor": "l7-fbox-004",
+      "title": "② 相关变化率",
+      "contentHash": "sha256:cbfa0f56fe7c25bc01529706826d68916a88c9455e006ca0a5f6e20902cb3f04"
+    },
+    {
+      "id": "l7-fbox-005",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 2,
+      "anchor": "l7-fbox-005",
+      "title": "③ 复利与连续复利",
+      "contentHash": "sha256:6162761cc32351c1cd138d4c795c3e9de6aaab6f685b3e37918029ebdb17b598"
+    },
+    {
+      "id": "l7-fbox-006",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 3,
+      "anchor": "l7-fbox-006",
+      "title": "④ 边际函数",
+      "contentHash": "sha256:ae4da31b1a02741e8616f16cbc7dd2cd5cfd36fa97c759fd1e41dd620673f6d8"
+    },
+    {
+      "id": "l7-fbox-007",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 4,
+      "anchor": "l7-fbox-007",
+      "title": "⑤ 弹性函数",
+      "contentHash": "sha256:ebf6a56bfc685c768000461f2e3d04f40fde3af456c2e74ddf6f8a6fb3786b33"
+    },
+    {
+      "id": "l7-fbox-008",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 5,
+      "anchor": "l7-fbox-008",
+      "title": "⑥ 收益与需求弹性的关系",
+      "contentHash": "sha256:5af105130dbef62ea10200d367defc4bbf164319f30814dd006673486afe07c8"
+    },
+    {
+      "id": "l7-hw",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "contentHash": "sha256:939fc3b8fe65c5fdaeea28b03a21d6b3b78d9370edb336bd4e02c8cf4da9612b",
+      "sourceAnchor": "hw",
+      "data": {
+        "num": "题",
+        "secLabel": "EXERCISES · 习题精练"
+      }
+    },
+    {
+      "id": "l7-h1",
+      "type": "example",
+      "parent": "l7-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 7.1",
+      "contentHash": "sha256:40fb89b5751dbad3ffceadeaa02cc0e8fbf13bef794b3803c7c86e36517e2087",
+      "label": "习题 7.1",
+      "sourceAnchor": "h1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l7-ans-006",
+      "type": "answer",
+      "parent": "l7-h1",
+      "order": 0,
+      "anchor": "l7-ans-006",
+      "title": "解析",
+      "contentHash": "sha256:71faa04100def6394bb51ab2e9e2ae2fc746b2963b6a75ec01122ddbd909d6bd",
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-h2",
+      "type": "example",
+      "parent": "l7-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 7.2",
+      "contentHash": "sha256:7962b27a9a5f0306ab6dc2057f0731704bde0007f1595742cc4bc13e9bfc86e7",
+      "label": "习题 7.2",
+      "sourceAnchor": "h2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l7-ans-007",
+      "type": "answer",
+      "parent": "l7-h2",
+      "order": 0,
+      "anchor": "l7-ans-007",
+      "title": "解析",
+      "contentHash": "sha256:14f695d74738215acb28afad149b01f3b0716af2cb496044589b5ea54dbee093",
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-h3",
+      "type": "example",
+      "parent": "l7-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 7.3",
+      "contentHash": "sha256:b72370ca60e7f20e8669f65c327c439b418bc8ad4faf65594f5da2b796a3fbe7",
+      "label": "习题 7.3",
+      "sourceAnchor": "h3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l7-ans-008",
+      "type": "answer",
+      "parent": "l7-h3",
+      "order": 0,
+      "anchor": "l7-ans-008",
+      "title": "解析",
+      "contentHash": "sha256:0dcccaf5986c24d95d8f1f0b410d9d506993b6baa557d51a689aef7fcdbbef38",
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-h4",
+      "type": "example",
+      "parent": "l7-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 7.4",
+      "contentHash": "sha256:4dfec37b647b163fb4055a47a1b85caa3015981837dc895a1b320b26d14973b4",
+      "label": "习题 7.4",
+      "sourceAnchor": "h4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l7-ans-009",
+      "type": "answer",
+      "parent": "l7-h4",
+      "order": 0,
+      "anchor": "l7-ans-009",
+      "title": "解析",
+      "contentHash": "sha256:c09bcacd12138c13d60814ab9637d4c893bd46cf15509518596020179db204e7",
+      "subtype": "fold"
+    }
+  ]
+}

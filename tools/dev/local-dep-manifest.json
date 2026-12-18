@@ -1,0 +1,18 @@
+{
+  "dependencies": [
+    {
+      "name": "@deepseek-ai/dsh-typert-protocol",
+      "version": "0.2.2-rc.5",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+        "directory": "packages/typert/protocol"
+      },
+      "spec": "file:tools/vendor/dsh-typert-protocol",
+      "fileCount": 22,
+      "manifestSha256": "037e54f325b9bdd06c6f998c115cd78ec24267dfeadf981e4d2bdde04b180f35",
+      "recordedAt": "2026-12-01T08:44:20.983Z"
+    }
+  ]
+}

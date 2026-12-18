@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "块类型注册表。source 给出原件中的识别选择器与映射规则；container 标记可容纳子块的类型；draggable 标记可拖拽（凡卡片级块皆可拖拽，含跨级 reparent）。模板组件类名由风格包定义，注册表只固定语义类名 data-block-type。",
+  "types": {
+    "card": {
+      "title": "卡片",
+      "container": true,
+      "draggable": true,
+      "source": "section.card",
+      "notes": "顶层块，parent 为 null。sec-label 与 data-num 属装饰 chrome，不计入教学内容；空 h2 删除。例题卡片（仅含一个 example 及其答案）保留为容器，example 为其子块。"
+    },
+    "example": {
+      "title": "例题",
+      "container": true,
+      "draggable": true,
+      "source": "div.example（含 id=e3-N 的例题与 id=hN 的习题）",
+      "notes": "显示标签取 example-head 内原编号文本（例3.5 / 习题3.1），写入 label；难度取 ex-star 的 data-diff，星级文本存入 data.stars。example-head 的编号徽章与 ex-star 为装饰，不计入内容序列。answer 子块挂在本块下。"
+    },
+    "answer": {
+      "title": "答案",
+      "container": true,
+      "draggable": true,
+      "subtypes": {
+        "fold": "details.answer（折叠答案，summary + answer-body）"
+      },
+      "source": "details.answer",
+      "notes": "fold 的 summary 触发文本（如「查看答案」）为控件文案，不计入内容序列；answer-body 内 answer-box 不再单列块，作为本块内容。ans-badge「答案」徽章为装饰。习题解答卡（id=sol）内按 h3 分组的解答段落归入对应 answer 块。独立 div.answer-box 形态不在识别范围（当前原件全用 details.answer），出现时按普通内容保留、不成 answer 块。"
+    },
+    "note": {
+      "title": "注释框",
+      "container": false,
+      "draggable": true,
+      "subtypes": {
+        "tip": "技巧（✓）",
+        "warn": "易错（!）",
+        "meth": "方法（◆）",
+        "note-blue": "注释（i）"
+      },
+      "source": "div.note.tip / div.note.warn / div.note.meth / div.note.note-blue",
+      "notes": "n-icon 为空装饰 span，删除；n-body 内 strong 标签文本（技巧/易错/方法/注释）为组件标签，计入内容序列。"
+    },
+    "fbox": {
+      "title": "重点框",
+      "container": false,
+      "draggable": true,
+      "source": "div.fbox（ftitle 不以「总结」开头）",
+      "notes": "ftitle 文本计入内容序列并作为 title。"
+    },
+    "map-box": {
+      "title": "知识地图",
+      "container": false,
+      "draggable": true,
+      "source": "div.map-box",
+      "notes": "知识导图卡片（id=s0）内的结构图文字逐字保留。"
+    },
+    "summary": {
+      "title": "总结",
+      "container": false,
+      "draggable": true,
+      "source": "div.fbox 且 ftitle 文本以「总结」开头",
+      "notes": "第3讲中「总结」「总结：高阶导数存在性链条」两个 fbox 按语义归入 summary。"
+    },
+    "table": {
+      "title": "表格",
+      "container": false,
+      "draggable": true,
+      "source": "table（含 table.goals 目标清单）",
+      "notes": "表格整体为一个块，单元格文字按行优先计入内容序列；table.goals 标记 data.goals=true。"
+    },
+    "figure-placeholder": {
+      "title": "插图占位框",
+      "container": false,
+      "draggable": true,
+      "source": "原件无 img；由正文图号引用（图3-1 等）与图注行生成",
+      "notes": "data.figures 记录图号数组，data.caption 保留原图注文本。占位框自身 chrome 文案（「插图待补」）不计入内容序列；原图注文本计入。缺图登记到 out/data/missing-figures.json。"
+    },
+    "signature": {
+      "title": "签名",
+      "container": false,
+      "draggable": true,
+      "source": "div.signature；第3讲实际为 main 末尾的斜体居中 p（整理自…请上岸）",
+      "notes": "签名文字逐字保留，行内样式归并为组件类。"
+    }
+  },
+  "mappingRules": [
+    "识别顺序：先按 source 选择器匹配元素，再按 notes 的语义规则细分（fbox→summary、answer-box 并入 answer）。",
+    "h3 小节标题、解析条 div.analysis、分隔线 hr.sep 不单独成块：h3 与 analysis 作为所在块的内容保留，hr.sep 删除。",
+    "行间公式 `.katex-display` 不单独成块，公式随所在块计入内容序列。`math-display` 只是样式选择器登记，不参与块计数。",
+    "hero 页头、sidebar 目录、固定 UI（进度条/主题切换/返回顶部）为模板 chrome，不进块清单。",
+    "错题本面板（wb-*）整体移交面板插件，单文件只留 data 钩子与禁用态占位。"
+  ]
+}

@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<!-- ════════════════════════════════════════════════════════════════
+  ■ 讲义单页模板 · AI 适配指南（给接手的 AI / 人类看）
+
+  这是什么：自包含单文件讲义页。内置 KaTeX 公式、明暗主题、目录
+  高亮、卡片入场动画、错题本（localStorage）。无构建步骤，浏览器
+  直接打开即用（公式与字体依赖 CDN，需联网）。
+
+  适配一页新讲义只需 4 步，全部在「内容区」，CSS/JS 不用动：
+    1. 改 <title> 与 <meta description>
+    2. 改 .hero 页头（水印编号 / 系列名 / 标题 / 副标题 / meta 行）
+    3. 在 <main> 里按下方「组件清单」堆叠 .card 卡片
+    4. 每加一个带 id 的锚点，在 .sidebar 里加一条 <a href="#id">
+
+  ■ 契约（JS 依赖这些结构，破坏即功能失效，务必保持）
+    C1. 卡片：<section class="card" id="sN" data-num="01">
+        id 全页唯一；data-num 是右上角装饰大字，可省略该属性
+    C2. 例题：<div class="example" id="exN">，其收录按钮必须
+        <button class="wb-add" data-target="exN">（与例题 id 一致）
+    C3. 折叠答案固定结构：
+        <details class="answer"><summary …></summary>
+          <div class="answer-body">…</div></details>
+        .answer-body 内公式为惰性渲染（首次展开时才跑 KaTeX）
+    C4. 公式语法：行内 $...$，行间 $$...$$。直接写在 HTML 里即可，
+        不要手写 <span class="katex"> 之类的渲染结果。
+        公式内的小于号必须写 \lt 或 &lt;（裸 < 后紧跟字母会被 HTML
+        解析器当成标签起始，吞掉后续内容直到下一个 >）
+    C5. 这些 id 是 JS 挂钩，勿删勿改名：
+        progress / theme-toggle / back-to-top / wb-fab / wb-badge /
+        wb-overlay / wb-panel / wb-close / wb-total / wb-mastered /
+        wb-pending / wb-filters / wb-list / wb-clear
+    C6. <head> 最前面的内联「主题引导脚本」必须保持在首位（防闪烁）
+
+  ■ 组件清单（在 .card 内使用，复制后替换文字即可）
+    · 小节标题 <h3 id="s1-1">…</h3>        —— 可被侧栏指向
+    · 提示框   <div class="note tip|warn|meth|note-blue">
+                 <span class="n-icon"></span>
+                 <div class="n-body"><strong>标签</strong><p>…</p></div></div>
+               tip=技巧✓ warn=易错! meth=方法◆ note-blue=注释i
+    · 重点框   <div class="fbox"><div class="ftitle">标题</div><p>…</p></div>
+    · 知识地图 <div class="map-box"><p>…</p></div>
+    · 例题     见下方第一张示例卡片（ex-star 的 data-diff：
+               easy=绿 medium=黄 hard=红，星级文字自拟如 ★★）
+    · 答案盒   <div class="answer-box"><span class="ans-badge">答案</span>…</div>
+    · 解析条   <div class="analysis"><b>分析：</b>…</div>
+    · 表格     卡片内直接 <table>；目标清单用 <table class="goals">
+    · 分隔线   <hr class="sep">
+    · 签名     <div class="signature">…</div>（放最后一张卡片末尾）
+
+  ■ 侧栏目录层级：无类=一级 / .l2=二级 / .l4=例题级（斜体小字）；
+    分组用 <div class="divider"></div>；编号徽章 <span class="ch-no">01</span>
+
+  ■ 换肤 / 改字体：只改 CSS 第 1 段 :root 与 [data-theme="dark"]
+    中的设计令牌（--accent 主色、--font-display 标题字体、--sp-* 间距…）
+
+  ■ 文件内地图：
+    <style>  1/4 设计令牌 → 2/4 基础布局 → 3/4 内容组件 → 4/4 错题本
+    <body>   固定UI → ▼内容区(hero/侧栏/卡片)▲ → 固定UI(错题本面板)
+    <script> math → nav → theme → wrongbook（按依赖顺序，勿调换；
+             模块间经 window.LT = {renderMath, scrollToId} 通信）
+  ════════════════════════════════════════════════════════════════ -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3讲 · 一元函数微分学的概念</title><!-- 【改】 -->
+<meta name="description" content="理解导数与微分的概念及其关系，掌握导数的几何意义与高阶导数的计算方法。"><!-- 【改】 -->
+
+<!-- 主题引导：首帧渲染前确定明暗，防止闪烁（契约 C6：必须保持内联且在最前） -->
+<script>
+try {
+  var t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+} catch (e) {}
+</script>
+
+<!-- 第三方资源：Google Fonts（已裁剪字重）+ KaTeX 样式 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+<!-- 无 JS 时保证卡片可见（入场动画由 nav 模块驱动） -->
+<noscript><style>.card{opacity:1;transform:none}</style></noscript>
+
+<style>
+/* ═══════════ 1/4 DESIGN TOKENS（换肤只改这段） ═══════════ */
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════ */
+:root {
+  --ink:        #1a1816;
+  --ink-mid:    #3d3a35;
+  --paper:      #faf8f4;
+  --stone:      #e4e0d8;
+  --muted:      #9e9890;
+
+  --accent:     #b5593a;
+  --accent-lt:  #d4835e;
+  --accent-bg:  rgba(181,89,58,0.06);
+
+  --green:      #4a7c59;
+  --green-bg:   rgba(74,124,89,0.06);
+
+  --amber:      #9a7b3a;
+  --amber-bg:   rgba(154,123,58,0.06);
+
+  --indigo:     #5a6b8a;
+  --indigo-bg:  rgba(90,107,138,0.06);
+
+  --bg:         var(--paper);
+  --surface:    #fffefa;
+  --surface-dim:#f0ede7;
+  --surface-elevated: #ffffff;
+
+  --text:       var(--ink);
+  --text-sec:   var(--ink-mid);
+  --text-dim:   var(--muted);
+
+  --border:     #ddd9d0;
+  --hairline:   #e8e5de;
+
+  --shadow-xs:  0 1px 2px rgba(26,24,22,0.03);
+  --shadow-sm:  0 2px 8px rgba(26,24,22,0.05);
+  --shadow-md:  0 6px 24px rgba(26,24,22,0.07);
+  --shadow-lg:  0 16px 48px rgba(26,24,22,0.09);
+
+  --font-display: 'Fraunces', 'Noto Serif SC', 'Songti SC', serif;
+  --font-body:    'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Cascadia Code', monospace;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --sp-12:48px; --sp-16:64px; --sp-20:80px;
+
+  --r-xs: 3px; --r-sm: 5px; --r-md: 8px; --r-lg: 12px; --r-pill: 100px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* 原文件引用了但未定义，导致徽标弹跳动画失效 */
+  --dur-fast: 120ms; --dur-norm: 250ms; --dur-slow: 450ms;
+
+  --sidebar-w: 232px;
+}
+
+[data-theme="dark"] {
+  --ink:         #e8e4db;
+  --ink-mid:     #c0bbb2;
+  --paper:       #16140f;
+  --stone:       #2a2822;
+  --muted:       #706b63;
+  --accent:      #d4835e;
+  --accent-lt:   #e0a080;
+  --accent-bg:   rgba(212,131,94,0.1);
+  --green:       #6aa87a;
+  --green-bg:    rgba(106,168,122,0.08);
+  --amber:       #c4a458;
+  --amber-bg:    rgba(196,164,88,0.08);
+  --indigo:      #8a9bc0;
+  --indigo-bg:   rgba(138,155,192,0.08);
+  --bg:          var(--paper);
+  --surface:     #1d1b16;
+  --surface-dim: #222018;
+  --surface-elevated: #252318;
+  --border:      #2e2c26;
+  --hairline:    #28261f;
+  --shadow-xs:   0 1px 2px rgba(0,0,0,0.15);
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md:   0 6px 24px rgba(0,0,0,0.25);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,0.3);
+}
+
+/* ═══════════ 2/4 BASE：重置 / 布局 / 页头 / 侧栏 / 卡片 / 响应式 ═══════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  font-family:var(--font-body);
+  font-size:1rem;line-height:1.75;
+  color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+#progress{
+  position:fixed;top:0;left:0;height:2px;z-index:1000;
+  width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%; /* rAF 驱动，走合成器不触发重排 */
+  will-change:transform;
+}
+
+#theme-toggle{
+  position:fixed;top:var(--sp-5);right:var(--sp-5);z-index:999;
+  width:38px;height:38px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);cursor:pointer;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  box-shadow:var(--shadow-xs);border-radius:var(--r-sm);
+}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm)}
+
+#back-to-top{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-8);
+  width:40px;height:40px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);
+  cursor:pointer;box-shadow:var(--shadow-xs);
+  opacity:0;transform:translateY(10px);
+  transition:opacity var(--dur-norm) var(--ease-out),transform var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out);
+  z-index:99;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  border-radius:var(--r-sm);
+}
+#back-to-top.show{opacity:1;transform:translateY(0)}
+#back-to-top:hover{border-color:var(--accent);color:var(--accent)}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+.wrap{
+  position:relative;z-index:1;
+  max-width:1360px;margin:0 auto;
+  padding:0 var(--sp-8) var(--sp-12);
+}
+.row{display:flex;gap:var(--sp-10);align-items:flex-start}
+.flex-center{display:flex;align-items:center;gap:var(--sp-2)} /* 替代原正文里 20+ 处重复的内联样式 */
+
+.hero{
+  position:relative;
+  padding:var(--sp-20) var(--sp-8) var(--sp-12);
+  margin-bottom:var(--sp-10);
+  background:var(--bg);
+  isolation:isolate;overflow:hidden;
+  text-align:center;
+}
+.hero-watermark{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-55%);
+  font-family:var(--font-display);
+  font-size:clamp(12rem,28vw,22rem);
+  font-weight:800;
+  color:var(--accent);
+  opacity:0.04;
+  line-height:1;letter-spacing:-.05em;
+  pointer-events:none;user-select:none;
+  z-index:0;
+}
+.hero-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.hero .eyebrow{
+  font-family:var(--font-mono);font-size:.65rem;font-weight:500;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-5);
+  display:flex;align-items:center;justify-content:center;gap:var(--sp-3);
+}
+.hero .eyebrow::before,.hero .eyebrow::after{
+  content:'';width:24px;height:1px;background:var(--accent);opacity:.4;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.4rem,5.5vw,4rem);font-weight:700;
+  line-height:1.08;letter-spacing:-.035em;
+  color:var(--ink);margin-bottom:var(--sp-5);
+}
+.hero h1 .accent{color:var(--accent);font-style:italic;font-weight:500}
+.hero .subtitle{
+  font-family:var(--font-display);
+  font-size:clamp(.95rem,1.6vw,1.1rem);
+  font-weight:300;font-style:italic;
+  color:var(--text-sec);margin-bottom:var(--sp-5);
+  line-height:1.6;
+}
+.hero .subtitle b{color:var(--accent);font-weight:600;font-style:normal}
+.hero .desc{
+  font-size:.86rem;color:var(--text-dim);max-width:560px;
+  margin:0 auto;line-height:1.7;
+}
+.hero .desc b{color:var(--ink)}
+.hero-meta{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-6);
+  margin-top:var(--sp-6);font-size:.78rem;color:var(--text-dim);
+  font-family:var(--font-mono);letter-spacing:.04em;
+}
+.hero-meta span::before{content:"·";margin-right:var(--sp-3);opacity:.5;color:var(--accent)}
+.hero-meta span:first-child::before{display:none}
+.hero-rule{
+  position:absolute;bottom:0;left:var(--sp-12);right:var(--sp-12);height:1px;
+  background:var(--border);
+}
+
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  position:sticky;top:var(--sp-10);
+  max-height:calc(100vh - var(--sp-10));overflow-y:auto;
+  padding:var(--sp-5) 0;
+  overscroll-behavior:contain; /* 原生滚动链隔离，替代原来的 wheel 事件 hack */
+}
+.sidebar-label{
+  font-family:var(--font-mono);font-size:.58rem;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:var(--sp-4);padding:0 var(--sp-4) var(--sp-3);
+  border-bottom:1px solid var(--hairline);
+}
+.sidebar a{
+  display:flex;align-items:center;gap:var(--sp-2);
+  text-decoration:none;
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.82rem;font-weight:400;color:var(--text-sec);
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+  border-left:2px solid transparent;
+}
+.sidebar a:hover{color:var(--accent);background:var(--accent-bg)}
+.sidebar .ch-no{
+  font-family:var(--font-mono);font-size:.62rem;font-weight:600;
+  color:var(--text-dim);
+  width:20px;height:20px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--hairline);border-radius:var(--r-xs);
+  flex-shrink:0;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast);
+}
+.sidebar a:hover .ch-no{border-color:var(--accent);color:var(--accent)}
+.sidebar .l2{padding-left:var(--sp-8);font-size:.8rem;color:var(--text-dim)}
+.sidebar .l2::before{display:none}
+.sidebar .l4{padding-left:var(--sp-16);font-size:.75rem;color:var(--text-dim);font-style:italic}
+.sidebar .l4::before{display:none}
+.sidebar .divider{height:1px;background:var(--hairline);margin:var(--sp-3) var(--sp-4)}
+.sidebar .active{
+  border-left-color:var(--accent);color:var(--ink);font-weight:600;
+  background:var(--accent-bg);
+}
+.sidebar .active .ch-no{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+
+.card{
+  background:var(--surface-elevated);
+  padding:var(--sp-10) var(--sp-8);
+  margin-bottom:var(--sp-8);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-xs);
+  scroll-margin-top:var(--sp-8);
+  transition:box-shadow var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),
+             opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);
+  opacity:0;transform:translateY(20px); /* JS 用 IntersectionObserver 加 .in 触发入场 */
+  /* 注意：这里刻意不用 content-visibility:auto —— 它会让屏外卡片按
+     contain-intrinsic-size 的估算高度参与布局，破坏锚点跳转的定位精度
+     （目标越远误差越大，且撤销优化时布局会二次位移）。本文件靠锚点导航，
+     正确性优先于这点渲染开销。 */
+  position:relative;overflow:hidden;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{
+  box-shadow:var(--shadow-md);border-color:var(--stone);
+}
+.card::before{
+  content:attr(data-num);
+  position:absolute;top:-.15em;right:var(--sp-6);
+  font-family:var(--font-display);
+  font-size:clamp(6rem,14vw,10rem);
+  font-weight:800;line-height:1;
+  color:var(--accent);opacity:.04;
+  pointer-events:none;user-select:none;
+  transition:opacity var(--dur-norm);
+}
+.card:hover::before{opacity:.07}
+
+.card .sec-label{
+  font-family:var(--font-mono);font-size:.6rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-2);
+}
+.card h2{
+  font-family:var(--font-display);
+  font-size:clamp(1.45rem,2.4vw,1.85rem);font-weight:700;
+  color:var(--ink);margin-bottom:var(--sp-5);
+  letter-spacing:-.015em;
+  padding-bottom:var(--sp-4);
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.card h2::after{
+  content:'';position:absolute;bottom:-1px;left:0;
+  width:40px;height:2px;background:var(--accent);
+}
+.card h3{
+  font-family:var(--font-display);
+  font-size:1.12rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);
+  padding-bottom:var(--sp-2);position:relative;
+  scroll-margin-top:var(--sp-8);
+}
+.card h3::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:24px;height:1.5px;background:var(--accent);opacity:.4;
+}
+.card h4{
+  font-size:.98rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-5) 0 var(--sp-2);
+  scroll-margin-top:var(--sp-8);
+}
+.card p{margin-bottom:.55rem;color:var(--text);font-size:.92rem}
+.card ul,.card ol{margin:var(--sp-3) 0 var(--sp-3) var(--sp-5);color:var(--text);font-size:.92rem}
+.card li{margin:4px 0}
+.card b,.card strong{color:var(--ink);font-weight:600}
+.card hr.sep{border:0;border-top:1px dashed var(--border);margin:var(--sp-5) 0}
+
+@media(max-width:960px){
+  .row{flex-direction:column}
+  .sidebar{width:100%;position:static;max-height:none;margin-bottom:var(--sp-5)}
+  .hero{padding:var(--sp-12) var(--sp-5) var(--sp-8)}
+  .hero-watermark{font-size:10rem}
+  .card{padding:var(--sp-8) var(--sp-6)}
+  .wrap{padding:0 var(--sp-5) var(--sp-10)}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .hero{padding:var(--sp-10) var(--sp-4) var(--sp-6)}
+  .hero-watermark{font-size:7rem}
+  .card{padding:var(--sp-6) var(--sp-4)}
+  .wrap{padding:0 var(--sp-3) var(--sp-8)}
+  #theme-toggle{top:var(--sp-3);right:var(--sp-3)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .card{opacity:1;transform:none}
+}
+
+/* ═══════════ 3/4 COMPONENTS：提示框 / 例题 / 答案 / 表格等内容组件 ═══════════ */
+.goals{
+  width:100%;border-collapse:collapse;margin:var(--sp-3) 0;font-size:.86rem;
+  border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden;
+}
+.goals th,.goals td{
+  border:1px solid var(--hairline);padding:var(--sp-3) var(--sp-4);
+  vertical-align:top;text-align:left;
+}
+.goals th{
+  font-weight:600;color:var(--accent);
+  background:var(--accent-bg);width:90px;
+  font-size:.7rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+.note{
+  padding:var(--sp-4) var(--sp-5);margin:var(--sp-5) 0;
+  font-size:.86rem;line-height:1.7;
+  color:var(--text-sec);
+  border-radius:var(--r-sm);
+  display:flex;gap:var(--sp-3);align-items:flex-start;
+}
+.note .n-icon{
+  flex-shrink:0;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;
+  border-radius:var(--r-xs);margin-top:2px;
+}
+.note .n-body{flex:1}
+.note .n-body p{margin:4px 0;font-size:.86rem}
+.note strong{
+  font-weight:600;color:var(--text);
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-right:var(--sp-1);
+}
+.note.tip{background:var(--green-bg)}
+.note.tip .n-icon{background:var(--green);color:#fff}
+.note.tip .n-icon::after{content:'✓'}
+.note.warn{background:var(--amber-bg)}
+.note.warn .n-icon{background:var(--amber);color:#fff}
+.note.warn .n-icon::after{content:'!'}
+/* meth 与 note-blue 同为靛蓝系，仅图标不同，合并共用规则 */
+.note.meth,.note.note-blue{background:var(--indigo-bg)}
+.note.meth .n-icon,.note.note-blue .n-icon{background:var(--indigo);color:#fff}
+.note.meth .n-icon::after{content:'◆'}
+.note.note-blue .n-icon::after{content:'i'}
+
+.map-box{
+  background:var(--accent-bg);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-5) var(--sp-6);margin:var(--sp-5) 0;
+  color:var(--text);
+}
+.map-box p{margin:6px 0}
+.map-box p b{color:var(--accent);font-weight:600}
+
+.fbox{
+  background:linear-gradient(135deg,var(--accent-bg) 0%,var(--surface-dim) 100%);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-4) var(--sp-6);
+  margin:var(--sp-5) 0;
+}
+.fbox .ftitle{
+  font-weight:600;color:var(--ink);margin-bottom:var(--sp-2);
+  font-size:.95rem;display:flex;align-items:center;gap:var(--sp-2);
+}
+.fbox .ftitle::before{
+  content:"◈";color:var(--accent);font-size:.85rem;
+}
+.fbox p{margin:6px 0;font-size:.88rem}
+
+.example{
+  margin:var(--sp-5) 0;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:border-color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.example:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.example-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:var(--sp-3) var(--sp-5);
+  background:var(--surface-dim);
+  border-bottom:1px solid var(--hairline);
+}
+.example-head .ex-title{
+  font-family:var(--font-display);font-size:.9rem;font-weight:600;color:var(--ink);
+}
+.example-head .ex-star{
+  font-size:.7rem;letter-spacing:.06em;
+  font-family:var(--font-mono);font-weight:500;
+  color:var(--amber);
+}
+.example-head .ex-star[data-diff="easy"]{color:var(--green)}
+.example-head .ex-star[data-diff="medium"]{color:var(--amber)}
+.example-head .ex-star[data-diff="hard"]{color:var(--accent)}
+.example-body{padding:var(--sp-4) var(--sp-5) var(--sp-3)}
+.example-body p{margin:6px 0;font-size:.9rem;line-height:1.75}
+.example-body p b{color:var(--ink)}
+
+details.answer{
+  margin:0;border-top:1px solid var(--border);
+  position:relative;
+}
+details.answer>summary{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  cursor:pointer;
+  background:var(--ink);color:var(--surface);
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.74rem;font-weight:500;letter-spacing:.04em;
+  font-family:var(--font-body);
+  border:none;outline:none;
+  margin:var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-5);
+  transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  list-style:none;border-radius:var(--r-sm);
+  position:relative;z-index:1;
+}
+details.answer>summary::after{
+  content:'›';font-size:.9rem;transition:transform var(--dur-fast) var(--ease-out);
+  display:inline-block;
+}
+details.answer[open]>summary::after{transform:rotate(90deg)}
+details.answer>summary::-webkit-details-marker{display:none}
+details.answer>summary::marker{display:none;content:''}
+details.answer>summary[data-open-label]::before{content:attr(data-open-label)}
+details.answer[open]>summary[data-close-label]::before{content:attr(data-close-label)}
+details.answer>summary:hover{background:var(--ink-mid);box-shadow:var(--shadow-xs)}
+[data-theme="dark"] details.answer>summary{background:var(--accent);color:var(--ink)}
+[data-theme="dark"] details.answer>summary:hover{background:var(--accent-lt)}
+
+.answer-body{padding:var(--sp-5) var(--sp-5);position:relative;z-index:1}
+.answer-body p{margin:8px 0;font-size:.9rem;line-height:1.75}
+.answer-body p b{color:var(--ink)}
+.answer-box{
+  background:var(--surface);
+  padding:var(--sp-4) var(--sp-5);
+  margin-bottom:var(--sp-4);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  box-shadow:var(--shadow-xs);
+}
+.answer-box .ans-badge{
+  display:inline-block;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  letter-spacing:.2em;color:#fff;
+  background:var(--accent);
+  padding:1px var(--sp-2);margin-bottom:var(--sp-2);
+  text-transform:uppercase;border-radius:var(--r-xs);
+}
+[data-theme="dark"] .answer-box .ans-badge{color:var(--ink);background:var(--accent-lt)}
+.answer-box p{margin:6px 0}
+.analysis{
+  color:var(--indigo);
+  font-size:.85rem;
+  background:var(--indigo-bg);
+  padding:var(--sp-3) var(--sp-4);
+  border-radius:var(--r-sm);
+  margin:var(--sp-3) 0;
+}
+.analysis b{color:var(--indigo)}
+
+.example > details.answer{margin-top:0;border-top:none}
+
+.card table{
+  width:100%;border-collapse:collapse;
+  margin:var(--sp-5) 0;font-size:.86rem;
+  border:1px solid var(--hairline);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.card th{
+  font-weight:600;color:var(--text-sec);
+  background:var(--surface-dim);
+  padding:var(--sp-3) var(--sp-4);text-align:left;
+  font-size:.64rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+  border-bottom:2px solid var(--border);
+}
+.card td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--hairline)}
+.card tr:last-child td{border-bottom:none}
+.card tbody tr{transition:background var(--dur-fast)}
+.card tbody tr:hover{background:var(--accent-bg)}
+
+.signature{
+  text-align:center;color:var(--text-dim);font-size:.78rem;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  margin-top:var(--sp-10);
+  padding-top:var(--sp-5);
+  border-top:1px solid var(--hairline);
+}
+
+.wb-add{
+  display:inline-flex;align-items:center;gap:var(--sp-1);
+  padding:var(--sp-1) var(--sp-4);font-size:.7rem;font-weight:600;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--accent);background:var(--accent-bg);
+  border:1.5px solid var(--accent);border-radius:var(--r-pill);
+  cursor:pointer;
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  white-space:nowrap;
+}
+.wb-add:hover{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-xs)}
+.wb-add.added{
+  color:var(--green);border-color:var(--green);background:var(--green-bg);
+  pointer-events:none;
+}
+.wb-add .wb-icon{font-size:.72rem;line-height:1}
+
+/* ═══════════ 4/4 WRONGBOOK：错题本面板 ═══════════ */
+.wb-fab{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-20);z-index:998;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;box-shadow:var(--shadow-md);
+  transition:transform var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+}
+.wb-fab:hover{transform:scale(1.08);box-shadow:var(--shadow-lg)}
+.wb-fab:active{transform:scale(0.96)}
+.wb-fab .wb-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:18px;height:18px;padding:0 5px;
+  background:var(--accent);color:#fff;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  border-radius:var(--r-pill);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--bg);
+  transition:transform var(--dur-fast) var(--ease-spring);
+}
+.wb-fab .wb-badge:empty,.wb-fab .wb-badge[data-count="0"]{display:none}
+.wb-fab .wb-badge.bump{animation:badge-bump 300ms var(--ease-spring)}
+@keyframes badge-bump{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+.wb-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(26,24,22,0.25);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--dur-norm);
+}
+.wb-overlay.open{opacity:1;pointer-events:auto}
+
+.wb-panel{
+  position:fixed;top:0;right:0;bottom:0;
+  width:min(400px,90vw);z-index:1001;
+  background:var(--surface-elevated);
+  border-left:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+  transform:translateX(100%);
+  transition:transform var(--dur-norm) var(--ease-out);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.wb-panel.open{transform:translateX(0)}
+
+.wb-panel-head{
+  padding:var(--sp-5) var(--sp-6);
+  border-bottom:1px solid var(--hairline);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.wb-panel-head h3{
+  font-family:var(--font-display);font-size:1.1rem;font-weight:700;
+  color:var(--ink);margin:0;
+}
+.wb-panel-head .wb-close{
+  width:32px;height:32px;border:1px solid var(--border);
+  background:transparent;color:var(--text-sec);cursor:pointer;
+  border-radius:var(--r-sm);font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-panel-head .wb-close:hover{border-color:var(--accent);color:var(--accent)}
+
+.wb-stats{
+  display:flex;gap:var(--sp-2);padding:var(--sp-4) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-stat{
+  flex:1;text-align:center;padding:var(--sp-2) 0;
+  background:var(--surface-dim);border-radius:var(--r-sm);
+}
+.wb-stat .wb-stat-num{
+  font-family:var(--font-display);font-size:1.4rem;font-weight:700;
+  color:var(--ink);line-height:1.2;
+}
+.wb-stat .wb-stat-label{
+  font-family:var(--font-mono);font-size:.5rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);
+}
+.wb-stat.st-total .wb-stat-num{color:var(--accent)}
+.wb-stat.st-mastered .wb-stat-num{color:var(--green)}
+.wb-stat.st-pending .wb-stat-num{color:var(--amber)}
+
+.wb-filters{
+  display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-filter-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.68rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid transparent;border-radius:var(--r-pill);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-filter-btn:hover{color:var(--text-sec)}
+.wb-filter-btn.active{
+  color:var(--accent);border-color:var(--accent);background:var(--accent-bg);
+}
+
+.wb-list{
+  flex:1;overflow-y:auto;padding:var(--sp-3) var(--sp-4);
+}
+
+.wb-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:var(--sp-4);color:var(--text-dim);text-align:center;
+  padding:var(--sp-8);
+}
+.wb-empty-icon{font-size:2.5rem;opacity:.3}
+.wb-empty-text{font-size:.84rem;line-height:1.6}
+.wb-empty-hint{
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;
+  color:var(--muted);
+}
+
+.wb-item{
+  padding:var(--sp-4) var(--sp-4);margin-bottom:var(--sp-2);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  background:var(--surface);
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+  cursor:pointer;
+}
+.wb-item:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.wb-item.mastered{opacity:.45;border-style:dashed}
+.wb-item.mastered .wb-item-title{text-decoration:line-through}
+.wb-item-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:var(--sp-2);
+}
+.wb-item-title{
+  font-family:var(--font-display);font-size:.88rem;font-weight:600;color:var(--ink);
+}
+.wb-item-ch{
+  font-family:var(--font-mono);font-size:.52rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-dim);
+  padding:1px var(--sp-2);
+  background:var(--surface-dim);border-radius:var(--r-xs);
+}
+.wb-item-content{
+  font-size:.8rem;color:var(--text-sec);line-height:1.6;
+  max-height:3.2em;overflow:hidden;
+  margin-bottom:var(--sp-3);
+}
+.wb-item-foot{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.wb-item-time{
+  font-family:var(--font-mono);font-size:.52rem;color:var(--text-dim);
+}
+.wb-item-actions{display:flex;gap:var(--sp-1)}
+.wb-item-btn{
+  padding:2px var(--sp-2);font-size:.58rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  border:1px solid var(--hairline);background:transparent;
+  color:var(--text-dim);border-radius:var(--r-xs);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-item-btn:hover{border-color:var(--accent);color:var(--accent)}
+.wb-item-btn.btn-master{color:var(--green)}
+.wb-item-btn.btn-master:hover{border-color:var(--green);background:var(--green-bg)}
+.wb-item-btn.btn-delete:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+.wb-panel-foot{
+  padding:var(--sp-3) var(--sp-6);
+  border-top:1px solid var(--hairline);
+  display:flex;justify-content:flex-end;flex-shrink:0;
+}
+.wb-clear-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.62rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.06em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-clear-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ 固定 UI（契约 C5：JS 挂钩，勿删） ═══ -->
+<div id="progress"></div>
+<button id="theme-toggle" title="切换主题">◑</button>
+
+<div class="wrap">
+
+  
+<section class="hero" id="top">
+    <div class="hero-watermark">03</div>
+    <div class="hero-inner">
+      <div class="eyebrow">考研数学基础 30 讲 · 高等数学分册</div>
+      <h1>第3讲<span class="accent">一元函数微分学的概念</span></h1>
+      <p class="subtitle">理解导数与微分的概念及其关系，掌握导数的几何意义与高阶导数的计算方法。</p>
+      <div class="hero-meta">
+        <span>考题：一元函数微分学的概念</span>
+        <span>题型：选择题、填空题</span>
+        <span>重难点：高阶导数的计算、导数几何意义的应用、可导充要条件的应用</span>
+      </div>
+    </div>
+    <div class="hero-rule"></div>
+  </section>
+
+  <!-- ═══════════ CONTENT ═══════════ -->
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-label">目录 · Contents</div>
+      <a href="#top"><span class="ch-no">考</span> 总目标与考情</a>
+      <a href="#s0"><span class="ch-no">导</span> 基础知识结构</a>
+      <a href="#s-intro"><span class="ch-no">引</span> 引例</a>
+      <div class="divider"></div>
+      <a href="#s1"><span class="ch-no">精</span> 基础内容精讲</a>
+      <a href="#s1-1" class="l2">1. 导数</a>
+      <a href="#s1-2" class="l2">导数的几何意义</a>
+      <a href="#s1-3" class="l2">高阶导数（重点）</a>
+      <a href="#s1-4" class="l2">4. 微分的概念</a>
+      <div class="divider"></div>
+      <a href="#s2"><span class="ch-no">例</span> 典型例题</a>
+      <a href="#e3-1" class="l4">例 3.1 可导函数的性质</a>
+      <a href="#e3-2" class="l4">例 3.2 奇偶性与周期性</a>
+      <a href="#e3-3" class="l4">例 3.3 夹逼准则求导数</a>
+      <a href="#e3-4" class="l4">例 3.4 多项式相乘函数求导</a>
+      <a href="#e3-5" class="l4">例 3.5 绝对值可导充要条件</a>
+      <a href="#e3-6" class="l4">例 3.6 不可导点个数</a>
+      <a href="#e3-7" class="l4">例 3.7 绝对值可导性</a>
+      <a href="#e3-8" class="l4">例 3.8 导数几何意义</a>
+      <a href="#e3-9" class="l4">例 3.9 二阶可导与极值</a>
+      <a href="#e3-10" class="l4">例 3.10 微分的计算</a>
+      <a href="#e3-11" class="l4">例 3.11 线性主部</a>
+      <div class="divider"></div>
+      <a href="#hw"><span class="ch-no">习</span> 习题</a>
+      <a href="#h1" class="l4">3.1</a>
+      <a href="#h2" class="l4">3.2</a>
+      <a href="#h3" class="l4">3.3</a>
+      <a href="#h4" class="l4">3.4</a>
+      <a href="#h5" class="l4">3.5</a>
+      <a href="#h6" class="l4">3.6</a>
+      <a href="#h7" class="l4">3.7</a>
+      <a href="#h8" class="l4">3.8</a>
+      <a href="#h9" class="l4">3.9</a>
+      <div class="divider"></div>
+      <a href="#sol"><span class="ch-no">解</span> 习题解答</a>
+      <a href="#sf"><span class="ch-no">公</span> 核心公式速查</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- ═══════ 考情与目标 ═══════ -->
+      <section class="card" data-num="考">
+        <div class="sec-label">考情分析</div>
+        <h2>考题、题型、目标与重难点</h2>
+        <table>
+          <thead><tr><th>项目</th><th>详情</th></tr></thead>
+          <tbody>
+            <tr><td>考题</td><td>一元函数微分学的概念</td></tr>
+            <tr><td>题型</td><td>选择题、填空题</td></tr>
+            <tr><td>目标</td><td>① 理解导数与微分的概念；<br>② 理解导数与微分的关系；<br>③ 理解导数的几何意义。</td></tr>
+            <tr><td>重难点</td><td>① 高阶导数的计算；<br>② 导数几何意义的应用；<br>③ 可导充要条件的应用。</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ═══════ 基础知识结构 ═══════ -->
+      <section class="card" id="s0" data-num="导">
+        <div class="sec-label">知识导图</div>
+        <h2>基础知识结构</h2>
+        <div class="map-box">
+          <p><b>微积分体系：</b></p>
+          <ul>
+            <li><b>极限</b>—— 工具</li>
+            <li><b>导数</b>—— 变化率的研究</li>
+            <li><b>微分</b>—— 必考题</li>
+            <li><b>积分</b>—— 必考题</li>
+          </ul>
+          <p style="margin-top:8px">导数包含两大核心考点：</p>
+          <ul>
+            <li><b>导数的几何意义</b>（切线、法线）</li>
+            <li><b>高阶导数</b>—— 数学二必考（选择题、填空题）、数学三结合级数考查</li>
+          </ul>
+        </div>
+        <div class="note note-blue">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>核心关系：</b>一元函数可导 $\Leftrightarrow$ 可微（充要条件）</p></div>
+        </div>
+      </section>
+
+      <!-- ═══════ 引例 ═══════ -->
+      <section class="card" id="s-intro" data-num="引">
+        <div class="sec-label">问题引入</div>
+        <h2>从实际问题到数学概念</h2>
+        <p>一位王子/公主去往高铁站乘车，零时刻在家门口乘坐出租车出发，由于时间上有些来不及，便不断催促师傅加速，当到达高铁站后，整理文件时却发现重要文件遗落在家，焦急难耐，但已经来不及返回拿文件再乘车，遂放弃原车次列车，乘坐出租车匀速回家。</p>
+          <p style="margin-top:8px">实际问题数学化，时间与位移图像如图3-1所示：</p>
+
+        <p style="text-align:center;color:var(--text-dim);font-size:.8rem;margin:var(--sp-3) 0">图3-1（时间-位移图像）</p>
+
+        <h3>图像分析</h3>
+
+        <p><b>① $I_1$ 阶段：加速阶段</b></p>
+        $$ \lim_{\Delta t \to 0} \frac{f(t + \Delta t) - f(t)}{\Delta t} \xlongequal{\text{存在}} a $$
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><p>注意：$a$ 是瞬时变化率，不是平均变化率，线性函数变化率不变。</p></div>
+        </div>
+
+        <p><b>② 到达高铁站后（折返点）：</b></p>
+        $$ \lim_{\Delta t\to0}\frac{f(t+\Delta t)-f(t)}{\Delta t}=\lim_{\Delta t\to0}\frac{0}{\Delta t}=0 $$
+
+        <p><b>③ 匀速返回阶段：</b></p>
+        $$ \lim_{\Delta t\to0}\frac{f(t+\Delta t)-f(t)}{\Delta t}= \text{定值} $$
+
+        <div class="note meth">
+          <div class="n-icon"></div>
+          <div class="n-body"><p>极限是研究函数变化趋势的，导数是研究变化快慢趋势的。</p></div>
+        </div>
+      </section>
+
+      <!-- ═══════ 基础内容精讲 ═══════ -->
+      <section class="card" id="s1" data-num="精">
+        <div class="sec-label">核心讲解</div>
+        <h2>基础内容精讲</h2>
+        <p>以下进入本讲核心知识点的详细讲解，覆盖导数、导数的几何意义、高阶导数与微分的全部概念。</p>
+      </section>
+
+      <!-- ═══════ 1 导数 ═══════ -->
+      <section class="card" id="s1-1" data-num="1">
+        <div class="sec-label">第一节</div>
+        <h2>导数</h2>
+
+        <p>设 $y = f(x)$ 定义在区间 $I$ 上，让自变量在 $x = x_0$ 处加一个增量 $\Delta x$（可正可负），其中 $x_0 \in I$，$x_0 + \Delta x \in I$，则可得函数的增量 $\Delta y = f(x_0 + \Delta x) - f(x_0)$。若函数增量 $\Delta y$ 与自变量增量 $\Delta x$ 的比值在 $\Delta x \to 0$ 时的极限存在，即 $\lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x}$ 存在，则称函数 $y = f(x)$ 在点 $x_0$ 处可导，并称这个极限为 $y = f(x)$ 在点 $x_0$ 处的导数，记作 $f'(x_0)$，即</p>
+
+        $$ f^{\prime}(x_{0})=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}=\lim_{\Delta x\to0}\frac{f(x_{0}+\Delta x)-f(x_{0})}{\Delta x}. $$
+
+        <p>当然，$\left.\frac{dy}{dx}\right|_{x=x_0}$，$\left.\frac{\mathrm{d}[f(x)]}{\mathrm{d}x}\right|_{x=x_0}$，$y'(x_0)$ 或 $y'\big|_{x=x_0}$ 这些符号记法与 $f'(x_0)$ 等价。</p>
+
+        <div class="note note-blue">
+          <div class="n-icon"></div>
+          <div class="n-body"><p>"导数"这个名词被认为是拉格朗日最先使用的，记号 $f'(x_0)$，$y'\big|_{x=x_0}$ 多次出现在拉格朗日的文章中，而莱布尼茨则喜欢写作 $\left.\frac{dy}{dx}\right|_{x=x_0}$，$\left.\frac{\mathrm{d}[f(x)]}{\mathrm{d}x}\right|_{x=x_0}$。$\left.\frac{\mathrm{d}f(x)}{dx}\right|_{x=x_0}$ 的形式，也叫微商；<b>考研只用拉格朗日和莱布尼茨写法</b>。</p></div>
+        </div>
+
+        <p>莱布尼茨所用的符号 d 具有普适意义：如果要求 A 对 B 的变化率，就把 A，B 填进 $\frac{d\square}{d\square}$，得 $\frac{dA}{dB}$，它可表示几乎所有你想研究的变化率问题，而不仅仅是位移 s 对时间 t 的变化率——$\frac{ds}{dt}$ 等于速度 v。</p>
+
+        <p>比如：$\frac{\mathrm{d}(\text{兴起})}{\mathrm{d}(\text{时间})}$，它往往小于零，你同意吗？再比如：$\frac{\mathrm{d}(\text{利润})}{\mathrm{d}(\text{价格})}$，若 $\frac{\mathrm{d}(\text{利润})}{\mathrm{d}(\text{价格})}>0$，也就是涨价可以增加利润，此时定价低了，若 $\frac{\mathrm{d}(\text{利润})}{\mathrm{d}(\text{价格})}<0$，也就是降价可以增加利润，此时定价高了，综上，当 $\frac{\mathrm{d}(\text{利润})}{\mathrm{d}(\text{价格})}=0$ 时，利润最大，也就是说导数为零时的价格应是商品标签上的数字。懂得了这些道理后，请问，当 $\frac{\mathrm{d}(\text{成绩})}{\mathrm{d}(\text{努力})}>0$ 时，说明什么？</p>
+
+        <hr class="sep">
+
+        <h3>注：关于导数定义的几点说明</h3>
+
+        <h4>(1) 增量的广义化</h4>
+        <p>在考题中，增量 $\Delta x$ 一般会被命题人广义化为"狗"：</p>
+        <p>可能考 $-\Delta x, (\Delta x)^{2}$ 等。</p>
+
+        <div class="fbox"><div class="ftitle">增量式 → 广义化</div>
+          $$ f^{\prime}(x_{0})=\lim_{\Delta x\to0}\frac{f(x_{0}+\Delta x)-f(x_{0})}{\Delta x}\xlongequal{\text{广义化}}\lim_{\Delta x\to0}\frac{f(x_{0}+\text{狗})-f(x_{0})}{\text{狗}}. $$</div>
+
+        <h4>(2) 增量式 $\Leftrightarrow$ 函数式</h4>
+        <p>若在上面 (*) 式中，令 $x_0 + \Delta x = x$，则可将导数定义式写成：</p>
+        $$ f^{\prime}(x_{0})=\lim_{x\to x_{0}}\frac{f(x)-f(x_{0})}{x-x_{0}}. $$
+        <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><p>(**) 与 (***) 两式等价，考生将会在各种场合见到这两种等价写法。</p></div></div>
+
+        <h4>(3) 三种等价提法</h4>
+        <p>下面这三种提法是等价的：</p>
+        <ul>
+          <li>① $y=f(x)$ 在点 $x_{0}$ 处可导；</li>
+          <li>② $y=f(x)$ 在点 $x_{0}$ 处导数存在；</li>
+          <li>③ $f'(x_{0})=A$（A为有限数）。</li>
+        </ul>
+
+        <h4>(4) 函数在一点可导的充要条件<span style="color:var(--accent);font-weight:700">——考研必考</span></h4>
+
+        <p><b>① 单侧导数</b></p>
+        <p>左导数（左边瞬时变化率）：</p>
+        $$ \lim_{\Delta x \to 0^{-}} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x} = f_{-}^{\prime}(x_0) $$
+        <p>右导数（右边瞬时变化率）：</p>
+        $$ \lim_{\Delta x \to 0^+} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x} = f'_+(x_0) $$
+        <p>这里，$f_{-}^{\prime}(x_{0})$，$f_{+}^{\prime}(x_{0})$ 分别是 $f(x)$ 在点 $x_{0}$ 处的左导数、右导数，统称为单侧导数。</p>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><p>在一点处可导 $\Leftrightarrow$ 左、右的变化率均存在且相等。在几何上：有斜着的切线或水平的切线，但是没有铅直切线。</p></div>
+        </div>
+
+        <p><b>② $f'(x_0)$ 存在 $\Leftrightarrow$ 其左导数 $f'_{-}(x_0)$ 与右导数 $f'_{+}(x_0)$ 均存在且相等。</b>这一点当然是与极限存在的充分必要条件（左、右极限均存在且相等）对应。因为从本质上来说，导数的定义就是一个极限问题。</p>
+
+        <h4>(5) 函数在一点可导的必要条件</h4>
+        <p>若 $f(x)$ 在一点可导，则 $f(x)$ 在该点连续。反之未必。</p>
+
+        <p>如：$f(x)=|x|$ 在 $x=0$ 处的情形。</p>
+        <p>再如：$f(x)=\begin{cases}x^{2}, & x\in \text{有理数} \\ 0, & x\in \text{无理数} \end{cases}=x^{2}D(x)$ 在 $x=0$ 处的情形。</p>
+        <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><p>狄利克雷函数 $D(x)=\begin{cases}1, & x\in \text{有理数} \\ 0, & x\in \text{无理数} \end{cases}$</p></div></div>
+
+        <p>证明：</p>
+        $$ \begin{aligned}&\left|\underbrace{ \text{证明} }_{\Delta x\to0}\frac{f(x_{0}+\Delta x)-f(x_{0})}{\Delta x}=a\right.\\&\left.\Longrightarrow\lim_{\Delta x\to0}f(x_{0}+\Delta x)-f(x_{0})=\lim_{\Delta x\to0}\frac{f(x_{0}+\Delta x)-f(x_{0})}{\Delta x}\Delta x\right.\\&\left.\Longrightarrow f(x_{0})=\lim_{\Delta x\to0}f(x_{0}+\Delta x)\right.\end{aligned} $$
+
+        $$ f^{\prime}(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{f(x)}{x}=\lim_{x\to0}\frac{x^{2}D(x)}{x}=\lim_{x\to0}x D(x)=0 $$
+
+        <h4>(6) 存在、连续、可导的直观解释</h4>
+        <p>还记得在函数连续性那里的直观解释吗？现在把可导放进来，再看一遍。</p>
+
+        <p><b>存在</b>是说，给了一个x，就有一个y对应在那里（见图3-2），它附近的点X们所对应的Y们，也是如此，它们只是在那里，无牵无挂；</p>
+
+        <p><b>连续</b>是说，Y们充分靠近y（见图3-3），它们彼此的距离小到无法用任何小的正实数表达，只能用超实数"无穷小"来衡量，它们并不只是在那里，它们相依相偎；</p>
+
+        <p><b>可导</b>是说，它们不仅依偎在一起，而且Y们靠近y的速度不会比X们靠近x的速度慢，也就是速度一样或者速度更快（见图3-4）。</p>
+
+        <p style="text-align:center;color:var(--text-dim);font-size:.8rem;margin:var(--sp-3) 0">图3-2（存在） · 图3-3（连续） · 图3-4（可导）</p>
+
+        <div class="note meth">
+          <div class="n-icon"></div>
+          <div class="n-body"><p>所以，函数存在是 y 和 Y 们无牵无挂地待在那里；函数连续是 y 和 Y 们充分靠近；导函数存在是 y 和 Y 们不仅充分靠近，且靠近的速度更快。连续曲线不是曲线不断开，恰恰相反，它每一个位置都是断开的。就算 Y 们靠得更近，比如可导，也只是靠得更近而已，依然是断开的。</p></div>
+        </div>
+      </section>
+
+      <!-- ═══════ 导数的几何意义 ═══════ -->
+      <section class="card" id="s1-2" data-num="几">
+        <div class="sec-label">几何直观</div>
+        <h2>导数的几何意义</h2>
+
+        <p>函数 $y = f(x)$ 在点 $x_0$ 处的导数值 $f'(x_0)$ 就是曲线 $y = f(x)$ 在点 $(x_0, y_0)$ 处切线（见图3-10）的斜率 $k$，即 $k = f'(x_0)$，于是曲线 $y = f(x)$ 在点 $(x_0, y_0)$ 处的切线方程为 $y - y_0 = f'(x_0)(x - x_0)$。</p>
+
+        <p>什么是切线？它就像一把锋利无比的刀，"嗖"地切过点 $(x_0, y_0)$。在此瞬间，切线的方向就是点 $(x_0, y_0)$ 运动的方向。想想看，掷铁饼（作为质点）时，运动员旋转轨迹的每一点的切线方向就是铁饼那一瞬时的运动方向。在那一瞬时脱手，铁饼就会沿着该点的切线方向飞出。</p>
+
+        <p style="text-align:center;color:var(--text-dim);font-size:.8rem;margin:var(--sp-3) 0">图3-10（切线几何意义示意图）</p>
+
+        <p><b>法线方程：</b></p>
+        $$ y-y_{0}=-\frac{1}{f^{\prime}(x_{0})}(x-x_{0})\quad(f^{\prime}(x_{0})\neq0). $$
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>注：</b>切线存在不代表导数存在，但导数存在切线一定存在。</p></div>
+        </div>
+
+        <hr class="sep">
+
+        <h3>注例1 研究 $y = f(x) = |x|$ 在 $x = 0$ 处的切线问题</h3>
+
+        <p>从 $x=0$ 出发，取增量 $\Delta x$，有 $\Delta y = f(0 + \Delta x) - f(0) = |\Delta x|$。</p>
+        <p>当 $\Delta x > 0$ 时，$\Delta y = \Delta x$，则 $f_{+}'(0) = \lim_{\Delta x \to 0^{+}} \frac{\Delta y}{\Delta x} = 1 \xlongequal{\text{记}} k_{+}$；</p>
+        <p>当 $\Delta x < 0$ 时，$\Delta y = -\Delta x$，则 $f_{-}'(0) = \lim_{\Delta x \to 0^{-}} \frac{\Delta y}{\Delta x} = -1 \xlongequal{\text{记}} k_{-}$。</p>
+
+        <p style="text-align:center;color:var(--text-dim);font-size:.8rem;margin:var(--sp-3) 0">图3-11 实点（角点）</p>
+
+        <p>如图3-11所示，曲线 $y = f(x) = |x|$ 在原点 $O$ 处出现了两条单侧切线，这两条单侧切线形成了一个角，数学上称这里的原点 $O$ 为一个<b>角点</b>。不过，虽然此曲线在角点 $O$ 处有两条单侧切线，但按照前面讲到的 $f(x)$ 在点 $x_0$ 处可导的充要条件，这里的 $f'_+(0) = k_+ \neq k_- = f'_-(0)$，显然 $f'(0)$ 不存在，所以我们说 $y = f(x) = |x|$ 在原点 $O$ 处不可导，也就没有切线。</p>
+
+        <hr class="sep">
+
+        <h3>注例2 研究 $y=f(x)=x^{\frac{1}{3}}$ 在 $x=0$ 处的切线问题</h3>
+
+        <p>显然，在 $x=0$ 处 $\frac{\Delta y}{\Delta x} = \frac{f(0 + \Delta x) - f(0)}{\Delta x} = \frac{(\Delta x)^{\frac{1}{3}}}{\Delta x} = \frac{1}{(\Delta x)^{\frac{2}{3}}}$</p>
+        <p>当 $\Delta x > 0$ 时，$f'_+(0) = \lim_{\Delta x \to 0^+} \frac{1}{(\Delta x)^{\frac{2}{3}}} = +\infty$；</p>
+        <p>当 $\Delta x < 0$ 时，$f_{-}^{\prime}(0) = \lim_{\Delta x \to 0^{-}} \frac{1}{(\Delta x)^{\frac{2}{3}}} = +\infty$。</p>
+
+        <p>这样的结果称为<b>无穷导数</b>。又 $\pm\infty$ 被叫作广义的数，所以无穷导数在有些数学场合也可被视为导数存在的特殊情形。不过要强调的是，学习"高等数学"这门课程的考生，还是将无穷导数视为导数不存在为好，因为这是"高等数学"里的"规矩"。</p>
+
+        <p style="text-align:center;color:var(--text-dim);font-size:.8rem;margin:var(--sp-3) 0">图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）</p>
+
+        <p>还要指出，如图3-12和图3-13所示，$y=f(x)=x^{\frac{1}{3}}$ 与 $y=f(x)=-x^{\frac{1}{3}}$ 在 $x=0$ 处有垂直于x轴的切线 $x=0$。我们说，若曲线 $y=f(x)$ 在点 $P(x_{0}, y_{0})$ 处有垂直于x轴的切线，则等价于</p>
+
+        $$ f^{\prime}(x_{0})=+\infty \text{ 或 } -\infty\text{（为无穷导数）}. $$
+
+        <div class="fbox"><div class="ftitle">总结</div>
+          <p>① $f_{+}^{\prime}(x_{0})\neq f_{-}^{\prime}(x_{0})$，出现角点（尖点），则 $f(x)$ 在 $x_{0}$ 处不可导，<b>没有切线</b>；</p>
+          <p>② $f(x)$ 在点 $x_{0}$ 的导数是无穷导数时，在该点<b>有切线但无导数</b>。</p></div>
+      </section>
+
+      <!-- ═══════ 高阶导数 ═══════ -->
+      <section class="card" id="s1-3" data-num="高">
+        <div class="sec-label">重点难点</div>
+        <h2>高阶导数（重点）</h2>
+
+        <p>函数 $f(x)$ 在点 $x_{0}$ 处的二阶导数为：</p>
+        $$ f^{\prime \prime}(x_{0})=\lim_{\Delta x\to0}\frac{f^{\prime}(x_{0}+\Delta x)-f^{\prime}(x_{0})}{\Delta x} \quad\text{或}\quad f^{\prime \prime}(x_{0})=\lim_{x\to x_{0}}\frac{f^{\prime}(x)-f^{\prime}(x_{0})}{x-x_{0}} $$
+
+        <p>函数 $f(x)$ 在点 $x_{0}$ 处的 $n$（$n$ 为大于2的整数）阶导数为：</p>
+        $$ f^{(n)}(x_{0})=\lim_{\Delta x\to0}\frac{f^{(n-1)}(x_{0}+\Delta x)-f^{(n-1)}(x_{0})}{\Delta x} \quad\text{或}\quad f^{(n)}(x_{0})=\lim_{x\to x_{0}}\frac{f^{(n-1)}(x)-f^{(n-1)}(x_{0})}{x-x_{0}}. $$
+
+        <p><b>写法：</b>$f'(x)$，$f''(x)$，$f'''(x)$，当 $n \geq 4$ 时，要写 $f^{(n)}(x)$。</p>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>注 (1)</b> 如果 $f(x)$ 在点 $x_0$ 处有二阶导数，则 $f(x)$ 在 $x_0$ 的某个邻域内有一阶导数且 $f'(x)$ 在 $x_0$ 处连续。</p></div>
+        </div>
+        <p>已知 $f''(x_0) = \lim_{x \to x_0} \frac{f'(x) - f'(x_0)}{x - x_0} = a$（存在）。</p>
+        <p>则 $\lim_{x \to x_0} [f'(x) - f'(x_0)] = \lim_{x \to x_0} \frac{f'(x) - f'(x_0)}{x - x_0} (x - x_0) = 0$。</p>
+        <p>即 $\lim_{x \to x_0} f'(x) = f'(x_0)$。故 $f'(x)$ 在 $x_0$ 处连续。</p>
+        <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><p>意思是从一阶导到 $n-1$ 阶导数都存在。</p></div></div>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>注 (2)</b> 如果 $f(x)$ 在点 $x_{0}$ 处有 $n$ 阶导数，则 $f(x)$ 在 $x_{0}$ 的某个邻域内有 $1 \sim (n-1)$ 阶的各阶导数。</p></div>
+        </div>
+
+        <div class="fbox"><div class="ftitle">总结：高阶导数存在性链条</div>
+          <p>$f'(x_0)$ 存在 $\Rightarrow$ $f(x)$ 在 $x_0$ 附近有定义且在 $x_0$ 处连续；</p>
+          <p>$f''(x_0)$ 存在 $\Rightarrow$ $f'(x)$ 在 $x_0$ 附近有定义且在 $x_0$ 处连续；</p>
+          <p>$f^{(n)}(x_0)$ 存在 $\Rightarrow$ $f^{(n-1)}(x)$ 在 $x_0$ 附近有定义且在 $x_0$ 处连续。</p></div>
+      </section>
+
+      <!-- ═══════ 4 微分的概念 ═══════ -->
+      <section class="card" id="s1-4" data-num="4">
+        <div class="sec-label">第四节</div>
+        <h2>微分的概念</h2>
+
+        <div class="note meth">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>核心结论：</b>一元函数可微 $\Leftrightarrow$ 可导（充要条件）。</p></div>
+        </div>
+
+        <h3>(1) 引例</h3>
+        <p>如图3-14所示，设正方形边长为1，当其边长增加 $\Delta x$ 时，它的面积 $S$ 增加了：</p>
+
+        $$ \begin{aligned}& \text{面积变化的主要部分，也叫线性主部} \\& \text{增量} \underbrace{\Delta S}_{\text{左}}=(1+\Delta x)^{2}-1^{2}=\underbrace{2\Delta x}_{\text{左}}+\underbrace{(\Delta x)^{2}}_{\text{右}}\text{．误差 }\end{aligned} $$
+
+        <p style="text-align:center;color:var(--text-dim);font-size:.8rem;margin:var(--sp-3) 0">图3-14（正方形面积增量示意图）</p>
+
+        <p>上述面积的增量 $\Delta S$ 由两部分组成，一部分是 $2\Delta x$（图3-14中两个小长方形的面积），它是 $\Delta x$ 的一次项；另一部分是 $(\Delta x)^2$（图3-14中右上角小正方形的面积），它满足 $\lim_{\Delta x \to 0} \frac{(\Delta x)^2}{\Delta x} = 0$，即 $(\Delta x)^2 = o(\Delta x)$。故 $\Delta S = 2\Delta x + o(\Delta x)$，$2\Delta x$ 为增量的主要部分，也叫<b>线性主部</b>，$o(\Delta x)$ 为 $\Delta x \to 0$ 时 $\Delta x$ 的高阶无穷小，是误差，当 $\Delta x$ 足够小时，有 $\Delta S \approx 2\Delta x$。</p>
+
+        <h3>(2) 概念</h3>
+        <p>设函数 $y = f(x)$ 在点 $x_0$ 的某邻域内有定义，且 $x_0 + \Delta x$ 在该邻域内，对于函数增量</p>
+        $$ \Delta y=f(x_{0}+\Delta x)-f(x_{0}), $$
+        <p>若存在与 $\Delta x$ 无关的常数 $A$，使得</p>
+        $$ \Delta y=A\Delta x+o(\Delta x), $$
+        <p>其中 $o(\Delta x)$ 是在 $\Delta x \to 0$ 时比 $\Delta x$ 更高阶的无穷小，则称 $f(x)$ 在点 $x_0$ 处<b>可微</b>，并把增量的主要部分 $\underline{A\Delta x}$ 称为<b>线性主部</b>，也叫作 $f(x)$ 在点 $x_0$ 处的微分，记 $\left.dy\right|_{x=x_0} = A\Delta x$ 或 $\left.dy\right|_{x=x_0} = f'(x_0)dx$。</p>
+
+        <h3>可微 $\Leftrightarrow$ 可导的证明：</h3>
+        $$ \begin{aligned}&f^{\prime}(x_{0})=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}=\lim_{\Delta x\to0}\frac{A\Delta x}{\Delta x}+\lim_{\Delta x\to0}\frac{o(\Delta x)}{\Delta x}=A,\\& \text{由此可知 }\mathrm{d}y\big|_{x=x_{0}}=A\cdot\Delta x=f^{\prime}(x_{0})\Delta x,\\& \text{又 }\frac{\mathrm{d}x}{\downarrow}=\frac{\Delta x}{\mathrm{d}x},\text{ 故 }\mathrm{d}y\big|_{x=x_{0}}=f^{\prime}(x_{0})\mathrm{d}x\\&\Delta x=\mathrm{d}x+o(\Delta x),\text{ 故 }\Delta x=\mathrm{d}x\end{aligned} $$
+
+        <hr class="sep">
+
+        <h3>注</h3>
+
+        <h4>(1) 可微的判别</h4>
+        <ul>
+          <li>① 写增量 $\Delta y = f(x_0 + \Delta x) - f(x_0)$；</li>
+          <li>② 写线性增量 $A\Delta x = f'(x_0)\Delta x$；</li>
+          <li>③ 作极限 $\lim_{\Delta x \to 0} \frac{\Delta y - A \Delta x}{\Delta x} \Leftrightarrow \Delta y = A \Delta x + o(\Delta x)$</li>
+        </ul>
+        <p>若该极限等于0，则 $y=f(x)$ 在点 $x_{0}$ 处可微，否则不可微。</p>
+
+        <h4>(2) 可微的含义</h4>
+        <p>用形式简单的"线性增量 $A\Delta x$"去代替形式复杂的"增量 $\Delta y$"，且其误差"$\Delta y - A\Delta x$"是 $o(\Delta x)$，这就是说，用"简单的量"代替了"复杂的量"，且产生的误差又可以忽略不计，这就是可微的含义。</p>
+
+        <h4>(3)</h4>
+        <p>"$f(x)$ 在点 $x_0$ 处可微"与"$f(x)$ 在点 $x_0$ 处可导"互为充要条件，故判别 $f(x)$ 在点 $x_0$ 处是否可微可以转化为判别其在点 $x_0$ 处是否可导，这样的话考生会比较熟悉。</p>
+        <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><p>判别可微首先考虑(3)，若没有则结合 $f'(x_{0})$ 的信息考虑(1)。</p></div></div>
+
+        <h4>(4) 可微的几何意义</h4>
+        <p>若 $f(x)$ 在点 $x_{0}$ 处可微，则在点 $(x_{0},y_{0})$ 附近可以用切线段近似代替曲线段，这是可微的几何意义。</p>
+
+        <h4>(5)</h4>
+        <p>图3-15可以较好地帮助考生理解以上论述。</p>
+        <p style="text-align:center;color:var(--text-dim);font-size:.8rem;margin:var(--sp-3) 0">图3-15（可微的几何意义示意图）</p>
+      </section>
+
+      <!-- ═══════ 典型例题 ═══════ -->
+      <section class="card" id="s2" data-num="例">
+        <div class="sec-label">实战演练</div>
+        <h2>典型例题精讲</h2>
+        <p>以下11道例题覆盖了导数概念、几何意义、高阶导数、微分以及可导性判别的全部考点。</p>
+      </section>
+
+      <!-- 例 3.1 -->
+      <section class="card" data-num="3.1">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-1">
+          <div class="example-head">
+            <span class="ex-title">例 3.1</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-1"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>以下命题，错误的是（）。</div>
+            <p>(A) 若 $f(x)$ 是可导的偶函数，则 $f'(x)$ 是奇函数</p>
+            <p>(B) 若 $f(x)$ 是可导的奇函数，则 $f'(x)$ 是偶函数</p>
+            <p>(C) 若 $f(x)$ 是可导的周期为 $T$ 的周期函数，则 $f'(x)$ 也是以 $T$ 为周期的周期函数</p>
+            <p>(D) 若 $f(x)$ 是可导的有界函数，则 $f'(x)$ 是有界函数</p>
+          </div>
+          <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>技巧</strong><p>导数的性质，选项当结论记住，会应用即可</p></div></div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (D)。</div>
+              </div>
+              <p><b>对于选项(A)：</b>由导数定义，得</p>
+              $$ \begin{aligned}f^{\prime}(-x)=&\lim_{\Delta x\to0}\frac{f(-x+\Delta x)-f(-x)}{\Delta x}=\lim_{\Delta x\to0}\frac{f(x-\Delta x)-f(x)}{\Delta x}\\=&(-1)\lim_{-\Delta x\to0}\frac{f(x-\Delta x)-f(x)}{-\Delta x}=-f^{\prime}(x),\end{aligned} $$
+              <p>故 $f'(x)$ 是奇函数。</p>
+              <p><b>对于选项(B)：</b>由导数定义，得</p>
+              $$ \begin{array}{rl}f^{\prime}(-x)&=\displaystyle\lim_{\Delta x\to0}\frac{f(-x+\Delta x)-f(-x)}{\Delta x}\\ &=\displaystyle\lim_{\Delta x\to0}\frac{-f(x-\Delta x)+f(x)}{\Delta x}\\ &=\displaystyle\lim_{-\Delta x\to0}\frac{f(x-\Delta x)-f(x)}{-\Delta x}\\ &=f^{\prime}(x),\end{array} $$
+              <p>故 $f'(x)$ 是偶函数。</p>
+              <p><b>对于选项(C)：</b>由导数定义，得</p>
+              $$ f^{\prime}(x+T)=\lim\limits_{\Delta x\to0}\frac{f(x+T+\Delta x)-f(x+T)}{\Delta x} $$
+              $$ \begin{aligned}&\xlongequal{f(x+T)=f(x)}\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}=f^{\prime}(x),\end{aligned} $$
+              <p>故 $f'(x)$ 也是以 $T$ 为周期的周期函数。</p>
+              <p><b>对于选项(D)：</b>举反例：$f(x)=\sqrt{x}$（$x\in(0,1]$）有界，而 $f'(x)=\frac{1}{2\sqrt{x}}$（$x\in(0,1]$）无界。应选(D)。</p>
+
+              <hr class="sep">
+              <p style="color:var(--indigo);font-weight:700">注1 选项(A)，(B)结论的应用见注例1和注例2。</p>
+              <p><b>注例1</b> 设 $f(x)=\ln(1-x)-\ln(1+x)$，$-1<x<1$，则 $f''(0)=$ ______。</p>
+              <p><b>解：</b>$f(x)=\ln\frac{1-x}{1+x}$（每求导一次，奇偶性互换一次），故 $f''(x)$ 是奇函数，所以 $f''(0)=0$。</p>
+
+              <p><b>注例2</b> 设 $f(x)=\frac{1}{2^x+1}$，$x\in\mathbb{R}$，则 $f^{(4)}(0)=$ ______。</p>
+              <p><b>解：</b>$f(x)=\frac{1}{2^{x}+1}-\frac{1}{2}+\frac{1}{2}=g(x)+\frac{1}{2}$</p>
+              <p>因为 $g(-x) + g(x) = \frac{1}{2^{-x} + 1} - \frac{1}{2} + \frac{1}{2^x + 1} - \frac{1}{2} = \frac{2^x}{2^x + 1} + \frac{1}{2^x + 1} - 1 = 0$，所以 $g(x)$ 是奇函数，于是 $g^{(4)}(x)$ 是奇函数，即 $g^{(4)}(0) = 0$，所以 $f^{(4)}(0) = g^{(4)}(0) = 0$。</p>
+
+              <hr class="sep">
+              <p style="color:var(--indigo);font-weight:700">注2</p>
+              <p>由例3.1结论，若 $f(x)=\sin(\cos x)+\cos(\sin x)$，则 $f^{(5)}(2\pi)=$ ______。</p>
+              <p style="color:var(--text-dim);font-size:13px"><b>分析：</b>利用函数的奇偶性、周期性。<br>复合函数奇偶性：内偶则偶，内奇同外。</p>
+              <p><b>解：</b>$f(x)=\sin(\cos x)+\cos(\sin x)$ 为偶函数，故 $f^{(5)}(x)$ 为奇函数，因为 $f(x)$ 的周期为 $2\pi$，故 $f^{(5)}(2\pi)=f^{(5)}(0)=0$。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.2 -->
+      <section class="card" data-num="3.2">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-2">
+          <div class="example-head">
+            <span class="ex-title">例 3.2</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-2"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $f(x)$ 是二阶可导且以2为周期的奇函数，$f\left(\frac{1}{2}\right)>0$，$f'\left(\frac{1}{2}\right)>0$，记 $M=f\left(-\frac{1}{2}\right)$，$N=f'\left(\frac{3}{2}\right)$，$K=f''(0)$。则（）。</div>
+            <p>(A) $M < N < K$</p>
+            <p>(B) $M > N > K$</p>
+            <p>(C) $M < K < N$</p>
+            <p>(D) $M > K > N$</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (C)。</div>
+              </div>
+              <p>由 $f(x)$ 为奇函数，则 $f\left(-\frac{1}{2}\right)=-f\left(\frac{1}{2}\right)<0$。</p>
+              <p>根据例3.1(B)选项的结论，知 $f'(x)$ 为偶函数，由例3.1(A)选项的结论，知 $f''(x)$ 为奇函数（事实上，<b>若 $f(x)$ 无穷阶可导，则每求导一次，奇偶性即互换一次</b>），由 $f''(x)$ 存在，故 $f''(0)=0$。</p>
+              <p>又 $f'\left(\frac{1}{2}\right)>0$，由例3.1(C)选项的结论，知 $f'(x)$ 也是以2为周期的周期函数，则 $f'\left(\frac{3}{2}\right)=f'\left(-\frac{1}{2}\right)=f'\left(\frac{1}{2}\right)>0$。</p>
+              <p>故 $M<0$，$K=0$，$N>0$，即 $M < K < N$，应选(C)。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.3 -->
+      <section class="card" data-num="3.3">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-3">
+          <div class="example-head">
+            <span class="ex-title">例 3.3</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-3"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $f(x)$ 在 $x=0$ 的某邻域内有定义，并且 $|f(x)| \leq 1 - \cos x$，则 $f(x)$ 在 $x=0$ 处（）。</div>
+            <p>(A) 极限存在但不连续</p>
+            <p>(B) 连续但不可导</p>
+            <p>(C) 可导且 $f'(0) = 0$</p>
+            <p>(D) 可导且 $f'(0) \neq 0$</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (C)。</div>
+              </div>
+              <p>可分为三个层次去做题：</p>
+
+              <p><b>第一层次：夹逼准则找极限。</b></p>
+              <p>因为 $0 \leqslant |f(x)| \leqslant 1 - \cos x$，且 $\lim_{x \to 0} (1 - \cos x) = 0$，所以由夹逼准则知 $\lim_{x \to 0} |f(x)| = 0$，故 $\lim_{x \to 0} f(x) = 0$。</p>
+
+              <p><b>第二层次：特殊点找函数值。</b></p>
+              <p>将 $x=0$ 代入所给不等式，有 $|f(0)| \leqslant 1 - \cos 0 = 0$，所以 $f(0) = 0$，故 $\lim_{x \to 0} f(x) = f(0)$，得 $f(x)$ 在 $x=0$ 处连续，且</p>
+              $$ \left|f(x)-f(0)\right|=\left|f(x)-0\right|=\left|f(x)\right|\leqslant1-\cos x. $$
+
+              <p><b>第三层次：夹逼准则找极限，此时极限是导数的定义。</b></p>
+              $$ 0\leq\left|\frac{f(x)-f(0)}{x-0}\right|\leq\frac{1-\cos x}{\left|x\right|}. $$
+              <p>因为 $\lim_{x \to 0} \frac{1 - \cos x}{|x|} = \lim_{x \to 0} \frac{\frac{1}{2} x^2}{|x|} = 0$，再次使用夹逼准则，有 $\lim_{x \to 0} \left| \frac{f(x) - f(0)}{x - 0} \right| = 0$，也即 $\lim_{x \to 0} \frac{f(x) - f(0)}{x - 0} = 0$，故 $f'(0) = 0$，应选(C)。</p>
+
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><p><b>方法总结：</b>$f(x)$ 是抽象函数，利用抽象函数和具体函数的关系式，通过具体函数的信息去求抽象函数的点信息。</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.4 -->
+      <section class="card" data-num="3.4">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-4">
+          <div class="example-head">
+            <span class="ex-title">例 3.4</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-4"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设函数 $f(x)=(\mathrm{e}^{x}-1)(\mathrm{e}^{2x}-2)\cdots(\mathrm{e}^{nx}-n)$，其中 $n$ 为正整数，则 $f'(0) = (\quad)$。</div>
+            <p>(A) $(-1)^{n-1}(n-1)!$</p>
+            <p>(B) $(-1)^n(n-1)!$</p>
+            <p>(C) $(-1)^{n-1}n!$</p>
+            <p>(D) $(-1)^n n!$</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (A)。</div>
+              </div>
+              <p style="color:var(--indigo);font-weight:700">关于多项式相乘函数在一个点处的导数问题</p>
+
+              <p><b>方法一 利用导数的定义</b>，有</p>
+              $$ \begin{array}{l}f^{\prime}(0)=\displaystyle\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{(\mathrm{e}^{x}-1)(\mathrm{e}^{2x}-2)\cdots(\mathrm{e}^{nx}-n)-0}{x}\\=\displaystyle\lim_{x\to0}\frac{\mathrm{e}^{x}-1}{x}\cdot\lim_{x\to0}[(\mathrm{e}^{2x}-2)\cdots(\mathrm{e}^{nx}-n)]=(-1)^{n-1}(n-1)!\end{array}. $$
+
+              <p><b>方法二 公式法</b></p>
+              $$ f^{\prime}(x)=(\mathrm{e}^{x}-1)^{\prime}(\mathrm{e}^{2x}-2)\cdots(\mathrm{e}^{nx}-n)+(\mathrm{e}^{x}-1)(\mathrm{e}^{2x}-2)^{\prime}\cdots(\mathrm{e}^{nx}-n)+\cdots+(\mathrm{e}^{x}-1)(\mathrm{e}^{2x}-2)\cdots(\mathrm{e}^{nx}-n)^{\prime}, $$
+              <p>故 $f'(0)=(1-2)\cdots(1-n)+0+\cdots+0=(-1)^{n-1}(n-1)!$。</p>
+
+              <p><b>方法三</b> 令 $g(x)=(\mathrm{e}^{2x}-2)(\mathrm{e}^{3x}-3)\cdots(\mathrm{e}^{nx}-n)$（令不为0的项为 $g(x)$），则 $f(x)=(\mathrm{e}^{x}-1)g(x)$，于是 $f'(x)=\mathrm{e}^{x}g(x)+(\mathrm{e}^{x}-1)g'(x)$，故 $f'(0)=g(0)+0=(-1)^{n-1}(n-1)!$。</p>
+
+              <div class="note warn">
+                <div class="n-icon"></div>
+                <div class="n-body"><p><b>注：</b>(1) 多项相乘不建议用方法二，一方面多项相乘公式不一定知道，另一方面就算知道公式，计算也很烦琐。<br>
+                (2) 针对方法三，关键：$e^0 - 1 = 0$，$(e^0 - 2)(e^0 - 3)\cdots(e^0 - n) \ne 0$。</p></div>
+              </div>
+
+              <div class="fbox"><div class="ftitle">必背公式</div>
+                <p>$(uv)' = u'v + uv'$</p>
+                <p><b>必背公式应用：</b>$[(\mathbf{e}^x - 1)g(x)]' = \mathbf{e}^x g(x) + (\mathbf{e}^x - 1)g'(x)$</p>
+                <p><b>推广公式：</b>$(u_1u_2u_3)' = u_1'u_2u_3 + u_1u_2'u_3 + u_1u_2u_3'$</p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.5 -->
+      <section class="card" data-num="3.5">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-5">
+          <div class="example-head">
+            <span class="ex-title">例 3.5</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-5"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $f(x)$ 在 $x=a$ 处连续，$F(x)=f(x)|x-a|$，则 $f(a)=0$ 是 $F(x)$ 在 $x=a$ 处可导的（）。</div>
+            <p>(A) 充要条件</p>
+            <p>(B) 充分非必要条件</p>
+            <p>(C) 必要非充分条件</p>
+            <p>(D) 既非充分又非必要条件</p>
+          </div>
+          <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>技巧</strong><p>分析：$f'(x_0)$ 存在 $\Leftrightarrow$ 其左导数 $f'_-(x_0)$ 和右导数 $f'_+(x_0)$ 均存在且相等。</p></div></div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (A)。</div>
+              </div>
+              <p>由题意得，</p>
+              $$ F(x)=\left\{\begin{aligned}&-(x-a)f(x),&x<a,\\ &0,&x=a,\\ &(x-a)f(x),&x>a.\end{aligned}\right. $$
+              <p>又</p>
+              $$ F_{-}^{\prime}(a)=\lim_{x\to a^{-}}\frac{-(x-a)f(x)}{x-a}=-\lim_{x\to a^{-}}f(x)=-f(a) $$
+              $$ F_{+}^{\prime}(a)=\lim_{x\to a^{+}}\frac{(x-a)f(x)}{x-a}=\lim_{x\to a^{+}}f(x)=f(a) $$
+              <p>故 $f(a)=0$ 是 $F(x)$ 在 $x=a$ 处可导的充要条件，应选(A)。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.6 -->
+      <section class="card" data-num="3.6">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-6">
+          <div class="example-head">
+            <span class="ex-title">例 3.6</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e3-6"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设函数</div>
+            $$ f_{1}(x)=(x^{2}-1)\left|x^{3}+x^{2}-2x-2\right|, $$
+            $$ f_{2}(x)=(x^{2}-1)\left|x^{3}-2x^{2}-x+2\right|, $$
+            $$ f_{3}(x)=(x^{2}-1)\left|x^{3}+3x^{2}-2x-6\right|, $$
+            <div>将函数 $f_{i}(x)$（$i=1,2,3$）的不可导点个数记为 $n_{i}$，则（）。</div>
+            <p>(A) $n_{2} < n_{1} < n_{3}$</p>
+            <p>(B) $n_{1} < n_{2} < n_{3}$</p>
+            <p>(C) $n_{3} < n_{2} < n_{1}$</p>
+            <p>(D) $n_{2} < n_{3} < n_{1}$</p>
+          </div>
+          <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>技巧</strong><p>该题是例3.5结论的具体应用。</p></div></div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (A)。$n_2 < n_1 < n_3$。</div>
+              </div>
+              <p>由例3.5可知，若 $\varphi(x)$ 在 $x=x_0$ 处连续，则 $f(x)=|x-x_0|\varphi(x)$ 在点 $x_0$ 处可导的充分必要条件是 $\varphi(x_0)=0$。</p>
+
+              <p><b>对 $f_1(x)$：</b></p>
+              <p>因式分解：</p>
+              $$ \begin{aligned}\left|x^{3}+x^{2}-2x-2\right|&=\left|x^{2}(x+1)-2(x+1)\right|=\left|(x^{2}-2)(x+1)\right|\\&=\left|x+1\right|\left|x+\sqrt{2}\right|\left|x-\sqrt{2}\right|\end{aligned} $$
+              $$ \begin{aligned}f_{1}(x)=&(x^{2}-1)\left|x^{3}+x^{2}-2x-2\right|=(x+1)(x-1)\left|(x+\sqrt{2})(x-\sqrt{2})(x+1)\right|\\=&(x+1)(x-1)\left|x+\sqrt{2}\right|\left|x-\sqrt{2}\right|\left|x+1\right|.\end{aligned} $$
+              <p>当 $f_1(x) = |x + \sqrt{2}|\left[(x+1)(x-1)|x - \sqrt{2}||x+1|\right] = |x + \sqrt{2}|Q_1(x)$ 时，$Q_1(-\sqrt{2}) \ne 0$，故 $x = -\sqrt{2}$ 是 $f_1(x)$ 的不可导点。</p>
+              <p>当 $f_1(x) = |x - \sqrt{2}|\left[(x+1)(x-1)|x + \sqrt{2}||x+1|\right] = |x - \sqrt{2}|Q_2(x)$ 时，$Q_2(\sqrt{2}) \ne 0$，故 $x = \sqrt{2}$ 是 $f_1(x)$ 的不可导点。</p>
+
+              <p><b>对 $f_2(x)$：</b></p>
+              <p>因式分解：</p>
+              $$ \begin{aligned}\left|x^{3}-2x^{2}-x+2\right|&=\left|x^{2}(x-2)-(x-2)\right|=\left|(x-2)(x^{2}-1)\right|\\&=\left|(x-2)(x-1)(x+1)\right|\end{aligned} $$
+              $$ f_{2}(x)=(x^{2}-1)\left|x^{3}-2x^{2}-x+2\right|=(x+1)(x-1)\left|(x+1)(x-1)(x-2)\right| $$
+              <p>当 $f_2(x)=|x-2|\left[(x+1)(x-1)|x-1||x+1|\right]=\left|x-2\right|Q_3(x)$ 时，$Q_3(2)\neq0$，故 $x=2$ 是 $f_2(x)$ 的不可导点。</p>
+
+              <p><b>对 $f_3(x)$：</b></p>
+              <p>因式分解：</p>
+              $$ \begin{aligned}\left|x^{3}+3x^{2}-2x-6\right|&=\left|x^{2}(x+3)-2(x+3)\right|=\left|(x^{2}-2)(x+3)\right|\\&=\left|(x-\sqrt{2})(x+\sqrt{2})(x+3)\right|\end{aligned} $$
+              $$ \begin{aligned}f_{3}(x)=&(x^{2}-1)\left|x^{3}+3x^{2}-2x-6\right|=(x+1)(x-1)\left|(x+\sqrt{2})(x-\sqrt{2})(x+3)\right|\\=&(x+1)(x-1)\left|x-\sqrt{2}\right|\left|x+\sqrt{2}\right|\left|x+3\right|.\end{aligned} $$
+              <p>故 $x = -\sqrt{2}$、$x = \sqrt{2}$、$x = -3$ 均为 $f_3(x)$ 的不可导点。</p>
+
+              <p><b>所以</b> $f_1(x)$ 有两个不可导点 $x = -\sqrt{2}$，$x = \sqrt{2}$；$f_2(x)$ 有一个不可导点 $x = 2$；$f_3(x)$ 有三个不可导点 $x = -\sqrt{2}$，$x = \sqrt{2}$，$x = -3$。于是，$n_2 < n_1 < n_3$，应选(A)。</p>
+
+              <hr class="sep">
+              <p style="color:var(--indigo);font-weight:700">注 (1) $f(x)$ 与 $|f(x)|$ 连续、可导的关系总结</p>
+              <p>① 设 $f(x)$ 在 $x_{0}$ 处连续，则 $|f(x)|$ 在 $x_{0}$ 处连续；反之不真。</p>
+              <p>② 设 $f(x)$ 在 $x_{0}$ 处可导，则</p>
+              <p>a. $f(x_0) \neq 0 \Rightarrow |f(x)|$ 在 $x_0$ 处可导且 $\left[|f(x)|\right]'\big|_{x=x_0} = \begin{cases} f'(x_0), & f(x_0) > 0, \\ -f'(x_0), & f(x_0) < 0. \end{cases}$</p>
+              <p>b. $f(x_0) = 0$，且 $\begin{cases} f'(x_0) = 0 \Rightarrow |f(x)| \text{ 在 } x_0 \text{ 处可导且 } \left[ |f(x)| \right]' \big|_{x=x_0} = 0 \\ f'(x_0) \neq 0 \Rightarrow |f(x)| \text{ 在 } x_0 \text{ 处不可导.} \end{cases}$</p>
+
+              <p style="color:var(--indigo);font-weight:700">(2) $f(x)$ 在 $x_0$ 处连续 $\Leftrightarrow |f(x)|$ 在 $x_0$ 处必连续，为什么？</p>
+              <p>因为在 $x_{0}$ 处，$f(x)$ 的微观性态图（放大足够多倍）如图3-5(a)~(c)所示。而 $|f(x)|$ 如图3-6(a)~(c)所示。点点相依相偎的图3-5(a)~(c)，加上绝对值后依然相依相偎成为图3-6(a)~(c)，故成立。</p>
+              <p>为什么反过来不对？很简单，你看 $|f(x)|$ 相依相偎，连续[见图3-7(b)]，可 $f(x)$ 却相距甚远，自然不连续[见图3-7(a)]。</p>
+
+              <p style="color:var(--indigo);font-weight:700">(3) $f(x)$ 在 $x_0$ 处可导 $\not\Leftrightarrow$ $|f(x)|$ 在 $x_0$ 处可导。</p>
+              <p>比如，$f(x)$ 在 $x_0$ 点处的微观性态图如图3-8(a)所示（放大足够多倍），其在 $x_0$ 处可导，则 $|f(x)|$ 如图3-8(b)所示。</p>
+              <p>如果说连续，$f(x)$ 在 $x_0$ 处连续 $\Rightarrow |f(x)|$ 在 $x_0$ 处连续。但说可导，不仅要相依相偎，而且要 $\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}$ 存在（唯一的数），也就是 $f(x)$ 相依相偎到 $f(x_0)$ 的速度要不比 $x \to x_0$ 的速度慢。（①若快，则 $\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = 0$；②若同阶，则 $\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = A \neq 0$。）</p>
+              <p>请看图3-8(a)和图3-8(b)，对于 $|f(x)|$，$\lim_{x\to x_0^-}\frac{|f(x)|-|f(x_0)|}{x-x_0}<0$（$\searrow$），而 $\lim_{x\to x_0^+}\frac{|f(x)|-|f(x_0)|}{x-x_0}>0$（$\nearrow$），故 $\lim_{x\to x_0}\frac{|f(x)|-|f(x_0)|}{x-x_0}$ 不存在，$|f(x)|$ 在 $x_0$ 处不可导，即若 $f(x)$ 在 $x_0$ 处可导，$f(x_0)=0$，$f'(x_0)\neq0$，则 $|f(x)|$ 在 $x_0$ 处必不可导。</p>
+              <p>若 $f(x)$ 在 $x_0$ 处可导，且 $f(x_0) \neq 0$，则 $|f(x)|$ 在 $x_0$ 处必可导，如图3-9(a)，图3-9(b)所示。</p>
+              <div class="note tip">
+                <div class="n-icon"></div>
+                <div class="n-body"><p>对于连续或可导函数，只要 $f(x_0) \geq 0$，无论 $f(x_0)$ 与0的距离有多小，它旁边相依相偎的 $f(x)$ 一定 $\geq 0$，考研中常用这一点。</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.7 -->
+      <section class="card" data-num="3.7">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-7">
+          <div class="example-head">
+            <span class="ex-title">例 3.7</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-7"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设函数 $f(x)$ 处处可导，$f(0) = -1$，$f'(0) = 1$，令 $g(x) = |f(x-1)|$，则（）。</div>
+            <p>(A) $g(x)$ 在 $x=0$ 处必可导</p>
+            <p>(B) $g(x)$ 在 $x=0$ 处必不可导</p>
+            <p>(C) $g(x)$ 在 $x=1$ 处必可导</p>
+            <p>(D) $g(x)$ 在 $x=1$ 处必不可导</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (C)。</div>
+              </div>
+              <p>因为 $f(x)$ 处处可导，所以 $g(x)=|f(x-1)|$ 可能不可导的点有且仅有 $f(x-1)=0$ 的点，而当 $x=0$ 时，$f(0-1)$ 的值不得而知，故 $g(x)$ 可能可导也可能不可导；当 $x=1$ 时，$f(1-1)=f(0)\neq0$，所以 $g(x)$ 在 $x=1$ 处必可导。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.8 -->
+      <section class="card" data-num="3.8">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-8">
+          <div class="example-head">
+            <span class="ex-title">例 3.8</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-8"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设曲线 $y = f(x) = x^n$ 在点 $(1, 1)$ 处的切线与 $x$ 轴的交点为 $(\xi_n, 0)$，则 $\lim_{n \to \infty} f(\xi_n) =$ ______。</div>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应填 $\frac{1}{e}$。</div>
+              </div>
+              <p style="color:var(--text-dim);font-size:13px"><b>分析：</b>由 $f_n(x) = x^n$（其中 $\{f_n(x)\}$ 是函数列），知<br>
+              $f_{1}(x)=x^{1}\Rightarrow f_{1}^{\prime}(1)=1$，<br>
+              $f_{2}(x)=x^{2}\Rightarrow f_{2}^{\prime}(1)=2$，<br>
+              $f_{n}(x)=x^{n}\Rightarrow f_{n}^{\prime}(1)=n$。</p>
+
+              <p>由于 $f'(1)=\frac{\mathrm{d}y}{\mathrm{d}x}\big|_{x=1}=nx^{n-1}\big|_{x=1}=n$，$n=1,2,\cdots$，故过点 $(1,1)$ 的切线方程为 $y-1=n(x-1)$，令 $y=0$ 得 $x=\xi_{n}=1-\frac{1}{n}$。于是</p>
+              $$ \lim_{n\to\infty}f(\xi_n)=\lim_{n\to\infty}\left(1-\frac{1}{n}\right)^n=\frac{1}{e}. $$
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.9 -->
+      <section class="card" data-num="3.9">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-9">
+          <div class="example-head">
+            <span class="ex-title">例 3.9</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e3-9"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $f(x)$ 在 $x = x_{0}$ 处二阶可导，且 $f'(x_{0}) = 0$，$f''(x_{0}) \neq 0$。证明：</div>
+            <p>(1) 若 $f''(x_0) < 0$，则 $f(x)$ 在 $x_0$ 处取得极大值；</p>
+            <p>(2) 若 $f''(x_0) > 0$，则 $f(x)$ 在 $x_0$ 处取得极小值。</p>
+          </div>
+          <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>技巧</strong><p>概念题。必背公式来源：函数极限的局部保号性。</p></div></div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="fbox"><div class="ftitle">必背公式来源：函数极限的局部保号性</div>
+                $$ \lim_{x\to x_{0}}f(x)=A<0\xlongequal{x\in(x_{0}-\delta,x_{0})\cup(x_{0},x_{0}+\delta)}f(x)<0 $$
+                $$ \lim_{x\to x_{0}}f(x)=A>0\xlongequal{x\in(x_{0}-\delta,x_{0})\cup(x_{0},x_{0}+\delta)}f(x)>0 $$</div>
+
+              <div class="fbox"><div class="ftitle">必背公式应用</div>
+                $$ \lim_{x\to x_{0}}\frac{f^{\prime}(x)-f^{\prime}(x_{0})}{x-x_{0}}<0\Longrightarrow\frac{f^{\prime}(x)-f^{\prime}(x_{0})}{x-x_{0}}<0 $$</div>
+
+              <p><b>证 (1)</b> 因 $f''(x_0) < 0$，故按二阶导数的定义有</p>
+              $$ f^{\prime \prime}(x_{0})=\lim_{x\to x_{0}}\frac{f^{\prime}(x)-f^{\prime}(x_{0})}{x-x_{0}}<0. $$
+              <p>根据函数极限的局部保号性，存在 $x_0$ 的去心邻域 $\mathring{U}(x_0, \delta)$，当 $x \in \mathring{U}(x_0, \delta)$ 时，有 $\frac{f'(x) - f'(x_0)}{x - x_0} < 0$。</p>
+              <p>因为 $f'(x_0) = 0$，所以上式为 $\frac{f'(x)}{x - x_0} < 0$。从而当 $x \in \mathring{U}(x_0, \delta)$ 时，$f'(x)$ 与 $x - x_0$ 符号相反。当 $x - x_0 < 0$ 时，$f'(x) > 0$；当 $x - x_0 > 0$ 时，$f'(x) < 0$。根据判别极值的第一充分条件，$f(x)$ 在点 $x_0$ 处取得极大值。</p>
+
+              <p><b>(2)</b> 因 $f''(x_0) > 0$，故按二阶导数的定义有</p>
+              $$ f^{\prime \prime}(x_{0})=\lim_{x\to x_{0}}\frac{f^{\prime}(x)-f^{\prime}(x_{0})}{x-x_{0}}>0. $$
+              <p>根据函数极限的局部保号性，存在 $x_0$ 的去心邻域 $\mathring{U}(x_0, \delta)$，当 $x \in \mathring{U}(x_0, \delta)$ 时，有 $\frac{f'(x) - f'(x_0)}{x - x_0} > 0$。因为 $f'(x_0) = 0$，所以上式为 $\frac{f'(x)}{x - x_0} > 0$。从而当 $x \in \mathring{U}(x_0, \delta)$ 时，$f'(x)$ 与 $x - x_0$ 符号相同。当 $x - x_0 < 0$ 时，$f'(x) < 0$；当 $x - x_0 > 0$ 时，$f'(x) > 0$。根据判别极值的第一充分条件，$f(x)$ 在点 $x_0$ 处取得极小值。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.10 -->
+      <section class="card" data-num="3.10">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-10">
+          <div class="example-head">
+            <span class="ex-title">例 3.10</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-10"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设函数 $y = f(x)$ 在任意点 $x$ 处的增量 $\Delta y = \frac{y \Delta x}{x + \sqrt{x^2 + y^2}} + o(\Delta x)$，且 $f(0) = 1$，则 $y = f(x)$ 在点 $x = 0$ 处的微分 $\mathrm{d}y = (\quad)$。</div>
+            <p>(A) 0</p>
+            <p>(B) $\mathrm{d}x$</p>
+            <p>(C) $2\mathrm{d}x$</p>
+            <p>(D) $3\mathrm{d}x$</p>
+          </div>
+          <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>技巧</strong><p>概念题，转化成导数 $\frac{dy}{dx}$ 代入数值即可。</p></div></div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (B)。</div>
+              </div>
+              <p>由 $\Delta y = \frac{y\Delta x}{x + \sqrt{x^2 + y^2}} + o(\Delta x)$，知 $\frac{dy}{dx} = y' = \frac{y}{x + \sqrt{x^2 + y^2}}$，又 $f(0) = 1$，可得 $y'(0) = 1$，进而 $\left. dy \right|_{x=0} = y'(0)dx = dx$，应选 (B)。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 例 3.11 -->
+      <section class="card" data-num="3.11">
+        <div class="sec-label">例题</div>
+        <h2></h2>
+        <div class="example" id="e3-11">
+          <div class="example-head">
+            <span class="ex-title">例 3.11</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3-11"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设函数 $f(u)$ 可导，且 $y=f(x^2)$，当自变量 $x$ 在 $x=-1$ 处取得增量 $\Delta x=-0.1$ 时，相应的函数增量 $\Delta y$ 的线性主部为 $0.1$，则 $f'(1) = (\ )$。</div>
+            <p>(A) $-1$</p>
+            <p>(B) $0.1$</p>
+            <p>(C) $0.5$</p>
+            <p>(D) $1$</p>
+          </div>
+          <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>技巧</strong><p>概念题。对复合函数 $y = f[g(x)]$ 求导，有 $y' = f'[g(x)] \cdot g'(x)$。</p></div></div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>应选 (C)。</div>
+              </div>
+              <div class="fbox"><div class="ftitle">必背公式来源</div>
+                <p>$\Delta y = A\Delta x + o(\Delta x)$，其中 $dy = A\Delta x = y'dx$ 为线性主部。</p></div>
+              <p>本题依然是考查微分的定义。函数的微分是函数增量的线性主部，且 $dy = y'dx = y'\Delta x$，而</p>
+              $$ \mathrm{d}y=f^{\prime}(x^{2})\mathrm{d}(x^{2})=2xf^{\prime}(x^{2})\mathrm{d}x=2xf^{\prime}(x^{2})\Delta x, $$
+              <p>因此，由 $0.1 = -2f'(1) \cdot (-0.1)$，可得 $f'(1) = 0.5$，故选 (C)。</p>
+
+              <hr class="sep">
+              <p style="color:var(--indigo);font-weight:700">题一练</p>
+              <p>设函数 $f(x)$ 在 $x=1$ 处可导，且 $\Delta f(1)$ 是 $f(x)$ 在增量为 $\Delta x$ 时的函数值增量，则 $\lim_{\Delta x \to 0} \frac{\Delta f(1) - \mathrm{d}f|_{\Delta x=1}}{\Delta x} =$ ( )。</p>
+              <p>(A) $f'(1)$ (B) 1 (C) $\infty$ (D) 0</p>
+              <p><b>分析：</b>$\Delta y = \mathrm{d}y + o(\Delta x)$，则 $\Delta y - \mathrm{d}y = o(\Delta x)$，故 $\Delta f(x) - \mathrm{d}[f(x)] = o(\Delta x)$。</p>
+              <p>由于 $\Delta f(1)=f(1+\Delta x)-f(1)$，故 $\lim_{\Delta x\to0}\frac{\Delta f(1)}{\Delta x}=\lim_{\Delta x\to0}\frac{f(1+\Delta x)-f(1)}{\Delta x}=f'(1)$，又
+              $$ \lim_{\Delta x\to0}\frac{\mathrm{d}f|_{\Delta x=1}}{\Delta x}=\lim_{\Delta x\to0}\frac{f^{\prime}(1)\mathrm{d}x}{\Delta x}=\lim_{\Delta x\to0}\frac{f^{\prime}(1)\Delta x}{\Delta x}=f^{\prime}(1) $$
+              于是，原式 $= f'(1)-f'(1)=0$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><p>在微分概念中，由 $\Delta y = A\Delta x + o(\Delta x)$，得 $\frac{dy = A\Delta x}{\downarrow}$，故由 $\Delta x = 1 \cdot \Delta x + o(\Delta x)$，得 $dx = 1 \cdot \Delta x$，也就有 $dy = A\Delta x = Adx$。——线性主部</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════ 习题 ═══════ -->
+      <section class="card" id="hw" data-num="习">
+        <div class="sec-label">课后练习</div>
+        <h2>课后习题</h2>
+        <p>以下 9 道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>
+
+        <div class="example" id="h1">
+          <div class="example-head">
+            <span class="ex-title">习题 3.1</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h1"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $f(x)=\left\{\begin{aligned}&\frac{1-\cos x}{\sqrt{x}},&x>0,\\&x^2g(x),&x\leq0,\end{aligned}\right.$ 其中 $g(x)$ 是有界函数，则 $f(x)$ 在 $x=0$ 处（）。</div>
+            <p>(A) 极限不存在</p>
+            <p>(B) 极限存在，但不连续</p>
+            <p>(C) 连续，但不可导</p>
+            <p>(D) 可导</p>
+          </div>
+        </div>
+
+        <div class="example" id="h2">
+          <div class="example-head">
+            <span class="ex-title">习题 3.2</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h2"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设函数 $f(x)=\left|x^{3}-1\right|\varphi(x)$，其中 $\varphi(x)$ 在 $x=1$ 处连续，则 $\varphi(1)=0$ 是 $f(x)$ 在 $x=1$ 处可导的（）。</div>
+            <p>(A) 充分必要条件</p>
+            <p>(B) 充分但非必要条件</p>
+            <p>(C) 必要但非充分条件</p>
+            <p>(D) 既非充分又非必要条件</p>
+          </div>
+        </div>
+
+        <div class="example" id="h3">
+          <div class="example-head">
+            <span class="ex-title">习题 3.3</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h3"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设函数 $f(x)$ 可导，且曲线 $y = f(x)$ 在点 $(x_0, f(x_0))$ 处的切线与直线 $y = 2 - x$ 垂直，则当 $\Delta x \to 0$ 时，该函数在 $x = x_0$ 处的微分 $\mathrm{d}y$ 是（）。</div>
+            <p>(A) 与 $\Delta x$ 同阶但非等价的无穷小</p>
+            <p>(B) 与 $\Delta x$ 等价的无穷小</p>
+            <p>(C) 比 $\Delta x$ 高阶的无穷小</p>
+            <p>(D) 比 $\Delta x$ 低阶的无穷小</p>
+          </div>
+        </div>
+
+        <div class="example" id="h4">
+          <div class="example-head">
+            <span class="ex-title">习题 3.4</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h4"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设函数 $y = f(x)$ 在点 $x_0$ 处可导，且 $f'(x_0) \neq 0$。当自变量有增量 $\Delta x$ 时，函数 $y = f(x)$ 的增量为 $\Delta y$，则当 $\Delta x \to 0$ 时，$\Delta y - dy$ 是 $dy$ 的（）。</div>
+            <p>(A) 高阶无穷小</p>
+            <p>(B) 低阶无穷小</p>
+            <p>(C) 同阶非等价无穷小</p>
+            <p>(D) 等价无穷小</p>
+          </div>
+        </div>
+
+        <div class="example" id="h5">
+          <div class="example-head">
+            <span class="ex-title">习题 3.5</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h5"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $f(x)=(x-a)\cdot\varphi(x)$，其中 $\varphi(x)$ 连续，则 $f'(a)=$ ______。</div>
+          </div>
+        </div>
+
+        <div class="example" id="h6">
+          <div class="example-head">
+            <span class="ex-title">习题 3.6</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h6"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $f(x)$ 满足 $f(0)=0$，且 $f'(0)$ 存在，则 $\lim_{x\to0}\frac{f(1-\sqrt{\cos x})}{\ln(1-x\sin x)}=$ ______。</div>
+          </div>
+        </div>
+
+        <div class="example" id="h7">
+          <div class="example-head">
+            <span class="ex-title">习题 3.7</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="h7"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>证明：</div>
+            <p>(1) 若 $F(x)$ 在 $[x_0, x_0 + \delta)$（$\delta > 0$）连续，在 $(x_0, x_0 + \delta)$ 内可导，当 $\lim_{x \to x_0^+} F'(x) \xlongequal{\text{存在}} A$ 时，有 $F'_+(x_0) = A$；</p>
+            <p>(2) 若 $F(x)$ 在 $(x_{0}-\delta, x_{0}]$（$\delta>0$）连续，在 $(x_{0}-\delta, x_{0})$ 内可导，当 $\lim_{x\to x_{0}^{-}}F'(x)\xlongequal{\text{存在}}A$ 时，有 $F_{-}'(x_{0})=A$。</p>
+          </div>
+        </div>
+
+        <div class="example" id="h8">
+          <div class="example-head">
+            <span class="ex-title">习题 3.8</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h8"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $f(x)=\left\{\begin{aligned}&x^{2}\sin\frac{\pi}{x},&x<0,\\ &A,&x=0,\\ &ax^{2}+b,&x>0,\end{aligned}\right.$ 求常数 $A, a, b$ 的值，使 $f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$。</div>
+          </div>
+        </div>
+
+        <div class="example" id="h9">
+          <div class="example-head">
+            <span class="ex-title">习题 3.9</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="h9"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <div>设 $\delta > 0$，$f(x)$ 在 $[-\delta, \delta]$ 上有定义，$f(0) = 1$，且满足</div>
+            $$ \lim_{x\to0}\frac{\ln(1-2x)+2xf(x)}{x^{2}}=0, $$
+            <div>证明：$f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ 习题解答 ═══════ -->
+      <section class="card" id="sol" data-num="解">
+        <div class="sec-label">参考答案</div>
+        <h2>习题解答</h2>
+
+        <h3>3.1</h3>
+        <p><b>答案：(D) 可导。</b></p>
+        <p>解：</p>
+        $$ f_{+}^{\prime}(0)=\lim_{x\to0^{+}}\frac{f(x)-f(0)}{x}=\lim_{x\to0^{+}}\frac{1-\cos x}{x^{\frac{3}{2}}}=0, $$
+        $$ f_{-}^{\prime}(0)=\lim_{x\to0^{-}}\frac{x^{2}g(x)}{x}=\lim_{x\to0^{-}}x g(x)=0. $$
+        <p>第二个等式利用了 $g(x)$ 是有界函数这一条件，有界函数乘以无穷小量仍是无穷小量。由于 $f(x)$ 在点 $x=0$ 处的左导数等于右导数，因而 $f(x)$ 在 $x=0$ 处可导。</p>
+
+        <hr class="sep">
+
+        <h3>3.2</h3>
+        <p><b>答案：(A) 充分必要条件。</b></p>
+        <p>由 $\varphi(1)=0$ 可知</p>
+        $$ f_{+}^{\prime}(1)=\lim_{x\to1^{+}}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^{+}}\frac{\left|x^{3}-1\right|\varphi(x)}{x-1}=\lim_{x\to1^{+}}(x^{2}+x+1)\varphi(x)=0, $$
+        $$ f_{-}^{\prime}(1)=\lim_{x\to1^{-}}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^{-}}\frac{\left|x^{3}-1\right|\varphi(x)}{x-1}=-\lim_{x\to1^{-}}(x^{2}+x+1)\varphi(x)=0, $$
+        <p>即 $f_{+}^{\prime}(1)=f_{-}^{\prime}(1)=0$，所以 $f^{\prime}(1)=0$。</p>
+        <p>设 $f(x)$ 在 $x=1$ 处可导，因为 $f(1)=0$，所以</p>
+        $$ f_{+}^{\prime}(1)=\lim_{x\to1^{+}}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^{+}}\frac{\left|x^{3}-1\right|\varphi(x)}{x-1}=\lim_{x\to1^{+}}(x^{2}+x+1)\varphi(x)=3\varphi(1), $$
+        $$ f_{-}^{\prime}(1)=\lim_{x\to1^{-}}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^{-}}\frac{\left|x^{3}-1\right|\varphi(x)}{x-1}=-\lim_{x\to1^{-}}(x^{2}+x+1)\varphi(x)=-3\varphi(1). $$
+        <p>由 $f_{+}^{\prime}(1)=f_{-}^{\prime}(1)$ 可得，$3\varphi(1)=-3\varphi(1)$，故 $\varphi(1)=0$，应选(A)。</p>
+
+        <hr class="sep">
+
+        <h3>3.3</h3>
+        <p><b>答案：(B) 与 $\Delta x$ 等价的无穷小。</b></p>
+        <p>由题设可知 $f'(x_0) = 1$。而 $\left.\mathrm{d}y\right|_{x=x_0} = f'(x_0)\Delta x = \Delta x$，因而 $\lim_{\Delta x \to 0} \frac{\mathrm{d}y}{\Delta x}\big|_{x=x_0} = 1$，即当 $\Delta x \to 0$ 时，该函数在 $x = x_0$ 处 $dy$ 与 $\Delta x$ 是等价无穷小，故选 (B)。</p>
+
+        <hr class="sep">
+
+        <h3>3.4</h3>
+        <p><b>答案：(A) 高阶无穷小。</b></p>
+        <p>题目给出 $f(x)$ 在 $x_0$ 处可导，考查 $\lim_{\Delta x \to 0} \frac{\Delta y - dy}{dy}$，注意，如果 $f(x)$ 在 $x_0$ 处可导，则必定可微分，因此可以由微分的性质入手。</p>
+        <p>由微分的定义可知 $\Delta y - \mathrm{d}y = o(\Delta x)$，而 $\mathrm{d}y = y' \mathrm{d}x$，$\mathrm{d}y\big|_{x=x_0} = f'(x_0) \Delta x$。</p>
+        <p>由题设知 $f'(x_{0})\neq0$，可得</p>
+        $$ \lim_{\Delta x\to0}\frac{\Delta y-\mathrm{d}y}{\mathrm{d}y}=\lim_{\Delta x\to0}\frac{o(\Delta x)}{f^{\prime}(x_{0})\Delta x}=\lim_{\Delta x\to0}\frac{1}{f^{\prime}(x_{0})}\cdot\frac{o(\Delta x)}{\Delta x}=0, $$
+        <p>故选(A)。</p>
+
+        <hr class="sep">
+
+        <h3>3.5</h3>
+        <p><b>答案：$\varphi(a)$。</b></p>
+        <p>分析：概念题。有的同学用公式法求出 $f'(a)$，但这是错误解法：</p>
+        $$ f^{\prime}(a)=f^{\prime}(x)\big|_{x=a}=\left[\varphi(x)+(x-a)\cdot\varphi^{\prime}(x)\right]\big|_{x=a}=\varphi(a)+0=\varphi(a) $$
+        <p><span style="color:var(--accent);font-weight:700">错误</span>，因为 $\varphi(x)$ 仅连续，$\varphi'(x)$ 不一定存在！应该用"导数定义"求出。</p>
+        <p>解：导数定义。</p>
+        $$ f^{\prime}(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}=\lim_{x\to a}\frac{(x-a)\cdot\varphi(x)-0}{x-a}=\lim_{x\to a}\varphi(x)=\varphi(a). $$
+        <div class="note meth">
+          <div class="n-icon"></div>
+          <div class="n-body"><p>求导数时，当函数不具备"导数存在"的条件时，往往只能用"导数定义"求。</p></div>
+        </div>
+
+        <hr class="sep">
+
+        <h3>3.6</h3>
+        <p><b>答案：$-\frac{1}{4}f^{\prime}(0)$。</b></p>
+        <p>解：</p>
+        $$ \begin{aligned} \text{原式} =&\lim_{x\to0}\frac{f(1-\sqrt{\cos x})-f(0)}{(1-\sqrt{\cos x})-0}\cdot\lim_{x\to0}\frac{1-\sqrt{\cos x}}{\ln(1-x\sin x)}\\=&f^{\prime}(0)\lim_{x\to0}\frac{1-\sqrt{\cos x}}{\ln(1-x\sin x)}\\&\xlongequal{\text{等价无穷小替换}}f^{\prime}(0)\lim_{x\to0}\frac{\frac{1}{2}\cdot\frac{1}{2}x^{2}}{-x\sin x}=-\frac{1}{4}f^{\prime}(0)\lim_{x\to0}\frac{x^{2}}{x^{2}}=-\frac{1}{4}f^{\prime}(0).\end{aligned} $$
+
+        <hr class="sep">
+
+        <h3>3.7</h3>
+        <p><b>证明：</b></p>
+        <p>(1) $F_{+}^{\prime}(x_{0})=\lim_{x\to x_{0}^{+}}\frac{F(x)-F(x_{0})}{x-x_{0}}\xlongequal{\text{洛必达法则}}\lim_{x\to x_{0}^{+}}\frac{F^{\prime}(x)}{1}=A$</p>
+        <p>(2) $F_{-}'(x_0) = \lim_{x \to x_0^-} \frac{F(x) - F(x_0)}{x - x_0}\xlongequal{\text{洛必达法则}}\lim_{x \to x_0^-} \frac{F'(x)}{1} = A$</p>
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <p><b>注：</b>满足(1)，(2)的条件时，有 $\lim_{x \to x_0} F'(x) \xlongequal{\text{存在}}A$，则 $F'_+(x_0) \xlongequal{\text{存在}}A$。但 $\lim_{x \to x_0} F'(x)$ 不存在时，$F'_+(x_0)$ 亦可能存在。如 $F(x)=\left\{\begin{aligned}&x^2\sin\frac{1}{x},&x\neq0,\\&0,&x=0.\end{aligned}\right.$</p>
+            <p>当 $x=0$ 时，$F'(0)=\lim_{x\to0}\frac{F(x)-F(0)}{x-0}=\lim_{x\to0}x\sin\frac{1}{x}=0$。</p>
+            <p>当 $x \neq 0$ 时，$F'(x) = 2x \sin \frac{1}{x} - \cos \frac{1}{x}$，$\lim_{x \to 0^{+}} F'(x)$ 不存在。但由 $F'(0) = 0$，知 $F_{+}'(0) = 0$（存在）。</p>
+          </div>
+        </div>
+
+        <hr class="sep">
+
+        <h3>3.8</h3>
+        <p><b>解：</b>由可导与连续的关系有</p>
+        $$ \lim_{x\to0^{-}}x^{2}\sin\frac{\pi}{x}=\lim_{x\to0^{+}}(ax^{2}+b)=A, $$
+        <p>所以 $A=b=0$。又</p>
+        $$ f_{-}^{\prime}(0)=\lim_{x\to0^{-}}\frac{x^{2}\sin\frac{\pi}{x}-0}{x-0}=0,\quad f_{+}^{\prime}(0)=\lim_{x\to0^{+}}\frac{ax^{2}-0}{x-0}=0, $$
+        <p>所以 $a$ 可以为任意常数，且 $f'(0)=0$。</p>
+
+        <hr class="sep">
+
+        <h3>3.9</h3>
+        <p><b>证明：</b>使用泰勒公式，有</p>
+        $$ \lim_{x\to0}\frac{\ln(1-2x)+2xf(x)}{x^{2}}=\lim_{x\to0}\frac{-2x-\frac{1}{2}\cdot4x^{2}+o(x^{2})+2xf(x)}{x^{2}}=2\lim_{x\to0}\frac{f(x)-1}{x}-2+0=0, $$
+        <p>于是极限 $\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=1$，即为 $f'(0)$，于是函数 $f(x)$ 在 $x=0$ 处可导，且 $f'(0)=1$。</p>
+      </section>
+
+      <!-- ═══════ 公式汇总 ═══════ -->
+      <section class="card" id="sf" data-num="公">
+        <div class="sec-label">速查手册</div>
+        <h2>核心公式速查</h2>
+
+        <div class="fbox"><div class="ftitle">① 导数定义（增量式与函数式）</div>
+          <p>增量式：$f^{\prime}(x_{0})=\lim_{\Delta x\to0}\frac{f(x_{0}+\Delta x)-f(x_{0})}{\Delta x}$</p>
+          <p>函数式：$f^{\prime}(x_{0})=\lim_{x\to x_{0}}\frac{f(x)-f(x_{0})}{x-x_{0}}$</p>
+          <p>广义化：$f^{\prime}(x_{0})=\lim_{\Delta x\to0}\frac{f(x_{0}+\text{狗})-f(x_{0})}{\text{狗}}$</p></div>
+
+        <div class="fbox"><div class="ftitle">② 导数存在条件与记号</div>
+          <p>$f(x)$ 在点 $x_0$ 处可导 $\Leftrightarrow$ 左、右导数均存在且相等</p>
+          <p>$f'_-(x_0) = f'_+(x_0)$ 两者同时存在且相等则 $f'(x_0)$ 存在</p>
+          <p>记号：拉格朗日记法 $f'(x_0)$，莱布尼茨记法 $\left.\frac{dy}{dx}\right|_{x=x_0}$</p></div>
+
+        <div class="fbox"><div class="ftitle">③ 极限、连续、可导的关系链</div>
+          <p>可导 $\Rightarrow$ 连续 $\Rightarrow$ 极限存在（箭头不可逆）</p>
+          <p>存在：有定义即可；连续：$\lim_{x\to x_0} f(x) = f(x_0)$；可导：导数定义式极限存在</p></div>
+
+        <div class="fbox"><div class="ftitle">④ 导数的几何意义</div>
+          <p>切线斜率：$k = f'(x_0)$</p>
+          <p>切线方程：$y - y_0 = f'(x_0)(x - x_0)$</p>
+          <p>法线方程：$y - y_0 = -\frac{1}{f'(x_0)}(x - x_0)$（$f'(x_0)\neq0$）</p>
+          <p>切线存在 $\not\Rightarrow$ 导数存在；导数存在 $\Rightarrow$ 切线存在</p></div>
+
+        <div class="fbox"><div class="ftitle">⑤ 高阶导数</div>
+          <p>二阶：$f^{\prime \prime}(x_{0})=\lim_{\Delta x\to0}\frac{f^{\prime}(x_{0}+\Delta x)-f^{\prime}(x_{0})}{\Delta x}$</p>
+          <p>$n$阶：$f^{(n)}(x_{0})=\lim_{\Delta x\to0}\frac{f^{(n-1)}(x_{0}+\Delta x)-f^{(n-1)}(x_{0})}{\Delta x}$</p>
+          <p>$f^{(n)}(x_0)$ 存在 $\Rightarrow$ $f^{(n-1)}(x)$ 在 $x_0$ 附近有定义且在 $x_0$ 处连续</p></div>
+
+        <div class="fbox"><div class="ftitle">⑥ 微分概念</div>
+          <p>$\Delta y = A\Delta x + o(\Delta x)$，其中 $dy = A\Delta x$ 为线性主部</p>
+          <p>可微 $\Leftrightarrow$ 可导（一元函数充要条件）</p>
+          <p>$dy = f'(x_0)dx = f'(x_0)\Delta x$</p>
+          <p>增量 $\approx$ 微分 + 高阶无穷小：$\Delta y = dy + o(\Delta x)$</p></div>
+
+        <div class="fbox"><div class="ftitle">⑦ 可导函数的奇偶性与周期性</div>
+          <p>可导偶函数 $\Rightarrow$ 导数为奇函数</p>
+          <p>可导奇函数 $\Rightarrow$ 导数为偶函数</p>
+          <p>可导周期函数（周期T）$\Rightarrow$ 导数也是周期函数（周期T）</p>
+          <p>每求导一次，奇偶性互换一次</p></div>
+
+        <div class="fbox"><div class="ftitle">⑧ $f(x)$ 与 $|f(x)|$ 的可导性关系</div>
+          <p>若 $f(x_0) \neq 0$，$f$ 在 $x_0$ 可导 $\Rightarrow$ $|f|$ 在 $x_0$ 可导</p>
+          <p>若 $f(x_0)=0$ 且 $f'(x_0)=0$ $\Rightarrow$ $|f|$ 在 $x_0$ 可导，导数为0</p>
+          <p>若 $f(x_0)=0$ 且 $f'(x_0)\neq0$ $\Rightarrow$ $|f|$ 在 $x_0$ 不可导</p></div>
+
+        <div class="fbox"><div class="ftitle">⑨ 必背公式</div>
+          <p>$(uv)' = u'v + uv'$</p>
+          <p>$(u_1u_2u_3)' = u_1'u_2u_3 + u_1u_2'u_3 + u_1u_2u_3'$</p>
+          <p>$[(\mathbf{e}^x - 1)g(x)]' = \mathbf{e}^x g(x) + (\mathbf{e}^x - 1)g'(x)$</p></div>
+      </section>
+
+      <p style="text-align:center;color:var(--text-dim);font-size:.82rem;margin-top:var(--sp-8);font-style:italic">
+        整理自《考研数学基础 30 讲 · 高等数学分册》第 3 讲<br>
+        王子/公主请上岸 🚀
+      </p>
+
+    </main>
+  </div>
+
+
+</div>
+
+<!-- ═══ 固定 UI：返回顶部 + 错题本（契约 C5：整套保留，勿删勿改 id） ═══ -->
+<button id="back-to-top" title="回到顶部">↑</button>
+
+<div class="wb-overlay" id="wb-overlay"></div>
+<div class="wb-panel" id="wb-panel">
+  <div class="wb-panel-head">
+    <h3>错题本</h3>
+    <button class="wb-close" id="wb-close" title="关闭">✕</button>
+  </div>
+  <div class="wb-stats" id="wb-stats">
+    <div class="wb-stat st-total"><div class="wb-stat-num" id="wb-total">0</div><div class="wb-stat-label">收录</div></div>
+    <div class="wb-stat st-mastered"><div class="wb-stat-num" id="wb-mastered">0</div><div class="wb-stat-label">已掌握</div></div>
+    <div class="wb-stat st-pending"><div class="wb-stat-num" id="wb-pending">0</div><div class="wb-stat-label">待复习</div></div>
+  </div>
+  <div class="wb-filters" id="wb-filters">
+    <button class="wb-filter-btn active" data-filter="all">全部</button>
+    <button class="wb-filter-btn" data-filter="pending">待复习</button>
+    <button class="wb-filter-btn" data-filter="mastered">已掌握</button>
+  </div>
+  <div class="wb-list" id="wb-list"></div>
+  <div class="wb-panel-foot">
+    <button class="wb-clear-btn" id="wb-clear">清空错题本</button>
+  </div>
+</div>
+<button class="wb-fab" id="wb-fab" title="错题本">
+  <span>✦</span>
+  <span class="wb-badge" id="wb-badge"></span>
+</button>
+
+<!-- ═══ 第三方库：KaTeX（须先于 math 模块加载） ═══ -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<!-- ═══ 功能模块 1/4：math（KaTeX 渲染） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   math.js — KaTeX 公式渲染
+   正文立即渲染；折叠的答案区首次展开时才渲染（惰性渲染）。
+   依赖：katex.min.js + auto-render.min.js（须先于本文件加载）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const DELIMITERS = [
+    { left: '$$', right: '$$', display: true },
+    { left: '\\[', right: '\\]', display: true },
+    { left: '$', right: '$', display: false },
+    { left: '\\(', right: '\\)', display: false },
+  ];
+
+  const renderIn = (el) =>
+    renderMathInElement(el, { delimiters: DELIMITERS, throwOnError: false });
+
+  /* 初始渲染：用 ignoredClasses 直接跳过折叠的答案区，
+     替代原版「先备份 innerHTML → 清空 → 展开时回填」的绕行写法 */
+  renderMathInElement(document.body, {
+    delimiters: DELIMITERS,
+    throwOnError: false,
+    ignoredClasses: ['prettyprint', 'source', 'answer-body'],
+  });
+
+  /* 答案首次展开时渲染其中的公式（once: 只补渲染一次） */
+  document.querySelectorAll('details.answer').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) renderIn(d.querySelector('.answer-body'));
+    }, { once: true });
+  });
+
+  /* 暴露给 wrongbook.js（错题本面板里的题目也需要渲染公式） */
+  window.LT = Object.assign(window.LT || {}, { renderMath: renderIn });
+})();
+</script>
+<!-- ═══ 功能模块 2/4：nav（导航与滚动，依赖无） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   nav.js — 导航与滚动
+   包含：平滑锚点跳转、阅读进度条、返回顶部、目录高亮、卡片入场动画
+   无外部依赖
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* 目录锚点跳转（目录与错题本共用）。
+     布局全程使用真实高度（.card 不再用 content-visibility），所以第一次量到的坐标
+     就是真的、一次点击即可到位。这里额外守一会儿，是因为 Web 字体换字
+     与公式渲染可能迟到，会把已对准的位置再推偏一点；发现偏移就补一次对齐。
+     用户一旦自己滚动就立即收手，不跟用户抢。 */
+  let navToken = 0;
+
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const root = document.documentElement;
+    const OFFSET = 32;
+    const token = ++navToken;
+    const maxY = () => Math.max(0, root.scrollHeight - window.innerHeight);
+    /* 取「布局位置」（offsetTop 累加），而不是 getBoundingClientRect。
+       原因：卡片入场动画是 transform: translateY(20px) → 0 的过渡，rect 量到的是
+       「画在哪」而不是「排在哪」；动画没结束时量它会差整整 20px（实测落点 11.9，
+       正好是 32-20）。offsetTop 不受 transform 影响，量的是真实排版位置。 */
+    const layoutTop = (node) => {
+      let y = 0, n = node;
+      while (n) { y += n.offsetTop; n = n.offsetParent; }
+      return y;
+    };
+    const want = () => Math.max(0, Math.min(layoutTop(el) - OFFSET, maxY()));
+    /* 瞬时落位：用内联 style 压掉 html{scroll-behavior:smooth}，
+       比 behavior:'instant' 兼容性好（旧引擎不认 'instant' 会直接抛错） */
+    const jump = (top) => {
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: top, behavior: 'auto' });
+      root.style.scrollBehavior = '';
+    };
+
+    window.scrollTo({ top: want(), behavior: 'smooth' });
+
+    /* 用 setTimeout 而不是 requestAnimationFrame：rAF 在后台标签页里会被节流
+       甚至完全不触发，那样校正永远不会执行。 */
+    let last = window.scrollY, calm = 0, fixes = 0, polls = 0, userMoved = false;
+    const giveUp = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) =>
+      window.addEventListener(ev, giveUp, { once: true, passive: true }));
+
+    const t0 = Date.now();
+    (function settle() {
+      if (token !== navToken || userMoved) return;      /* 被新跳转接管／用户在操作 */
+      if (Date.now() - t0 > 6000 || ++polls > 2000) return;
+
+      const y = window.scrollY;
+      calm = Math.abs(y - last) < 0.5 ? calm + 1 : 0;
+      last = y;
+      if (calm < 6) { setTimeout(settle, 16); return; }  /* 还在滚，等它停 */
+
+      const w = want();
+      if (Math.abs(y - w) > 1 && fixes < 12) {          /* 补一次精确对齐 */
+        fixes += 1;
+        jump(w);
+        last = window.scrollY;
+        calm = 0;
+        setTimeout(settle, 16);
+        return;
+      }
+      /* 已对准：放慢节奏继续守一会儿，专等迟到的排版位移（Web 字体换字、
+         公式迟到渲染都会在上方悄悄改变高度，把已对准的位置再推偏）。 */
+      setTimeout(settle, 120);
+    })();
+  }
+  window.LT = Object.assign(window.LT || {}, { scrollToId });
+
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToId(a.getAttribute('href').slice(1));
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  /* ── 进度条 + 返回顶部：合并为单个 rAF 节流的滚动监听 ──
+     （原版是 3 个独立 scroll 监听，每次滚动都强制同步布局） */
+  const bar = document.getElementById('progress');
+  const topBtn = document.getElementById('back-to-top');
+  let ticking = false;
+
+  function onScroll() {
+    ticking = false;
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    topBtn.classList.toggle('show', h.scrollTop > 500);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── 目录高亮：IntersectionObserver ──
+     （原版每次滚动对所有目标调 getBoundingClientRect，是主要卡顿源） */
+  const links = new Map();
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    links.set(a.getAttribute('href').slice(1), a);
+  });
+  const orderedIds = [...links.keys()];
+  const visible = new Set();
+  let activeId = null;
+
+  function setActive(id) {
+    if (id === activeId) return;
+    if (activeId && links.has(activeId)) links.get(activeId).classList.remove('active');
+    activeId = id;
+    if (id && links.has(id)) links.get(id).classList.add('active');
+  }
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) visible.add(en.target.id);
+      else visible.delete(en.target.id);
+    });
+    const next = orderedIds.find((id) => visible.has(id));
+    if (next) setActive(next); /* 无可见目标时保持上次高亮，避免闪烁 */
+  }, { rootMargin: '-15% 0px -75% 0px' });
+
+  orderedIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  /* ── 卡片入场：进入视口时加 .in 触发 CSS 过渡 ──
+     （原版用 animationPlayState + setTimeout 兜底，绕弯路） */
+  const cardIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        cardIO.unobserve(en.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.card').forEach((c) => cardIO.observe(c));
+})();
+</script>
+<!-- ═══ 功能模块 3/4：theme（主题切换） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   theme.js — 明暗主题切换
+   初始主题由 <head> 里的内联引导脚本在首帧前设置（防闪烁），
+   本文件只负责点击切换与持久化。
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const toggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* 隐私模式下静默降级 */ }
+  });
+})();
+</script>
+<!-- ═══ 功能模块 4/4：wrongbook（错题本，依赖 math 与 nav） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   wrongbook.js — 错题本
+   收录例题到 localStorage，侧滑面板管理（掌握/移除/筛选/清空）。
+   依赖：js/math.js（LT.renderMath）、js/nav.js（LT.scrollToId）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const LS_KEY = 'wrong-book';
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  /* ── 存储层：加载一次驻留内存，改动即保存 ──
+     （原版每次操作都重新 JSON.parse 整个 localStorage） */
+  const DB = {
+    items: [],
+    load() {
+      try { this.items = JSON.parse(localStorage.getItem(LS_KEY)).items || []; }
+      catch (e) { this.items = []; }
+    },
+    save() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ items: this.items })); }
+      catch (e) { /* 存储不可用时静默降级 */ }
+    },
+    add(item) {
+      if (this.items.some((i) => i.id === item.id)) return false;
+      this.items.unshift(item);
+      this.save();
+      return true;
+    },
+    remove(id) {
+      this.items = this.items.filter((i) => i.id !== id);
+      this.save();
+    },
+    toggleMaster(id) {
+      const item = this.items.find((i) => i.id === id);
+      if (item) { item.mastered = !item.mastered; this.save(); }
+    },
+    clear() {
+      this.items = [];
+      this.save();
+    },
+  };
+
+  /* ── 工具函数 ── */
+  const getChapter = (exEl) => {
+    const label = exEl.closest('.card')?.querySelector('.sec-label');
+    return label ? label.textContent.trim() : '';
+  };
+  const getTitle = (exEl) =>
+    exEl.querySelector('.ex-title')?.textContent.trim() || '未知题目';
+  const getContent = (exEl) =>
+    exEl.querySelector('.example-body')?.innerHTML.trim() || '';
+
+  function timeAgo(ts) {
+    const m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return '刚刚';
+    if (m < 60) return m + ' 分钟前';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + ' 小时前';
+    return Math.floor(h / 24) + ' 天前';
+  }
+
+  function badgeBump() {
+    const b = $('#wb-badge');
+    b.classList.remove('bump');
+    void b.offsetWidth; /* 强制重排以重启动画 */
+    b.classList.add('bump');
+  }
+
+  /* ── 渲染 ── */
+  let currentFilter = 'all';
+
+  const EMPTY_TEXT = {
+    all: '还没有收录错题<br>点击例题旁的「+ 错题本」按钮添加',
+    mastered: '暂无已掌握的题目',
+    pending: '太棒了！所有错题都已掌握',
+  };
+
+  function render() {
+    const items = DB.items;
+    const mastered = items.filter((i) => i.mastered).length;
+    const pending = items.length - mastered;
+
+    $('#wb-total').textContent = items.length;
+    $('#wb-mastered').textContent = mastered;
+    $('#wb-pending').textContent = pending;
+
+    const badge = $('#wb-badge');
+    badge.textContent = pending || '';
+    badge.dataset.count = pending;
+
+    $$('.wb-add').forEach((btn) => {
+      const inBook = items.some((i) => i.id === btn.dataset.target);
+      btn.classList.toggle('added', inBook);
+      btn.innerHTML = inBook
+        ? '<span class="wb-icon">✓</span> 已收录'
+        : '<span class="wb-icon">+</span> 错题本';
+    });
+
+    const filtered = currentFilter === 'all' ? items
+      : items.filter((i) => currentFilter === 'mastered' ? i.mastered : !i.mastered);
+
+    const list = $('#wb-list');
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="wb-empty">
+          <div class="wb-empty-icon">✦</div>
+          <div class="wb-empty-text">${EMPTY_TEXT[currentFilter]}</div>
+          <div class="wb-empty-hint">点击题目可跳转到原题</div>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((item) => `
+      <div class="wb-item${item.mastered ? ' mastered' : ''}" data-id="${item.id}">
+        <div class="wb-item-head">
+          <span class="wb-item-title">${item.title}</span>
+          <span class="wb-item-ch">${item.chapter}</span>
+        </div>
+        <div class="wb-item-content">${item.content}</div>
+        <div class="wb-item-foot">
+          <span class="wb-item-time">${timeAgo(item.addedAt)}</span>
+          <div class="wb-item-actions">
+            <button class="wb-item-btn btn-master" data-action="master" data-id="${item.id}">
+              ${item.mastered ? '撤回' : '已掌握'}
+            </button>
+            <button class="wb-item-btn btn-delete" data-action="delete" data-id="${item.id}">移除</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    try { window.LT.renderMath(list); } catch (e) { /* 公式渲染失败不阻塞面板 */ }
+  }
+
+  /* ── 面板开关 ── */
+  const panel = $('#wb-panel');
+  const overlay = $('#wb-overlay');
+  const openPanel = () => { render(); panel.classList.add('open'); overlay.classList.add('open'); };
+  const closePanel = () => { panel.classList.remove('open'); overlay.classList.remove('open'); };
+
+  $('#wb-fab').addEventListener('click', () =>
+    panel.classList.contains('open') ? closePanel() : openPanel());
+  overlay.addEventListener('click', closePanel);
+  $('#wb-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+
+  /* ── 收录按钮（事件委托，一次绑定） ── */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-add');
+    if (!btn || btn.classList.contains('added')) return;
+    const exEl = document.getElementById(btn.dataset.target);
+    if (!exEl || !exEl.classList.contains('example')) return;
+    DB.add({
+      id: btn.dataset.target,
+      title: getTitle(exEl),
+      chapter: getChapter(exEl),
+      content: getContent(exEl),
+      addedAt: Date.now(),
+      mastered: false,
+    });
+    badgeBump();
+    render();
+  });
+
+  /* ── 列表操作：掌握/移除/跳转原题 ── */
+  $('#wb-list').addEventListener('click', (e) => {
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+      e.stopPropagation();
+      const id = actionBtn.dataset.id;
+      if (actionBtn.dataset.action === 'master') DB.toggleMaster(id);
+      else if (actionBtn.dataset.action === 'delete') DB.remove(id);
+      render();
+      return;
+    }
+    const item = e.target.closest('.wb-item');
+    if (item) {
+      const el = document.getElementById(item.dataset.id);
+      if (el) {
+        closePanel();
+        window.LT.scrollToId(item.dataset.id);
+        el.style.boxShadow = '0 0 0 3px var(--accent), var(--shadow-md)';
+        setTimeout(() => { el.style.boxShadow = ''; }, 1500);
+      }
+    }
+  });
+
+  /* ── 筛选 ── */
+  $('#wb-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-filter-btn');
+    if (!btn) return;
+    $$('.wb-filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+
+  $('#wb-clear').addEventListener('click', () => {
+    if (!confirm('确定清空所有错题？此操作不可撤销。')) return;
+    DB.clear();
+    render();
+  });
+
+  /* ── 初始化 ── */
+  DB.load();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2827 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 3,
+    "key": "l3",
+    "title": "一元函数微分学的概念",
+    "chapterId": "ch2",
+    "sourceFile": "第3讲_一元函数微分学的概念_v3.html",
+    "outputFile": "第3讲_一元函数微分学的概念.html",
+    "description": "理解导数与微分的概念及其关系，掌握导数的几何意义与高阶导数的计算方法。"
+  },
+  "hero": {
+    "watermark": "03",
+    "eyebrow": "考研数学基础 30 讲 · 高等数学分册",
+    "label": "第3讲",
+    "title": "一元函数微分学的概念",
+    "subtitle": "理解导数与微分的概念及其关系，掌握导数的几何意义与高阶导数的计算方法。",
+    "meta": [
+      "考题：一元函数微分学的概念",
+      "题型：选择题、填空题",
+      "重难点：高阶导数的计算、导数几何意义的应用、可导充要条件的应用"
+    ]
+  },
+  "toc": [
+    {
+      "href": "#top",
+      "cls": "",
+      "html": "<span class=\"ch-no\">考</span> 总目标与考情"
+    },
+    {
+      "href": "#s0",
+      "cls": "",
+      "html": "<span class=\"ch-no\">导</span> 基础知识结构"
+    },
+    {
+      "href": "#s-intro",
+      "cls": "",
+      "html": "<span class=\"ch-no\">引</span> 引例"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s1",
+      "cls": "",
+      "html": "<span class=\"ch-no\">精</span> 基础内容精讲"
+    },
+    {
+      "href": "#s1-1",
+      "cls": "l2",
+      "html": "1. 导数"
+    },
+    {
+      "href": "#s1-2",
+      "cls": "l2",
+      "html": "导数的几何意义"
+    },
+    {
+      "href": "#s1-3",
+      "cls": "l2",
+      "html": "高阶导数（重点）"
+    },
+    {
+      "href": "#s1-4",
+      "cls": "l2",
+      "html": "4. 微分的概念"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s2",
+      "cls": "",
+      "html": "<span class=\"ch-no\">例</span> 典型例题"
+    },
+    {
+      "href": "#e3-1",
+      "cls": "l4",
+      "html": "例 3.1 可导函数的性质"
+    },
+    {
+      "href": "#e3-2",
+      "cls": "l4",
+      "html": "例 3.2 奇偶性与周期性"
+    },
+    {
+      "href": "#e3-3",
+      "cls": "l4",
+      "html": "例 3.3 夹逼准则求导数"
+    },
+    {
+      "href": "#e3-4",
+      "cls": "l4",
+      "html": "例 3.4 多项式相乘函数求导"
+    },
+    {
+      "href": "#e3-5",
+      "cls": "l4",
+      "html": "例 3.5 绝对值可导充要条件"
+    },
+    {
+      "href": "#e3-6",
+      "cls": "l4",
+      "html": "例 3.6 不可导点个数"
+    },
+    {
+      "href": "#e3-7",
+      "cls": "l4",
+      "html": "例 3.7 绝对值可导性"
+    },
+    {
+      "href": "#e3-8",
+      "cls": "l4",
+      "html": "例 3.8 导数几何意义"
+    },
+    {
+      "href": "#e3-9",
+      "cls": "l4",
+      "html": "例 3.9 二阶可导与极值"
+    },
+    {
+      "href": "#e3-10",
+      "cls": "l4",
+      "html": "例 3.10 微分的计算"
+    },
+    {
+      "href": "#e3-11",
+      "cls": "l4",
+      "html": "例 3.11 线性主部"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#hw",
+      "cls": "",
+      "html": "<span class=\"ch-no\">习</span> 习题"
+    },
+    {
+      "href": "#h1",
+      "cls": "l4",
+      "html": "3.1"
+    },
+    {
+      "href": "#h2",
+      "cls": "l4",
+      "html": "3.2"
+    },
+    {
+      "href": "#h3",
+      "cls": "l4",
+      "html": "3.3"
+    },
+    {
+      "href": "#h4",
+      "cls": "l4",
+      "html": "3.4"
+    },
+    {
+      "href": "#h5",
+      "cls": "l4",
+      "html": "3.5"
+    },
+    {
+      "href": "#h6",
+      "cls": "l4",
+      "html": "3.6"
+    },
+    {
+      "href": "#h7",
+      "cls": "l4",
+      "html": "3.7"
+    },
+    {
+      "href": "#h8",
+      "cls": "l4",
+      "html": "3.8"
+    },
+    {
+      "href": "#h9",
+      "cls": "l4",
+      "html": "3.9"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#sol",
+      "cls": "",
+      "html": "<span class=\"ch-no\">解</span> 习题解答"
+    },
+    {
+      "href": "#sf",
+      "cls": "",
+      "html": "<span class=\"ch-no\">公</span> 核心公式速查"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "l3-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l3-card-001",
+      "title": "考题、题型、目标与重难点",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>考题、题型、目标与重难点</h2>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-tbl-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "考",
+        "secLabel": "考情分析"
+      }
+    },
+    {
+      "id": "l3-tbl-001",
+      "type": "table",
+      "parent": "l3-card-001",
+      "order": 0,
+      "anchor": "l3-tbl-001",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table>\n          <thead><tr><th>项目</th><th>详情</th></tr></thead>\n          <tbody>\n            <tr><td>考题</td><td>一元函数微分学的概念</td></tr>\n            <tr><td>题型</td><td>选择题、填空题</td></tr>\n            <tr><td>目标</td><td>① 理解导数与微分的概念；<br>② 理解导数与微分的关系；<br>③ 理解导数的几何意义。</td></tr>\n            <tr><td>重难点</td><td>① 高阶导数的计算；<br>② 导数几何意义的应用；<br>③ 可导充要条件的应用。</td></tr>\n          </tbody>\n        </table>"
+        }
+      ],
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l3-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "基础知识结构",
+      "sourceAnchor": "s0",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>基础知识结构</h2>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-map-001"
+        },
+        {
+          "k": "html",
+          "html": "\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "导",
+        "secLabel": "知识导图"
+      }
+    },
+    {
+      "id": "l3-map-001",
+      "type": "map-box",
+      "parent": "l3-s0",
+      "order": 0,
+      "anchor": "l3-map-001",
+      "title": "知识地图",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n          <p><b>微积分体系：</b></p>\n          <ul>\n            <li><b>极限</b>—— 工具</li>\n            <li><b>导数</b>—— 变化率的研究</li>\n            <li><b>微分</b>—— 必考题</li>\n            <li><b>积分</b>—— 必考题</li>\n          </ul>\n          <p class=\"mlp-mt-8\">导数包含两大核心考点：</p>\n          <ul>\n            <li><b>导数的几何意义</b>（切线、法线）</li>\n            <li><b>高阶导数</b>—— 数学二必考（选择题、填空题）、数学三结合级数考查</li>\n          </ul>\n        "
+        }
+      ]
+    },
+    {
+      "id": "l3-note-001",
+      "type": "note",
+      "parent": "l3-s0",
+      "order": 1,
+      "anchor": "l3-note-001",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>核心关系：</b>一元函数可导 $\\Leftrightarrow$ 可微（充要条件）</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l3-s-intro",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s-intro",
+      "title": "从实际问题到数学概念",
+      "sourceAnchor": "s-intro",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>从实际问题到数学概念</h2>\n        <p>一位王子/公主去往高铁站乘车，零时刻在家门口乘坐出租车出发，由于时间上有些来不及，便不断催促师傅加速，当到达高铁站后，整理文件时却发现重要文件遗落在家，焦急难耐，但已经来不及返回拿文件再乘车，遂放弃原车次列车，乘坐出租车匀速回家。</p>\n          <p class=\"mlp-mt-8\">实际问题数学化，时间与位移图像如图3-1所示：</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h3>图像分析</h3>\n\n        <p><b>① $I_1$ 阶段：加速阶段</b></p>\n        $$ \\lim_{\\Delta t \\to 0} \\frac{f(t + \\Delta t) - f(t)}{\\Delta t} \\xlongequal{\\text{存在}} a $$\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-002"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p><b>② 到达高铁站后（折返点）：</b></p>\n        $$ \\lim_{\\Delta t\\to0}\\frac{f(t+\\Delta t)-f(t)}{\\Delta t}=\\lim_{\\Delta t\\to0}\\frac{0}{\\Delta t}=0 $$\n\n        <p><b>③ 匀速返回阶段：</b></p>\n        $$ \\lim_{\\Delta t\\to0}\\frac{f(t+\\Delta t)-f(t)}{\\Delta t}= \\text{定值} $$\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-003"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "引",
+        "secLabel": "问题引入"
+      }
+    },
+    {
+      "id": "l3-fig-001",
+      "type": "figure-placeholder",
+      "parent": "l3-s-intro",
+      "order": 0,
+      "anchor": "l3-fig-001",
+      "title": "图3-1",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-1"
+        ],
+        "caption": "图3-1（时间-位移图像）"
+      },
+      "captionHtml": "图3-1（时间-位移图像）"
+    },
+    {
+      "id": "l3-note-002",
+      "type": "note",
+      "parent": "l3-s-intro",
+      "order": 1,
+      "anchor": "l3-note-002",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>注意：$a$ 是瞬时变化率，不是平均变化率，线性函数变化率不变。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l3-note-003",
+      "type": "note",
+      "parent": "l3-s-intro",
+      "order": 2,
+      "anchor": "l3-note-003",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>极限是研究函数变化趋势的，导数是研究变化快慢趋势的。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l3-s1",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s1",
+      "title": "基础内容精讲",
+      "sourceAnchor": "s1",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>基础内容精讲</h2>\n        <p>以下进入本讲核心知识点的详细讲解，覆盖导数、导数的几何意义、高阶导数与微分的全部概念。</p>\n      "
+        }
+      ],
+      "data": {
+        "num": "精",
+        "secLabel": "核心讲解"
+      }
+    },
+    {
+      "id": "l3-s1-1",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s1-1",
+      "title": "导数",
+      "sourceAnchor": "s1-1",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>导数</h2>\n\n        <p>设 $y = f(x)$ 定义在区间 $I$ 上，让自变量在 $x = x_0$ 处加一个增量 $\\Delta x$（可正可负），其中 $x_0 \\in I$，$x_0 + \\Delta x \\in I$，则可得函数的增量 $\\Delta y = f(x_0 + \\Delta x) - f(x_0)$。若函数增量 $\\Delta y$ 与自变量增量 $\\Delta x$ 的比值在 $\\Delta x \\to 0$ 时的极限存在，即 $\\lim_{\\Delta x \\to 0} \\frac{\\Delta y}{\\Delta x}$ 存在，则称函数 $y = f(x)$ 在点 $x_0$ 处可导，并称这个极限为 $y = f(x)$ 在点 $x_0$ 处的导数，记作 $f'(x_0)$，即</p>\n\n        $$ f^{\\prime}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{\\Delta y}{\\Delta x}=\\lim_{\\Delta x\\to0}\\frac{f(x_{0}+\\Delta x)-f(x_{0})}{\\Delta x}. $$\n\n        <p>当然，$\\left.\\frac{dy}{dx}\\right|_{x=x_0}$，$\\left.\\frac{\\mathrm{d}[f(x)]}{\\mathrm{d}x}\\right|_{x=x_0}$，$y'(x_0)$ 或 $y'\\big|_{x=x_0}$ 这些符号记法与 $f'(x_0)$ 等价。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-004"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p>莱布尼茨所用的符号 d 具有普适意义：如果要求 A 对 B 的变化率，就把 A，B 填进 $\\frac{d\\square}{d\\square}$，得 $\\frac{dA}{dB}$，它可表示几乎所有你想研究的变化率问题，而不仅仅是位移 s 对时间 t 的变化率——$\\frac{ds}{dt}$ 等于速度 v。</p>\n\n        <p>比如：$\\frac{\\mathrm{d}(\\text{兴起})}{\\mathrm{d}(\\text{时间})}$，它往往小于零，你同意吗？再比如：$\\frac{\\mathrm{d}(\\text{利润})}{\\mathrm{d}(\\text{价格})}$，若 $\\frac{\\mathrm{d}(\\text{利润})}{\\mathrm{d}(\\text{价格})}&gt;0$，也就是涨价可以增加利润，此时定价低了，若 $\\frac{\\mathrm{d}(\\text{利润})}{\\mathrm{d}(\\text{价格})}&lt;0$，也就是降价可以增加利润，此时定价高了，综上，当 $\\frac{\\mathrm{d}(\\text{利润})}{\\mathrm{d}(\\text{价格})}=0$ 时，利润最大，也就是说导数为零时的价格应是商品标签上的数字。懂得了这些道理后，请问，当 $\\frac{\\mathrm{d}(\\text{成绩})}{\\mathrm{d}(\\text{努力})}&gt;0$ 时，说明什么？</p>\n\n        \n\n        <h3>注：关于导数定义的几点说明</h3>\n\n        <h4>(1) 增量的广义化</h4>\n        <p>在考题中，增量 $\\Delta x$ 一般会被命题人广义化为\"狗\"：</p>\n        <p>可能考 $-\\Delta x, (\\Delta x)^{2}$ 等。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h4>(2) 增量式 $\\Leftrightarrow$ 函数式</h4>\n        <p>若在上面 (*) 式中，令 $x_0 + \\Delta x = x$，则可将导数定义式写成：</p>\n        $$ f^{\\prime}(x_{0})=\\lim_{x\\to x_{0}}\\frac{f(x)-f(x_{0})}{x-x_{0}}. $$\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h4>(3) 三种等价提法</h4>\n        <p>下面这三种提法是等价的：</p>\n        <ul>\n          <li>① $y=f(x)$ 在点 $x_{0}$ 处可导；</li>\n          <li>② $y=f(x)$ 在点 $x_{0}$ 处导数存在；</li>\n          <li>③ $f'(x_{0})=A$（A为有限数）。</li>\n        </ul>\n\n        <h4>(4) 函数在一点可导的充要条件<span class=\"mlp-em-accent\">——考研必考</span></h4>\n\n        <p><b>① 单侧导数</b></p>\n        <p>左导数（左边瞬时变化率）：</p>\n        $$ \\lim_{\\Delta x \\to 0^{-}} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x} = f_{-}^{\\prime}(x_0) $$\n        <p>右导数（右边瞬时变化率）：</p>\n        $$ \\lim_{\\Delta x \\to 0^+} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x} = f'_+(x_0) $$\n        <p>这里，$f_{-}^{\\prime}(x_{0})$，$f_{+}^{\\prime}(x_{0})$ 分别是 $f(x)$ 在点 $x_{0}$ 处的左导数、右导数，统称为单侧导数。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-006"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p><b>② $f'(x_0)$ 存在 $\\Leftrightarrow$ 其左导数 $f'_{-}(x_0)$ 与右导数 $f'_{+}(x_0)$ 均存在且相等。</b>这一点当然是与极限存在的充分必要条件（左、右极限均存在且相等）对应。因为从本质上来说，导数的定义就是一个极限问题。</p>\n\n        <h4>(5) 函数在一点可导的必要条件</h4>\n        <p>若 $f(x)$ 在一点可导，则 $f(x)$ 在该点连续。反之未必。</p>\n\n        <p>如：$f(x)=|x|$ 在 $x=0$ 处的情形。</p>\n        <p>再如：$f(x)=\\begin{cases}x^{2}, &amp; x\\in \\text{有理数} \\\\ 0, &amp; x\\in \\text{无理数} \\end{cases}=x^{2}D(x)$ 在 $x=0$ 处的情形。</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-007"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p>证明：</p>\n        $$ \\begin{aligned}&amp;\\left|\\underbrace{ \\text{证明} }_{\\Delta x\\to0}\\frac{f(x_{0}+\\Delta x)-f(x_{0})}{\\Delta x}=a\\right.\\\\&amp;\\left.\\Longrightarrow\\lim_{\\Delta x\\to0}f(x_{0}+\\Delta x)-f(x_{0})=\\lim_{\\Delta x\\to0}\\frac{f(x_{0}+\\Delta x)-f(x_{0})}{\\Delta x}\\Delta x\\right.\\\\&amp;\\left.\\Longrightarrow f(x_{0})=\\lim_{\\Delta x\\to0}f(x_{0}+\\Delta x)\\right.\\end{aligned} $$\n\n        $$ f^{\\prime}(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to0}\\frac{f(x)}{x}=\\lim_{x\\to0}\\frac{x^{2}D(x)}{x}=\\lim_{x\\to0}x D(x)=0 $$\n\n        <h4>(6) 存在、连续、可导的直观解释</h4>\n        <p>还记得在函数连续性那里的直观解释吗？现在把可导放进来，再看一遍。</p>\n\n        <p><b>存在</b>是说，给了一个x，就有一个y对应在那里（见图3-2），它附近的点X们所对应的Y们，也是如此，它们只是在那里，无牵无挂；</p>\n\n        <p><b>连续</b>是说，Y们充分靠近y（见图3-3），它们彼此的距离小到无法用任何小的正实数表达，只能用超实数\"无穷小\"来衡量，它们并不只是在那里，它们相依相偎；</p>\n\n        <p><b>可导</b>是说，它们不仅依偎在一起，而且Y们靠近y的速度不会比X们靠近x的速度慢，也就是速度一样或者速度更快（见图3-4）。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-002"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-008"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "1",
+        "secLabel": "第一节"
+      }
+    },
+    {
+      "id": "l3-note-004",
+      "type": "note",
+      "parent": "l3-s1-1",
+      "order": 0,
+      "anchor": "l3-note-004",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>\"导数\"这个名词被认为是拉格朗日最先使用的，记号 $f'(x_0)$，$y'\\big|_{x=x_0}$ 多次出现在拉格朗日的文章中，而莱布尼茨则喜欢写作 $\\left.\\frac{dy}{dx}\\right|_{x=x_0}$，$\\left.\\frac{\\mathrm{d}[f(x)]}{\\mathrm{d}x}\\right|_{x=x_0}$。$\\left.\\frac{\\mathrm{d}f(x)}{dx}\\right|_{x=x_0}$ 的形式，也叫微商；<b>考研只用拉格朗日和莱布尼茨写法</b>。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l3-fbox-001",
+      "type": "fbox",
+      "parent": "l3-s1-1",
+      "order": 1,
+      "anchor": "l3-fbox-001",
+      "title": "增量式 → 广义化",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">增量式 → 广义化</div>\n          $$ f^{\\prime}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{f(x_{0}+\\Delta x)-f(x_{0})}{\\Delta x}\\xlongequal{\\text{广义化}}\\lim_{\\Delta x\\to0}\\frac{f(x_{0}+\\text{狗})-f(x_{0})}{\\text{狗}}. $$"
+        }
+      ]
+    },
+    {
+      "id": "l3-note-005",
+      "type": "note",
+      "parent": "l3-s1-1",
+      "order": 2,
+      "anchor": "l3-note-005",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>(**) 与 (***) 两式等价，考生将会在各种场合见到这两种等价写法。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l3-note-006",
+      "type": "note",
+      "parent": "l3-s1-1",
+      "order": 3,
+      "anchor": "l3-note-006",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>在一点处可导 $\\Leftrightarrow$ 左、右的变化率均存在且相等。在几何上：有斜着的切线或水平的切线，但是没有铅直切线。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l3-note-007",
+      "type": "note",
+      "parent": "l3-s1-1",
+      "order": 4,
+      "anchor": "l3-note-007",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>狄利克雷函数 $D(x)=\\begin{cases}1, &amp; x\\in \\text{有理数} \\\\ 0, &amp; x\\in \\text{无理数} \\end{cases}$</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l3-fig-002",
+      "type": "figure-placeholder",
+      "parent": "l3-s1-1",
+      "order": 5,
+      "anchor": "l3-fig-002",
+      "title": "图3-2 · 图3-3 · 图3-4",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-2",
+          "图3-3",
+          "图3-4"
+        ],
+        "caption": "图3-2（存在） · 图3-3（连续） · 图3-4（可导）"
+      },
+      "captionHtml": "图3-2（存在） · 图3-3（连续） · 图3-4（可导）"
+    },
+    {
+      "id": "l3-note-008",
+      "type": "note",
+      "parent": "l3-s1-1",
+      "order": 6,
+      "anchor": "l3-note-008",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>所以，函数存在是 y 和 Y 们无牵无挂地待在那里；函数连续是 y 和 Y 们充分靠近；导函数存在是 y 和 Y 们不仅充分靠近，且靠近的速度更快。连续曲线不是曲线不断开，恰恰相反，它每一个位置都是断开的。就算 Y 们靠得更近，比如可导，也只是靠得更近而已，依然是断开的。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l3-s1-2",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "s1-2",
+      "title": "导数的几何意义",
+      "sourceAnchor": "s1-2",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>导数的几何意义</h2>\n\n        <p>函数 $y = f(x)$ 在点 $x_0$ 处的导数值 $f'(x_0)$ 就是曲线 $y = f(x)$ 在点 $(x_0, y_0)$ 处切线（见图3-10）的斜率 $k$，即 $k = f'(x_0)$，于是曲线 $y = f(x)$ 在点 $(x_0, y_0)$ 处的切线方程为 $y - y_0 = f'(x_0)(x - x_0)$。</p>\n\n        <p>什么是切线？它就像一把锋利无比的刀，\"嗖\"地切过点 $(x_0, y_0)$。在此瞬间，切线的方向就是点 $(x_0, y_0)$ 运动的方向。想想看，掷铁饼（作为质点）时，运动员旋转轨迹的每一点的切线方向就是铁饼那一瞬时的运动方向。在那一瞬时脱手，铁饼就会沿着该点的切线方向飞出。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p><b>法线方程：</b></p>\n        $$ y-y_{0}=-\\frac{1}{f^{\\prime}(x_{0})}(x-x_{0})\\quad(f^{\\prime}(x_{0})\\neq0). $$\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        \n\n        <h3>注例1 研究 $y = f(x) = |x|$ 在 $x = 0$ 处的切线问题</h3>\n\n        <p>从 $x=0$ 出发，取增量 $\\Delta x$，有 $\\Delta y = f(0 + \\Delta x) - f(0) = |\\Delta x|$。</p>\n        <p>当 $\\Delta x &gt; 0$ 时，$\\Delta y = \\Delta x$，则 $f_{+}'(0) = \\lim_{\\Delta x \\to 0^{+}} \\frac{\\Delta y}{\\Delta x} = 1 \\xlongequal{\\text{记}} k_{+}$；</p>\n        <p>当 $\\Delta x &lt; 0$ 时，$\\Delta y = -\\Delta x$，则 $f_{-}'(0) = \\lim_{\\Delta x \\to 0^{-}} \\frac{\\Delta y}{\\Delta x} = -1 \\xlongequal{\\text{记}} k_{-}$。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-004"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p>如图3-11所示，曲线 $y = f(x) = |x|$ 在原点 $O$ 处出现了两条单侧切线，这两条单侧切线形成了一个角，数学上称这里的原点 $O$ 为一个<b>角点</b>。不过，虽然此曲线在角点 $O$ 处有两条单侧切线，但按照前面讲到的 $f(x)$ 在点 $x_0$ 处可导的充要条件，这里的 $f'_+(0) = k_+ \\neq k_- = f'_-(0)$，显然 $f'(0)$ 不存在，所以我们说 $y = f(x) = |x|$ 在原点 $O$ 处不可导，也就没有切线。</p>\n\n        \n\n        <h3>注例2 研究 $y=f(x)=x^{\\frac{1}{3}}$ 在 $x=0$ 处的切线问题</h3>\n\n        <p>显然，在 $x=0$ 处 $\\frac{\\Delta y}{\\Delta x} = \\frac{f(0 + \\Delta x) - f(0)}{\\Delta x} = \\frac{(\\Delta x)^{\\frac{1}{3}}}{\\Delta x} = \\frac{1}{(\\Delta x)^{\\frac{2}{3}}}$</p>\n        <p>当 $\\Delta x &gt; 0$ 时，$f'_+(0) = \\lim_{\\Delta x \\to 0^+} \\frac{1}{(\\Delta x)^{\\frac{2}{3}}} = +\\infty$；</p>\n        <p>当 $\\Delta x &lt; 0$ 时，$f_{-}^{\\prime}(0) = \\lim_{\\Delta x \\to 0^{-}} \\frac{1}{(\\Delta x)^{\\frac{2}{3}}} = +\\infty$。</p>\n\n        <p>这样的结果称为<b>无穷导数</b>。又 $\\pm\\infty$ 被叫作广义的数，所以无穷导数在有些数学场合也可被视为导数存在的特殊情形。不过要强调的是，学习\"高等数学\"这门课程的考生，还是将无穷导数视为导数不存在为好，因为这是\"高等数学\"里的\"规矩\"。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p>还要指出，如图3-12和图3-13所示，$y=f(x)=x^{\\frac{1}{3}}$ 与 $y=f(x)=-x^{\\frac{1}{3}}$ 在 $x=0$ 处有垂直于x轴的切线 $x=0$。我们说，若曲线 $y=f(x)$ 在点 $P(x_{0}, y_{0})$ 处有垂直于x轴的切线，则等价于</p>\n\n        $$ f^{\\prime}(x_{0})=+\\infty \\text{ 或 } -\\infty\\text{（为无穷导数）}. $$\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-sum-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "几",
+        "secLabel": "几何直观"
+      }
+    },
+    {
+      "id": "l3-fig-003",
+      "type": "figure-placeholder",
+      "parent": "l3-s1-2",
+      "order": 0,
+      "anchor": "l3-fig-003",
+      "title": "图3-10",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-10"
+        ],
+        "caption": "图3-10（切线几何意义示意图）"
+      },
+      "captionHtml": "图3-10（切线几何意义示意图）"
+    },
+    {
+      "id": "l3-note-009",
+      "type": "note",
+      "parent": "l3-s1-2",
+      "order": 1,
+      "anchor": "l3-note-009",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注：</b>切线存在不代表导数存在，但导数存在切线一定存在。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l3-fig-004",
+      "type": "figure-placeholder",
+      "parent": "l3-s1-2",
+      "order": 2,
+      "anchor": "l3-fig-004",
+      "title": "图3-11",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-11"
+        ],
+        "caption": "图3-11 实点（角点）"
+      },
+      "captionHtml": "图3-11 实点（角点）"
+    },
+    {
+      "id": "l3-fig-005",
+      "type": "figure-placeholder",
+      "parent": "l3-s1-2",
+      "order": 3,
+      "anchor": "l3-fig-005",
+      "title": "图3-12 · 图3-13",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-12",
+          "图3-13"
+        ],
+        "caption": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）"
+      },
+      "captionHtml": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）"
+    },
+    {
+      "id": "l3-sum-001",
+      "type": "summary",
+      "parent": "l3-s1-2",
+      "order": 4,
+      "anchor": "l3-sum-001",
+      "title": "总结",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">总结</div>\n          <p>① $f_{+}^{\\prime}(x_{0})\\neq f_{-}^{\\prime}(x_{0})$，出现角点（尖点），则 $f(x)$ 在 $x_{0}$ 处不可导，<b>没有切线</b>；</p>\n          <p>② $f(x)$ 在点 $x_{0}$ 的导数是无穷导数时，在该点<b>有切线但无导数</b>。</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-s1-3",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "s1-3",
+      "title": "高阶导数（重点）",
+      "sourceAnchor": "s1-3",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>高阶导数（重点）</h2>\n\n        <p>函数 $f(x)$ 在点 $x_{0}$ 处的二阶导数为：</p>\n        $$ f^{\\prime \\prime}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{f^{\\prime}(x_{0}+\\Delta x)-f^{\\prime}(x_{0})}{\\Delta x} \\quad\\text{或}\\quad f^{\\prime \\prime}(x_{0})=\\lim_{x\\to x_{0}}\\frac{f^{\\prime}(x)-f^{\\prime}(x_{0})}{x-x_{0}} $$\n\n        <p>函数 $f(x)$ 在点 $x_{0}$ 处的 $n$（$n$ 为大于2的整数）阶导数为：</p>\n        $$ f^{(n)}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{f^{(n-1)}(x_{0}+\\Delta x)-f^{(n-1)}(x_{0})}{\\Delta x} \\quad\\text{或}\\quad f^{(n)}(x_{0})=\\lim_{x\\to x_{0}}\\frac{f^{(n-1)}(x)-f^{(n-1)}(x_{0})}{x-x_{0}}. $$\n\n        <p><b>写法：</b>$f'(x)$，$f''(x)$，$f'''(x)$，当 $n \\geq 4$ 时，要写 $f^{(n)}(x)$。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-010"
+        },
+        {
+          "k": "html",
+          "html": "\n        <p>已知 $f''(x_0) = \\lim_{x \\to x_0} \\frac{f'(x) - f'(x_0)}{x - x_0} = a$（存在）。</p>\n        <p>则 $\\lim_{x \\to x_0} [f'(x) - f'(x_0)] = \\lim_{x \\to x_0} \\frac{f'(x) - f'(x_0)}{x - x_0} (x - x_0) = 0$。</p>\n        <p>即 $\\lim_{x \\to x_0} f'(x) = f'(x_0)$。故 $f'(x)$ 在 $x_0$ 处连续。</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-011"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-012"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-sum-002"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "高",
+        "secLabel": "重点难点"
+      }
+    },
+    {
+      "id": "l3-note-010",
+      "type": "note",
+      "parent": "l3-s1-3",
+      "order": 0,
+      "anchor": "l3-note-010",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注 (1)</b> 如果 $f(x)$ 在点 $x_0$ 处有二阶导数，则 $f(x)$ 在 $x_0$ 的某个邻域内有一阶导数且 $f'(x)$ 在 $x_0$ 处连续。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l3-note-011",
+      "type": "note",
+      "parent": "l3-s1-3",
+      "order": 1,
+      "anchor": "l3-note-011",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>意思是从一阶导到 $n-1$ 阶导数都存在。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l3-note-012",
+      "type": "note",
+      "parent": "l3-s1-3",
+      "order": 2,
+      "anchor": "l3-note-012",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注 (2)</b> 如果 $f(x)$ 在点 $x_{0}$ 处有 $n$ 阶导数，则 $f(x)$ 在 $x_{0}$ 的某个邻域内有 $1 \\sim (n-1)$ 阶的各阶导数。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l3-sum-002",
+      "type": "summary",
+      "parent": "l3-s1-3",
+      "order": 3,
+      "anchor": "l3-sum-002",
+      "title": "总结：高阶导数存在性链条",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">总结：高阶导数存在性链条</div>\n          <p>$f'(x_0)$ 存在 $\\Rightarrow$ $f(x)$ 在 $x_0$ 附近有定义且在 $x_0$ 处连续；</p>\n          <p>$f''(x_0)$ 存在 $\\Rightarrow$ $f'(x)$ 在 $x_0$ 附近有定义且在 $x_0$ 处连续；</p>\n          <p>$f^{(n)}(x_0)$ 存在 $\\Rightarrow$ $f^{(n-1)}(x)$ 在 $x_0$ 附近有定义且在 $x_0$ 处连续。</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-s1-4",
+      "type": "card",
+      "parent": null,
+      "order": 7,
+      "anchor": "s1-4",
+      "title": "微分的概念",
+      "sourceAnchor": "s1-4",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>微分的概念</h2>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-013"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h3>(1) 引例</h3>\n        <p>如图3-14所示，设正方形边长为1，当其边长增加 $\\Delta x$ 时，它的面积 $S$ 增加了：</p>\n\n        $$ \\begin{aligned}&amp; \\text{面积变化的主要部分，也叫线性主部} \\\\&amp; \\text{增量} \\underbrace{\\Delta S}_{\\text{左}}=(1+\\Delta x)^{2}-1^{2}=\\underbrace{2\\Delta x}_{\\text{左}}+\\underbrace{(\\Delta x)^{2}}_{\\text{右}}\\text{．误差 }\\end{aligned} $$\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-006"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <p>上述面积的增量 $\\Delta S$ 由两部分组成，一部分是 $2\\Delta x$（图3-14中两个小长方形的面积），它是 $\\Delta x$ 的一次项；另一部分是 $(\\Delta x)^2$（图3-14中右上角小正方形的面积），它满足 $\\lim_{\\Delta x \\to 0} \\frac{(\\Delta x)^2}{\\Delta x} = 0$，即 $(\\Delta x)^2 = o(\\Delta x)$。故 $\\Delta S = 2\\Delta x + o(\\Delta x)$，$2\\Delta x$ 为增量的主要部分，也叫<b>线性主部</b>，$o(\\Delta x)$ 为 $\\Delta x \\to 0$ 时 $\\Delta x$ 的高阶无穷小，是误差，当 $\\Delta x$ 足够小时，有 $\\Delta S \\approx 2\\Delta x$。</p>\n\n        <h3>(2) 概念</h3>\n        <p>设函数 $y = f(x)$ 在点 $x_0$ 的某邻域内有定义，且 $x_0 + \\Delta x$ 在该邻域内，对于函数增量</p>\n        $$ \\Delta y=f(x_{0}+\\Delta x)-f(x_{0}), $$\n        <p>若存在与 $\\Delta x$ 无关的常数 $A$，使得</p>\n        $$ \\Delta y=A\\Delta x+o(\\Delta x), $$\n        <p>其中 $o(\\Delta x)$ 是在 $\\Delta x \\to 0$ 时比 $\\Delta x$ 更高阶的无穷小，则称 $f(x)$ 在点 $x_0$ 处<b>可微</b>，并把增量的主要部分 $\\underline{A\\Delta x}$ 称为<b>线性主部</b>，也叫作 $f(x)$ 在点 $x_0$ 处的微分，记 $\\left.dy\\right|_{x=x_0} = A\\Delta x$ 或 $\\left.dy\\right|_{x=x_0} = f'(x_0)dx$。</p>\n\n        <h3>可微 $\\Leftrightarrow$ 可导的证明：</h3>\n        $$ \\begin{aligned}&amp;f^{\\prime}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{\\Delta y}{\\Delta x}=\\lim_{\\Delta x\\to0}\\frac{A\\Delta x}{\\Delta x}+\\lim_{\\Delta x\\to0}\\frac{o(\\Delta x)}{\\Delta x}=A,\\\\&amp; \\text{由此可知 }\\mathrm{d}y\\big|_{x=x_{0}}=A\\cdot\\Delta x=f^{\\prime}(x_{0})\\Delta x,\\\\&amp; \\text{又 }\\frac{\\mathrm{d}x}{\\downarrow}=\\frac{\\Delta x}{\\mathrm{d}x},\\text{ 故 }\\mathrm{d}y\\big|_{x=x_{0}}=f^{\\prime}(x_{0})\\mathrm{d}x\\\\&amp;\\Delta x=\\mathrm{d}x+o(\\Delta x),\\text{ 故 }\\Delta x=\\mathrm{d}x\\end{aligned} $$\n\n        \n\n        <h3>注</h3>\n\n        <h4>(1) 可微的判别</h4>\n        <ul>\n          <li>① 写增量 $\\Delta y = f(x_0 + \\Delta x) - f(x_0)$；</li>\n          <li>② 写线性增量 $A\\Delta x = f'(x_0)\\Delta x$；</li>\n          <li>③ 作极限 $\\lim_{\\Delta x \\to 0} \\frac{\\Delta y - A \\Delta x}{\\Delta x} \\Leftrightarrow \\Delta y = A \\Delta x + o(\\Delta x)$</li>\n        </ul>\n        <p>若该极限等于0，则 $y=f(x)$ 在点 $x_{0}$ 处可微，否则不可微。</p>\n\n        <h4>(2) 可微的含义</h4>\n        <p>用形式简单的\"线性增量 $A\\Delta x$\"去代替形式复杂的\"增量 $\\Delta y$\"，且其误差\"$\\Delta y - A\\Delta x$\"是 $o(\\Delta x)$，这就是说，用\"简单的量\"代替了\"复杂的量\"，且产生的误差又可以忽略不计，这就是可微的含义。</p>\n\n        <h4>(3)</h4>\n        <p>\"$f(x)$ 在点 $x_0$ 处可微\"与\"$f(x)$ 在点 $x_0$ 处可导\"互为充要条件，故判别 $f(x)$ 在点 $x_0$ 处是否可微可以转化为判别其在点 $x_0$ 处是否可导，这样的话考生会比较熟悉。</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-014"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        <h4>(4) 可微的几何意义</h4>\n        <p>若 $f(x)$ 在点 $x_{0}$ 处可微，则在点 $(x_{0},y_{0})$ 附近可以用切线段近似代替曲线段，这是可微的几何意义。</p>\n\n        <h4>(5)</h4>\n        <p>图3-15可以较好地帮助考生理解以上论述。</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-007"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "4",
+        "secLabel": "第四节"
+      }
+    },
+    {
+      "id": "l3-note-013",
+      "type": "note",
+      "parent": "l3-s1-4",
+      "order": 0,
+      "anchor": "l3-note-013",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>核心结论：</b>一元函数可微 $\\Leftrightarrow$ 可导（充要条件）。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l3-fig-006",
+      "type": "figure-placeholder",
+      "parent": "l3-s1-4",
+      "order": 1,
+      "anchor": "l3-fig-006",
+      "title": "图3-14",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-14"
+        ],
+        "caption": "图3-14（正方形面积增量示意图）"
+      },
+      "captionHtml": "图3-14（正方形面积增量示意图）"
+    },
+    {
+      "id": "l3-note-014",
+      "type": "note",
+      "parent": "l3-s1-4",
+      "order": 2,
+      "anchor": "l3-note-014",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>判别可微首先考虑(3)，若没有则结合 $f'(x_{0})$ 的信息考虑(1)。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l3-fig-007",
+      "type": "figure-placeholder",
+      "parent": "l3-s1-4",
+      "order": 3,
+      "anchor": "l3-fig-007",
+      "title": "图3-15",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-15"
+        ],
+        "caption": "图3-15（可微的几何意义示意图）"
+      },
+      "captionHtml": "图3-15（可微的几何意义示意图）"
+    },
+    {
+      "id": "l3-s2",
+      "type": "card",
+      "parent": null,
+      "order": 8,
+      "anchor": "s2",
+      "title": "典型例题精讲",
+      "sourceAnchor": "s2",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>典型例题精讲</h2>\n        <p>以下11道例题覆盖了导数概念、几何意义、高阶导数、微分以及可导性判别的全部考点。</p>\n      "
+        }
+      ],
+      "data": {
+        "num": "例",
+        "secLabel": "实战演练"
+      }
+    },
+    {
+      "id": "l3-card-002",
+      "type": "card",
+      "parent": null,
+      "order": 9,
+      "anchor": "l3-card-002",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-1"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.1",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-1",
+      "type": "example",
+      "parent": "l3-card-002",
+      "order": 0,
+      "anchor": "e3-1",
+      "title": "例 3.1",
+      "sourceAnchor": "e3-1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-note-015"
+        },
+        {
+          "k": "child",
+          "id": "l3-ans-001"
+        }
+      ],
+      "label": "例 3.1",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-1"
+      },
+      "bodyHtml": "\n            <div>以下命题，错误的是（）。</div>\n            <p>(A) 若 $f(x)$ 是可导的偶函数，则 $f'(x)$ 是奇函数</p>\n            <p>(B) 若 $f(x)$ 是可导的奇函数，则 $f'(x)$ 是偶函数</p>\n            <p>(C) 若 $f(x)$ 是可导的周期为 $T$ 的周期函数，则 $f'(x)$ 也是以 $T$ 为周期的周期函数</p>\n            <p>(D) 若 $f(x)$ 是可导的有界函数，则 $f'(x)$ 是有界函数</p>\n          "
+    },
+    {
+      "id": "l3-note-015",
+      "type": "note",
+      "parent": "l3-e3-1",
+      "order": 0,
+      "anchor": "l3-note-015",
+      "title": "技巧",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>技巧</strong><p>导数的性质，选项当结论记住，会应用即可</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l3-ans-001",
+      "type": "answer",
+      "parent": "l3-e3-1",
+      "order": 1,
+      "anchor": "l3-ans-001",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (D)。</div>\n              </div>\n              <p><b>对于选项(A)：</b>由导数定义，得</p>\n              $$ \\begin{aligned}f^{\\prime}(-x)=&amp;\\lim_{\\Delta x\\to0}\\frac{f(-x+\\Delta x)-f(-x)}{\\Delta x}=\\lim_{\\Delta x\\to0}\\frac{f(x-\\Delta x)-f(x)}{\\Delta x}\\\\=&amp;(-1)\\lim_{-\\Delta x\\to0}\\frac{f(x-\\Delta x)-f(x)}{-\\Delta x}=-f^{\\prime}(x),\\end{aligned} $$\n              <p>故 $f'(x)$ 是奇函数。</p>\n              <p><b>对于选项(B)：</b>由导数定义，得</p>\n              $$ \\begin{array}{rl}f^{\\prime}(-x)&amp;=\\displaystyle\\lim_{\\Delta x\\to0}\\frac{f(-x+\\Delta x)-f(-x)}{\\Delta x}\\\\ &amp;=\\displaystyle\\lim_{\\Delta x\\to0}\\frac{-f(x-\\Delta x)+f(x)}{\\Delta x}\\\\ &amp;=\\displaystyle\\lim_{-\\Delta x\\to0}\\frac{f(x-\\Delta x)-f(x)}{-\\Delta x}\\\\ &amp;=f^{\\prime}(x),\\end{array} $$\n              <p>故 $f'(x)$ 是偶函数。</p>\n              <p><b>对于选项(C)：</b>由导数定义，得</p>\n              $$ f^{\\prime}(x+T)=\\lim\\limits_{\\Delta x\\to0}\\frac{f(x+T+\\Delta x)-f(x+T)}{\\Delta x} $$\n              $$ \\begin{aligned}&amp;\\xlongequal{f(x+T)=f(x)}\\lim_{\\Delta x\\to0}\\frac{f(x+\\Delta x)-f(x)}{\\Delta x}=f^{\\prime}(x),\\end{aligned} $$\n              <p>故 $f'(x)$ 也是以 $T$ 为周期的周期函数。</p>\n              <p><b>对于选项(D)：</b>举反例：$f(x)=\\sqrt{x}$（$x\\in(0,1]$）有界，而 $f'(x)=\\frac{1}{2\\sqrt{x}}$（$x\\in(0,1]$）无界。应选(D)。</p>\n\n              \n              <p class=\"mlp-note-head\">注1 选项(A)，(B)结论的应用见注例1和注例2。</p>\n              <p><b>注例1</b> 设 $f(x)=\\ln(1-x)-\\ln(1+x)$，$-1&lt;x&lt;1$，则 $f''(0)=$ ______。</p>\n              <p><b>解：</b>$f(x)=\\ln\\frac{1-x}{1+x}$（每求导一次，奇偶性互换一次），故 $f''(x)$ 是奇函数，所以 $f''(0)=0$。</p>\n\n              <p><b>注例2</b> 设 $f(x)=\\frac{1}{2^x+1}$，$x\\in\\mathbb{R}$，则 $f^{(4)}(0)=$ ______。</p>\n              <p><b>解：</b>$f(x)=\\frac{1}{2^{x}+1}-\\frac{1}{2}+\\frac{1}{2}=g(x)+\\frac{1}{2}$</p>\n              <p>因为 $g(-x) + g(x) = \\frac{1}{2^{-x} + 1} - \\frac{1}{2} + \\frac{1}{2^x + 1} - \\frac{1}{2} = \\frac{2^x}{2^x + 1} + \\frac{1}{2^x + 1} - 1 = 0$，所以 $g(x)$ 是奇函数，于是 $g^{(4)}(x)$ 是奇函数，即 $g^{(4)}(0) = 0$，所以 $f^{(4)}(0) = g^{(4)}(0) = 0$。</p>\n\n              \n              <p class=\"mlp-note-head\">注2</p>\n              <p>由例3.1结论，若 $f(x)=\\sin(\\cos x)+\\cos(\\sin x)$，则 $f^{(5)}(2\\pi)=$ ______。</p>\n              <p class=\"mlp-analysis-line\"><b>分析：</b>利用函数的奇偶性、周期性。<br>复合函数奇偶性：内偶则偶，内奇同外。</p>\n              <p><b>解：</b>$f(x)=\\sin(\\cos x)+\\cos(\\sin x)$ 为偶函数，故 $f^{(5)}(x)$ 为奇函数，因为 $f(x)$ 的周期为 $2\\pi$，故 $f^{(5)}(2\\pi)=f^{(5)}(0)=0$。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-card-003",
+      "type": "card",
+      "parent": null,
+      "order": 10,
+      "anchor": "l3-card-003",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-2"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.2",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-2",
+      "type": "example",
+      "parent": "l3-card-003",
+      "order": 0,
+      "anchor": "e3-2",
+      "title": "例 3.2",
+      "sourceAnchor": "e3-2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-ans-002"
+        }
+      ],
+      "label": "例 3.2",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-2"
+      },
+      "bodyHtml": "\n            <div>设 $f(x)$ 是二阶可导且以2为周期的奇函数，$f\\left(\\frac{1}{2}\\right)&gt;0$，$f'\\left(\\frac{1}{2}\\right)&gt;0$，记 $M=f\\left(-\\frac{1}{2}\\right)$，$N=f'\\left(\\frac{3}{2}\\right)$，$K=f''(0)$。则（）。</div>\n            <p>(A) $M &lt; N &lt; K$</p>\n            <p>(B) $M &gt; N &gt; K$</p>\n            <p>(C) $M &lt; K &lt; N$</p>\n            <p>(D) $M &gt; K &gt; N$</p>\n          "
+    },
+    {
+      "id": "l3-ans-002",
+      "type": "answer",
+      "parent": "l3-e3-2",
+      "order": 0,
+      "anchor": "l3-ans-002",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (C)。</div>\n              </div>\n              <p>由 $f(x)$ 为奇函数，则 $f\\left(-\\frac{1}{2}\\right)=-f\\left(\\frac{1}{2}\\right)&lt;0$。</p>\n              <p>根据例3.1(B)选项的结论，知 $f'(x)$ 为偶函数，由例3.1(A)选项的结论，知 $f''(x)$ 为奇函数（事实上，<b>若 $f(x)$ 无穷阶可导，则每求导一次，奇偶性即互换一次</b>），由 $f''(x)$ 存在，故 $f''(0)=0$。</p>\n              <p>又 $f'\\left(\\frac{1}{2}\\right)&gt;0$，由例3.1(C)选项的结论，知 $f'(x)$ 也是以2为周期的周期函数，则 $f'\\left(\\frac{3}{2}\\right)=f'\\left(-\\frac{1}{2}\\right)=f'\\left(\\frac{1}{2}\\right)&gt;0$。</p>\n              <p>故 $M&lt;0$，$K=0$，$N&gt;0$，即 $M &lt; K &lt; N$，应选(C)。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-card-004",
+      "type": "card",
+      "parent": null,
+      "order": 11,
+      "anchor": "l3-card-004",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-3"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.3",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-3",
+      "type": "example",
+      "parent": "l3-card-004",
+      "order": 0,
+      "anchor": "e3-3",
+      "title": "例 3.3",
+      "sourceAnchor": "e3-3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-ans-003"
+        }
+      ],
+      "label": "例 3.3",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-3"
+      },
+      "bodyHtml": "\n            <div>设 $f(x)$ 在 $x=0$ 的某邻域内有定义，并且 $|f(x)| \\leq 1 - \\cos x$，则 $f(x)$ 在 $x=0$ 处（）。</div>\n            <p>(A) 极限存在但不连续</p>\n            <p>(B) 连续但不可导</p>\n            <p>(C) 可导且 $f'(0) = 0$</p>\n            <p>(D) 可导且 $f'(0) \\neq 0$</p>\n          "
+    },
+    {
+      "id": "l3-ans-003",
+      "type": "answer",
+      "parent": "l3-e3-3",
+      "order": 0,
+      "anchor": "l3-ans-003",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (C)。</div>\n              </div>\n              <p>可分为三个层次去做题：</p>\n\n              <p><b>第一层次：夹逼准则找极限。</b></p>\n              <p>因为 $0 \\leqslant |f(x)| \\leqslant 1 - \\cos x$，且 $\\lim_{x \\to 0} (1 - \\cos x) = 0$，所以由夹逼准则知 $\\lim_{x \\to 0} |f(x)| = 0$，故 $\\lim_{x \\to 0} f(x) = 0$。</p>\n\n              <p><b>第二层次：特殊点找函数值。</b></p>\n              <p>将 $x=0$ 代入所给不等式，有 $|f(0)| \\leqslant 1 - \\cos 0 = 0$，所以 $f(0) = 0$，故 $\\lim_{x \\to 0} f(x) = f(0)$，得 $f(x)$ 在 $x=0$ 处连续，且</p>\n              $$ \\left|f(x)-f(0)\\right|=\\left|f(x)-0\\right|=\\left|f(x)\\right|\\leqslant1-\\cos x. $$\n\n              <p><b>第三层次：夹逼准则找极限，此时极限是导数的定义。</b></p>\n              $$ 0\\leq\\left|\\frac{f(x)-f(0)}{x-0}\\right|\\leq\\frac{1-\\cos x}{\\left|x\\right|}. $$\n              <p>因为 $\\lim_{x \\to 0} \\frac{1 - \\cos x}{|x|} = \\lim_{x \\to 0} \\frac{\\frac{1}{2} x^2}{|x|} = 0$，再次使用夹逼准则，有 $\\lim_{x \\to 0} \\left| \\frac{f(x) - f(0)}{x - 0} \\right| = 0$，也即 $\\lim_{x \\to 0} \\frac{f(x) - f(0)}{x - 0} = 0$，故 $f'(0) = 0$，应选(C)。</p>\n\n              "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-016"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-note-016",
+      "type": "note",
+      "parent": "l3-ans-003",
+      "order": 0,
+      "anchor": "l3-note-016",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>方法总结：</b>$f(x)$ 是抽象函数，利用抽象函数和具体函数的关系式，通过具体函数的信息去求抽象函数的点信息。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l3-card-005",
+      "type": "card",
+      "parent": null,
+      "order": 12,
+      "anchor": "l3-card-005",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-4"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.4",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-4",
+      "type": "example",
+      "parent": "l3-card-005",
+      "order": 0,
+      "anchor": "e3-4",
+      "title": "例 3.4",
+      "sourceAnchor": "e3-4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-ans-004"
+        }
+      ],
+      "label": "例 3.4",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-4"
+      },
+      "bodyHtml": "\n            <div>设函数 $f(x)=(\\mathrm{e}^{x}-1)(\\mathrm{e}^{2x}-2)\\cdots(\\mathrm{e}^{nx}-n)$，其中 $n$ 为正整数，则 $f'(0) = (\\quad)$。</div>\n            <p>(A) $(-1)^{n-1}(n-1)!$</p>\n            <p>(B) $(-1)^n(n-1)!$</p>\n            <p>(C) $(-1)^{n-1}n!$</p>\n            <p>(D) $(-1)^n n!$</p>\n          "
+    },
+    {
+      "id": "l3-ans-004",
+      "type": "answer",
+      "parent": "l3-e3-4",
+      "order": 0,
+      "anchor": "l3-ans-004",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (A)。</div>\n              </div>\n              <p class=\"mlp-note-head\">关于多项式相乘函数在一个点处的导数问题</p>\n\n              <p><b>方法一 利用导数的定义</b>，有</p>\n              $$ \\begin{array}{l}f^{\\prime}(0)=\\displaystyle\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to0}\\frac{(\\mathrm{e}^{x}-1)(\\mathrm{e}^{2x}-2)\\cdots(\\mathrm{e}^{nx}-n)-0}{x}\\\\=\\displaystyle\\lim_{x\\to0}\\frac{\\mathrm{e}^{x}-1}{x}\\cdot\\lim_{x\\to0}[(\\mathrm{e}^{2x}-2)\\cdots(\\mathrm{e}^{nx}-n)]=(-1)^{n-1}(n-1)!\\end{array}. $$\n\n              <p><b>方法二 公式法</b></p>\n              $$ f^{\\prime}(x)=(\\mathrm{e}^{x}-1)^{\\prime}(\\mathrm{e}^{2x}-2)\\cdots(\\mathrm{e}^{nx}-n)+(\\mathrm{e}^{x}-1)(\\mathrm{e}^{2x}-2)^{\\prime}\\cdots(\\mathrm{e}^{nx}-n)+\\cdots+(\\mathrm{e}^{x}-1)(\\mathrm{e}^{2x}-2)\\cdots(\\mathrm{e}^{nx}-n)^{\\prime}, $$\n              <p>故 $f'(0)=(1-2)\\cdots(1-n)+0+\\cdots+0=(-1)^{n-1}(n-1)!$。</p>\n\n              <p><b>方法三</b> 令 $g(x)=(\\mathrm{e}^{2x}-2)(\\mathrm{e}^{3x}-3)\\cdots(\\mathrm{e}^{nx}-n)$（令不为0的项为 $g(x)$），则 $f(x)=(\\mathrm{e}^{x}-1)g(x)$，于是 $f'(x)=\\mathrm{e}^{x}g(x)+(\\mathrm{e}^{x}-1)g'(x)$，故 $f'(0)=g(0)+0=(-1)^{n-1}(n-1)!$。</p>\n\n              "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-017"
+        },
+        {
+          "k": "html",
+          "html": "\n\n              "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-002"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-note-017",
+      "type": "note",
+      "parent": "l3-ans-004",
+      "order": 0,
+      "anchor": "l3-note-017",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p><b>注：</b>(1) 多项相乘不建议用方法二，一方面多项相乘公式不一定知道，另一方面就算知道公式，计算也很烦琐。<br>\n                (2) 针对方法三，关键：$e^0 - 1 = 0$，$(e^0 - 2)(e^0 - 3)\\cdots(e^0 - n) \\ne 0$。</p>"
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l3-fbox-002",
+      "type": "fbox",
+      "parent": "l3-ans-004",
+      "order": 1,
+      "anchor": "l3-fbox-002",
+      "title": "必背公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">必背公式</div>\n                <p>$(uv)' = u'v + uv'$</p>\n                <p><b>必背公式应用：</b>$[(\\mathbf{e}^x - 1)g(x)]' = \\mathbf{e}^x g(x) + (\\mathbf{e}^x - 1)g'(x)$</p>\n                <p><b>推广公式：</b>$(u_1u_2u_3)' = u_1'u_2u_3 + u_1u_2'u_3 + u_1u_2u_3'$</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-card-006",
+      "type": "card",
+      "parent": null,
+      "order": 13,
+      "anchor": "l3-card-006",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-5"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.5",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-5",
+      "type": "example",
+      "parent": "l3-card-006",
+      "order": 0,
+      "anchor": "e3-5",
+      "title": "例 3.5",
+      "sourceAnchor": "e3-5",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-note-018"
+        },
+        {
+          "k": "child",
+          "id": "l3-ans-005"
+        }
+      ],
+      "label": "例 3.5",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-5"
+      },
+      "bodyHtml": "\n            <div>设 $f(x)$ 在 $x=a$ 处连续，$F(x)=f(x)|x-a|$，则 $f(a)=0$ 是 $F(x)$ 在 $x=a$ 处可导的（）。</div>\n            <p>(A) 充要条件</p>\n            <p>(B) 充分非必要条件</p>\n            <p>(C) 必要非充分条件</p>\n            <p>(D) 既非充分又非必要条件</p>\n          "
+    },
+    {
+      "id": "l3-note-018",
+      "type": "note",
+      "parent": "l3-e3-5",
+      "order": 0,
+      "anchor": "l3-note-018",
+      "title": "技巧",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>技巧</strong><p>分析：$f'(x_0)$ 存在 $\\Leftrightarrow$ 其左导数 $f'_-(x_0)$ 和右导数 $f'_+(x_0)$ 均存在且相等。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l3-ans-005",
+      "type": "answer",
+      "parent": "l3-e3-5",
+      "order": 1,
+      "anchor": "l3-ans-005",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (A)。</div>\n              </div>\n              <p>由题意得，</p>\n              $$ F(x)=\\left\\{\\begin{aligned}&amp;-(x-a)f(x),&amp;x&lt;a,\\\\ &amp;0,&amp;x=a,\\\\ &amp;(x-a)f(x),&amp;x&gt;a.\\end{aligned}\\right. $$\n              <p>又</p>\n              $$ F_{-}^{\\prime}(a)=\\lim_{x\\to a^{-}}\\frac{-(x-a)f(x)}{x-a}=-\\lim_{x\\to a^{-}}f(x)=-f(a) $$\n              $$ F_{+}^{\\prime}(a)=\\lim_{x\\to a^{+}}\\frac{(x-a)f(x)}{x-a}=\\lim_{x\\to a^{+}}f(x)=f(a) $$\n              <p>故 $f(a)=0$ 是 $F(x)$ 在 $x=a$ 处可导的充要条件，应选(A)。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-card-007",
+      "type": "card",
+      "parent": null,
+      "order": 14,
+      "anchor": "l3-card-007",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-6"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.6",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-6",
+      "type": "example",
+      "parent": "l3-card-007",
+      "order": 0,
+      "anchor": "e3-6",
+      "title": "例 3.6",
+      "sourceAnchor": "e3-6",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-note-019"
+        },
+        {
+          "k": "child",
+          "id": "l3-ans-006"
+        }
+      ],
+      "label": "例 3.6",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★",
+        "solutionAnchor": "sol-3-6"
+      },
+      "bodyHtml": "\n            <div>设函数</div>\n            $$ f_{1}(x)=(x^{2}-1)\\left|x^{3}+x^{2}-2x-2\\right|, $$\n            $$ f_{2}(x)=(x^{2}-1)\\left|x^{3}-2x^{2}-x+2\\right|, $$\n            $$ f_{3}(x)=(x^{2}-1)\\left|x^{3}+3x^{2}-2x-6\\right|, $$\n            <div>将函数 $f_{i}(x)$（$i=1,2,3$）的不可导点个数记为 $n_{i}$，则（）。</div>\n            <p>(A) $n_{2} &lt; n_{1} &lt; n_{3}$</p>\n            <p>(B) $n_{1} &lt; n_{2} &lt; n_{3}$</p>\n            <p>(C) $n_{3} &lt; n_{2} &lt; n_{1}$</p>\n            <p>(D) $n_{2} &lt; n_{3} &lt; n_{1}$</p>\n          "
+    },
+    {
+      "id": "l3-note-019",
+      "type": "note",
+      "parent": "l3-e3-6",
+      "order": 0,
+      "anchor": "l3-note-019",
+      "title": "技巧",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>技巧</strong><p>该题是例3.5结论的具体应用。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l3-ans-006",
+      "type": "answer",
+      "parent": "l3-e3-6",
+      "order": 1,
+      "anchor": "l3-ans-006",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (A)。$n_2 &lt; n_1 &lt; n_3$。</div>\n              </div>\n              <p>由例3.5可知，若 $\\varphi(x)$ 在 $x=x_0$ 处连续，则 $f(x)=|x-x_0|\\varphi(x)$ 在点 $x_0$ 处可导的充分必要条件是 $\\varphi(x_0)=0$。</p>\n\n              <p><b>对 $f_1(x)$：</b></p>\n              <p>因式分解：</p>\n              $$ \\begin{aligned}\\left|x^{3}+x^{2}-2x-2\\right|&amp;=\\left|x^{2}(x+1)-2(x+1)\\right|=\\left|(x^{2}-2)(x+1)\\right|\\\\&amp;=\\left|x+1\\right|\\left|x+\\sqrt{2}\\right|\\left|x-\\sqrt{2}\\right|\\end{aligned} $$\n              $$ \\begin{aligned}f_{1}(x)=&amp;(x^{2}-1)\\left|x^{3}+x^{2}-2x-2\\right|=(x+1)(x-1)\\left|(x+\\sqrt{2})(x-\\sqrt{2})(x+1)\\right|\\\\=&amp;(x+1)(x-1)\\left|x+\\sqrt{2}\\right|\\left|x-\\sqrt{2}\\right|\\left|x+1\\right|.\\end{aligned} $$\n              <p>当 $f_1(x) = |x + \\sqrt{2}|\\left[(x+1)(x-1)|x - \\sqrt{2}||x+1|\\right] = |x + \\sqrt{2}|Q_1(x)$ 时，$Q_1(-\\sqrt{2}) \\ne 0$，故 $x = -\\sqrt{2}$ 是 $f_1(x)$ 的不可导点。</p>\n              <p>当 $f_1(x) = |x - \\sqrt{2}|\\left[(x+1)(x-1)|x + \\sqrt{2}||x+1|\\right] = |x - \\sqrt{2}|Q_2(x)$ 时，$Q_2(\\sqrt{2}) \\ne 0$，故 $x = \\sqrt{2}$ 是 $f_1(x)$ 的不可导点。</p>\n\n              <p><b>对 $f_2(x)$：</b></p>\n              <p>因式分解：</p>\n              $$ \\begin{aligned}\\left|x^{3}-2x^{2}-x+2\\right|&amp;=\\left|x^{2}(x-2)-(x-2)\\right|=\\left|(x-2)(x^{2}-1)\\right|\\\\&amp;=\\left|(x-2)(x-1)(x+1)\\right|\\end{aligned} $$\n              $$ f_{2}(x)=(x^{2}-1)\\left|x^{3}-2x^{2}-x+2\\right|=(x+1)(x-1)\\left|(x+1)(x-1)(x-2)\\right| $$\n              <p>当 $f_2(x)=|x-2|\\left[(x+1)(x-1)|x-1||x+1|\\right]=\\left|x-2\\right|Q_3(x)$ 时，$Q_3(2)\\neq0$，故 $x=2$ 是 $f_2(x)$ 的不可导点。</p>\n\n              <p><b>对 $f_3(x)$：</b></p>\n              <p>因式分解：</p>\n              $$ \\begin{aligned}\\left|x^{3}+3x^{2}-2x-6\\right|&amp;=\\left|x^{2}(x+3)-2(x+3)\\right|=\\left|(x^{2}-2)(x+3)\\right|\\\\&amp;=\\left|(x-\\sqrt{2})(x+\\sqrt{2})(x+3)\\right|\\end{aligned} $$\n              $$ \\begin{aligned}f_{3}(x)=&amp;(x^{2}-1)\\left|x^{3}+3x^{2}-2x-6\\right|=(x+1)(x-1)\\left|(x+\\sqrt{2})(x-\\sqrt{2})(x+3)\\right|\\\\=&amp;(x+1)(x-1)\\left|x-\\sqrt{2}\\right|\\left|x+\\sqrt{2}\\right|\\left|x+3\\right|.\\end{aligned} $$\n              <p>故 $x = -\\sqrt{2}$、$x = \\sqrt{2}$、$x = -3$ 均为 $f_3(x)$ 的不可导点。</p>\n\n              <p><b>所以</b> $f_1(x)$ 有两个不可导点 $x = -\\sqrt{2}$，$x = \\sqrt{2}$；$f_2(x)$ 有一个不可导点 $x = 2$；$f_3(x)$ 有三个不可导点 $x = -\\sqrt{2}$，$x = \\sqrt{2}$，$x = -3$。于是，$n_2 &lt; n_1 &lt; n_3$，应选(A)。</p>\n\n              \n              <p class=\"mlp-note-head\">注 (1) $f(x)$ 与 $|f(x)|$ 连续、可导的关系总结</p>\n              <p>① 设 $f(x)$ 在 $x_{0}$ 处连续，则 $|f(x)|$ 在 $x_{0}$ 处连续；反之不真。</p>\n              <p>② 设 $f(x)$ 在 $x_{0}$ 处可导，则</p>\n              <p>a. $f(x_0) \\neq 0 \\Rightarrow |f(x)|$ 在 $x_0$ 处可导且 $\\left[|f(x)|\\right]'\\big|_{x=x_0} = \\begin{cases} f'(x_0), &amp; f(x_0) &gt; 0, \\\\ -f'(x_0), &amp; f(x_0) &lt; 0. \\end{cases}$</p>\n              <p>b. $f(x_0) = 0$，且 $\\begin{cases} f'(x_0) = 0 \\Rightarrow |f(x)| \\text{ 在 } x_0 \\text{ 处可导且 } \\left[ |f(x)| \\right]' \\big|_{x=x_0} = 0 \\\\ f'(x_0) \\neq 0 \\Rightarrow |f(x)| \\text{ 在 } x_0 \\text{ 处不可导.} \\end{cases}$</p>\n\n              <p class=\"mlp-note-head\">(2) $f(x)$ 在 $x_0$ 处连续 $\\Leftrightarrow |f(x)|$ 在 $x_0$ 处必连续，为什么？</p>\n              <p>因为在 $x_{0}$ 处，$f(x)$ 的微观性态图（放大足够多倍）如图3-5(a)~(c)所示。而 $|f(x)|$ 如图3-6(a)~(c)所示。点点相依相偎的图3-5(a)~(c)，加上绝对值后依然相依相偎成为图3-6(a)~(c)，故成立。</p>"
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-008"
+        },
+        {
+          "k": "html",
+          "html": "\n              <p>为什么反过来不对？很简单，你看 $|f(x)|$ 相依相偎，连续[见图3-7(b)]，可 $f(x)$ 却相距甚远，自然不连续[见图3-7(a)]。</p>"
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n              <p class=\"mlp-note-head\">(3) $f(x)$ 在 $x_0$ 处可导 $\\not\\Leftrightarrow$ $|f(x)|$ 在 $x_0$ 处可导。</p>\n              <p>比如，$f(x)$ 在 $x_0$ 点处的微观性态图如图3-8(a)所示（放大足够多倍），其在 $x_0$ 处可导，则 $|f(x)|$ 如图3-8(b)所示。</p>"
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-010"
+        },
+        {
+          "k": "html",
+          "html": "\n              <p>如果说连续，$f(x)$ 在 $x_0$ 处连续 $\\Rightarrow |f(x)|$ 在 $x_0$ 处连续。但说可导，不仅要相依相偎，而且要 $\\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$ 存在（唯一的数），也就是 $f(x)$ 相依相偎到 $f(x_0)$ 的速度要不比 $x \\to x_0$ 的速度慢。（①若快，则 $\\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = 0$；②若同阶，则 $\\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = A \\neq 0$。）</p>\n              <p>请看图3-8(a)和图3-8(b)，对于 $|f(x)|$，$\\lim_{x\\to x_0^-}\\frac{|f(x)|-|f(x_0)|}{x-x_0}&lt;0$（$\\searrow$），而 $\\lim_{x\\to x_0^+}\\frac{|f(x)|-|f(x_0)|}{x-x_0}&gt;0$（$\\nearrow$），故 $\\lim_{x\\to x_0}\\frac{|f(x)|-|f(x_0)|}{x-x_0}$ 不存在，$|f(x)|$ 在 $x_0$ 处不可导，即若 $f(x)$ 在 $x_0$ 处可导，$f(x_0)=0$，$f'(x_0)\\neq0$，则 $|f(x)|$ 在 $x_0$ 处必不可导。</p>\n              <p>若 $f(x)$ 在 $x_0$ 处可导，且 $f(x_0) \\neq 0$，则 $|f(x)|$ 在 $x_0$ 处必可导，如图3-9(a)，图3-9(b)所示。</p>"
+        },
+        {
+          "k": "child",
+          "id": "l3-fig-011"
+        },
+        {
+          "k": "html",
+          "html": "\n              "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-020"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-fig-008",
+      "type": "figure-placeholder",
+      "parent": "l3-ans-006",
+      "order": 0,
+      "anchor": "l3-fig-008",
+      "title": "图3-5 · 图3-6",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-5",
+          "图3-6"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l3-fig-009",
+      "type": "figure-placeholder",
+      "parent": "l3-ans-006",
+      "order": 1,
+      "anchor": "l3-fig-009",
+      "title": "图3-7",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-7"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l3-fig-010",
+      "type": "figure-placeholder",
+      "parent": "l3-ans-006",
+      "order": 2,
+      "anchor": "l3-fig-010",
+      "title": "图3-8",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-8"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l3-fig-011",
+      "type": "figure-placeholder",
+      "parent": "l3-ans-006",
+      "order": 3,
+      "anchor": "l3-fig-011",
+      "title": "图3-9",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图3-9"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l3-note-020",
+      "type": "note",
+      "parent": "l3-ans-006",
+      "order": 4,
+      "anchor": "l3-note-020",
+      "title": "tip",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>对于连续或可导函数，只要 $f(x_0) \\geq 0$，无论 $f(x_0)$ 与0的距离有多小，它旁边相依相偎的 $f(x)$ 一定 $\\geq 0$，考研中常用这一点。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l3-card-008",
+      "type": "card",
+      "parent": null,
+      "order": 15,
+      "anchor": "l3-card-008",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-7"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.7",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-7",
+      "type": "example",
+      "parent": "l3-card-008",
+      "order": 0,
+      "anchor": "e3-7",
+      "title": "例 3.7",
+      "sourceAnchor": "e3-7",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-ans-007"
+        }
+      ],
+      "label": "例 3.7",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-7"
+      },
+      "bodyHtml": "\n            <div>设函数 $f(x)$ 处处可导，$f(0) = -1$，$f'(0) = 1$，令 $g(x) = |f(x-1)|$，则（）。</div>\n            <p>(A) $g(x)$ 在 $x=0$ 处必可导</p>\n            <p>(B) $g(x)$ 在 $x=0$ 处必不可导</p>\n            <p>(C) $g(x)$ 在 $x=1$ 处必可导</p>\n            <p>(D) $g(x)$ 在 $x=1$ 处必不可导</p>\n          "
+    },
+    {
+      "id": "l3-ans-007",
+      "type": "answer",
+      "parent": "l3-e3-7",
+      "order": 0,
+      "anchor": "l3-ans-007",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (C)。</div>\n              </div>\n              <p>因为 $f(x)$ 处处可导，所以 $g(x)=|f(x-1)|$ 可能不可导的点有且仅有 $f(x-1)=0$ 的点，而当 $x=0$ 时，$f(0-1)$ 的值不得而知，故 $g(x)$ 可能可导也可能不可导；当 $x=1$ 时，$f(1-1)=f(0)\\neq0$，所以 $g(x)$ 在 $x=1$ 处必可导。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-card-009",
+      "type": "card",
+      "parent": null,
+      "order": 16,
+      "anchor": "l3-card-009",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-8"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.8",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-8",
+      "type": "example",
+      "parent": "l3-card-009",
+      "order": 0,
+      "anchor": "e3-8",
+      "title": "例 3.8",
+      "sourceAnchor": "e3-8",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-ans-008"
+        }
+      ],
+      "label": "例 3.8",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-8"
+      },
+      "bodyHtml": "\n            <div>设曲线 $y = f(x) = x^n$ 在点 $(1, 1)$ 处的切线与 $x$ 轴的交点为 $(\\xi_n, 0)$，则 $\\lim_{n \\to \\infty} f(\\xi_n) =$ ______。</div>\n          "
+    },
+    {
+      "id": "l3-ans-008",
+      "type": "answer",
+      "parent": "l3-e3-8",
+      "order": 0,
+      "anchor": "l3-ans-008",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应填 $\\frac{1}{e}$。</div>\n              </div>\n              <p class=\"mlp-analysis-line\"><b>分析：</b>由 $f_n(x) = x^n$（其中 $\\{f_n(x)\\}$ 是函数列），知<br>\n              $f_{1}(x)=x^{1}\\Rightarrow f_{1}^{\\prime}(1)=1$，<br>\n              $f_{2}(x)=x^{2}\\Rightarrow f_{2}^{\\prime}(1)=2$，<br>\n              $f_{n}(x)=x^{n}\\Rightarrow f_{n}^{\\prime}(1)=n$。</p>\n\n              <p>由于 $f'(1)=\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\big|_{x=1}=nx^{n-1}\\big|_{x=1}=n$，$n=1,2,\\cdots$，故过点 $(1,1)$ 的切线方程为 $y-1=n(x-1)$，令 $y=0$ 得 $x=\\xi_{n}=1-\\frac{1}{n}$。于是</p>\n              $$ \\lim_{n\\to\\infty}f(\\xi_n)=\\lim_{n\\to\\infty}\\left(1-\\frac{1}{n}\\right)^n=\\frac{1}{e}. $$\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-card-010",
+      "type": "card",
+      "parent": null,
+      "order": 17,
+      "anchor": "l3-card-010",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-9"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.9",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-9",
+      "type": "example",
+      "parent": "l3-card-010",
+      "order": 0,
+      "anchor": "e3-9",
+      "title": "例 3.9",
+      "sourceAnchor": "e3-9",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-note-021"
+        },
+        {
+          "k": "child",
+          "id": "l3-ans-009"
+        }
+      ],
+      "label": "例 3.9",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★",
+        "solutionAnchor": "sol-3-9"
+      },
+      "bodyHtml": "\n            <div>设 $f(x)$ 在 $x = x_{0}$ 处二阶可导，且 $f'(x_{0}) = 0$，$f''(x_{0}) \\neq 0$。证明：</div>\n            <p>(1) 若 $f''(x_0) &lt; 0$，则 $f(x)$ 在 $x_0$ 处取得极大值；</p>\n            <p>(2) 若 $f''(x_0) &gt; 0$，则 $f(x)$ 在 $x_0$ 处取得极小值。</p>\n          "
+    },
+    {
+      "id": "l3-note-021",
+      "type": "note",
+      "parent": "l3-e3-9",
+      "order": 0,
+      "anchor": "l3-note-021",
+      "title": "技巧",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>技巧</strong><p>概念题。必背公式来源：函数极限的局部保号性。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l3-ans-009",
+      "type": "answer",
+      "parent": "l3-e3-9",
+      "order": 1,
+      "anchor": "l3-ans-009",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n              "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-004"
+        },
+        {
+          "k": "html",
+          "html": "\n\n              <p><b>证 (1)</b> 因 $f''(x_0) &lt; 0$，故按二阶导数的定义有</p>\n              $$ f^{\\prime \\prime}(x_{0})=\\lim_{x\\to x_{0}}\\frac{f^{\\prime}(x)-f^{\\prime}(x_{0})}{x-x_{0}}&lt;0. $$\n              <p>根据函数极限的局部保号性，存在 $x_0$ 的去心邻域 $\\mathring{U}(x_0, \\delta)$，当 $x \\in \\mathring{U}(x_0, \\delta)$ 时，有 $\\frac{f'(x) - f'(x_0)}{x - x_0} &lt; 0$。</p>\n              <p>因为 $f'(x_0) = 0$，所以上式为 $\\frac{f'(x)}{x - x_0} &lt; 0$。从而当 $x \\in \\mathring{U}(x_0, \\delta)$ 时，$f'(x)$ 与 $x - x_0$ 符号相反。当 $x - x_0 &lt; 0$ 时，$f'(x) &gt; 0$；当 $x - x_0 &gt; 0$ 时，$f'(x) &lt; 0$。根据判别极值的第一充分条件，$f(x)$ 在点 $x_0$ 处取得极大值。</p>\n\n              <p><b>(2)</b> 因 $f''(x_0) &gt; 0$，故按二阶导数的定义有</p>\n              $$ f^{\\prime \\prime}(x_{0})=\\lim_{x\\to x_{0}}\\frac{f^{\\prime}(x)-f^{\\prime}(x_{0})}{x-x_{0}}&gt;0. $$\n              <p>根据函数极限的局部保号性，存在 $x_0$ 的去心邻域 $\\mathring{U}(x_0, \\delta)$，当 $x \\in \\mathring{U}(x_0, \\delta)$ 时，有 $\\frac{f'(x) - f'(x_0)}{x - x_0} &gt; 0$。因为 $f'(x_0) = 0$，所以上式为 $\\frac{f'(x)}{x - x_0} &gt; 0$。从而当 $x \\in \\mathring{U}(x_0, \\delta)$ 时，$f'(x)$ 与 $x - x_0$ 符号相同。当 $x - x_0 &lt; 0$ 时，$f'(x) &lt; 0$；当 $x - x_0 &gt; 0$ 时，$f'(x) &gt; 0$。根据判别极值的第一充分条件，$f(x)$ 在点 $x_0$ 处取得极小值。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-fbox-003",
+      "type": "fbox",
+      "parent": "l3-ans-009",
+      "order": 0,
+      "anchor": "l3-fbox-003",
+      "title": "必背公式来源：函数极限的局部保号性",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">必背公式来源：函数极限的局部保号性</div>\n                $$ \\lim_{x\\to x_{0}}f(x)=A&lt;0\\xlongequal{x\\in(x_{0}-\\delta,x_{0})\\cup(x_{0},x_{0}+\\delta)}f(x)&lt;0 $$\n                $$ \\lim_{x\\to x_{0}}f(x)=A&gt;0\\xlongequal{x\\in(x_{0}-\\delta,x_{0})\\cup(x_{0},x_{0}+\\delta)}f(x)&gt;0 $$"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-004",
+      "type": "fbox",
+      "parent": "l3-ans-009",
+      "order": 1,
+      "anchor": "l3-fbox-004",
+      "title": "必背公式应用",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">必背公式应用</div>\n                $$ \\lim_{x\\to x_{0}}\\frac{f^{\\prime}(x)-f^{\\prime}(x_{0})}{x-x_{0}}&lt;0\\Longrightarrow\\frac{f^{\\prime}(x)-f^{\\prime}(x_{0})}{x-x_{0}}&lt;0 $$"
+        }
+      ]
+    },
+    {
+      "id": "l3-card-011",
+      "type": "card",
+      "parent": null,
+      "order": 18,
+      "anchor": "l3-card-011",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-10"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.10",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-10",
+      "type": "example",
+      "parent": "l3-card-011",
+      "order": 0,
+      "anchor": "e3-10",
+      "title": "例 3.10",
+      "sourceAnchor": "e3-10",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-note-022"
+        },
+        {
+          "k": "child",
+          "id": "l3-ans-010"
+        }
+      ],
+      "label": "例 3.10",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <div>设函数 $y = f(x)$ 在任意点 $x$ 处的增量 $\\Delta y = \\frac{y \\Delta x}{x + \\sqrt{x^2 + y^2}} + o(\\Delta x)$，且 $f(0) = 1$，则 $y = f(x)$ 在点 $x = 0$ 处的微分 $\\mathrm{d}y = (\\quad)$。</div>\n            <p>(A) 0</p>\n            <p>(B) $\\mathrm{d}x$</p>\n            <p>(C) $2\\mathrm{d}x$</p>\n            <p>(D) $3\\mathrm{d}x$</p>\n          "
+    },
+    {
+      "id": "l3-note-022",
+      "type": "note",
+      "parent": "l3-e3-10",
+      "order": 0,
+      "anchor": "l3-note-022",
+      "title": "技巧",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>技巧</strong><p>概念题，转化成导数 $\\frac{dy}{dx}$ 代入数值即可。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l3-ans-010",
+      "type": "answer",
+      "parent": "l3-e3-10",
+      "order": 1,
+      "anchor": "l3-ans-010",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (B)。</div>\n              </div>\n              <p>由 $\\Delta y = \\frac{y\\Delta x}{x + \\sqrt{x^2 + y^2}} + o(\\Delta x)$，知 $\\frac{dy}{dx} = y' = \\frac{y}{x + \\sqrt{x^2 + y^2}}$，又 $f(0) = 1$，可得 $y'(0) = 1$，进而 $\\left. dy \\right|_{x=0} = y'(0)dx = dx$，应选 (B)。</p>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-card-012",
+      "type": "card",
+      "parent": null,
+      "order": 19,
+      "anchor": "l3-card-012",
+      "title": "",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        \n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-e3-11"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "3.11",
+        "secLabel": "例题"
+      }
+    },
+    {
+      "id": "l3-e3-11",
+      "type": "example",
+      "parent": "l3-card-012",
+      "order": 0,
+      "anchor": "e3-11",
+      "title": "例 3.11",
+      "sourceAnchor": "e3-11",
+      "content": [
+        {
+          "k": "child",
+          "id": "l3-note-023"
+        },
+        {
+          "k": "child",
+          "id": "l3-ans-011"
+        }
+      ],
+      "label": "例 3.11",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n            <div>设函数 $f(u)$ 可导，且 $y=f(x^2)$，当自变量 $x$ 在 $x=-1$ 处取得增量 $\\Delta x=-0.1$ 时，相应的函数增量 $\\Delta y$ 的线性主部为 $0.1$，则 $f'(1) = (\\ )$。</div>\n            <p>(A) $-1$</p>\n            <p>(B) $0.1$</p>\n            <p>(C) $0.5$</p>\n            <p>(D) $1$</p>\n          "
+    },
+    {
+      "id": "l3-note-023",
+      "type": "note",
+      "parent": "l3-e3-11",
+      "order": 0,
+      "anchor": "l3-note-023",
+      "title": "技巧",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>技巧</strong><p>概念题。对复合函数 $y = f[g(x)]$ 求导，有 $y' = f'[g(x)] \\cdot g'(x)$。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l3-ans-011",
+      "type": "answer",
+      "parent": "l3-e3-11",
+      "order": 1,
+      "anchor": "l3-ans-011",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\">\n                <div class=\"ans-badge mlp-ans-badge\">答案</div>\n                <div>应选 (C)。</div>\n              </div>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-005"
+        },
+        {
+          "k": "html",
+          "html": "\n              <p>本题依然是考查微分的定义。函数的微分是函数增量的线性主部，且 $dy = y'dx = y'\\Delta x$，而</p>\n              $$ \\mathrm{d}y=f^{\\prime}(x^{2})\\mathrm{d}(x^{2})=2xf^{\\prime}(x^{2})\\mathrm{d}x=2xf^{\\prime}(x^{2})\\Delta x, $$\n              <p>因此，由 $0.1 = -2f'(1) \\cdot (-0.1)$，可得 $f'(1) = 0.5$，故选 (C)。</p>\n\n              \n              <p class=\"mlp-note-head\">题一练</p>\n              <p>设函数 $f(x)$ 在 $x=1$ 处可导，且 $\\Delta f(1)$ 是 $f(x)$ 在增量为 $\\Delta x$ 时的函数值增量，则 $\\lim_{\\Delta x \\to 0} \\frac{\\Delta f(1) - \\mathrm{d}f|_{\\Delta x=1}}{\\Delta x} =$ ( )。</p>\n              <p>(A) $f'(1)$ (B) 1 (C) $\\infty$ (D) 0</p>\n              <p><b>分析：</b>$\\Delta y = \\mathrm{d}y + o(\\Delta x)$，则 $\\Delta y - \\mathrm{d}y = o(\\Delta x)$，故 $\\Delta f(x) - \\mathrm{d}[f(x)] = o(\\Delta x)$。</p>\n              <p>由于 $\\Delta f(1)=f(1+\\Delta x)-f(1)$，故 $\\lim_{\\Delta x\\to0}\\frac{\\Delta f(1)}{\\Delta x}=\\lim_{\\Delta x\\to0}\\frac{f(1+\\Delta x)-f(1)}{\\Delta x}=f'(1)$，又\n              $$ \\lim_{\\Delta x\\to0}\\frac{\\mathrm{d}f|_{\\Delta x=1}}{\\Delta x}=\\lim_{\\Delta x\\to0}\\frac{f^{\\prime}(1)\\mathrm{d}x}{\\Delta x}=\\lim_{\\Delta x\\to0}\\frac{f^{\\prime}(1)\\Delta x}{\\Delta x}=f^{\\prime}(1) $$\n              于是，原式 $= f'(1)-f'(1)=0$。</p>\n              "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-024"
+        },
+        {
+          "k": "html",
+          "html": "\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l3-fbox-005",
+      "type": "fbox",
+      "parent": "l3-ans-011",
+      "order": 0,
+      "anchor": "l3-fbox-005",
+      "title": "必背公式来源",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">必背公式来源</div>\n                <p>$\\Delta y = A\\Delta x + o(\\Delta x)$，其中 $dy = A\\Delta x = y'dx$ 为线性主部。</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-note-024",
+      "type": "note",
+      "parent": "l3-ans-011",
+      "order": 1,
+      "anchor": "l3-note-024",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>在微分概念中，由 $\\Delta y = A\\Delta x + o(\\Delta x)$，得 $\\frac{dy = A\\Delta x}{\\downarrow}$，故由 $\\Delta x = 1 \\cdot \\Delta x + o(\\Delta x)$，得 $dx = 1 \\cdot \\Delta x$，也就有 $dy = A\\Delta x = Adx$。——线性主部</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l3-hw",
+      "type": "card",
+      "parent": null,
+      "order": 20,
+      "anchor": "hw",
+      "title": "课后习题",
+      "sourceAnchor": "hw",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>课后习题</h2>\n        <p>以下 9 道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h1"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h2"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h3"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h4"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h5"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h6"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h7"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h8"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-h9"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "习",
+        "secLabel": "课后练习"
+      }
+    },
+    {
+      "id": "l3-h1",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 3.1",
+      "sourceAnchor": "h1",
+      "content": [],
+      "label": "习题 3.1",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-1"
+      },
+      "bodyHtml": "\n            <div>设 $f(x)=\\left\\{\\begin{aligned}&amp;\\frac{1-\\cos x}{\\sqrt{x}},&amp;x&gt;0,\\\\&amp;x^2g(x),&amp;x\\leq0,\\end{aligned}\\right.$ 其中 $g(x)$ 是有界函数，则 $f(x)$ 在 $x=0$ 处（）。</div>\n            <p>(A) 极限不存在</p>\n            <p>(B) 极限存在，但不连续</p>\n            <p>(C) 连续，但不可导</p>\n            <p>(D) 可导</p>\n          "
+    },
+    {
+      "id": "l3-h2",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 3.2",
+      "sourceAnchor": "h2",
+      "content": [],
+      "label": "习题 3.2",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-2"
+      },
+      "bodyHtml": "\n            <div>设函数 $f(x)=\\left|x^{3}-1\\right|\\varphi(x)$，其中 $\\varphi(x)$ 在 $x=1$ 处连续，则 $\\varphi(1)=0$ 是 $f(x)$ 在 $x=1$ 处可导的（）。</div>\n            <p>(A) 充分必要条件</p>\n            <p>(B) 充分但非必要条件</p>\n            <p>(C) 必要但非充分条件</p>\n            <p>(D) 既非充分又非必要条件</p>\n          "
+    },
+    {
+      "id": "l3-h3",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 3.3",
+      "sourceAnchor": "h3",
+      "content": [],
+      "label": "习题 3.3",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-3"
+      },
+      "bodyHtml": "\n            <div>设函数 $f(x)$ 可导，且曲线 $y = f(x)$ 在点 $(x_0, f(x_0))$ 处的切线与直线 $y = 2 - x$ 垂直，则当 $\\Delta x \\to 0$ 时，该函数在 $x = x_0$ 处的微分 $\\mathrm{d}y$ 是（）。</div>\n            <p>(A) 与 $\\Delta x$ 同阶但非等价的无穷小</p>\n            <p>(B) 与 $\\Delta x$ 等价的无穷小</p>\n            <p>(C) 比 $\\Delta x$ 高阶的无穷小</p>\n            <p>(D) 比 $\\Delta x$ 低阶的无穷小</p>\n          "
+    },
+    {
+      "id": "l3-h4",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 3.4",
+      "sourceAnchor": "h4",
+      "content": [],
+      "label": "习题 3.4",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-4"
+      },
+      "bodyHtml": "\n            <div>设函数 $y = f(x)$ 在点 $x_0$ 处可导，且 $f'(x_0) \\neq 0$。当自变量有增量 $\\Delta x$ 时，函数 $y = f(x)$ 的增量为 $\\Delta y$，则当 $\\Delta x \\to 0$ 时，$\\Delta y - dy$ 是 $dy$ 的（）。</div>\n            <p>(A) 高阶无穷小</p>\n            <p>(B) 低阶无穷小</p>\n            <p>(C) 同阶非等价无穷小</p>\n            <p>(D) 等价无穷小</p>\n          "
+    },
+    {
+      "id": "l3-h5",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 4,
+      "anchor": "h5",
+      "title": "习题 3.5",
+      "sourceAnchor": "h5",
+      "content": [],
+      "label": "习题 3.5",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★",
+        "solutionAnchor": "sol-3-5"
+      },
+      "bodyHtml": "\n            <div>设 $f(x)=(x-a)\\cdot\\varphi(x)$，其中 $\\varphi(x)$ 连续，则 $f'(a)=$ ______。</div>\n          "
+    },
+    {
+      "id": "l3-h6",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 5,
+      "anchor": "h6",
+      "title": "习题 3.6",
+      "sourceAnchor": "h6",
+      "content": [],
+      "label": "习题 3.6",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-6"
+      },
+      "bodyHtml": "\n            <div>设 $f(x)$ 满足 $f(0)=0$，且 $f'(0)$ 存在，则 $\\lim_{x\\to0}\\frac{f(1-\\sqrt{\\cos x})}{\\ln(1-x\\sin x)}=$ ______。</div>\n          "
+    },
+    {
+      "id": "l3-h7",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 6,
+      "anchor": "h7",
+      "title": "习题 3.7",
+      "sourceAnchor": "h7",
+      "content": [],
+      "label": "习题 3.7",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★",
+        "solutionAnchor": "sol-3-7"
+      },
+      "bodyHtml": "\n            <div>证明：</div>\n            <p>(1) 若 $F(x)$ 在 $[x_0, x_0 + \\delta)$（$\\delta &gt; 0$）连续，在 $(x_0, x_0 + \\delta)$ 内可导，当 $\\lim_{x \\to x_0^+} F'(x) \\xlongequal{\\text{存在}} A$ 时，有 $F'_+(x_0) = A$；</p>\n            <p>(2) 若 $F(x)$ 在 $(x_{0}-\\delta, x_{0}]$（$\\delta&gt;0$）连续，在 $(x_{0}-\\delta, x_{0})$ 内可导，当 $\\lim_{x\\to x_{0}^{-}}F'(x)\\xlongequal{\\text{存在}}A$ 时，有 $F_{-}'(x_{0})=A$。</p>\n          "
+    },
+    {
+      "id": "l3-h8",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 7,
+      "anchor": "h8",
+      "title": "习题 3.8",
+      "sourceAnchor": "h8",
+      "content": [],
+      "label": "习题 3.8",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★",
+        "solutionAnchor": "sol-3-8"
+      },
+      "bodyHtml": "\n            <div>设 $f(x)=\\left\\{\\begin{aligned}&amp;x^{2}\\sin\\frac{\\pi}{x},&amp;x&lt;0,\\\\ &amp;A,&amp;x=0,\\\\ &amp;ax^{2}+b,&amp;x&gt;0,\\end{aligned}\\right.$ 求常数 $A, a, b$ 的值，使 $f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$。</div>\n          "
+    },
+    {
+      "id": "l3-h9",
+      "type": "example",
+      "parent": "l3-hw",
+      "order": 8,
+      "anchor": "h9",
+      "title": "习题 3.9",
+      "sourceAnchor": "h9",
+      "content": [],
+      "label": "习题 3.9",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★",
+        "solutionAnchor": "sol-3-9"
+      },
+      "bodyHtml": "\n            <div>设 $\\delta &gt; 0$，$f(x)$ 在 $[-\\delta, \\delta]$ 上有定义，$f(0) = 1$，且满足</div>\n            $$ \\lim_{x\\to0}\\frac{\\ln(1-2x)+2xf(x)}{x^{2}}=0, $$\n            <div>证明：$f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$。</div>\n          "
+    },
+    {
+      "id": "l3-sol",
+      "type": "card",
+      "parent": null,
+      "order": 21,
+      "anchor": "sol",
+      "title": "习题解答",
+      "sourceAnchor": "sol",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>习题解答</h2>\n\n        <h3 id=\"sol-3-1\">3.1</h3>\n        <p><b>答案：(D) 可导。</b></p>\n        <p>解：</p>\n        $$ f_{+}^{\\prime}(0)=\\lim_{x\\to0^{+}}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0^{+}}\\frac{1-\\cos x}{x^{\\frac{3}{2}}}=0, $$\n        $$ f_{-}^{\\prime}(0)=\\lim_{x\\to0^{-}}\\frac{x^{2}g(x)}{x}=\\lim_{x\\to0^{-}}x g(x)=0. $$\n        <p>第二个等式利用了 $g(x)$ 是有界函数这一条件，有界函数乘以无穷小量仍是无穷小量。由于 $f(x)$ 在点 $x=0$ 处的左导数等于右导数，因而 $f(x)$ 在 $x=0$ 处可导。</p>\n\n        \n\n        <h3 id=\"sol-3-2\">3.2</h3>\n        <p><b>答案：(A) 充分必要条件。</b></p>\n        <p>由 $\\varphi(1)=0$ 可知</p>\n        $$ f_{+}^{\\prime}(1)=\\lim_{x\\to1^{+}}\\frac{f(x)-f(1)}{x-1}=\\lim_{x\\to1^{+}}\\frac{\\left|x^{3}-1\\right|\\varphi(x)}{x-1}=\\lim_{x\\to1^{+}}(x^{2}+x+1)\\varphi(x)=0, $$\n        $$ f_{-}^{\\prime}(1)=\\lim_{x\\to1^{-}}\\frac{f(x)-f(1)}{x-1}=\\lim_{x\\to1^{-}}\\frac{\\left|x^{3}-1\\right|\\varphi(x)}{x-1}=-\\lim_{x\\to1^{-}}(x^{2}+x+1)\\varphi(x)=0, $$\n        <p>即 $f_{+}^{\\prime}(1)=f_{-}^{\\prime}(1)=0$，所以 $f^{\\prime}(1)=0$。</p>\n        <p>设 $f(x)$ 在 $x=1$ 处可导，因为 $f(1)=0$，所以</p>\n        $$ f_{+}^{\\prime}(1)=\\lim_{x\\to1^{+}}\\frac{f(x)-f(1)}{x-1}=\\lim_{x\\to1^{+}}\\frac{\\left|x^{3}-1\\right|\\varphi(x)}{x-1}=\\lim_{x\\to1^{+}}(x^{2}+x+1)\\varphi(x)=3\\varphi(1), $$\n        $$ f_{-}^{\\prime}(1)=\\lim_{x\\to1^{-}}\\frac{f(x)-f(1)}{x-1}=\\lim_{x\\to1^{-}}\\frac{\\left|x^{3}-1\\right|\\varphi(x)}{x-1}=-\\lim_{x\\to1^{-}}(x^{2}+x+1)\\varphi(x)=-3\\varphi(1). $$\n        <p>由 $f_{+}^{\\prime}(1)=f_{-}^{\\prime}(1)$ 可得，$3\\varphi(1)=-3\\varphi(1)$，故 $\\varphi(1)=0$，应选(A)。</p>\n\n        \n\n        <h3 id=\"sol-3-3\">3.3</h3>\n        <p><b>答案：(B) 与 $\\Delta x$ 等价的无穷小。</b></p>\n        <p>由题设可知 $f'(x_0) = 1$。而 $\\left.\\mathrm{d}y\\right|_{x=x_0} = f'(x_0)\\Delta x = \\Delta x$，因而 $\\lim_{\\Delta x \\to 0} \\frac{\\mathrm{d}y}{\\Delta x}\\big|_{x=x_0} = 1$，即当 $\\Delta x \\to 0$ 时，该函数在 $x = x_0$ 处 $dy$ 与 $\\Delta x$ 是等价无穷小，故选 (B)。</p>\n\n        \n\n        <h3 id=\"sol-3-4\">3.4</h3>\n        <p><b>答案：(A) 高阶无穷小。</b></p>\n        <p>题目给出 $f(x)$ 在 $x_0$ 处可导，考查 $\\lim_{\\Delta x \\to 0} \\frac{\\Delta y - dy}{dy}$，注意，如果 $f(x)$ 在 $x_0$ 处可导，则必定可微分，因此可以由微分的性质入手。</p>\n        <p>由微分的定义可知 $\\Delta y - \\mathrm{d}y = o(\\Delta x)$，而 $\\mathrm{d}y = y' \\mathrm{d}x$，$\\mathrm{d}y\\big|_{x=x_0} = f'(x_0) \\Delta x$。</p>\n        <p>由题设知 $f'(x_{0})\\neq0$，可得</p>\n        $$ \\lim_{\\Delta x\\to0}\\frac{\\Delta y-\\mathrm{d}y}{\\mathrm{d}y}=\\lim_{\\Delta x\\to0}\\frac{o(\\Delta x)}{f^{\\prime}(x_{0})\\Delta x}=\\lim_{\\Delta x\\to0}\\frac{1}{f^{\\prime}(x_{0})}\\cdot\\frac{o(\\Delta x)}{\\Delta x}=0, $$\n        <p>故选(A)。</p>\n\n        \n\n        <h3 id=\"sol-3-5\">3.5</h3>\n        <p><b>答案：$\\varphi(a)$。</b></p>\n        <p>分析：概念题。有的同学用公式法求出 $f'(a)$，但这是错误解法：</p>\n        $$ f^{\\prime}(a)=f^{\\prime}(x)\\big|_{x=a}=\\left[\\varphi(x)+(x-a)\\cdot\\varphi^{\\prime}(x)\\right]\\big|_{x=a}=\\varphi(a)+0=\\varphi(a) $$\n        <p><span class=\"mlp-em-accent\">错误</span>，因为 $\\varphi(x)$ 仅连续，$\\varphi'(x)$ 不一定存在！应该用\"导数定义\"求出。</p>\n        <p>解：导数定义。</p>\n        $$ f^{\\prime}(a)=\\lim_{x\\to a}\\frac{f(x)-f(a)}{x-a}=\\lim_{x\\to a}\\frac{(x-a)\\cdot\\varphi(x)-0}{x-a}=\\lim_{x\\to a}\\varphi(x)=\\varphi(a). $$\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-025"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        \n\n        <h3 id=\"sol-3-6\">3.6</h3>\n        <p><b>答案：$-\\frac{1}{4}f^{\\prime}(0)$。</b></p>\n        <p>解：</p>\n        $$ \\begin{aligned} \\text{原式} =&amp;\\lim_{x\\to0}\\frac{f(1-\\sqrt{\\cos x})-f(0)}{(1-\\sqrt{\\cos x})-0}\\cdot\\lim_{x\\to0}\\frac{1-\\sqrt{\\cos x}}{\\ln(1-x\\sin x)}\\\\=&amp;f^{\\prime}(0)\\lim_{x\\to0}\\frac{1-\\sqrt{\\cos x}}{\\ln(1-x\\sin x)}\\\\&amp;\\xlongequal{\\text{等价无穷小替换}}f^{\\prime}(0)\\lim_{x\\to0}\\frac{\\frac{1}{2}\\cdot\\frac{1}{2}x^{2}}{-x\\sin x}=-\\frac{1}{4}f^{\\prime}(0)\\lim_{x\\to0}\\frac{x^{2}}{x^{2}}=-\\frac{1}{4}f^{\\prime}(0).\\end{aligned} $$\n\n        \n\n        <h3 id=\"sol-3-7\">3.7</h3>\n        <p><b>证明：</b></p>\n        <p>(1) $F_{+}^{\\prime}(x_{0})=\\lim_{x\\to x_{0}^{+}}\\frac{F(x)-F(x_{0})}{x-x_{0}}\\xlongequal{\\text{洛必达法则}}\\lim_{x\\to x_{0}^{+}}\\frac{F^{\\prime}(x)}{1}=A$</p>\n        <p>(2) $F_{-}'(x_0) = \\lim_{x \\to x_0^-} \\frac{F(x) - F(x_0)}{x - x_0}\\xlongequal{\\text{洛必达法则}}\\lim_{x \\to x_0^-} \\frac{F'(x)}{1} = A$</p>\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-note-026"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        \n\n        <h3 id=\"sol-3-8\">3.8</h3>\n        <p><b>解：</b>由可导与连续的关系有</p>\n        $$ \\lim_{x\\to0^{-}}x^{2}\\sin\\frac{\\pi}{x}=\\lim_{x\\to0^{+}}(ax^{2}+b)=A, $$\n        <p>所以 $A=b=0$。又</p>\n        $$ f_{-}^{\\prime}(0)=\\lim_{x\\to0^{-}}\\frac{x^{2}\\sin\\frac{\\pi}{x}-0}{x-0}=0,\\quad f_{+}^{\\prime}(0)=\\lim_{x\\to0^{+}}\\frac{ax^{2}-0}{x-0}=0, $$\n        <p>所以 $a$ 可以为任意常数，且 $f'(0)=0$。</p>\n\n        \n\n        <h3 id=\"sol-3-9\">3.9</h3>\n        <p><b>证明：</b>使用泰勒公式，有</p>\n        $$ \\lim_{x\\to0}\\frac{\\ln(1-2x)+2xf(x)}{x^{2}}=\\lim_{x\\to0}\\frac{-2x-\\frac{1}{2}\\cdot4x^{2}+o(x^{2})+2xf(x)}{x^{2}}=2\\lim_{x\\to0}\\frac{f(x)-1}{x}-2+0=0, $$\n        <p>于是极限 $\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=1$，即为 $f'(0)$，于是函数 $f(x)$ 在 $x=0$ 处可导，且 $f'(0)=1$。</p>\n      "
+        }
+      ],
+      "data": {
+        "num": "解",
+        "secLabel": "参考答案"
+      }
+    },
+    {
+      "id": "l3-note-025",
+      "type": "note",
+      "parent": "l3-sol",
+      "order": 0,
+      "anchor": "l3-note-025",
+      "title": "meth",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<p>求导数时，当函数不具备\"导数存在\"的条件时，往往只能用\"导数定义\"求。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l3-note-026",
+      "type": "note",
+      "parent": "l3-sol",
+      "order": 1,
+      "anchor": "l3-note-026",
+      "title": "warn",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n            <p><b>注：</b>满足(1)，(2)的条件时，有 $\\lim_{x \\to x_0} F'(x) \\xlongequal{\\text{存在}}A$，则 $F'_+(x_0) \\xlongequal{\\text{存在}}A$。但 $\\lim_{x \\to x_0} F'(x)$ 不存在时，$F'_+(x_0)$ 亦可能存在。如 $F(x)=\\left\\{\\begin{aligned}&amp;x^2\\sin\\frac{1}{x},&amp;x\\neq0,\\\\&amp;0,&amp;x=0.\\end{aligned}\\right.$</p>\n            <p>当 $x=0$ 时，$F'(0)=\\lim_{x\\to0}\\frac{F(x)-F(0)}{x-0}=\\lim_{x\\to0}x\\sin\\frac{1}{x}=0$。</p>\n            <p>当 $x \\neq 0$ 时，$F'(x) = 2x \\sin \\frac{1}{x} - \\cos \\frac{1}{x}$，$\\lim_{x \\to 0^{+}} F'(x)$ 不存在。但由 $F'(0) = 0$，知 $F_{+}'(0) = 0$（存在）。</p>\n          "
+        }
+      ],
+      "subtype": "warn"
+    },
+    {
+      "id": "l3-sf",
+      "type": "card",
+      "parent": null,
+      "order": 22,
+      "anchor": "sf",
+      "title": "核心公式速查",
+      "sourceAnchor": "sf",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        \n        <h2>核心公式速查</h2>\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-006"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-007"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-008"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-010"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-011"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-012"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-013"
+        },
+        {
+          "k": "html",
+          "html": "\n\n        "
+        },
+        {
+          "k": "child",
+          "id": "l3-fbox-014"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        }
+      ],
+      "data": {
+        "num": "公",
+        "secLabel": "速查手册"
+      }
+    },
+    {
+      "id": "l3-fbox-006",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 0,
+      "anchor": "l3-fbox-006",
+      "title": "① 导数定义（增量式与函数式）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">① 导数定义（增量式与函数式）</div>\n          <p>增量式：$f^{\\prime}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{f(x_{0}+\\Delta x)-f(x_{0})}{\\Delta x}$</p>\n          <p>函数式：$f^{\\prime}(x_{0})=\\lim_{x\\to x_{0}}\\frac{f(x)-f(x_{0})}{x-x_{0}}$</p>\n          <p>广义化：$f^{\\prime}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{f(x_{0}+\\text{狗})-f(x_{0})}{\\text{狗}}$</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-007",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 1,
+      "anchor": "l3-fbox-007",
+      "title": "② 导数存在条件与记号",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">② 导数存在条件与记号</div>\n          <p>$f(x)$ 在点 $x_0$ 处可导 $\\Leftrightarrow$ 左、右导数均存在且相等</p>\n          <p>$f'_-(x_0) = f'_+(x_0)$ 两者同时存在且相等则 $f'(x_0)$ 存在</p>\n          <p>记号：拉格朗日记法 $f'(x_0)$，莱布尼茨记法 $\\left.\\frac{dy}{dx}\\right|_{x=x_0}$</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-008",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 2,
+      "anchor": "l3-fbox-008",
+      "title": "③ 极限、连续、可导的关系链",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">③ 极限、连续、可导的关系链</div>\n          <p>可导 $\\Rightarrow$ 连续 $\\Rightarrow$ 极限存在（箭头不可逆）</p>\n          <p>存在：有定义即可；连续：$\\lim_{x\\to x_0} f(x) = f(x_0)$；可导：导数定义式极限存在</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-009",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 3,
+      "anchor": "l3-fbox-009",
+      "title": "④ 导数的几何意义",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">④ 导数的几何意义</div>\n          <p>切线斜率：$k = f'(x_0)$</p>\n          <p>切线方程：$y - y_0 = f'(x_0)(x - x_0)$</p>\n          <p>法线方程：$y - y_0 = -\\frac{1}{f'(x_0)}(x - x_0)$（$f'(x_0)\\neq0$）</p>\n          <p>切线存在 $\\not\\Rightarrow$ 导数存在；导数存在 $\\Rightarrow$ 切线存在</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-010",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 4,
+      "anchor": "l3-fbox-010",
+      "title": "⑤ 高阶导数",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">⑤ 高阶导数</div>\n          <p>二阶：$f^{\\prime \\prime}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{f^{\\prime}(x_{0}+\\Delta x)-f^{\\prime}(x_{0})}{\\Delta x}$</p>\n          <p>$n$阶：$f^{(n)}(x_{0})=\\lim_{\\Delta x\\to0}\\frac{f^{(n-1)}(x_{0}+\\Delta x)-f^{(n-1)}(x_{0})}{\\Delta x}$</p>\n          <p>$f^{(n)}(x_0)$ 存在 $\\Rightarrow$ $f^{(n-1)}(x)$ 在 $x_0$ 附近有定义且在 $x_0$ 处连续</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-011",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 5,
+      "anchor": "l3-fbox-011",
+      "title": "⑥ 微分概念",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">⑥ 微分概念</div>\n          <p>$\\Delta y = A\\Delta x + o(\\Delta x)$，其中 $dy = A\\Delta x$ 为线性主部</p>\n          <p>可微 $\\Leftrightarrow$ 可导（一元函数充要条件）</p>\n          <p>$dy = f'(x_0)dx = f'(x_0)\\Delta x$</p>\n          <p>增量 $\\approx$ 微分 + 高阶无穷小：$\\Delta y = dy + o(\\Delta x)$</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-012",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 6,
+      "anchor": "l3-fbox-012",
+      "title": "⑦ 可导函数的奇偶性与周期性",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">⑦ 可导函数的奇偶性与周期性</div>\n          <p>可导偶函数 $\\Rightarrow$ 导数为奇函数</p>\n          <p>可导奇函数 $\\Rightarrow$ 导数为偶函数</p>\n          <p>可导周期函数（周期T）$\\Rightarrow$ 导数也是周期函数（周期T）</p>\n          <p>每求导一次，奇偶性互换一次</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-013",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 7,
+      "anchor": "l3-fbox-013",
+      "title": "⑧ $f(x)$ 与 $|f(x)|$ 的可导性关系",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">⑧ $f(x)$ 与 $|f(x)|$ 的可导性关系</div>\n          <p>若 $f(x_0) \\neq 0$，$f$ 在 $x_0$ 可导 $\\Rightarrow$ $|f|$ 在 $x_0$ 可导</p>\n          <p>若 $f(x_0)=0$ 且 $f'(x_0)=0$ $\\Rightarrow$ $|f|$ 在 $x_0$ 可导，导数为0</p>\n          <p>若 $f(x_0)=0$ 且 $f'(x_0)\\neq0$ $\\Rightarrow$ $|f|$ 在 $x_0$ 不可导</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-fbox-014",
+      "type": "fbox",
+      "parent": "l3-sf",
+      "order": 8,
+      "anchor": "l3-fbox-014",
+      "title": "⑨ 必背公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<div class=\"ftitle mlp-ftitle\">⑨ 必背公式</div>\n          <p>$(uv)' = u'v + uv'$</p>\n          <p>$(u_1u_2u_3)' = u_1'u_2u_3 + u_1u_2'u_3 + u_1u_2u_3'$</p>\n          <p>$[(\\mathbf{e}^x - 1)g(x)]' = \\mathbf{e}^x g(x) + (\\mathbf{e}^x - 1)g'(x)$</p>"
+        }
+      ]
+    },
+    {
+      "id": "l3-sig-001",
+      "type": "signature",
+      "parent": null,
+      "order": 23,
+      "anchor": "l3-sig-001",
+      "title": "签名",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        整理自《考研数学基础 30 讲 · 高等数学分册》第 3 讲<br>\n        王子/公主请上岸 🚀\n      "
+        }
+      ]
+    }
+  ],
+  "missingFigures": [
+    {
+      "lecture": "l3",
+      "figure": "图3-1",
+      "variants": [],
+      "blockId": "l3-fig-001",
+      "caption": "图3-1（时间-位移图像）",
+      "context": "实际问题数学化，时间与位移图像如图3-1所示：",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-2",
+      "variants": [],
+      "blockId": "l3-fig-002",
+      "caption": "图3-2（存在） · 图3-3（连续） · 图3-4（可导）",
+      "context": "存在是说，给了一个x，就有一个y对应在那里（见图3-2），它附近的点X们所对应的Y们，也是如此，它们只是在那里，无牵无挂；",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-3",
+      "variants": [],
+      "blockId": "l3-fig-002",
+      "caption": "图3-2（存在） · 图3-3（连续） · 图3-4（可导）",
+      "context": "连续是说，Y们充分靠近y（见图3-3），它们彼此的距离小到无法用任何小的正实数表达，只能用超实数\"无穷小\"来衡量，它们并不只是在那里，它们相依相偎；",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-4",
+      "variants": [],
+      "blockId": "l3-fig-002",
+      "caption": "图3-2（存在） · 图3-3（连续） · 图3-4（可导）",
+      "context": "可导是说，它们不仅依偎在一起，而且Y们靠近y的速度不会比X们靠近x的速度慢，也就是速度一样或者速度更快（见图3-4）。",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-5",
+      "variants": [
+        "a",
+        "b",
+        "c"
+      ],
+      "blockId": "l3-fig-008",
+      "caption": "",
+      "context": "因为在 $x_{0}$ 处，$f(x)$ 的微观性态图（放大足够多倍）如图3-5(a)~(c)所示。而 $|f(x)|$ 如图3-6(a)~(c)所示。点点相依相偎的图3-5(a)~(c)，加",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-6",
+      "variants": [
+        "a",
+        "b",
+        "c"
+      ],
+      "blockId": "l3-fig-008",
+      "caption": "",
+      "context": "在 $x_{0}$ 处，$f(x)$ 的微观性态图（放大足够多倍）如图3-5(a)~(c)所示。而 $|f(x)|$ 如图3-6(a)~(c)所示。点点相依相偎的图3-5(a)~(c)，加上绝对值后依然相依相偎成为图3-6(a)~(c)，故",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-7",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l3-fig-009",
+      "caption": "",
+      "context": "为什么反过来不对？很简单，你看 $|f(x)|$ 相依相偎，连续[见图3-7(b)]，可 $f(x)$ 却相距甚远，自然不连续[见图3-7(a)]。",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-8",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l3-fig-010",
+      "caption": "",
+      "context": "比如，$f(x)$ 在 $x_0$ 点处的微观性态图如图3-8(a)所示（放大足够多倍），其在 $x_0$ 处可导，则 $|f(x)|$ 如图3-8(b)所示。",
+      "references": 4
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-9",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l3-fig-011",
+      "caption": "",
+      "context": "(x)$ 在 $x_0$ 处可导，且 $f(x_0) \\neq 0$，则 $|f(x)|$ 在 $x_0$ 处必可导，如图3-9(a)，图3-9(b)所示。",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-10",
+      "variants": [],
+      "blockId": "l3-fig-003",
+      "caption": "图3-10（切线几何意义示意图）",
+      "context": " $x_0$ 处的导数值 $f'(x_0)$ 就是曲线 $y = f(x)$ 在点 $(x_0, y_0)$ 处切线（见图3-10）的斜率 $k$，即 $k = f'(x_0)$，于是曲线 $y = f(x)$ 在点 $(x_0, y_0)",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-11",
+      "variants": [],
+      "blockId": "l3-fig-004",
+      "caption": "图3-11 实点（角点）",
+      "context": "图3-11 实点（角点）",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-12",
+      "variants": [],
+      "blockId": "l3-fig-005",
+      "caption": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）",
+      "context": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-13",
+      "variants": [],
+      "blockId": "l3-fig-005",
+      "caption": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）",
+      "context": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-14",
+      "variants": [],
+      "blockId": "l3-fig-006",
+      "caption": "图3-14（正方形面积增量示意图）",
+      "context": "如图3-14所示，设正方形边长为1，当其边长增加 $\\Delta x$ 时，它的面积 $S$ 增加了：",
+      "references": 4
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-15",
+      "variants": [],
+      "blockId": "l3-fig-007",
+      "caption": "图3-15（可微的几何意义示意图）",
+      "context": "图3-15可以较好地帮助考生理解以上论述。",
+      "references": 2
+    }
+  ]
+}

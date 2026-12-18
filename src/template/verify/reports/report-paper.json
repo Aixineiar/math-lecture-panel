@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "label": "讲义风",
+  "source": "第3讲_一元函数微分学的概念_v3.html",
+  "rebuilt": "第3讲_一元函数微分学的概念_讲义风.html",
+  "generatedAt": "2026-11-29T21:59:59.313Z",
+  "allPass": true,
+  "checks": [
+    {
+      "id": "C1",
+      "name": "教学内容零丢失",
+      "pass": true,
+      "detail": {
+        "sourceTokens": 1905,
+        "rebuiltTokens": 1905,
+        "diffCount": 0,
+        "diffs": []
+      }
+    },
+    {
+      "id": "C2",
+      "name": "公式源可回读",
+      "pass": true,
+      "detail": {
+        "renderedMathElements": 808,
+        "emptyLatex": 0,
+        "sourceMath": 808,
+        "rebuiltMath": 808,
+        "mathDiffCount": 0
+      }
+    },
+    {
+      "id": "C3",
+      "name": "例题编号保留",
+      "pass": true,
+      "detail": {
+        "origCount": 20,
+        "builtCount": 20,
+        "manifestCount": 20,
+        "missingInBuilt": []
+      }
+    },
+    {
+      "id": "C4",
+      "name": "图引用保留与占位框",
+      "pass": true,
+      "detail": {
+        "origFigures": 15,
+        "placeholderBlocks": 11,
+        "coveredFigures": 15,
+        "uncovered": []
+      }
+    },
+    {
+      "id": "C5",
+      "name": "缺图清单完整",
+      "pass": true,
+      "detail": {
+        "listed": 15,
+        "origFigures": 15,
+        "notListed": [],
+        "missingNoContext": 0
+      }
+    },
+    {
+      "id": "B1",
+      "name": "块id唯一",
+      "pass": true,
+      "detail": {
+        "blockCount": 110,
+        "dupIds": []
+      }
+    },
+    {
+      "id": "B2",
+      "name": "块清单覆盖",
+      "pass": true,
+      "detail": {
+        "manifestBlocks": 110,
+        "domBlocks": 110,
+        "missingInDom": [],
+        "extraInDom": []
+      }
+    },
+    {
+      "id": "B3",
+      "name": "树形父子关系",
+      "pass": true,
+      "detail": {
+        "badParent": [],
+        "cycle": []
+      }
+    },
+    {
+      "id": "B4",
+      "name": "内容哈希重算",
+      "pass": true,
+      "detail": {
+        "checked": 110,
+        "mismatchCount": 0,
+        "mismatches": []
+      }
+    }
+  ]
+}

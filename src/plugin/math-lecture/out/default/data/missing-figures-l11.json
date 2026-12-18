@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "figures": [
+    {
+      "lecture": "l11",
+      "figure": "图11-1",
+      "variants": [],
+      "blockId": "l11-fig-001",
+      "caption": "",
+      "context": "fty}{\\infty}\\right)$ 不能用洛必达法则，因为含跳跃间断点的函数 $f(x)$ 无原函数（跳跃间断点见图 11-1）。",
+      "references": 2
+    }
+  ]
+}

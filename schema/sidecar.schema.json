@@ -1,0 +1,249 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "math-lecture-panel/sidecar/1.0.0",
+  "title": "sidecar 数据契约",
+  "description": "运行时数据存插件数据目录 data/sidecar/，每种一个 JSON 文件：wrongbook.json、bookmarks.json、marks.json、progress.json、edit-overlay.json、drag-overlay.json。讲义 HTML 不因这些数据改动。每个文件带 schemaVersion（契约版本）与 revision（单调递增写入计数，供冲突检测）；写入方须先读 revision，写回时 revision+1。",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "revision", "updatedAt"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "kind": {
+      "enum": ["wrongbook", "bookmarks", "marks", "progress", "edit-overlay", "drag-overlay", "collections", "tags"]
+    },
+    "revision": { "type": "integer", "minimum": 0 },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "kind": { "const": "wrongbook" },
+        "entries": { "type": "array", "items": { "$ref": "#/definitions/wrongbookEntry" } }
+      },
+      "required": ["entries"]
+    },
+    {
+      "properties": {
+        "kind": { "const": "bookmarks" },
+        "entries": { "type": "array", "items": { "$ref": "#/definitions/bookmarkEntry" } }
+      },
+      "required": ["entries"]
+    },
+    {
+      "properties": {
+        "kind": { "const": "marks" },
+        "entries": { "type": "array", "items": { "$ref": "#/definitions/markEntry" } }
+      },
+      "required": ["entries"]
+    },
+    {
+      "properties": {
+        "kind": { "const": "progress" },
+        "lectures": { "type": "object", "additionalProperties": { "$ref": "#/definitions/progressEntry" } }
+      },
+      "required": ["lectures"]
+    },
+    {
+      "properties": {
+        "kind": { "const": "edit-overlay" },
+        "ops": { "type": "array", "items": { "$ref": "#/definitions/editOpStub" } }
+      },
+      "required": ["ops"]
+    },
+    {
+      "properties": {
+        "kind": { "const": "drag-overlay" },
+        "lectures": { "type": "object", "additionalProperties": { "$ref": "#/definitions/dragOverlayLecture" } }
+      },
+      "required": ["lectures"]
+    },
+    {
+      "properties": {
+        "kind": { "const": "collections" },
+        "entries": { "type": "array", "items": { "$ref": "#/definitions/collectionEntry" } }
+      },
+      "required": ["entries"]
+    },
+    {
+      "properties": {
+        "kind": { "const": "tags" },
+        "entries": { "type": "array", "items": { "$ref": "#/definitions/tagEntry" } }
+      },
+      "required": ["entries"]
+    }
+  ],
+  "definitions": {
+    "lectureKey": { "type": "string", "pattern": "^l[0-9]+$" },
+    "blockId": { "type": "string", "pattern": "^l[0-9]+-[a-z0-9][a-z0-9-]*$" },
+    "wrongbookEntry": {
+      "type": "object",
+      "required": ["id", "lecture", "blockId", "label", "addedAt", "mastered", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "条目 id，wb-{lecture}-{blockId}，同一例题只收录一次" },
+        "lecture": { "$ref": "#/definitions/lectureKey" },
+        "blockId": { "$ref": "#/definitions/blockId", "description": "指向 example 块" },
+        "label": { "type": "string", "description": "收录时的显示标签（例3.5），供列表展示" },
+        "difficulty": { "enum": ["easy", "medium", "hard"] },
+        "addedAt": { "type": "string", "format": "date-time" },
+        "mastered": { "type": "boolean" },
+        "note": { "type": "string" },
+        "review": {
+          "type": "object",
+          "required": ["stage", "dueAt"],
+          "additionalProperties": false,
+          "properties": {
+            "stage": { "type": "integer", "minimum": 0, "description": "间隔重复阶段，0 为新收录" },
+            "dueAt": { "type": "string", "format": "date-time", "description": "下次复习时间，排期算法由面板实现" },
+            "lastReviewedAt": { "type": ["string", "null"], "format": "date-time" },
+            "lapses": { "type": "integer", "minimum": 0, "description": "遗忘次数" }
+          }
+        }
+      }
+    },
+    "bookmarkEntry": {
+      "type": "object",
+      "required": ["id", "lecture", "blockId", "anchor", "createdAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "lecture": { "$ref": "#/definitions/lectureKey" },
+        "blockId": { "$ref": "#/definitions/blockId" },
+        "anchor": { "type": "string" },
+        "title": { "type": "string", "description": "书签显示名，默认取块 title" },
+        "note": { "type": "string", "description": "书签备注" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "markEntry": {
+      "type": "object",
+      "required": ["id", "lecture", "blockId", "quote", "createdAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "lecture": { "$ref": "#/definitions/lectureKey" },
+        "blockId": { "$ref": "#/definitions/blockId" },
+        "quote": { "type": "string", "minLength": 1, "description": "标记的原文句子（规范化文本）" },
+        "prefix": { "type": "string", "maxLength": 32, "description": "quote 前至多 32 字上下文，供重定位" },
+        "suffix": { "type": "string", "maxLength": 32, "description": "quote 后至多 32 字上下文，供重定位" },
+        "color": { "type": "string", "description": "高亮色键，由面板主题定义" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "progressEntry": {
+      "type": "object",
+      "required": ["blockId", "anchor", "scrollRatio", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "blockId": { "$ref": "#/definitions/blockId", "description": "上次视口所在块" },
+        "anchor": { "type": "string" },
+        "scrollRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "editOpStub": {
+      "type": "object",
+      "required": ["opId", "lecture", "op", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "opId": { "type": "string" },
+        "lecture": { "$ref": "#/definitions/lectureKey" },
+        "op": {
+          "type": "string",
+          "description": "操作类型；完整 CRUD/类型转换/LaTeX 编辑/撤销栈契约见 schema/reserved/edit-ops.schema.json（P7 冻结）"
+        },
+        "at": { "type": "string", "format": "date-time" },
+        "blockId": { "type": "string", "description": "目标块 id；载荷细节见 schema/reserved/edit-ops.schema.json" },
+        "create": { "type": "object", "description": "create-block 载荷；结构见 schema/reserved/edit-ops.schema.json" },
+        "update": { "type": "object", "description": "update-block 载荷；结构见 schema/reserved/edit-ops.schema.json" },
+        "convert": {
+          "type": "object",
+          "description": "convert-type 载荷；结构见 schema/reserved/edit-ops.schema.json"
+        },
+        "latex": { "type": "object", "description": "edit-latex 载荷；结构见 schema/reserved/edit-ops.schema.json" },
+        "inverse": { "type": "object", "description": "逆操作（op 形态）；结构见 schema/reserved/edit-ops.schema.json" }
+      },
+      "description": "编辑覆盖存储信封。op 载荷细节由 P7 预留契约定义，本 schema 只冻结存储形态；键集与 schema/reserved/edit-ops.schema.json definitions.op 一致（TK-69 三方一致性测试锁定）。"
+    },
+    "dragOverlayLecture": {
+      "type": "object",
+      "required": ["moves"],
+      "additionalProperties": false,
+      "properties": {
+        "moves": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["blockId", "parent", "order"],
+            "additionalProperties": false,
+            "properties": {
+              "blockId": { "$ref": "#/definitions/blockId" },
+              "parent": { "type": ["string", "null"], "description": "目标父块 id，null 表示顶层；允许跨级 reparent" },
+              "order": { "type": "integer", "minimum": 0, "description": "目标同级序号" }
+            }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "description": "拖拽覆盖层：只表达顺序与父级变化，不改块 id、不改显示标签。面板按覆盖层呈现，导出固化时才写回 HTML。"
+    },
+    "collectionEntry": {
+      "type": "object",
+      "required": ["id", "title", "items", "createdAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^col-[0-9]{13}-[0-9]{3}$",
+          "description": "col-毫秒时间戳-3 位段内序号"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": { "$ref": "#/definitions/collectionItem" }
+        },
+        "source": { "type": "object", "description": "来源操作与参数摘要，只用于展示与审计" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "description": "已保存的集合定义：只存选择集，重开时按当前内容重新渲染，缺失块跳过并提示。"
+    },
+    "collectionItem": {
+      "type": "object",
+      "required": ["lecture", "blockId"],
+      "additionalProperties": false,
+      "properties": {
+        "lecture": { "$ref": "#/definitions/lectureKey" },
+        "blockId": { "$ref": "#/definitions/blockId" }
+      }
+    },
+    "tagEntry": {
+      "type": "object",
+      "required": ["id", "name", "targets", "createdAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^tg-[0-9]{13}-[0-9]{3}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "color": { "type": "string", "maxLength": 24, "description": "色键，白名单由 subject 注入" },
+        "note": { "type": "string", "maxLength": 200 },
+        "targets": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "required": ["lecture", "addedAt"],
+            "additionalProperties": false,
+            "properties": {
+              "lecture": { "$ref": "#/definitions/lectureKey" },
+              "blockId": { "$ref": "#/definitions/blockId", "description": "省略即讲次级标签" },
+              "addedAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "description": "标签最小形态：只够查询分支反查 targets 与列表展示，管理 UX 留 F2。"
+    }
+  }
+}

@@ -1,0 +1,1622 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 11,
+    "key": "l11",
+    "title": "一元函数积分学的应用（二）—— 积分等式与积分不等式",
+    "chapterId": "ch3",
+    "sourceFile": "第11讲-积分等式与积分不等式.html",
+    "outputFile": "第11讲_一元函数积分学的应用（二）—— 积分等式与积分不等式.html",
+    "description": "积分等式与积分不等式"
+  },
+  "hero": {
+    "watermark": "11",
+    "eyebrow": "考研数学基础 30 讲 · 高等数学分册",
+    "label": "第 11 讲",
+    "title": "一元函数积分学的应用（二）",
+    "subtitle": "积分等式与积分不等式",
+    "meta": [
+      "考题：积分等式、积分不等式的求法",
+      "题型：解答题",
+      "重难点：求积分 · 积分后求极限"
+    ]
+  },
+  "toc": [
+    {
+      "href": "#top",
+      "cls": "",
+      "html": "总目标与考情"
+    },
+    {
+      "href": "#s0",
+      "cls": "",
+      "html": "<span class=\"ch-no\">导</span> 知识结构总览"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s1",
+      "cls": "",
+      "html": "<span class=\"ch-no\">01</span> 积分等式"
+    },
+    {
+      "href": "#s1-1",
+      "cls": "l2",
+      "html": "① 用中值定理"
+    },
+    {
+      "href": "#e111",
+      "cls": "l4",
+      "html": "例 11.1"
+    },
+    {
+      "href": "#e112",
+      "cls": "l4",
+      "html": "例 11.2"
+    },
+    {
+      "href": "#s1-2",
+      "cls": "l2",
+      "html": "② 用夹逼准则"
+    },
+    {
+      "href": "#e113",
+      "cls": "l4",
+      "html": "例 11.3"
+    },
+    {
+      "href": "#e114",
+      "cls": "l4",
+      "html": "例 11.4"
+    },
+    {
+      "href": "#e115",
+      "cls": "l4",
+      "html": "例 11.5"
+    },
+    {
+      "href": "#s1-3",
+      "cls": "l2",
+      "html": "③ 用积分法"
+    },
+    {
+      "href": "#e116",
+      "cls": "l4",
+      "html": "例 11.6"
+    },
+    {
+      "href": "#s2",
+      "cls": "",
+      "html": "<span class=\"ch-no\">02</span> 积分不等式"
+    },
+    {
+      "href": "#s2-1",
+      "cls": "l2",
+      "html": "① 用函数的单调性"
+    },
+    {
+      "href": "#e117",
+      "cls": "l4",
+      "html": "例 11.7"
+    },
+    {
+      "href": "#s2-2",
+      "cls": "l2",
+      "html": "② 用拉格朗日中值定理"
+    },
+    {
+      "href": "#e118",
+      "cls": "l4",
+      "html": "例 11.8"
+    },
+    {
+      "href": "#s2-3",
+      "cls": "l2",
+      "html": "③ 用泰勒公式"
+    },
+    {
+      "href": "#e119",
+      "cls": "l4",
+      "html": "例 11.9"
+    },
+    {
+      "href": "#s2-4",
+      "cls": "l2",
+      "html": "④ 用积分法"
+    },
+    {
+      "href": "#e1110",
+      "cls": "l4",
+      "html": "例 11.10"
+    },
+    {
+      "href": "#s2-5",
+      "cls": "l2",
+      "html": "⑤ 用牛顿-莱布尼茨公式"
+    },
+    {
+      "href": "#e1111",
+      "cls": "l4",
+      "html": "例 11.11"
+    },
+    {
+      "href": "#sf",
+      "cls": "",
+      "html": "<span class=\"ch-no\">式</span> 公式汇总（核心定理速查）"
+    },
+    {
+      "href": "#hw",
+      "cls": "",
+      "html": "<span class=\"ch-no\">题</span> 基础习题精练"
+    },
+    {
+      "href": "#h1",
+      "cls": "l4",
+      "html": "11.1 二阶导数符号判断"
+    },
+    {
+      "href": "#h2",
+      "cls": "l4",
+      "html": "11.2 余弦-正弦积分比较"
+    },
+    {
+      "href": "#h3",
+      "cls": "l4",
+      "html": "11.3 变限积分等式"
+    },
+    {
+      "href": "#h4",
+      "cls": "l4",
+      "html": "11.4 严格单调的积分不等式"
+    },
+    {
+      "href": "#h5",
+      "cls": "l4",
+      "html": "11.5 导数有界下的积分估计"
+    },
+    {
+      "href": "#h6",
+      "cls": "l4",
+      "html": "11.6 二阶正的下界估计"
+    },
+    {
+      "href": "#snext",
+      "cls": "",
+      "html": "<span class=\"ch-no\">03</span> 下讲预告：第 12 讲"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "l11-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l11-card-001",
+      "title": "考题、题型、目标与重难点",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>考题、题型、目标与重难点</h2>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-tbl-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-001"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考情"
+      }
+    },
+    {
+      "id": "l11-tbl-001",
+      "type": "table",
+      "parent": "l11-card-001",
+      "order": 0,
+      "anchor": "l11-tbl-001",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table class=\"goals mlp-goals\">\n        <tr><th>考题</th><td>积分等式、积分不等式的求法</td></tr>\n        <tr><th>题型</th><td>解答题</td></tr>\n        <tr><th>目标</th>\n          <td>① 掌握定积分中值定理，掌握用夹逼准则求一类积分极限与证明某些特殊的积分等式；<br>\n          ② 掌握函数单调性、拉格朗日中值定理、泰勒公式、换元积分法与分部积分法、牛顿-莱布尼茨公式，并会证明积分形式的不等式。</td></tr>\n        <tr><th>重难点</th><td>① 求积分；② 积分后求极限</td></tr>\n      </table>"
+        }
+      ],
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l11-note-001",
+      "type": "note",
+      "parent": "l11-card-001",
+      "order": 1,
+      "anchor": "l11-note-001",
+      "title": "一句话",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>一句话</strong><p>\"两大考点、三大工具、五种证法\"——<b>积分等式</b>（重中之重的核心）+ <b>积分不等式</b>（出大题或难度大的小题）。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l11-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "sourceAnchor": "s0",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>知识结构总览</h2>\n      <p>本讲按\"考点 → 方法\"两条线组织：</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-map-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-002"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "导",
+        "secLabel": "OVERVIEW · 总览"
+      }
+    },
+    {
+      "id": "l11-map-001",
+      "type": "map-box",
+      "parent": "l11-s0",
+      "order": 0,
+      "anchor": "l11-map-001",
+      "title": "知识地图",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <p><b>考点（两类）：</b></p>\n        <ul>\n          <li>① $\\displaystyle\\int_a^b$（直接求值）</li>\n          <li>② $\\displaystyle\\lim_{n\\to\\infty}\\int_a^b$（积分后求极限）</li>\n        </ul>\n        <p><b>方法分两大类：</b></p>\n        <ul>\n          <li><b>积分等式（重中之重的核心）</b>\n            <ul>\n              <li>用中值定理（推广的积分中值定理）</li>\n              <li>用夹逼准则</li>\n              <li>用积分法（凑微分、换元、分部积分）</li>\n            </ul>\n          </li>\n          <li><b>积分不等式（出大题或难度大的小题）</b>\n            <ul>\n              <li>用函数的单调性</li>\n              <li>用拉格朗日中值定理</li>\n              <li>用泰勒公式</li>\n              <li>用积分法</li>\n              <li>用牛顿-莱布尼茨公式</li>\n            </ul>\n          </li>\n        </ul>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-note-002",
+      "type": "note",
+      "parent": "l11-s0",
+      "order": 1,
+      "anchor": "l11-note-002",
+      "title": "引言",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>引言</strong><p>积分等式问题主要涉及积分形式的中值定理（见例 11.1、11.2），用夹逼准则求一类积分的极限（见例 11.3～11.5）与证明某些特殊的积分等式（见例 11.6(1)）；积分不等式问题主要涉及积分形式的不等式证明，可用函数的单调性（见例 11.7）、拉格朗日中值定理（见例 11.8）、泰勒公式（见例 11.9）、积分法（见例 11.10）与牛顿-莱布尼茨公式（见例 11.11）来解决。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l11-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "积分等式",
+      "sourceAnchor": "s1",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>积分等式</h2>\n      <p>积分等式是本讲的<b>\"重中之重\"</b>，对应三种工具：<b>中值定理、夹逼准则、积分法</b>。</p>\n\n      <h3 id=\"s1-1\">① 用中值定理</h3>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e111"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e112"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s1-2\">② 用夹逼准则</h3>\n      <p>对于 $\\displaystyle\\lim_{n\\to\\infty}\\int_a^b$ 类的\"积分号下求极限\"问题：若被积函数中含有 $n$ 且无法直接用中值定理处理时，可尝试\"<b>放缩 + 夹逼准则</b>\"。常用放缩方向：</p>\n      <ul>\n        <li>利用保号性：$0\\leqslant\\cdot\\leqslant\\cdot$</li>\n        <li>利用等价无穷小：$\\sin x\\sim x$、$1-\\cos x\\sim \\dfrac{x^2}{2}$</li>\n        <li>利用常见放缩：$\\ln(1+x)\\leqslant x$、$\\mathrm{e}^x\\geqslant 1+x$</li>\n      </ul>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e113"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e114"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e115"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s1-3\">③ 用积分法（恒等变形、换元法、分部积分法）</h3>\n      <p>当题目中出现函数和函数的二阶导数时，往往需要<b>两次分部积分</b>。</p>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e116"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l11-fbox-001",
+      "type": "fbox",
+      "parent": "l11-s1",
+      "order": 0,
+      "anchor": "l11-fbox-001",
+      "title": "推广的积分中值定理（考试可直接使用）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">推广的积分中值定理（考试可直接使用）</div>\n        <p>设 $f(x),g(x)$ 在 $[a,b]$ 上连续，且 $g(x)$ 在 $[a,b]$ 上不变号，则\n        $$\\exists\\,\\xi\\in(a,b),\\quad \\int_a^b f(x)g(x)\\,\\mathrm{d}x = f(\\xi)\\int_a^b g(x)\\,\\mathrm{d}x.$$\n        </p>\n        <p>▶ <b>特例：</b>当 $g(x)\\equiv 1&gt;0$ 时，即 $\\displaystyle\\int_a^b f(x)\\mathrm{d}x=f(\\xi)(b-a),\\ \\xi\\in[a,b]$（积分中值定理）。</p>\n        <p>▶ <b>推广：</b>① 当变积分区间 $[a,b]\\to[a,x]$ 时，$\\xi=\\xi(x)$；② 当被积函数 $f(x)\\to f(x,n)$ 或函数组时，$\\xi=\\xi(n)$。</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-e111",
+      "type": "example",
+      "parent": "l11-s1",
+      "order": 1,
+      "anchor": "e111",
+      "title": "例 11.1",
+      "sourceAnchor": "e111",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-001"
+        }
+      ],
+      "label": "例 11.1",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★★"
+      },
+      "bodyHtml": "\n(1) 设 $f(x),g(x)$ 在 $[a,b]$ 上连续，且 $g(x)$ 在 $[a,b]$ 上不变号，证明：$\\exists\\,\\xi\\in(a,b)$，使得\n        $$\\int_a^b f(x)g(x)\\,\\mathrm{d}x = f(\\xi)\\int_a^b g(x)\\,\\mathrm{d}x;$$\n        (2) 设 $f(x)$ 在 $[1,2]$ 上连续，计算 $\\displaystyle\\lim_{n\\to\\infty}\\int_1^2 f(x)\\mathrm{e}^{-x^n}\\,\\mathrm{d}x$。\n          "
+    },
+    {
+      "id": "l11-ans-001",
+      "type": "answer",
+      "parent": "l11-e111",
+      "order": 0,
+      "anchor": "l11-ans-001",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>(1) 证：</b>若 $g(x)\\equiv 0$，结论显然成立。</p>\n            <p>若 $g(x)\\not\\equiv 0$，由不变号，不妨设 $g(x)&gt;0$。令\n            $$F(x)=\\int_a^x f(t)g(t)\\,\\mathrm{d}t,\\quad G(x)=\\int_a^x g(t)\\,\\mathrm{d}t.$$\n            </p>\n            <p>在 $[a,b]$ 上对 $F(x),G(x)$ 应用柯西中值定理（适用于两个函数），有\n            $$\\frac{F(b)-F(a)}{G(b)-G(a)}=\\frac{F'(\\xi)}{G'(\\xi)},\\quad \\xi\\in(a,b),$$\n            即\n            $$\\frac{\\int_a^b f(x)g(x)\\,\\mathrm{d}x-0}{\\int_a^b g(x)\\,\\mathrm{d}x-0}=\\frac{f(\\xi)g(\\xi)}{g(\\xi)}=f(\\xi),$$\n            故 $\\displaystyle\\int_a^b f(x)g(x)\\,\\mathrm{d}x=f(\\xi)\\int_a^b g(x)\\,\\mathrm{d}x,\\ \\xi\\in(a,b)$。</p>\n            <p>其中 $\\int_a^b g(x)\\,\\mathrm{d}x&gt;0$（利用积分保号性）。同理可得 $g(x)&lt;0$ 时成立。得证。</p>\n\n            <p><b>(2) 解：</b>由 (1) 知\n            $$\\int_1^2 f(x)\\underbrace{\\mathrm{e}^{-x^n}}_{g(x)&gt;0}\\,\\mathrm{d}x = f(\\xi_n)\\int_1^2 \\mathrm{e}^{-x^n}\\,\\mathrm{d}x,\\quad 1&lt;\\xi_n&lt;2,$$\n            因 $f(x)$ 在 $[1,2]$ 上连续，则 $f(\\xi_n)$ 有界；</p>\n            <p>又 $(1,2)$ 内 $\\mathrm{e}^{x^n}&gt;x^n+1&gt;0$，即 $\\dfrac{1}{\\mathrm{e}^{x^n}}&lt;\\dfrac{1}{x^n+1}&lt;\\dfrac{1}{x^n}$（放缩法，见第 2 讲\"6. 夹逼准则\"的注 ②@$\\mathrm{e}^{x^n}$），于是\n            $$0\\lt\\int_1^2 \\mathrm{e}^{-x^n}\\,\\mathrm{d}x\\lt\\int_1^2 x^{-n}\\,\\mathrm{d}x=\\left.\\frac{1}{1-n}x^{1-n}\\right|_1^2=\\frac{1}{1-n}(2^{1-n}-1),$$\n            且 $\\displaystyle\\lim_{n\\to\\infty}\\frac{1}{1-n}(2^{1-n}-1)=0$（积分保号性）。</p>\n            <p>由夹逼准则得 $\\displaystyle\\lim_{n\\to\\infty}\\int_1^2 \\mathrm{e}^{-x^n}\\,\\mathrm{d}x=0$，故\n            $$\\lim_{n\\to\\infty}\\int_1^2 f(x)\\mathrm{e}^{-x^n}\\,\\mathrm{d}x=\\lim_{n\\to\\infty}f(\\xi_n)\\cdot\\lim_{n\\to\\infty}\\int_1^2 \\mathrm{e}^{-x^n}\\,\\mathrm{d}x=0.$$\n            （\"<b>有界 × 无穷小 = 小量</b>\"）</p>\n\n            "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-003"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>(1) 证明见下；(2) $\\displaystyle\\lim_{n\\to\\infty}\\int_1^2 f(x)\\mathrm{e}^{-x^n}\\,\\mathrm{d}x = 0$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-note-003",
+      "type": "note",
+      "parent": "l11-ans-001",
+      "order": 0,
+      "anchor": "l11-note-003",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>① 由于 $\\xi\\in(a,b)\\subset[a,b]$，故闭区间上结论亦成立，即设 $f(x),g(x)$ 在 $[a,b]$ 上连续且 $g(x)$ 不变号，则至少存在一点 $\\xi\\in[a,b]$，使得 $\\int_a^b f(x)g(x)\\,\\mathrm{d}x=f(\\xi)\\int_a^b g(x)\\,\\mathrm{d}x$。<br>\n              ② 对于 $\\int_1^2 f(x)\\mathrm{e}^{-x^n}\\,\\mathrm{d}x$，虽然上下限为常数，但被积函数 $f(x)\\mathrm{e}^{-x^n}$ 与 $n$ 有关，故中值 $\\xi_n$ 与 $n$ 有关。<br>\n              ③ 同理，对于 $\\int_1^2 \\mathrm{e}^{-x^n}\\,\\mathrm{d}x$，若写成 $\\int_1^2 \\mathrm{e}^{-x^n}\\,\\mathrm{d}x=\\mathrm{e}^{-\\eta_n^n}$，$\\eta_n\\in(1,2)$，$\\eta_n$ 亦与 $n$ 有关，考生需注意，此时不能用 $\\displaystyle\\lim_{n\\to\\infty}\\mathrm{e}^{-\\eta_n^n}=0$。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l11-e112",
+      "type": "example",
+      "parent": "l11-s1",
+      "order": 2,
+      "anchor": "e112",
+      "title": "例 11.2",
+      "sourceAnchor": "e112",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-002"
+        }
+      ],
+      "label": "例 11.2",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n设 $f(x)$ 在 $\\left[0,\\dfrac{\\pi}{2}\\right]$ 上有二阶导数，且 $f(0)=2,\\ f\\!\\left(\\dfrac{\\pi}{2}\\right)=1,\\ \\displaystyle\\int_0^{\\frac{\\pi}{2}}f(x)\\mathrm{e}^{\\sin x}\\cos x\\,\\mathrm{d}x=2(\\mathrm{e}-1)$，证明：$\\exists\\,\\xi\\in\\left(0,\\dfrac{\\pi}{2}\\right)$，使得 $f''(\\xi)&lt;0$。\n          "
+    },
+    {
+      "id": "l11-ans-002",
+      "type": "answer",
+      "parent": "l11-e112",
+      "order": 0,
+      "anchor": "l11-ans-002",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>证：</b>由推广的积分中值定理知，$\\exists\\,\\eta\\in\\left(0,\\dfrac{\\pi}{2}\\right)$，使得\n            $$f(\\eta)\\int_0^{\\frac{\\pi}{2}}\\mathrm{e}^{\\sin x}\\cos x\\,\\mathrm{d}x=2(\\mathrm{e}-1).$$\n            又（凑微分法）\n            $$\\int_0^{\\frac{\\pi}{2}}\\mathrm{e}^{\\sin x}\\cos x\\,\\mathrm{d}x=\\mathrm{e}^{\\sin x}\\Big|_0^{\\frac{\\pi}{2}}=\\mathrm{e}-1,$$\n            于是 $f(\\eta)\\cdot(\\mathrm{e}-1)=2(\\mathrm{e}-1)$，即 $\\exists\\,\\eta\\in\\left(0,\\dfrac{\\pi}{2}\\right)$，使得 $f(\\eta)=2$。</p>\n\n            <p>因 $f(0)=f(\\eta)=2$。由<b>罗尔</b>定理知，$\\exists\\,\\xi_1\\in(0,\\eta)$，使得 $f'(\\xi_1)=0$。又因为 $f\\!\\left(\\dfrac{\\pi}{2}\\right)=1,\\ f(\\eta)=2\\neq f\\!\\left(\\dfrac{\\pi}{2}\\right)$，由<b>拉格朗日</b>中值定理知，$\\exists\\,\\xi_2\\in\\left(\\eta,\\dfrac{\\pi}{2}\\right)$，使得\n            $$f'(\\xi_2)=\\frac{f(\\frac{\\pi}{2})-f(\\eta)}{\\frac{\\pi}{2}-\\eta}=\\frac{1-2}{\\frac{\\pi}{2}-\\eta}&lt;0.$$\n            </p>\n            <p>再由<b>拉格朗日</b>中值定理知，$\\exists\\,\\xi\\in(\\xi_1,\\xi_2)\\subset\\left(0,\\dfrac{\\pi}{2}\\right)$，使得\n            $$f''(\\xi)=\\frac{f'(\\xi_2)-f'(\\xi_1)}{\\xi_2-\\xi_1}&lt;0.$$\n            </p>\n            "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-004"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>见下方证明。关键思路：先用积分中值定理确定 $f(\\eta)$ 的值，再用罗尔、拉格朗日中值定理定位二阶导数。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-note-004",
+      "type": "note",
+      "parent": "l11-ans-002",
+      "order": 0,
+      "anchor": "l11-note-004",
+      "title": "📒 拓展",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>📒 拓展</strong><p>若 $f(a)=f(b)=f(c)$，用三次罗尔定理：</p>\n              <p>$\\qquad f'(\\xi_1)=f'(\\xi_2)=0,\\quad f''(\\xi)=0.$</p>\n              <p>若 $f(a)\\neq f(b)\\neq f(c)$，用三次拉格朗日中值定理：</p>\n              <p>$\\qquad$ 由 $f'(\\xi_1)&lt;0,\\ f'(\\xi_2)&gt;0$，得 $f''(\\xi)&gt;0$；</p>\n              <p>$\\qquad$ 由 $f'(\\xi_1)&gt;0,\\ f'(\\xi_2)&lt;0$，得 $f''(\\xi)&lt;0$（习题 11.1）。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l11-e113",
+      "type": "example",
+      "parent": "l11-s1",
+      "order": 3,
+      "anchor": "e113",
+      "title": "例 11.3",
+      "sourceAnchor": "e113",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-003"
+        }
+      ],
+      "label": "例 11.3",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n$\\displaystyle\\lim_{n\\to\\infty}\\int_0^1 (n+1)x^n\\ln(1+x)\\,\\mathrm{d}x=$（ ）<br>\n        (A) $\\ln 2$    (B) $1$    (C) $\\mathrm{e}^2$    (D) $+\\infty$\n          "
+    },
+    {
+      "id": "l11-ans-003",
+      "type": "answer",
+      "parent": "l11-e113",
+      "order": 0,
+      "anchor": "l11-ans-003",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>凑微分：\n            $$\\int_0^1 (n+1)x^n\\ln(1+x)\\,\\mathrm{d}x=\\int_0^1 \\ln(1+x)\\,\\mathrm{d}(x^{n+1})$$\n            $$=x^{n+1}\\ln(1+x)\\Big|_0^1-\\int_0^1 \\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x$$\n            $$=\\ln 2-\\int_0^1 \\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x.$$\n            </p>\n            <p>对于 $\\displaystyle\\lim_{n\\to\\infty}\\int_0^1 \\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x$，利用放缩法。由于 $0\\leqslant \\dfrac{x^{n+1}}{1+x}\\leqslant x^{n+1}$，$0\\leqslant x\\leqslant 1$，故\n            $$0\\leqslant\\int_0^1 \\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x\\leqslant\\int_0^1 x^{n+1}\\,\\mathrm{d}x=\\frac{1}{n+2},$$\n            当 $n\\to\\infty$ 时，由夹逼准则，$\\displaystyle\\lim_{n\\to\\infty}\\int_0^1 \\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x=0$。于是原式 $=\\ln 2$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>选 (A)。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-e114",
+      "type": "example",
+      "parent": "l11-s1",
+      "order": 4,
+      "anchor": "e114",
+      "title": "例 11.4",
+      "sourceAnchor": "e114",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-004"
+        }
+      ],
+      "label": "例 11.4",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n(1) 比较 $\\displaystyle\\int_0^1|\\ln t|\\,[\\ln(1+t)]^n\\,\\mathrm{d}t$ 与 $\\displaystyle\\int_0^1 t^n|\\ln t|\\,\\mathrm{d}t\\ (n=1,2,\\cdots)$ 的大小，说明理由；\n          <p>(2) 记 $u_n=\\displaystyle\\int_0^1|\\ln t|\\,[\\ln(1+t)]^n\\,\\mathrm{d}t\\ (n=1,2,\\cdots)$，求 $\\displaystyle\\lim_{n\\to\\infty}u_n$。（典型考研命题形式）</p>\n          "
+    },
+    {
+      "id": "l11-ans-004",
+      "type": "answer",
+      "parent": "l11-e114",
+      "order": 0,
+      "anchor": "l11-ans-004",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：(1)</b> 当 $0\\leqslant t\\leqslant 1$ 时，$0\\leqslant \\ln(1+t)\\leqslant t$，则 $0\\leqslant[\\ln(1+t)]^n\\leqslant t^n$，两边同时乘以 $|\\ln t|$，有\n            $$0\\leqslant|\\ln t|\\,[\\ln(1+t)]^n\\leqslant t^n|\\ln t|,$$\n            根据积分的保号性，得\n            $$\\int_0^1|\\ln t|\\,[\\ln(1+t)]^n\\,\\mathrm{d}t\\leqslant\\int_0^1 t^n|\\ln t|\\,\\mathrm{d}t.$$\n            </p>\n            <p><b>(2)</b> 由 (1) 知，$\\displaystyle 0\\leqslant u_n=\\int_0^1|\\ln t|\\,[\\ln(1+t)]^n\\,\\mathrm{d}t\\leqslant\\int_0^1 t^n|\\ln t|\\,\\mathrm{d}t$。</p>\n            <p>因为（基本积分法 + 凑微分）\n            $$\\int_0^1 t^n|\\ln t|\\,\\mathrm{d}t=-\\int_0^1 t^n\\ln t\\,\\mathrm{d}t=-\\left.\\frac{t^{n+1}}{n+1}\\ln t\\right|_0^1+\\frac{1}{n+1}\\int_0^1 t^n\\,\\mathrm{d}t$$\n            $$=0+\\frac{1}{n+1}\\lim_{t\\to 0^+}t^{n+1}\\ln t+\\left.\\frac{t^{n+1}}{(n+1)^2}\\right|_0^1=\\frac{1}{(n+1)^2},$$\n            其中<b>重要结论：</b>$\\displaystyle\\lim_{t\\to 0^+}t^\\alpha\\ln t=0\\ (\\alpha&gt;0)$。</p>\n            <p>所以 $\\displaystyle\\lim_{n\\to\\infty}\\int_0^1 t^n|\\ln t|\\,\\mathrm{d}t=0$，于是由夹逼准则得 $\\displaystyle\\lim_{n\\to\\infty}u_n=0$。</p>\n\n            "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-005"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>(1) $\\displaystyle\\int_0^1|\\ln t|\\,[\\ln(1+t)]^n\\,\\mathrm{d}t\\leqslant\\int_0^1 t^n|\\ln t|\\,\\mathrm{d}t$；(2) $\\displaystyle\\lim_{n\\to\\infty}u_n=0$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-note-005",
+      "type": "note",
+      "parent": "l11-ans-004",
+      "order": 0,
+      "anchor": "l11-note-005",
+      "title": "📒 注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>📒 注</strong><p>更为一般的结论：设 $f(x)$ 在 $[0,1]$ 上连续，则 $\\displaystyle\\lim_{n\\to\\infty}\\int_0^1 x^n f(x)\\,\\mathrm{d}x=0$。</p>\n              <p><b>证：</b>由 $f(x)$ 在 $[0,1]$ 上连续，则 $f(x)$ 在 $[0,1]$ 上有最大值 $M$ 和最小值 $m$，$m\\leqslant f(x)\\leqslant M$，于是 $mx^n\\leqslant x^n f(x)\\leqslant Mx^n$。根据积分的保号性，\n              $$\\frac{m}{n+1}\\leqslant\\int_0^1 x^n f(x)\\,\\mathrm{d}x\\leqslant\\frac{M}{n+1},$$\n              由夹逼准则立得。</p>\n              <p>如例 11.4 中所取的 $$f(x)=\\begin{cases}x|\\ln x|,&amp;0\\lt x\\leqslant 1,\\\\ 0,&amp;x=0,\\end{cases}$$ 则有 $\\displaystyle\\lim_{n\\to\\infty}\\int_0^1 x^{n-1}x|\\ln x|\\,\\mathrm{d}x=\\lim_{n\\to\\infty}\\int_0^1 x^n|\\ln x|\\,\\mathrm{d}x=0$。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l11-e115",
+      "type": "example",
+      "parent": "l11-s1",
+      "order": 5,
+      "anchor": "e115",
+      "title": "例 11.5",
+      "sourceAnchor": "e115",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-005"
+        }
+      ],
+      "label": "例 11.5",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n设函数 $f(x)=x-[x]$，其中 $[x]$ 表示不超过 $x$ 的最大整数，则 $\\displaystyle\\lim_{x\\to+\\infty}\\frac{1}{x}\\int_0^x f(t)\\,\\mathrm{d}t=$______。\n          "
+    },
+    {
+      "id": "l11-ans-005",
+      "type": "answer",
+      "parent": "l11-e115",
+      "order": 0,
+      "anchor": "l11-ans-005",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>$\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\int_0^x f(t)\\,\\mathrm{d}t}{x}\\ \\left(\\dfrac{\\infty}{\\infty}\\right)$ 不能用洛必达法则，因为含跳跃间断点的函数 $f(x)$ 无原函数（跳跃间断点见图 11-1）。</div>"
+        },
+        {
+          "k": "child",
+          "id": "l11-fig-001"
+        },
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>应填 $\\dfrac{1}{2}$。</p>\n            <p>由例 1.13 可知 $f(x)$ 是周期为 1 的周期函数，其图像如图 11-1 所示（由 $n$ 个高为 1、底为 1 的三角形面积组成）。</p>\n            <p>$\\displaystyle\\int_0^n f(t)\\,\\mathrm{d}t=n\\cdot\\frac{1}{2}=\\frac{n}{2}$，每个三角形的面积为 $\\dfrac{1}{2}$，故 $\\dfrac{n}{2}$。</p>\n            <p>当 $n\\leqslant x&lt;n+1$，即 $\\dfrac{1}{n+1}&lt;\\dfrac{1}{x}\\leqslant\\dfrac{1}{n}$ 时（分子的取值范围；分母的取值范围），\n            $$\\frac{n}{2}=\\int_0^n f(t)\\,\\mathrm{d}t\\leqslant\\int_0^x f(t)\\,\\mathrm{d}t&lt;\\int_0^{n+1} f(t)\\,\\mathrm{d}t=\\frac{n+1}{2},$$\n            故\n            $$\\frac{n}{2(n+1)}=\\frac{1}{n+1}\\int_0^n f(t)\\,\\mathrm{d}t&lt;\\frac{1}{x}\\int_0^x f(t)\\,\\mathrm{d}t&lt;\\frac{1}{n}\\int_0^{n+1} f(t)\\,\\mathrm{d}t=\\frac{n+1}{2n}.$$\n            </p>\n            <p>当 $x\\to+\\infty$ 时，$n\\to\\infty$，由夹逼准则，有 $\\displaystyle\\lim_{x\\to+\\infty}\\frac{1}{x}\\int_0^x f(t)\\,\\mathrm{d}t=\\frac{1}{2}$。</p>\n            "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-006"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{1}{2}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-fig-001",
+      "type": "figure-placeholder",
+      "parent": "l11-ans-005",
+      "order": 0,
+      "anchor": "l11-fig-001",
+      "title": "图11-1",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图11-1"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l11-note-006",
+      "type": "note",
+      "parent": "l11-ans-005",
+      "order": 1,
+      "anchor": "l11-note-006",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <p><b>📌 小贴士</b></p>\n              <p>① 奇偶性：分子分母同为 $x$ 型大，可写 $\\dfrac{\\infty}{\\infty}$；</p>\n              <p>② 分子的积分上下限为 $0\\sim x$，分母为 $x$——当 $0&lt;a&lt;y&lt;b,\\ 0&lt;c&lt;x&lt;d$ 时，有 $\\dfrac{a}{d}&lt;\\dfrac{y}{x}&lt;\\dfrac{b}{c}$。</p>\n            "
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l11-e116",
+      "type": "example",
+      "parent": "l11-s1",
+      "order": 6,
+      "anchor": "e116",
+      "title": "例 11.6",
+      "sourceAnchor": "e116",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-006"
+        }
+      ],
+      "label": "例 11.6",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n设 $f(x)$ 的二阶导数 $f''(x)$ 在 $[0,1]$ 上连续，且 $f(0)=f(1)=0$，证明：\n          <p>(1) $\\displaystyle\\int_0^1 f(x)\\,\\mathrm{d}x=\\frac{1}{2}\\int_0^1 x(x-1)f''(x)\\,\\mathrm{d}x$；</p>\n          <p>(2) $\\displaystyle\\left|\\int_0^1 f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{12}\\max_{0\\leqslant x\\leqslant 1}\\{|f''(x)|\\}.$</p>\n          "
+    },
+    {
+      "id": "l11-ans-006",
+      "type": "answer",
+      "parent": "l11-e116",
+      "order": 0,
+      "anchor": "l11-ans-006",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>第 (1) 问出现函数和函数的二阶导数，<b>用两次分部积分法</b>：$\\displaystyle\\int u\\,\\mathrm{d}v=uv-\\int v\\,\\mathrm{d}u$。</div>\n<p><b>证：(1)</b>（凑微分 + 分部积分法）\n            $$\\frac{1}{2}\\int_0^1 \\underbrace{x(x-1)}_{u}\\,\\mathrm{d}[\\underbrace{f'(x)}_{v}]$$\n            $$=\\frac{1}{2}x(x-1)f'(x)\\Big|_0^1-\\frac{1}{2}\\int_0^1 f'(x)(2x-1)\\,\\mathrm{d}x$$\n            $$=-\\frac{1}{2}\\int_0^1 (2x-1)\\,\\mathrm{d}[f(x)]$$\n            $$=-\\frac{1}{2}(2x-1)f(x)\\Big|_0^1+\\int_0^1 f(x)\\,\\mathrm{d}x,$$\n            由条件 $f(0)=f(1)=0$，知结论成立。</p>\n            <p><b>(2)</b> 记 $M=\\max\\limits_{0\\leqslant x\\leqslant 1}\\{|f''(x)|\\}$，则由 (1) 有\n            $$\\left|\\int_0^1 f(x)\\,\\mathrm{d}x\\right|=\\frac{1}{2}\\left|\\int_0^1 x(x-1)f''(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{2}\\int_0^1 |x(x-1)|\\cdot|f''(x)|\\,\\mathrm{d}x$$\n            $$\\leqslant\\frac{M}{2}\\int_0^1 x(1-x)\\,\\mathrm{d}x=\\frac{M}{2}\\left(\\frac{1}{2}-\\frac{1}{3}\\right)=\\frac{M}{12}.$$\n            （利用第 8 讲\"二、3\"的性质 4）</p>\n            <p>得证。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略，详见下方（两次分部积分 + 估值）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "积分不等式",
+      "sourceAnchor": "s2",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>积分不等式</h2>\n      <p>积分不等式问题通常有<b>五大工具</b>，按适用条件分类如下：</p>\n\n      <h3 id=\"s2-1\">① 用函数的单调性</h3>\n      <p><b>通常做法：</b>首先将某一积分限（通常取上限）变量化，然后移项构造辅助函数，由辅助函数的<b>单调性</b>来证明不等式。此方法多用于所给条件为\"$f(x)$ 在 $[a,b]$ 上连续\"的情形。</p>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e117"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s2-2\">② 用拉格朗日中值定理</h3>\n      <p>此方法多用于所给条件为<b>\"$f(x)$ 一阶可导\"且某一端点值较简单（甚至为 0）</b>的题目。</p>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e118"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s2-3\">③ 用泰勒公式</h3>\n      <p>此方法多用于所给条件为<b>\"$f(x)$ 二阶可导\"且题中有简单函数值（甚至为 0）</b>的题目。当无法用牛顿-莱布尼茨公式时，可考虑用泰勒公式将被积函数 $f(x)$ 展开成多项式再做。</p>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e119"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s2-4\">④ 用积分法（分部积分法）</h3>\n      <p>被积函数是两项相乘的形式时，多用<b>分部积分法</b>将一项凑微分，转化为可估值的形式。</p>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e1110"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s2-5\">⑤ 用牛顿-莱布尼茨公式</h3>\n      <p>当 $f(x)=\\displaystyle\\int_a^x f'(t)\\,\\mathrm{d}t$（因 $f(a)=0$）时，可对 $f(x)$ 的绝对值进行估计。</p>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-e1111"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l11-e117",
+      "type": "example",
+      "parent": "l11-s2",
+      "order": 0,
+      "anchor": "e117",
+      "title": "例 11.7",
+      "sourceAnchor": "e117",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-007"
+        }
+      ],
+      "label": "例 11.7",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n设函数 $f(x),g(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)$ 单调增加，$0\\leqslant g(x)\\leqslant 1$（$g(x)$ 有界）。证明：\n          <p>(1) $\\displaystyle 0\\leqslant\\int_a^x g(t)\\,\\mathrm{d}t\\leqslant x-a,\\ x\\in[a,b]$；</p>\n          <p>(2) $\\displaystyle\\int_a^{a+\\int_a^b g(t)\\,\\mathrm{d}t}f(x)\\,\\mathrm{d}x\\leqslant\\int_a^b f(x)g(x)\\,\\mathrm{d}x$。</p>\n          "
+    },
+    {
+      "id": "l11-ans-007",
+      "type": "answer",
+      "parent": "l11-e117",
+      "order": 0,
+      "anchor": "l11-ans-007",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>(1) 中，因为 $a\\leqslant x$，所以 $\\int_a^x g(t)\\,\\mathrm{d}t$ 是正向的积分，可直接用积分的保号性；<br>\n            (2) 中，该题是考研以来上限较复杂的定积分，做题时要注意形式的复杂性。</div>\n<p><b>证：(1)</b> 因为 $0\\leqslant g(x)\\leqslant 1$，所以当 $x\\in[a,b]$ 时，有 $\\displaystyle\\int_a^x 0\\,\\mathrm{d}t\\leqslant\\int_a^x g(t)\\,\\mathrm{d}t\\leqslant\\int_a^x 1\\,\\mathrm{d}t$，即\n            $$0\\leqslant\\int_a^x g(t)\\,\\mathrm{d}t\\leqslant x-a.$$\n            </p>\n            <p><b>(2)</b> 令 $\\displaystyle F(x)=\\int_a^{a+\\int_a^x g(u)\\,\\mathrm{d}u}f(t)\\,\\mathrm{d}t-\\int_a^x f(t)g(t)\\,\\mathrm{d}t,\\ x\\in[a,b]$。<b>三个变量要区分开</b>。</p>\n            <p>因为 $f(x),g(x)$ 在 $[a,b]$ 上连续，所以 $F(x)$ 在 $[a,b]$ 上可导，且\n            $$F'(x)=f\\!\\left[a+\\int_a^x g(u)\\,\\mathrm{d}u\\right]g(x)-f(x)g(x)=\\left\\{f\\!\\left[a+\\int_a^x g(u)\\,\\mathrm{d}u\\right]-f(x)\\right\\}g(x).$$\n            </p>\n            <p>由 (1) 知，$\\displaystyle\\int_a^x g(u)\\,\\mathrm{d}u\\leqslant x-a$，即 $\\displaystyle a+\\int_a^x g(u)\\,\\mathrm{d}u\\leqslant x,\\ x\\in[a,b]$。又因为 $f(x)$ 单调增加，且 $g(x)\\geqslant 0$，所以 $F'(x)\\leqslant 0$，从而 $F(x)$ 在 $[a,b]$ 上单调减少（$F(x)$ 单调递减）。</p>\n            <p>又 $F(a)=0$，故 $F(b)\\leqslant 0$，即 $\\displaystyle\\int_a^{a+\\int_a^b g(t)\\,\\mathrm{d}t}f(x)\\,\\mathrm{d}x\\leqslant\\int_a^b f(x)g(x)\\,\\mathrm{d}x$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>见下方证明（构造辅助函数 $F(x)$，证 $F(x)\\leqslant 0$）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-e118",
+      "type": "example",
+      "parent": "l11-s2",
+      "order": 1,
+      "anchor": "e118",
+      "title": "例 11.8",
+      "sourceAnchor": "e118",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-008"
+        }
+      ],
+      "label": "例 11.8",
+      "data": {
+        "difficulty": "easy",
+        "stars": "★"
+      },
+      "bodyHtml": "\n设 $f(x)$ 在 $[0,1]$ 上具有一阶连续导数（即 $f'(x)$ 连续），且 $f(0)=f(1)=0$。记 $M=\\max\\limits_{x\\in[0,1]}\\{|f'(x)|\\}$。证明：\n        $$\\left|\\int_0^1 f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{4}M.$$\n          "
+    },
+    {
+      "id": "l11-ans-008",
+      "type": "answer",
+      "parent": "l11-e118",
+      "order": 0,
+      "anchor": "l11-ans-008",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>看到 $f(x),f'(x)$，想拉格朗日中值定理</b>。</p>\n            <p><b>证：</b>将大区间 $[0,1]$ 分成两个小区间 $[0,x]$ 和 $[x,1]$。</p>\n            <p>在 $[0,x]$ 上对 $f(x)$ 使用拉格朗日中值定理，得 $f(x)-f(0)=f(x)=f'(\\xi_1)x$，其中 $\\xi_1\\in(0,x)$，于是 $|f(x)|=|f'(\\xi_1)|x$。</p>\n            <p>在 $[x,1]$ 上对 $f(x)$ 使用拉格朗日中值定理，得 $f(1)-f(x)=-f(x)=f'(\\xi_2)(1-x)$，其中 $\\xi_2\\in(x,1)$，于是 $|f(x)|=|f'(\\xi_2)|(1-x)$。</p>\n            <p>当 $x\\in[0,1]$ 时，因为 $M=\\max\\{|f'(x)|\\}$，所以\n            $$|f(x)|\\leqslant Mx,\\quad |f(x)|\\leqslant M(1-x),$$\n            于是\n            $$\\left|\\int_0^1 f(x)\\,\\mathrm{d}x\\right|=\\left|\\int_0^x f(t)\\,\\mathrm{d}t+\\int_x^1 f(t)\\,\\mathrm{d}t\\right|\\leqslant\\left|\\int_0^x f(t)\\,\\mathrm{d}t\\right|+\\left|\\int_x^1 f(t)\\,\\mathrm{d}t\\right|$$\n            $$\\leqslant\\int_0^x |f(t)|\\,\\mathrm{d}t+\\int_x^1 |f(t)|\\,\\mathrm{d}t$$\n            $$\\leqslant M\\int_0^x t\\,\\mathrm{d}t+M\\int_x^1 (1-t)\\,\\mathrm{d}t=M\\left[\\frac{x^2}{2}+\\frac{(1-x)^2}{2}\\right],$$\n            其中\n            $$\\frac{x^2}{2}+\\frac{(1-x)^2}{2}=x^2-x+\\frac{1}{2}=\\left(x-\\frac{1}{2}\\right)^2+\\frac{1}{4}\\geqslant\\frac{1}{4},$$\n            故得证。</p>\n            "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-007"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（分区间 + 拉格朗日中值定理 + 绝对值不等式）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-note-007",
+      "type": "note",
+      "parent": "l11-ans-008",
+      "order": 0,
+      "anchor": "l11-note-007",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <p><b>📌 提示</b></p>\n              <p>利用不等式 $|a+b|\\leqslant|a|+|b|$（见第 2 讲\"6. 夹逼准则\"的注 ②①）；利用第 8 讲\"二、3\"的性质 4。</p>\n            "
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l11-e119",
+      "type": "example",
+      "parent": "l11-s2",
+      "order": 2,
+      "anchor": "e119",
+      "title": "例 11.9",
+      "sourceAnchor": "e119",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-009"
+        }
+      ],
+      "label": "例 11.9",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n设 $f(x)$ 在 $[0,2]$ 上二阶导数连续（即 $f''(x)$ 连续），且 $f(1)=0$。当 $x\\in[0,2]$ 时，记 $M=\\max\\{|f''(x)|\\}$，证明：\n        $$\\left|\\int_0^2 f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{3}M.$$\n          "
+    },
+    {
+      "id": "l11-ans-009",
+      "type": "answer",
+      "parent": "l11-e119",
+      "order": 0,
+      "anchor": "l11-ans-009",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>证：</b>根据题设，选取点 $x_0=1$ 展开成泰勒公式，则\n            $$f(x)=f(1)+f'(1)(x-1)+\\frac{f''(\\xi)}{2}(x-1)^2\\quad(\\xi\\text{ 是介于 }x,1\\text{ 之间的关于 }x\\text{ 的函数}),$$\n            $$\\int_0^2 f(x)\\,\\mathrm{d}x=f'(1)\\underbrace{\\int_0^2 (x-1)\\,\\mathrm{d}x}_{=0}+\\int_0^2 \\frac{f''(\\xi)}{2}(x-1)^2\\,\\mathrm{d}x=\\frac{1}{2}\\int_0^2 f''(\\xi)(x-1)^2\\,\\mathrm{d}x,$$\n            其中第一项利用了 $\\displaystyle\\int_0^{2x_0}(x-x_0)\\,\\mathrm{d}x=0$（即 $\\displaystyle\\int_0^2 (x-1)\\,\\mathrm{d}x=0$）。</p>\n            <p>由第 8 讲\"二、3\"的性质 4（积分中值/保号性），有\n            $$\\left|\\int_0^2 f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{2}\\int_0^2 |f''(\\xi)|(x-1)^2\\,\\mathrm{d}x\\leqslant\\frac{1}{2}M\\int_0^2 (x-1)^2\\,\\mathrm{d}x=\\frac{1}{3}M,$$\n            故得证。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（$x_0=1$ 处展开泰勒公式）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-e1110",
+      "type": "example",
+      "parent": "l11-s2",
+      "order": 3,
+      "anchor": "e1110",
+      "title": "例 11.10",
+      "sourceAnchor": "e1110",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-010"
+        }
+      ],
+      "label": "例 11.10",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n设 $f(x)$ 在 $[0,2\\pi]$ 上具有一阶连续导数（即 $f'(x)$ 连续），且 $f'(x)\\geqslant 0$，证明：对任意正整数 $n$ 有\n        $$\\left|\\int_0^{2\\pi} f(x)\\sin nx\\,\\mathrm{d}x\\right|\\leqslant\\frac{2}{n}[f(2\\pi)-f(0)].$$\n          "
+    },
+    {
+      "id": "l11-ans-010",
+      "type": "answer",
+      "parent": "l11-e1110",
+      "order": 0,
+      "anchor": "l11-ans-010",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>被积函数是两项相乘的形式，故用分部积分法去做。</div>\n<p><b>证：</b>\n            $$\\left|\\int_0^{2\\pi} f(x)\\sin nx\\,\\mathrm{d}x\\right|=\\left|\\frac{1}{n}\\int_0^{2\\pi} f(x)\\,\\mathrm{d}(\\cos nx)\\right|=\\left|\\frac{1}{n}f(x)\\cos nx\\Big|_0^{2\\pi}-\\frac{1}{n}\\int_0^{2\\pi} f'(x)\\cos nx\\,\\mathrm{d}x\\right|$$\n            $$\\leqslant\\left|\\frac{1}{n}f(x)\\cos nx\\Big|_0^{2\\pi}\\right|+\\left|\\frac{1}{n}\\int_0^{2\\pi} f'(x)\\cos nx\\,\\mathrm{d}x\\right|$$\n            $$\\leqslant\\frac{1}{n}[f(2\\pi)-f(0)]+\\frac{1}{n}\\int_0^{2\\pi} |f'(x)\\cos nx|\\,\\mathrm{d}x$$\n            （由 $f'(x)\\geqslant 0$，故 $f(2\\pi)\\geqslant f(0)$，$f(2\\pi)-f(0)\\geqslant 0$）\n            $$\\leqslant\\frac{1}{n}[f(2\\pi)-f(0)]+\\frac{1}{n}\\int_0^{2\\pi} f'(x)\\,\\mathrm{d}x=\\frac{2}{n}[f(2\\pi)-f(0)].$$\n            </p>\n            "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-008"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（分部积分 + 估值公式）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-note-008",
+      "type": "note",
+      "parent": "l11-ans-010",
+      "order": 0,
+      "anchor": "l11-note-008",
+      "title": "note-blue",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n              <p><b>📌 引用</b></p>\n              <p>利用该公式（分段放缩公式）：</p>\n              <p>$\\displaystyle\\left|\\int_a^b u\\,\\mathrm{d}v\\right|=|uv|_a^b-\\int_a^b v\\,\\mathrm{d}u|\\leqslant|uv|_a^b|+\\left|\\int_a^b v\\,\\mathrm{d}u\\right|\\leqslant|uv|_a^b|+\\int_a^b |v|\\,\\mathrm{d}u.$</p>\n            "
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l11-e1111",
+      "type": "example",
+      "parent": "l11-s2",
+      "order": 4,
+      "anchor": "e1111",
+      "title": "例 11.11",
+      "sourceAnchor": "e1111",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-011"
+        }
+      ],
+      "label": "例 11.11",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n设 $f'(x)$ 在 $[a,b]$ 上连续，且 $f(a)=f(b)=0$。证明：\n        $$|f(x)|\\leqslant\\frac{1}{2}\\int_a^b |f'(x)|\\,\\mathrm{d}x.$$\n          "
+    },
+    {
+      "id": "l11-ans-011",
+      "type": "answer",
+      "parent": "l11-e1111",
+      "order": 0,
+      "anchor": "l11-ans-011",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>证明 $f(x)$ 与 $\\int_a^x f'(x)\\,\\mathrm{d}x$ 的关系<b>用牛顿-莱布尼茨公式</b>。</div>\n<p><b>证：</b>由 $f(x)=f(x)-f(a)=\\displaystyle\\int_a^x f'(t)\\,\\mathrm{d}t$，得\n            $$|f(x)|=\\left|\\int_a^x f'(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_a^x |f'(t)|\\,\\mathrm{d}t\\quad\\quad\\quad ①$$\n            （利用第 8 讲\"二、3\"的性质 4）</p>\n            <p>由 $f(x)=f(x)-f(b)=\\displaystyle\\int_b^x f'(t)\\,\\mathrm{d}t$，得\n            $$|f(x)|=\\left|\\int_b^x f'(t)\\,\\mathrm{d}t\\right|=\\left|\\int_x^b f'(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_x^b |f'(t)|\\,\\mathrm{d}t\\quad\\quad ②$$\n            </p>\n            <p>式 ① + 式 ②，得\n            $$2|f(x)|\\leqslant\\int_a^x |f'(t)|\\,\\mathrm{d}t+\\int_x^b |f'(t)|\\,\\mathrm{d}t=\\int_a^b |f'(t)|\\,\\mathrm{d}t,$$\n            即\n            $$|f(x)|\\leqslant\\frac{1}{2}\\int_a^b |f'(x)|\\,\\mathrm{d}x.$$\n            </p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（用牛顿-莱布尼茨公式分别在 $f(a)=0,\\ f(b)=0$ 处展开后相加）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-sf",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "sf",
+      "title": "核心定理速查",
+      "sourceAnchor": "sf",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>核心定理速查</h2>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-002"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-004"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-006"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-007"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-008"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-fbox-009"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "式",
+        "secLabel": "FORMULAS · 公式速查"
+      }
+    },
+    {
+      "id": "l11-fbox-002",
+      "type": "fbox",
+      "parent": "l11-sf",
+      "order": 0,
+      "anchor": "l11-fbox-002",
+      "title": "① 推广的积分中值定理",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">① 推广的积分中值定理</div>\n        <p>$\\displaystyle\\int_a^b f(x)g(x)\\,\\mathrm{d}x=f(\\xi)\\int_a^b g(x)\\,\\mathrm{d}x,\\quad \\xi\\in(a,b),\\ g(x)\\text{ 不变号}$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-fbox-003",
+      "type": "fbox",
+      "parent": "l11-sf",
+      "order": 1,
+      "anchor": "l11-fbox-003",
+      "title": "② 积分中值定理（特例）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">② 积分中值定理（特例）</div>\n        <p>$\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x=f(\\xi)(b-a),\\quad \\xi\\in[a,b]$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-fbox-004",
+      "type": "fbox",
+      "parent": "l11-sf",
+      "order": 2,
+      "anchor": "l11-fbox-004",
+      "title": "③ 夹逼准则",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">③ 夹逼准则</div>\n        <p>若 $0\\leqslant u_n\\leqslant v_n,\\ \\lim\\limits_{n\\to\\infty}v_n=0$，则 $\\lim\\limits_{n\\to\\infty}u_n=0$。</p>\n        <p>常用放缩：$0\\leqslant\\ln(1+x)\\leqslant x$，$0\\leqslant 1-\\cos x\\leqslant \\dfrac{x^2}{2}$，$0\\leqslant \\dfrac{x^{n+1}}{1+x}\\leqslant x^{n+1}$。</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-fbox-005",
+      "type": "fbox",
+      "parent": "l11-sf",
+      "order": 3,
+      "anchor": "l11-fbox-005",
+      "title": "④ 分部积分",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">④ 分部积分</div>\n        <p>$\\displaystyle\\int u\\,\\mathrm{d}v=uv-\\int v\\,\\mathrm{d}u.$</p>\n        <p>估值公式：$\\left|\\int_a^b u\\,\\mathrm{d}v\\right|\\leqslant\\left|uv\\right|_a^b+\\int_a^b |v|\\,\\mathrm{d}u$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-fbox-006",
+      "type": "fbox",
+      "parent": "l11-sf",
+      "order": 4,
+      "anchor": "l11-fbox-006",
+      "title": "⑤ 拉格朗日中值定理",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑤ 拉格朗日中值定理</div>\n        <p>$f(x)-f(a)=f'(\\xi)(x-a),\\ \\xi\\in(a,x)$；$f(1)-f(x)=f'(\\xi)(1-x)$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-fbox-007",
+      "type": "fbox",
+      "parent": "l11-sf",
+      "order": 5,
+      "anchor": "l11-fbox-007",
+      "title": "⑥ 泰勒公式（$x_0$ 处展开）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑥ 泰勒公式（$x_0$ 处展开）</div>\n        <p>$f(x)=f(x_0)+f'(x_0)(x-x_0)+\\dfrac{f''(\\xi)}{2!}(x-x_0)^2$</p>\n        <p>关键：$\\displaystyle\\int_a^{2x_0}(x-x_0)\\,\\mathrm{d}x=0$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-fbox-008",
+      "type": "fbox",
+      "parent": "l11-sf",
+      "order": 6,
+      "anchor": "l11-fbox-008",
+      "title": "⑦ 牛顿-莱布尼茨公式",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑦ 牛顿-莱布尼茨公式</div>\n        <p>$f(x)-f(a)=\\displaystyle\\int_a^x f'(t)\\,\\mathrm{d}t;\\quad f(x)-f(b)=\\int_b^x f'(t)\\,\\mathrm{d}t$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-fbox-009",
+      "type": "fbox",
+      "parent": "l11-sf",
+      "order": 7,
+      "anchor": "l11-fbox-009",
+      "title": "⑧ 常用极限",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑧ 常用极限</div>\n        <p>$\\displaystyle\\lim_{t\\to 0^+}t^\\alpha\\ln t=0\\ (\\alpha&gt;0);\\quad \\lim_{n\\to\\infty}\\int_0^1 x^n f(x)\\,\\mathrm{d}x=0\\ (f\\text{ 连续})$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l11-hw",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "sourceAnchor": "hw",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>基础习题精练</h2>\n      <p>以下 6 道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-h1"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-h2"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-h3"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-h4"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-h5"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-h6"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "题",
+        "secLabel": "EXERCISES · 习题精练"
+      }
+    },
+    {
+      "id": "l11-h1",
+      "type": "example",
+      "parent": "l11-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 11.1",
+      "sourceAnchor": "h1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-012"
+        }
+      ],
+      "label": "习题 11.1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n若函数 $\\varphi(x)$ 具有二阶导数，且满足 $\\varphi(2)&gt;\\varphi(1)$，$\\varphi(2)&gt;\\displaystyle\\int_2^3 \\varphi(x)\\,\\mathrm{d}x$，证明：至少存在一点 $\\xi\\in(1,3)$，使得 $\\varphi''(\\xi)&lt;0$。\n          "
+    },
+    {
+      "id": "l11-ans-012",
+      "type": "answer",
+      "parent": "l11-h1",
+      "order": 0,
+      "anchor": "l11-ans-012",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>证：</b>由积分中值定理，可知至少存在一点 $\\eta\\in(2,3]$，使得\n        $$\\int_2^3 \\varphi(x)\\,\\mathrm{d}x=\\varphi(\\eta)(3-2)=\\varphi(\\eta).$$\n        对 $\\varphi(x)$ 在 $[1,2]$ 和 $[2,\\eta]$ 上分别应用拉格朗日中值定理，并注意到 $\\varphi(1)&lt;\\varphi(2),\\ \\varphi(\\eta)&lt;\\varphi(2)$，得\n        $$\\varphi'(\\xi_1)=\\frac{\\varphi(2)-\\varphi(1)}{2-1}&gt;0,\\quad 1&lt;\\xi_1&lt;2,$$\n        $$\\varphi'(\\xi_2)=\\frac{\\varphi(\\eta)-\\varphi(2)}{\\eta-2}&lt;0,\\quad 2&lt;\\xi_2&lt;\\eta\\leqslant 3.$$\n        在 $[\\xi_1,\\xi_2]$ 上对导函数 $\\varphi'(x)$ 应用拉格朗日中值定理，有\n        $$\\varphi''(\\xi)=\\frac{\\varphi'(\\xi_2)-\\varphi'(\\xi_1)}{\\xi_2-\\xi_1}&lt;0,\\quad \\xi\\in(\\xi_1,\\xi_2)\\subset(1,3).$$\n        </p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>见下方（积分中值 + 三次拉格朗日中值）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-h2",
+      "type": "example",
+      "parent": "l11-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 11.2",
+      "sourceAnchor": "h2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-013"
+        }
+      ],
+      "label": "习题 11.2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n证明：$\\displaystyle\\int_0^{\\frac{\\pi}{2}}\\frac{\\cos x}{1+x^2}\\,\\mathrm{d}x\\geqslant\\int_0^{\\frac{\\pi}{2}}\\frac{\\sin x}{1+x^2}\\,\\mathrm{d}x$。\n          "
+    },
+    {
+      "id": "l11-ans-013",
+      "type": "answer",
+      "parent": "l11-h2",
+      "order": 0,
+      "anchor": "l11-ans-013",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>证：</b>要证原不等式成立，只需证\n        $$\\int_0^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x\\geqslant 0.$$\n        </p>\n        <p><b>方法一：</b>\n        $$\\int_0^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x=\\int_0^{\\frac{\\pi}{4}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x+\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x.$$\n        在上式右边第二项积分中，令 $x=\\dfrac{\\pi}{2}-t$，得\n        $$\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x=\\int_0^{\\frac{\\pi}{4}}\\frac{\\cos x-\\sin x}{1+\\left(\\frac{\\pi}{2}-x\\right)^2}\\,\\mathrm{d}x,$$\n        故\n        $$\\int_0^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x=\\int_0^{\\frac{\\pi}{4}}(\\cos x-\\sin x)\\left[\\frac{1}{1+x^2}-\\frac{1}{1+\\left(\\frac{\\pi}{2}-x\\right)^2}\\right]\\mathrm{d}x\\geqslant 0,$$\n        （因为 $0\\leqslant x\\leqslant\\dfrac{\\pi}{4}$ 时，$\\cos x\\geqslant\\sin x$，且 $x\\leqslant\\dfrac{\\pi}{2}-x$）</p>\n        <p>故原式得证。</p>\n        <p><b>方法二：</b>\n        $$\\int_0^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x=\\int_0^{\\frac{\\pi}{4}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x+\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x$$\n        $$=\\frac{1}{1+\\xi^2}\\int_0^{\\frac{\\pi}{4}}(\\cos x-\\sin x)\\,\\mathrm{d}x+\\frac{1}{1+\\eta^2}\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}(\\cos x-\\sin x)\\,\\mathrm{d}x$$\n        $$=(\\sqrt{2}-1)\\left(\\frac{1}{1+\\xi^2}-\\frac{1}{1+\\eta^2}\\right),$$\n        其中 $0\\leqslant\\xi\\leqslant\\dfrac{\\pi}{4},\\ \\dfrac{\\pi}{4}\\leqslant\\eta\\leqslant\\dfrac{\\pi}{2}$，从而有\n        $$\\int_0^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^2}\\,\\mathrm{d}x\\geqslant 0.$$\n        </p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（两种方法：换元法或积分中值定理）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-h3",
+      "type": "example",
+      "parent": "l11-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 11.3",
+      "sourceAnchor": "h3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-014"
+        }
+      ],
+      "label": "习题 11.3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n设 $\\varphi(x)$ 是可微函数 $f(x)$ 的反函数，且 $f(1)=0$，证明：\n        $$\\int_0^1\\left[\\int_0^{f(x)}\\varphi(t)\\,\\mathrm{d}t\\right]\\mathrm{d}x=2\\int_0^1 xf(x)\\,\\mathrm{d}x.$$\n          "
+    },
+    {
+      "id": "l11-ans-014",
+      "type": "answer",
+      "parent": "l11-h3",
+      "order": 0,
+      "anchor": "l11-ans-014",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>左端定积分的被积函数为变限积分，考虑分部积分法。</div>\n<p><b>证：</b>\n        $$\\int_0^1\\left[\\int_0^{f(x)}\\varphi(t)\\,\\mathrm{d}t\\right]\\mathrm{d}x=\\left.x\\int_0^{f(x)}\\varphi(t)\\,\\mathrm{d}t\\right|_0^1-\\int_0^1 x\\varphi[f(x)]\\cdot f'(x)\\,\\mathrm{d}x$$\n        $$=-\\int_0^1 x^2\\cdot f'(x)\\,\\mathrm{d}x=-\\int_0^1 x^2\\,\\mathrm{d}[f(x)]$$\n        $$=-x^2 f(x)\\Big|_0^1+2\\int_0^1 xf(x)\\,\\mathrm{d}x=2\\int_0^1 xf(x)\\,\\mathrm{d}x.$$\n        </p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（分部积分法）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-h4",
+      "type": "example",
+      "parent": "l11-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 11.4",
+      "sourceAnchor": "h4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-015"
+        }
+      ],
+      "label": "习题 11.4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n设 $f(x)$ 在 $[a,b]$ 上连续且严格单调增加，证明：\n        $$(a+b)\\int_a^b f(x)\\,\\mathrm{d}x&lt;2\\int_a^b xf(x)\\,\\mathrm{d}x.$$\n          "
+    },
+    {
+      "id": "l11-ans-015",
+      "type": "answer",
+      "parent": "l11-h4",
+      "order": 0,
+      "anchor": "l11-ans-015",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>$(a+b)\\int_a^b f(x)\\,\\mathrm{d}x&lt;2\\int_a^b xf(x)\\,\\mathrm{d}x\\Leftrightarrow (a+b)\\int_a^b f(x)\\,\\mathrm{d}x-2\\int_a^b xf(x)\\,\\mathrm{d}x&lt;0$，可构造辅助函数，用单调性证明。</div>\n<p><b>证：</b>令 $\\displaystyle F(t)=(a+t)\\int_a^t f(x)\\,\\mathrm{d}x-2\\int_a^t xf(x)\\,\\mathrm{d}x,\\ t\\in[a,b]$，则\n        $$F'(t)=\\int_a^t f(x)\\,\\mathrm{d}x+(a+t)f(t)-2tf(t)=\\int_a^t f(x)\\,\\mathrm{d}x-(t-a)f(t)$$\n        $$=\\int_a^t f(x)\\,\\mathrm{d}x-\\int_a^t f(t)\\,\\mathrm{d}x=\\int_a^t [f(x)-f(t)]\\,\\mathrm{d}x.$$\n        因为 $f(x)$ 在 $[a,b]$ 上严格单调增加，所以 $f(x)-f(t)&lt;0$（当 $a\\leqslant x&lt;t$），于是有\n        $$F'(t)=\\int_a^t [f(x)-f(t)]\\,\\mathrm{d}x&lt;0,$$\n        即 $F(t)$ 严格单调减少，又 $F(a)=0$，所以 $F(b)&lt;0$，即\n        $$(a+b)\\int_a^b f(x)\\,\\mathrm{d}x-2\\int_a^b xf(x)\\,\\mathrm{d}x&lt;0,$$\n        即\n        $$(a+b)\\int_a^b f(x)\\,\\mathrm{d}x&lt;2\\int_a^b xf(x)\\,\\mathrm{d}x.$$\n        </p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（构造辅助函数 $F(t)$，证 $F(t)$ 严格单调减少）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-h5",
+      "type": "example",
+      "parent": "l11-hw",
+      "order": 4,
+      "anchor": "h5",
+      "title": "习题 11.5",
+      "sourceAnchor": "h5",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-016"
+        }
+      ],
+      "label": "习题 11.5",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n设 $f'(x)$ 在 $[0,a]$ 上连续，且 $f(0)=0$，证明：\n        $$\\left|\\int_0^a f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{Ma^2}{2},$$\n        其中 $M=\\max\\limits_{0\\leqslant x\\leqslant a}|f'(x)|$。\n          "
+    },
+    {
+      "id": "l11-ans-016",
+      "type": "answer",
+      "parent": "l11-h5",
+      "order": 0,
+      "anchor": "l11-ans-016",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>证：</b><b>方法一：</b>任取 $x\\in(0,a]$，由微分中值定理有\n        $$f(x)-f(0)=f'(\\xi)x,\\quad \\xi\\in(0,x).$$\n        又因 $f(0)=0$，故 $f(x)=f'(\\xi)x,\\ x\\in(0,a]$，于是\n        $$\\left|\\int_0^a f(x)\\,\\mathrm{d}x\\right|=\\left|\\int_0^a f'(\\xi)x\\,\\mathrm{d}x\\right|\\leqslant\\int_0^a |f'(\\xi)|x\\,\\mathrm{d}x\\leqslant M\\int_0^a x\\,\\mathrm{d}x=\\frac{M}{2}a^2.$$\n        </p>\n        <p><b>方法二：</b>设 $x\\in[0,a]$，由 $f(0)=0$ 知\n        $$\\int_0^x f'(t)\\,\\mathrm{d}t=f(x)-f(0)=f(x),$$\n        于是\n        $$|f(x)|=\\left|\\int_0^x f'(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_0^x |f'(t)|\\,\\mathrm{d}t\\leqslant\\int_0^x M\\,\\mathrm{d}t=Mx,$$\n        故\n        $$\\left|\\int_0^a f(x)\\,\\mathrm{d}x\\right|\\leqslant\\int_0^a |f(x)|\\,\\mathrm{d}x\\leqslant\\int_0^a Mx\\,\\mathrm{d}x=\\frac{Ma^2}{2}.$$\n        </p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（两种方法：微分中值定理或牛顿-莱布尼茨公式）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-h6",
+      "type": "example",
+      "parent": "l11-hw",
+      "order": 5,
+      "anchor": "h6",
+      "title": "习题 11.6",
+      "sourceAnchor": "h6",
+      "content": [
+        {
+          "k": "child",
+          "id": "l11-ans-017"
+        }
+      ],
+      "label": "习题 11.6",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n设 $f(x)$ 在区间 $[0,1]$ 上有二阶导数，且 $f\\!\\left(\\dfrac{1}{2}\\right)=1,\\ f''(x)&gt;0$，证明：$\\displaystyle\\int_0^1 f(x)\\,\\mathrm{d}x\\geqslant 1$。\n          "
+    },
+    {
+      "id": "l11-ans-017",
+      "type": "answer",
+      "parent": "l11-h6",
+      "order": 0,
+      "anchor": "l11-ans-017",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>注：</b>对积分 $\\left|\\int_0^a f(x)\\,\\mathrm{d}x\\right|$ 作估计，只要对被积函数 $f(x)$ 作估计即可。条件中给出导数 $f'(x)$ 及 $f(0)=0$ 的信息，自然想办法把 $f(x)$ 和 $f'(x)$ 联系起来。在高等数学中，联系 $f(x)$ 和 $f'(x)$ 有两种常用的办法，一是微分学中的拉格朗日中值定理（方法一），二是积分学中的牛顿-莱布尼茨公式（方法二）。</p>\n        <p><b>证：</b>\n        $$f(x)=f\\!\\left(\\frac{1}{2}\\right)+f'\\!\\left(\\frac{1}{2}\\right)\\left(x-\\frac{1}{2}\\right)+\\frac{f''(\\xi)}{2!}\\left(x-\\frac{1}{2}\\right)^2,$$\n        其中 $\\xi$ 介于 $x$ 与 $\\dfrac{1}{2}$ 之间。又由 $f''(x)&gt;0$，则 $f''(\\xi)&gt;0$，于是\n        $$f(x)\\geqslant f\\!\\left(\\frac{1}{2}\\right)+f'\\!\\left(\\frac{1}{2}\\right)\\left(x-\\frac{1}{2}\\right).$$\n        两边在区间 $[0,1]$ 上对 $x$ 积分，得\n        $$\\int_0^1 f(x)\\,\\mathrm{d}x\\geqslant\\int_0^1\\left[f\\!\\left(\\frac{1}{2}\\right)+f'\\!\\left(\\frac{1}{2}\\right)\\left(x-\\frac{1}{2}\\right)\\right]\\mathrm{d}x$$\n        $$=f\\!\\left(\\frac{1}{2}\\right)+f'\\!\\left(\\frac{1}{2}\\right)\\int_0^1\\left(x-\\frac{1}{2}\\right)\\mathrm{d}x=f\\!\\left(\\frac{1}{2}\\right)=1.$$\n        </p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>证略（$x_0=\\frac{1}{2}$ 处泰勒展开 + 积分）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l11-snext",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "snext",
+      "title": "下讲预告：第 12 讲 一元函数积分学的应用（三）",
+      "sourceAnchor": "snext",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>下讲预告：第 12 讲 一元函数积分学的应用（三）</h2>\n      <p><b>主题：</b>物理应用与经济应用</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-tbl-002"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3>知识结构</h3>\n      <ul>\n        <li><b>物理应用</b>（仅数学一、数学二）：变力沿直线做功、抽水做功、静水压力、引力</li>\n        <li><b>古鲁金第一定理</b>（仅数学一、数学二）：\"三心\"的概念、质心计算公式与力矩计算公式、古鲁金第一定理</li>\n        <li><b>经济应用</b>（仅数学三）：① 平均值；② 边际与总量关系（用牛顿-莱布尼茨公式处理问题）</li>\n      </ul>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l11-note-009"
+        },
+        {
+          "k": "html",
+          "html": "\n    \n        <div class=\"signature\">整理自《考研数学基础 30 讲 · 高等数学分册》第 11 讲 · 第 282–293 页 · 第 12 讲节选（页 294）</div>\n      "
+        }
+      ],
+      "data": {
+        "num": "预告",
+        "secLabel": "SECTION 07"
+      }
+    },
+    {
+      "id": "l11-tbl-002",
+      "type": "table",
+      "parent": "l11-snext",
+      "order": 0,
+      "anchor": "l11-tbl-002",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table class=\"goals mlp-goals\">\n        <tr><th>考题</th><td>变力沿直线做功、抽水做功、静水压力、引力的求法（仅数学一、数学二），经济类题目求解（仅数学三）</td></tr>\n        <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>\n        <tr><th>目标</th><td>① 掌握求解变力沿直线做功、抽水做功、静水压力、引力（仅数学一、数学二）；② 掌握求解经济应用的题目（仅数学三）</td></tr>\n        <tr><th>重难点</th><td>静水压力的求法（仅数学一、数学二）</td></tr>\n      </table>"
+        }
+      ],
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l11-note-009",
+      "type": "note",
+      "parent": "l11-snext",
+      "order": 1,
+      "anchor": "l11-note-009",
+      "title": "💡",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>💡</strong><p>本讲在源 PDF 中仅占首页，详细内容请参考下一份讲义。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    }
+  ],
+  "missingFigures": [
+    {
+      "lecture": "l11",
+      "figure": "图11-1",
+      "variants": [],
+      "blockId": "l11-fig-001",
+      "caption": "",
+      "context": "fty}{\\infty}\\right)$ 不能用洛必达法则，因为含跳跃间断点的函数 $f(x)$ 无原函数（跳跃间断点见图 11-1）。",
+      "references": 2
+    }
+  ]
+}

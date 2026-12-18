@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "figures": [
+    {
+      "lecture": "l5",
+      "figure": "图5-3",
+      "variants": [],
+      "blockId": "l5-fig-001",
+      "caption": "",
+      "context": "$ 是曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处的切线方程，因此 $(\\star)$ 式的几何意义如图5-3所示，若曲线 $y=f(x)$（$a \\lt x \\lt b$）在任意点处的切线（除该点外）总在曲线的下方（上方",
+      "references": 1
+    }
+  ]
+}

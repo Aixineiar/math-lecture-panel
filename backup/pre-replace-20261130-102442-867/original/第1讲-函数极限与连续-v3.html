@@ -1,0 +1,3358 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<!-- ════════════════════════════════════════════════════════════════
+  ■ 讲义单页模板 · AI 适配指南（给接手的 AI / 人类看）
+
+  这是什么：自包含单文件讲义页。内置 KaTeX 公式、明暗主题、目录
+  高亮、卡片入场动画、错题本（localStorage）。无构建步骤，浏览器
+  直接打开即用（公式与字体依赖 CDN，需联网）。
+
+  适配一页新讲义只需 4 步，全部在「内容区」，CSS/JS 不用动：
+    1. 改 <title> 与 <meta description>
+    2. 改 .hero 页头（水印编号 / 系列名 / 标题 / 副标题 / meta 行）
+    3. 在 <main> 里按下方「组件清单」堆叠 .card 卡片
+    4. 每加一个带 id 的锚点，在 .sidebar 里加一条 <a href="#id">
+
+  ■ 契约（JS 依赖这些结构，破坏即功能失效，务必保持）
+    C1. 卡片：<section class="card" id="sN" data-num="01">
+        id 全页唯一；data-num 是右上角装饰大字，可省略该属性
+    C2. 例题：<div class="example" id="exN">，其收录按钮必须
+        <button class="wb-add" data-target="exN">（与例题 id 一致）
+    C3. 折叠答案固定结构：
+        <details class="answer"><summary …></summary>
+          <div class="answer-body">…</div></details>
+        .answer-body 内公式为惰性渲染（首次展开时才跑 KaTeX）
+    C4. 公式语法：行内 $...$，行间 $$...$$。直接写在 HTML 里即可，
+        不要手写 <span class="katex"> 之类的渲染结果。
+        公式内的小于号必须写 \lt 或 &lt;（裸 < 后紧跟字母会被 HTML
+        解析器当成标签起始，吞掉后续内容直到下一个 >）
+    C5. 这些 id 是 JS 挂钩，勿删勿改名：
+        progress / theme-toggle / back-to-top / wb-fab / wb-badge /
+        wb-overlay / wb-panel / wb-close / wb-total / wb-mastered /
+        wb-pending / wb-filters / wb-list / wb-clear
+    C6. <head> 最前面的内联「主题引导脚本」必须保持在首位（防闪烁）
+
+  ■ 组件清单（在 .card 内使用，复制后替换文字即可）
+    · 小节标题 <h3 id="s1-1">…</h3>        —— 可被侧栏指向
+    · 提示框   <div class="note tip|warn|meth|note-blue">
+                 <span class="n-icon"></span>
+                 <div class="n-body"><strong>标签</strong><p>…</p></div></div>
+               tip=技巧✓ warn=易错! meth=方法◆ note-blue=注释i
+    · 重点框   <div class="fbox"><div class="ftitle">标题</div><p>…</p></div>
+    · 知识地图 <div class="map-box"><p>…</p></div>
+    · 例题     见下方第一张示例卡片（ex-star 的 data-diff：
+               easy=绿 medium=黄 hard=红，星级文字自拟如 ★★）
+    · 答案盒   <div class="answer-box"><span class="ans-badge">答案</span>…</div>
+    · 解析条   <div class="analysis"><b>分析：</b>…</div>
+    · 表格     卡片内直接 <table>；目标清单用 <table class="goals">
+    · 分隔线   <hr class="sep">
+    · 签名     <div class="signature">…</div>（放最后一张卡片末尾）
+
+  ■ 侧栏目录层级：无类=一级 / .l2=二级 / .l4=例题级（斜体小字）；
+    分组用 <div class="divider"></div>；编号徽章 <span class="ch-no">01</span>
+
+  ■ 换肤 / 改字体：只改 CSS 第 1 段 :root 与 [data-theme="dark"]
+    中的设计令牌（--accent 主色、--font-display 标题字体、--sp-* 间距…）
+
+  ■ 文件内地图：
+    <style>  1/4 设计令牌 → 2/4 基础布局 → 3/4 内容组件 → 4/4 错题本
+    <body>   固定UI → ▼内容区(hero/侧栏/卡片)▲ → 固定UI(错题本面板)
+    <script> math → nav → theme → wrongbook（按依赖顺序，勿调换；
+             模块间经 window.LT = {renderMath, scrollToId} 通信）
+  ════════════════════════════════════════════════════════════════ -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 1 讲 · 函数极限与连续</title><!-- 【改】 -->
+<meta name="description" content="掌握函数的概念与特性，熟悉基本初等函数的图像与性质，深刻理解函数极限的定义，熟练运用等价无穷小与洛必达法则等核心工具，建立极限作为微积分基石的思想。"><!-- 【改】 -->
+
+<!-- 主题引导：首帧渲染前确定明暗，防止闪烁（契约 C6：必须保持内联且在最前） -->
+<script>
+try {
+  var t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+} catch (e) {}
+</script>
+
+<!-- 第三方资源：Google Fonts（已裁剪字重）+ KaTeX 样式 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+<!-- 无 JS 时保证卡片可见（入场动画由 nav 模块驱动） -->
+<noscript><style>.card{opacity:1;transform:none}</style></noscript>
+
+<style>
+/* ═══════════ 1/4 DESIGN TOKENS（换肤只改这段） ═══════════ */
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════ */
+:root {
+  --ink:        #1a1816;
+  --ink-mid:    #3d3a35;
+  --paper:      #faf8f4;
+  --stone:      #e4e0d8;
+  --muted:      #9e9890;
+
+  --accent:     #b5593a;
+  --accent-lt:  #d4835e;
+  --accent-bg:  rgba(181,89,58,0.06);
+
+  --green:      #4a7c59;
+  --green-bg:   rgba(74,124,89,0.06);
+
+  --amber:      #9a7b3a;
+  --amber-bg:   rgba(154,123,58,0.06);
+
+  --indigo:     #5a6b8a;
+  --indigo-bg:  rgba(90,107,138,0.06);
+
+  --bg:         var(--paper);
+  --surface:    #fffefa;
+  --surface-dim:#f0ede7;
+  --surface-elevated: #ffffff;
+
+  --text:       var(--ink);
+  --text-sec:   var(--ink-mid);
+  --text-dim:   var(--muted);
+
+  --border:     #ddd9d0;
+  --hairline:   #e8e5de;
+
+  --shadow-xs:  0 1px 2px rgba(26,24,22,0.03);
+  --shadow-sm:  0 2px 8px rgba(26,24,22,0.05);
+  --shadow-md:  0 6px 24px rgba(26,24,22,0.07);
+  --shadow-lg:  0 16px 48px rgba(26,24,22,0.09);
+
+  --font-display: 'Fraunces', 'Noto Serif SC', 'Songti SC', serif;
+  --font-body:    'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Cascadia Code', monospace;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --sp-12:48px; --sp-16:64px; --sp-20:80px;
+
+  --r-xs: 3px; --r-sm: 5px; --r-md: 8px; --r-lg: 12px; --r-pill: 100px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* 原文件引用了但未定义，导致徽标弹跳动画失效 */
+  --dur-fast: 120ms; --dur-norm: 250ms; --dur-slow: 450ms;
+
+  --sidebar-w: 232px;
+}
+
+[data-theme="dark"] {
+  --ink:         #e8e4db;
+  --ink-mid:     #c0bbb2;
+  --paper:       #16140f;
+  --stone:       #2a2822;
+  --muted:       #706b63;
+  --accent:      #d4835e;
+  --accent-lt:   #e0a080;
+  --accent-bg:   rgba(212,131,94,0.1);
+  --green:       #6aa87a;
+  --green-bg:    rgba(106,168,122,0.08);
+  --amber:       #c4a458;
+  --amber-bg:    rgba(196,164,88,0.08);
+  --indigo:      #8a9bc0;
+  --indigo-bg:   rgba(138,155,192,0.08);
+  --bg:          var(--paper);
+  --surface:     #1d1b16;
+  --surface-dim: #222018;
+  --surface-elevated: #252318;
+  --border:      #2e2c26;
+  --hairline:    #28261f;
+  --shadow-xs:   0 1px 2px rgba(0,0,0,0.15);
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md:   0 6px 24px rgba(0,0,0,0.25);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,0.3);
+}
+
+/* ═══════════ 2/4 BASE：重置 / 布局 / 页头 / 侧栏 / 卡片 / 响应式 ═══════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  font-family:var(--font-body);
+  font-size:1rem;line-height:1.75;
+  color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+#progress{
+  position:fixed;top:0;left:0;height:2px;z-index:1000;
+  width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%; /* rAF 驱动，走合成器不触发重排 */
+  will-change:transform;
+}
+
+#theme-toggle{
+  position:fixed;top:var(--sp-5);right:var(--sp-5);z-index:999;
+  width:38px;height:38px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);cursor:pointer;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  box-shadow:var(--shadow-xs);border-radius:var(--r-sm);
+}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm)}
+
+#back-to-top{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-8);
+  width:40px;height:40px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);
+  cursor:pointer;box-shadow:var(--shadow-xs);
+  opacity:0;transform:translateY(10px);
+  transition:opacity var(--dur-norm) var(--ease-out),transform var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out);
+  z-index:99;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  border-radius:var(--r-sm);
+}
+#back-to-top.show{opacity:1;transform:translateY(0)}
+#back-to-top:hover{border-color:var(--accent);color:var(--accent)}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+.wrap{
+  position:relative;z-index:1;
+  max-width:1360px;margin:0 auto;
+  padding:0 var(--sp-8) var(--sp-12);
+}
+.row{display:flex;gap:var(--sp-10);align-items:flex-start}
+.flex-center{display:flex;align-items:center;gap:var(--sp-2)} /* 替代原正文里 20+ 处重复的内联样式 */
+
+.hero{
+  position:relative;
+  padding:var(--sp-20) var(--sp-8) var(--sp-12);
+  margin-bottom:var(--sp-10);
+  background:var(--bg);
+  isolation:isolate;overflow:hidden;
+  text-align:center;
+}
+.hero-watermark{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-55%);
+  font-family:var(--font-display);
+  font-size:clamp(12rem,28vw,22rem);
+  font-weight:800;
+  color:var(--accent);
+  opacity:0.04;
+  line-height:1;letter-spacing:-.05em;
+  pointer-events:none;user-select:none;
+  z-index:0;
+}
+.hero-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.hero .eyebrow{
+  font-family:var(--font-mono);font-size:.65rem;font-weight:500;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-5);
+  display:flex;align-items:center;justify-content:center;gap:var(--sp-3);
+}
+.hero .eyebrow::before,.hero .eyebrow::after{
+  content:'';width:24px;height:1px;background:var(--accent);opacity:.4;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.4rem,5.5vw,4rem);font-weight:700;
+  line-height:1.08;letter-spacing:-.035em;
+  color:var(--ink);margin-bottom:var(--sp-5);
+}
+.hero h1 .accent{color:var(--accent);font-style:italic;font-weight:500}
+.hero .subtitle{
+  font-family:var(--font-display);
+  font-size:clamp(.95rem,1.6vw,1.1rem);
+  font-weight:300;font-style:italic;
+  color:var(--text-sec);margin-bottom:var(--sp-5);
+  line-height:1.6;
+}
+.hero .subtitle b{color:var(--accent);font-weight:600;font-style:normal}
+.hero .desc{
+  font-size:.86rem;color:var(--text-dim);max-width:560px;
+  margin:0 auto;line-height:1.7;
+}
+.hero .desc b{color:var(--ink)}
+.hero-meta{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-6);
+  margin-top:var(--sp-6);font-size:.78rem;color:var(--text-dim);
+  font-family:var(--font-mono);letter-spacing:.04em;
+}
+.hero-meta span::before{content:"·";margin-right:var(--sp-3);opacity:.5;color:var(--accent)}
+.hero-meta span:first-child::before{display:none}
+.hero-rule{
+  position:absolute;bottom:0;left:var(--sp-12);right:var(--sp-12);height:1px;
+  background:var(--border);
+}
+
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  position:sticky;top:var(--sp-10);
+  max-height:calc(100vh - var(--sp-10));overflow-y:auto;
+  padding:var(--sp-5) 0;
+  overscroll-behavior:contain; /* 原生滚动链隔离，替代原来的 wheel 事件 hack */
+}
+.sidebar-label{
+  font-family:var(--font-mono);font-size:.58rem;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:var(--sp-4);padding:0 var(--sp-4) var(--sp-3);
+  border-bottom:1px solid var(--hairline);
+}
+.sidebar a{
+  display:flex;align-items:center;gap:var(--sp-2);
+  text-decoration:none;
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.82rem;font-weight:400;color:var(--text-sec);
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+  border-left:2px solid transparent;
+}
+.sidebar a:hover{color:var(--accent);background:var(--accent-bg)}
+.sidebar .ch-no{
+  font-family:var(--font-mono);font-size:.62rem;font-weight:600;
+  color:var(--text-dim);
+  width:20px;height:20px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--hairline);border-radius:var(--r-xs);
+  flex-shrink:0;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast);
+}
+.sidebar a:hover .ch-no{border-color:var(--accent);color:var(--accent)}
+.sidebar .l2{padding-left:var(--sp-8);font-size:.8rem;color:var(--text-dim)}
+.sidebar .l2::before{display:none}
+.sidebar .l4{padding-left:var(--sp-16);font-size:.75rem;color:var(--text-dim);font-style:italic}
+.sidebar .l4::before{display:none}
+.sidebar .divider{height:1px;background:var(--hairline);margin:var(--sp-3) var(--sp-4)}
+.sidebar .active{
+  border-left-color:var(--accent);color:var(--ink);font-weight:600;
+  background:var(--accent-bg);
+}
+.sidebar .active .ch-no{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+
+.card{
+  background:var(--surface-elevated);
+  padding:var(--sp-10) var(--sp-8);
+  margin-bottom:var(--sp-8);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-xs);
+  scroll-margin-top:var(--sp-8);
+  transition:box-shadow var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),
+             opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);
+  opacity:0;transform:translateY(20px); /* JS 用 IntersectionObserver 加 .in 触发入场 */
+  /* 注意：这里刻意不用 content-visibility:auto —— 它会让屏外卡片按
+     contain-intrinsic-size 的估算高度参与布局，破坏锚点跳转的定位精度
+     （目标越远误差越大，且撤销优化时布局会二次位移）。本文件靠锚点导航，
+     正确性优先于这点渲染开销。 */
+  position:relative;overflow:hidden;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{
+  box-shadow:var(--shadow-md);border-color:var(--stone);
+}
+.card::before{
+  content:attr(data-num);
+  position:absolute;top:-.15em;right:var(--sp-6);
+  font-family:var(--font-display);
+  font-size:clamp(6rem,14vw,10rem);
+  font-weight:800;line-height:1;
+  color:var(--accent);opacity:.04;
+  pointer-events:none;user-select:none;
+  transition:opacity var(--dur-norm);
+}
+.card:hover::before{opacity:.07}
+
+.card .sec-label{
+  font-family:var(--font-mono);font-size:.6rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-2);
+}
+.card h2{
+  font-family:var(--font-display);
+  font-size:clamp(1.45rem,2.4vw,1.85rem);font-weight:700;
+  color:var(--ink);margin-bottom:var(--sp-5);
+  letter-spacing:-.015em;
+  padding-bottom:var(--sp-4);
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.card h2::after{
+  content:'';position:absolute;bottom:-1px;left:0;
+  width:40px;height:2px;background:var(--accent);
+}
+.card h3{
+  font-family:var(--font-display);
+  font-size:1.12rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);
+  padding-bottom:var(--sp-2);position:relative;
+  scroll-margin-top:var(--sp-8);
+}
+.card h3::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:24px;height:1.5px;background:var(--accent);opacity:.4;
+}
+.card h4{
+  font-size:.98rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-5) 0 var(--sp-2);
+  scroll-margin-top:var(--sp-8);
+}
+.card p{margin-bottom:.55rem;color:var(--text);font-size:.92rem}
+.card ul,.card ol{margin:var(--sp-3) 0 var(--sp-3) var(--sp-5);color:var(--text);font-size:.92rem}
+.card li{margin:4px 0}
+.card b,.card strong{color:var(--ink);font-weight:600}
+.card hr.sep{border:0;border-top:1px dashed var(--border);margin:var(--sp-5) 0}
+
+@media(max-width:960px){
+  .row{flex-direction:column}
+  .sidebar{width:100%;position:static;max-height:none;margin-bottom:var(--sp-5)}
+  .hero{padding:var(--sp-12) var(--sp-5) var(--sp-8)}
+  .hero-watermark{font-size:10rem}
+  .card{padding:var(--sp-8) var(--sp-6)}
+  .wrap{padding:0 var(--sp-5) var(--sp-10)}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .hero{padding:var(--sp-10) var(--sp-4) var(--sp-6)}
+  .hero-watermark{font-size:7rem}
+  .card{padding:var(--sp-6) var(--sp-4)}
+  .wrap{padding:0 var(--sp-3) var(--sp-8)}
+  #theme-toggle{top:var(--sp-3);right:var(--sp-3)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .card{opacity:1;transform:none}
+}
+
+/* ═══════════ 3/4 COMPONENTS：提示框 / 例题 / 答案 / 表格等内容组件 ═══════════ */
+.goals{
+  width:100%;border-collapse:collapse;margin:var(--sp-3) 0;font-size:.86rem;
+  border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden;
+}
+.goals th,.goals td{
+  border:1px solid var(--hairline);padding:var(--sp-3) var(--sp-4);
+  vertical-align:top;text-align:left;
+}
+.goals th{
+  font-weight:600;color:var(--accent);
+  background:var(--accent-bg);width:90px;
+  font-size:.7rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+.note{
+  padding:var(--sp-4) var(--sp-5);margin:var(--sp-5) 0;
+  font-size:.86rem;line-height:1.7;
+  color:var(--text-sec);
+  border-radius:var(--r-sm);
+  display:flex;gap:var(--sp-3);align-items:flex-start;
+}
+.note .n-icon{
+  flex-shrink:0;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;
+  border-radius:var(--r-xs);margin-top:2px;
+}
+.note .n-body{flex:1}
+.note .n-body p{margin:4px 0;font-size:.86rem}
+.note strong{
+  font-weight:600;color:var(--text);
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-right:var(--sp-1);
+}
+.note.tip{background:var(--green-bg)}
+.note.tip .n-icon{background:var(--green);color:#fff}
+.note.tip .n-icon::after{content:'✓'}
+.note.warn{background:var(--amber-bg)}
+.note.warn .n-icon{background:var(--amber);color:#fff}
+.note.warn .n-icon::after{content:'!'}
+/* meth 与 note-blue 同为靛蓝系，仅图标不同，合并共用规则 */
+.note.meth,.note.note-blue{background:var(--indigo-bg)}
+.note.meth .n-icon,.note.note-blue .n-icon{background:var(--indigo);color:#fff}
+.note.meth .n-icon::after{content:'◆'}
+.note.note-blue .n-icon::after{content:'i'}
+
+.map-box{
+  background:var(--accent-bg);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-5) var(--sp-6);margin:var(--sp-5) 0;
+  color:var(--text);
+}
+.map-box p{margin:6px 0}
+.map-box p b{color:var(--accent);font-weight:600}
+
+.fbox{
+  background:linear-gradient(135deg,var(--accent-bg) 0%,var(--surface-dim) 100%);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-4) var(--sp-6);
+  margin:var(--sp-5) 0;
+}
+.fbox .ftitle{
+  font-weight:600;color:var(--ink);margin-bottom:var(--sp-2);
+  font-size:.95rem;display:flex;align-items:center;gap:var(--sp-2);
+}
+.fbox .ftitle::before{
+  content:"◈";color:var(--accent);font-size:.85rem;
+}
+.fbox p{margin:6px 0;font-size:.88rem}
+
+.example{
+  margin:var(--sp-5) 0;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:border-color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.example:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.example-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:var(--sp-3) var(--sp-5);
+  background:var(--surface-dim);
+  border-bottom:1px solid var(--hairline);
+}
+.example-head .ex-title{
+  font-family:var(--font-display);font-size:.9rem;font-weight:600;color:var(--ink);
+}
+.example-head .ex-star{
+  font-size:.7rem;letter-spacing:.06em;
+  font-family:var(--font-mono);font-weight:500;
+  color:var(--amber);
+}
+.example-head .ex-star[data-diff="easy"]{color:var(--green)}
+.example-head .ex-star[data-diff="medium"]{color:var(--amber)}
+.example-head .ex-star[data-diff="hard"]{color:var(--accent)}
+.example-body{padding:var(--sp-4) var(--sp-5) var(--sp-3)}
+.example-body p{margin:6px 0;font-size:.9rem;line-height:1.75}
+.example-body p b{color:var(--ink)}
+
+details.answer{
+  margin:0;border-top:1px solid var(--border);
+  position:relative;
+}
+details.answer>summary{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  cursor:pointer;
+  background:var(--ink);color:var(--surface);
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.74rem;font-weight:500;letter-spacing:.04em;
+  font-family:var(--font-body);
+  border:none;outline:none;
+  margin:var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-5);
+  transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  list-style:none;border-radius:var(--r-sm);
+  position:relative;z-index:1;
+}
+details.answer>summary::after{
+  content:'›';font-size:.9rem;transition:transform var(--dur-fast) var(--ease-out);
+  display:inline-block;
+}
+details.answer[open]>summary::after{transform:rotate(90deg)}
+details.answer>summary::-webkit-details-marker{display:none}
+details.answer>summary::marker{display:none;content:''}
+details.answer>summary[data-open-label]::before{content:attr(data-open-label)}
+details.answer[open]>summary[data-close-label]::before{content:attr(data-close-label)}
+details.answer>summary:hover{background:var(--ink-mid);box-shadow:var(--shadow-xs)}
+[data-theme="dark"] details.answer>summary{background:var(--accent);color:var(--ink)}
+[data-theme="dark"] details.answer>summary:hover{background:var(--accent-lt)}
+
+.answer-body{padding:var(--sp-5) var(--sp-5);position:relative;z-index:1}
+.answer-body p{margin:8px 0;font-size:.9rem;line-height:1.75}
+.answer-body p b{color:var(--ink)}
+.answer-box{
+  background:var(--surface);
+  padding:var(--sp-4) var(--sp-5);
+  margin-bottom:var(--sp-4);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  box-shadow:var(--shadow-xs);
+}
+.answer-box .ans-badge{
+  display:inline-block;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  letter-spacing:.2em;color:#fff;
+  background:var(--accent);
+  padding:1px var(--sp-2);margin-bottom:var(--sp-2);
+  text-transform:uppercase;border-radius:var(--r-xs);
+}
+[data-theme="dark"] .answer-box .ans-badge{color:var(--ink);background:var(--accent-lt)}
+.answer-box p{margin:6px 0}
+.analysis{
+  color:var(--indigo);
+  font-size:.85rem;
+  background:var(--indigo-bg);
+  padding:var(--sp-3) var(--sp-4);
+  border-radius:var(--r-sm);
+  margin:var(--sp-3) 0;
+}
+.analysis b{color:var(--indigo)}
+
+.example > details.answer{margin-top:0;border-top:none}
+
+.card table{
+  width:100%;border-collapse:collapse;
+  margin:var(--sp-5) 0;font-size:.86rem;
+  border:1px solid var(--hairline);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.card th{
+  font-weight:600;color:var(--text-sec);
+  background:var(--surface-dim);
+  padding:var(--sp-3) var(--sp-4);text-align:left;
+  font-size:.64rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+  border-bottom:2px solid var(--border);
+}
+.card td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--hairline)}
+.card tr:last-child td{border-bottom:none}
+.card tbody tr{transition:background var(--dur-fast)}
+.card tbody tr:hover{background:var(--accent-bg)}
+
+.signature{
+  text-align:center;color:var(--text-dim);font-size:.78rem;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  margin-top:var(--sp-10);
+  padding-top:var(--sp-5);
+  border-top:1px solid var(--hairline);
+}
+
+.wb-add{
+  display:inline-flex;align-items:center;gap:var(--sp-1);
+  padding:var(--sp-1) var(--sp-4);font-size:.7rem;font-weight:600;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--accent);background:var(--accent-bg);
+  border:1.5px solid var(--accent);border-radius:var(--r-pill);
+  cursor:pointer;
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  white-space:nowrap;
+}
+.wb-add:hover{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-xs)}
+.wb-add.added{
+  color:var(--green);border-color:var(--green);background:var(--green-bg);
+  pointer-events:none;
+}
+.wb-add .wb-icon{font-size:.72rem;line-height:1}
+
+/* ═══════════ 4/4 WRONGBOOK：错题本面板 ═══════════ */
+.wb-fab{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-20);z-index:998;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;box-shadow:var(--shadow-md);
+  transition:transform var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+}
+.wb-fab:hover{transform:scale(1.08);box-shadow:var(--shadow-lg)}
+.wb-fab:active{transform:scale(0.96)}
+.wb-fab .wb-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:18px;height:18px;padding:0 5px;
+  background:var(--accent);color:#fff;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  border-radius:var(--r-pill);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--bg);
+  transition:transform var(--dur-fast) var(--ease-spring);
+}
+.wb-fab .wb-badge:empty,.wb-fab .wb-badge[data-count="0"]{display:none}
+.wb-fab .wb-badge.bump{animation:badge-bump 300ms var(--ease-spring)}
+@keyframes badge-bump{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+.wb-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(26,24,22,0.25);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--dur-norm);
+}
+.wb-overlay.open{opacity:1;pointer-events:auto}
+
+.wb-panel{
+  position:fixed;top:0;right:0;bottom:0;
+  width:min(400px,90vw);z-index:1001;
+  background:var(--surface-elevated);
+  border-left:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+  transform:translateX(100%);
+  transition:transform var(--dur-norm) var(--ease-out);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.wb-panel.open{transform:translateX(0)}
+
+.wb-panel-head{
+  padding:var(--sp-5) var(--sp-6);
+  border-bottom:1px solid var(--hairline);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.wb-panel-head h3{
+  font-family:var(--font-display);font-size:1.1rem;font-weight:700;
+  color:var(--ink);margin:0;
+}
+.wb-panel-head .wb-close{
+  width:32px;height:32px;border:1px solid var(--border);
+  background:transparent;color:var(--text-sec);cursor:pointer;
+  border-radius:var(--r-sm);font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-panel-head .wb-close:hover{border-color:var(--accent);color:var(--accent)}
+
+.wb-stats{
+  display:flex;gap:var(--sp-2);padding:var(--sp-4) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-stat{
+  flex:1;text-align:center;padding:var(--sp-2) 0;
+  background:var(--surface-dim);border-radius:var(--r-sm);
+}
+.wb-stat .wb-stat-num{
+  font-family:var(--font-display);font-size:1.4rem;font-weight:700;
+  color:var(--ink);line-height:1.2;
+}
+.wb-stat .wb-stat-label{
+  font-family:var(--font-mono);font-size:.5rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);
+}
+.wb-stat.st-total .wb-stat-num{color:var(--accent)}
+.wb-stat.st-mastered .wb-stat-num{color:var(--green)}
+.wb-stat.st-pending .wb-stat-num{color:var(--amber)}
+
+.wb-filters{
+  display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-filter-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.68rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid transparent;border-radius:var(--r-pill);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-filter-btn:hover{color:var(--text-sec)}
+.wb-filter-btn.active{
+  color:var(--accent);border-color:var(--accent);background:var(--accent-bg);
+}
+
+.wb-list{
+  flex:1;overflow-y:auto;padding:var(--sp-3) var(--sp-4);
+}
+
+.wb-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:var(--sp-4);color:var(--text-dim);text-align:center;
+  padding:var(--sp-8);
+}
+.wb-empty-icon{font-size:2.5rem;opacity:.3}
+.wb-empty-text{font-size:.84rem;line-height:1.6}
+.wb-empty-hint{
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;
+  color:var(--muted);
+}
+
+.wb-item{
+  padding:var(--sp-4) var(--sp-4);margin-bottom:var(--sp-2);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  background:var(--surface);
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+  cursor:pointer;
+}
+.wb-item:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.wb-item.mastered{opacity:.45;border-style:dashed}
+.wb-item.mastered .wb-item-title{text-decoration:line-through}
+.wb-item-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:var(--sp-2);
+}
+.wb-item-title{
+  font-family:var(--font-display);font-size:.88rem;font-weight:600;color:var(--ink);
+}
+.wb-item-ch{
+  font-family:var(--font-mono);font-size:.52rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-dim);
+  padding:1px var(--sp-2);
+  background:var(--surface-dim);border-radius:var(--r-xs);
+}
+.wb-item-content{
+  font-size:.8rem;color:var(--text-sec);line-height:1.6;
+  max-height:3.2em;overflow:hidden;
+  margin-bottom:var(--sp-3);
+}
+.wb-item-foot{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.wb-item-time{
+  font-family:var(--font-mono);font-size:.52rem;color:var(--text-dim);
+}
+.wb-item-actions{display:flex;gap:var(--sp-1)}
+.wb-item-btn{
+  padding:2px var(--sp-2);font-size:.58rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  border:1px solid var(--hairline);background:transparent;
+  color:var(--text-dim);border-radius:var(--r-xs);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-item-btn:hover{border-color:var(--accent);color:var(--accent)}
+.wb-item-btn.btn-master{color:var(--green)}
+.wb-item-btn.btn-master:hover{border-color:var(--green);background:var(--green-bg)}
+.wb-item-btn.btn-delete:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+.wb-panel-foot{
+  padding:var(--sp-3) var(--sp-6);
+  border-top:1px solid var(--hairline);
+  display:flex;justify-content:flex-end;flex-shrink:0;
+}
+.wb-clear-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.62rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.06em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-clear-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ 固定 UI（契约 C5：JS 挂钩，勿删） ═══ -->
+<div id="progress"></div>
+<button id="theme-toggle" title="切换主题">◑</button>
+
+<div class="wrap">
+
+  
+<section class="hero" id="top">
+    <div class="hero-watermark">01</div>
+    <div class="hero-inner">
+      <div class="eyebrow">考研数学基础 30 讲 · 高等数学分册</div>
+      <h1>第 1 讲 <span class="accent">函数极限与连续</span></h1>
+      <p class="subtitle">掌握<b>函数</b>的概念与特性，熟悉<b>基本初等函数</b>的图像与性质，深刻理解<b>函数极限</b>的定义，熟练运用<b>等价无穷小</b>与<b>洛必达法则</b>等核心工具，建立极限作为微积分基石的思想。</p>
+      <div class="hero-meta">
+        <span>考题：函数极限的计算与存在性判定</span>
+        <span>题型：选择题、填空题、解答题</span>
+        <span>重难点：极限定义 · 等价无穷小 · 连续与间断</span>
+      </div>
+    </div>
+    <div class="hero-rule"></div>
+  </section>
+  <div class="row">
+    <aside class="sidebar">
+      <div class="sidebar-label">目录</div>
+      <a href="#s0"><span class="ch-no">0</span> 基础知识结构</a>
+      <div class="divider"></div>
+      <a href="#s1"><span class="ch-no">1</span> 一、函数的概念与特性</a>
+      <a href="#s1-1" class="l2">1. 函数</a>
+      <a href="#ex1-1" class="l4">例1.1 找出对应法则</a>
+      <a href="#ex1-2" class="l4">例1.2 造方程组</a>
+      <a href="#s1-1a" class="l2">2. 反函数</a>
+      <a href="#ex1-3" class="l4">例1.3 反双曲正弦</a>
+      <a href="#s1-2" class="l2">3. 复合函数</a>
+      <a href="#ex1-4" class="l4">例1.4 已知复合求内层</a>
+      <a href="#ex1-5" class="l4">例1.5 分段复合</a>
+      <a href="#s1-2a" class="l2">4. 隐函数</a>
+      <a href="#s1-3" class="l2">5. 函数的四种特性</a>
+      <a href="#s1-3a" class="l4">有界性</a>
+      <a href="#ex1-6" class="l4">例1.6 有界性证明</a>
+      <a href="#s1-3b" class="l4">单调性</a>
+      <a href="#ex1-7" class="l4">例1.7 单调性判别</a>
+      <a href="#s1-3c" class="l4">奇偶性</a>
+      <a href="#ex1-8" class="l4">例1.8 奇函数证明</a>
+      <a href="#s1-3d" class="l4">周期性</a>
+      <a href="#ex1-9" class="l4">例1.9 周期函数证明</a>
+      <div class="divider"></div>
+      <a href="#s2"><span class="ch-no">2</span> 二、函数的图像</a>
+      <a href="#s2-1" class="l2">1. 基本初等函数</a>
+      <a href="#ex1-10" class="l4">例1.10 对数求导法</a>
+      <a href="#ex1-11" class="l4">例1.11 指数函数级数</a>
+      <a href="#ex1-12" class="l4">例1.12 反三角函数分段</a>
+      <a href="#s2-2" class="l2">2. 分段函数</a>
+      <a href="#ex1-13" class="l4">例1.13 取整函数周期</a>
+      <div class="divider"></div>
+      <a href="#s3"><span class="ch-no">3</span> 三、函数极限的概念与性质</a>
+      <a href="#s3-1" class="l2">1. 邻域</a>
+      <a href="#s3-1b" class="l2">2. 极限定义</a>
+      <a href="#ex1-14" class="l4">例1.14 设极限建立方程</a>
+      <a href="#s3-2" class="l2">3. 超实数</a>
+      <a href="#s3-3" class="l2">4. 极限的性质</a>
+      <a href="#ex1-15" class="l4">例1.15 e^∞ 型讨论</a>
+      <a href="#ex1-16" class="l4">例1.16 分段函数极限</a>
+      <a href="#ex1-17" class="l4">例1.17 开区间有界</a>
+      <a href="#ex1-18" class="l4">例1.18 保号性应用</a>
+      <div class="divider"></div>
+      <a href="#s4"><span class="ch-no">4</span> 四、无穷小与无穷大</a>
+      <a href="#s4-1" class="l2">1. 无穷小的定义</a>
+      <a href="#s4-2" class="l2">2. 无穷小的性质</a>
+      <a href="#s4-3" class="l2">3. 无穷小的比阶</a>
+      <a href="#s4-4" class="l2">4. 常用的等价无穷小</a>
+      <a href="#s4-5" class="l2">5. 无穷大的定义</a>
+      <a href="#ex1-19" class="l4">例1.19 同阶无穷小</a>
+      <div class="divider"></div>
+      <a href="#s5"><span class="ch-no">5</span> 五、函数极限的计算</a>
+      <a href="#s5-1" class="l2">1. 极限四则运算规则</a>
+      <a href="#ex1-20" class="l4">例1.20 直接代入</a>
+      <a href="#ex1-21" class="l4">例1.21 等价代换</a>
+      <a href="#s5-2" class="l2">2. 洛必达法则</a>
+      <a href="#ex1-22" class="l4">例1.22 洛必达 0/0</a>
+      <a href="#ex1-23" class="l4">例1.23 洛必达 ∞/∞</a>
+      <a href="#s5-3" class="l2">3. 泰勒公式</a>
+      <a href="#s5-4" class="l2">4. 无穷小的运算</a>
+      <a href="#s5-5" class="l2">5. 泰勒展开原则</a>
+      <a href="#s5-6" class="l2">6. 两个重要极限</a>
+      <a href="#s5-7" class="l2">7. 夹逼准则</a>
+      <a href="#s5-types" class="l2">七种未定式分类</a>
+      <a href="#ex1-24" class="l4">例1.24 0/0 型</a>
+      <a href="#ex1-25" class="l4">例1.25 ∞/∞ 型</a>
+      <a href="#ex1-26" class="l4">例1.26 ∞−∞（通分）</a>
+      <a href="#ex1-27" class="l4">例1.27 ∞−∞（有理化）</a>
+      <a href="#ex1-28" class="l4">例1.28 ∞−∞（提因子）</a>
+      <a href="#ex1-29" class="l4">例1.29 ∞−∞（倒代换）</a>
+      <a href="#ex1-30" class="l4">例1.30 0·∞ 型</a>
+      <a href="#ex1-31" class="l4">例1.31 ∞−∞（造分母）</a>
+      <a href="#ex1-32" class="l4">例1.32 ∞⁰ 型</a>
+      <a href="#ex1-33" class="l4">例1.33 1^∞ 型</a>
+      <a href="#ex1-34" class="l4">例1.34 泰勒求参数</a>
+      <a href="#ex1-35" class="l4">例1.35 泰勒多项式</a>
+      <div class="divider"></div>
+      <a href="#s6"><span class="ch-no">6</span> 六、函数的连续与间断</a>
+      <a href="#s6-1" class="l2">1. 连续点定义</a>
+      <a href="#s6-2" class="l2">2. 间断点定义与分类</a>
+      <a href="#ex1-36" class="l4">例1.36 连续求参数</a>
+      <a href="#ex1-37" class="l4">例1.37 第二类间断点</a>
+      <a href="#ex1-38" class="l4">例1.38 复杂分段间断</a>
+      <div class="divider"></div>
+      <a href="#exercises"><span class="ch-no">题</span> 七、基础习题精练</a>
+      <div class="divider"></div>
+      <a href="#formulas"><span class="ch-no">∑</span> 附录：公式汇总</a>
+    </aside>
+    <main>
+
+
+<!-- Section 0: 基础知识结构 -->
+<section class="card" id="s0" data-num="0"><div class="sec-label">基础知识结构</div>
+  <h2>基础知识结构</h2>
+
+  <table>
+    <tr><th>考题</th><td>计算函数极限</td></tr>
+    <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>
+    <tr><th>重难点</th><td>洛必达法则；泰勒公式</td></tr>
+    <tr><th style="width:70px">目标</th>
+      <td>
+        <ol>
+          <li>理解函数的概念，掌握函数的表示法，会建立应用问题的函数关系；</li>
+          <li>了解函数的有界性、单调性、周期性和奇偶性；</li>
+          <li>理解复合函数及分段函数的概念，了解反函数及隐函数的概念；</li>
+          <li>掌握基本初等函数的性质及其图形，了解初等函数的概念；</li>
+          <li>理解极限的概念，理解函数左极限与右极限的概念以及函数极限存在与左极限、右极限之间的关系；</li>
+          <li>掌握极限的性质及四则运算法则，掌握利用两个重要极限求极限的方法；</li>
+          <li>掌握极限存在的两个准则，并会利用它们求极限（仅数学一、数学二）；</li>
+          <li>理解无穷小量、无穷大量的概念，掌握无穷小量的比较方法，会用等价无穷小量求极限；</li>
+          <li>理解函数连续性的概念（含左连续与右连续），会判别函数间断点的类型；</li>
+          <li>了解连续函数的性质和初等函数的连续性。</li>
+        </ol>
+      </td>
+    </tr>
+  </table>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body">以上是第1讲的全面的知识结构。学完这一讲，做完这一讲的题目之后，回过头来看这个知识结构，相信大家会有完全不同的认识。学完之后，这些知识框架不再是陌生的文字，而是展现在头脑中的清晰的知识与方法。</div></div>
+</section>
+
+<!-- Section 1: 函数的概念与特性 -->
+<section class="card" id="s1" data-num="1"><div class="sec-label">函数的概念与特性</div>
+  <h2>函数的概念与特性</h2>
+
+  <h3 id="s1-1">1 函数</h3>
+  <p>设 $x$ 与 $y$ 是两个变量，$D$ 是一个给定的数集，若对于每一个 $x \in D$，按照一定的法则 $f$，有一个确定的 $y$ 值与之对应，则称 $y$ 为 $x$ 的<strong>函数</strong>，记作 $y = f(x)$，称 $x$ 为自变量，$y$ 为因变量，称数集 $D$ 为此函数的定义域，称 $\{f(x) \mid x \in D\}$ 为值域。</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>单值函数与多值函数：</strong>函数可以一对一，也可以多对一，这叫单值函数。若一个 $x$ 对应多个 $y$，这叫多值函数，不在上述定义中。我们的研究对象主要是单值函数。<br>
+    <strong>铅直画线法：</strong>若任一条铅直线与 $f(x)$ 至多有一个交点，则 $f(x)$ 为单值函数。</div></div>
+
+  <!-- 例1.1 -->
+  <div class="example" id="ex1-1">
+    <div class="example-head"><span class="ex-title">例1.1</span><span class="flex-center"><span class="ex-star" data-diff="easy">基础</span><button class="wb-add" data-target="ex1-1"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $f\left(x+\frac{1}{x}\right)=\frac{x+x^{3}}{1+x^{4}}$，则当 $x\geq2$ 时，$f(x)=$ ___。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$f(x)=\frac{x}{x^{2}-2}$</p>
+          <p>$$f\left(x+\frac{1}{x}\right)=\frac{x+x^{3}}{1+x^{4}}=\frac{(x+x^{3})/x^{2}}{(1+x^{4})/x^{2}}=\frac{x+\frac{1}{x}}{x^{2}+\frac{1}{x^{2}}}=\frac{x+\frac{1}{x}}{(x+\frac{1}{x})^{2}-2}$$</p>
+          <p>于是当 $x\geq2$ 时，$f(x)=\frac{x}{x^{2}-2}$。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;将 "$x+\frac{1}{x}$" 视为整体，找出对应法则。</div></div>
+      <div class="fbox">$x^{2}+\frac{1}{x^{2}}=\left(x+\frac{1}{x}\right)^{2}-2$</div>
+    </div>
+  </div>
+
+  <!-- 例1.2 -->
+  <div class="example" id="ex1-2">
+    <div class="example-head"><span class="ex-title">例1.2</span><span class="flex-center"><span class="ex-star" data-diff="easy">基础</span><button class="wb-add" data-target="ex1-2"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设函数 $f(x)$ 的定义域为 $(0, +\infty)$，且满足 $2f(x) + x^2 f\left(\frac{1}{x}\right) = \frac{x^2 + 2x}{\sqrt{1 + x^2}}$，则 $f(x) =$ ___。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$f(x)=\frac{x}{\sqrt{1+x^{2}}}$</p>
+          <p>$$2f(x)+x^{2}f\left(\frac{1}{x}\right)=\frac{x^{2}+2x}{\sqrt{1+x^{2}}} \quad\text{①}$$</p>
+          <p>将①中 $x$ 写成 $\frac{1}{x}$，则</p>
+          <p>$$2f\left(\frac{1}{x}\right)+\frac{1}{x^{2}}f(x)=\frac{1+2x}{x\sqrt{1+x^{2}}} \quad\text{②}$$</p>
+          <p>由 $①\times 2-②\times x^{2}$，得 $3f(x)=\frac{3x}{\sqrt{1+x^{2}}}$，则 $f(x)=\frac{x}{\sqrt{1+x^{2}}}$。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;用所给关系式，造出方程组，解出所需的量。</div></div>
+      <div class="fbox">对应法则与所用的自变量无关，如 $f(x)=x^{2}$，则 $f\left(\frac{1}{x}\right)=\left(\frac{1}{x}\right)^{2}$。</div>
+      <div class="note note-blue"><div class="n-icon"></div><div class="n-body">若给 $f(x) + xf(-x) = x$，应学会写 $f(-x) - xf(x) = -x$，消去 $f(-x)$，得 $f(x) = \frac{x + x^2}{1 + x^2}$。</div></div>
+    </div>
+  </div>
+
+  <h3 id="s1-1a">2 反函数</h3>
+  <p>设函数 $y = f(x)$ 的定义域为 $D$，值域为 $R$。如果对于每一个 $y \in R$，必存在唯一的 $x \in D$，使得 $y = f(x)$ 成立，则由此定义了一个新的函数 $x = \varphi(y)$，这个函数称为函数 $y = f(x)$ 的<strong>反函数</strong>，一般记作 $x = f^{-1}(y)$。</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>要点：</strong>
+    (1) 严格单调函数必有反函数；<br>
+    (2) 有反函数的函数不一定是单调函数；<br>
+    (3) $x = f^{-1}(y)$ 与 $y = f(x)$ 图形完全重合，只有写成 $y = f^{-1}(x)$ 后才关于 $y = x$ 对称；<br>
+    (4) 单值函数（符合铅直画线法）才谈反函数；<br>
+    <strong>水平画线法：</strong>在符合铅直画线法的条件下，作水平直线，若任一条水平直线与 $f(x)$ 至多有一个交点，则 $f(x)$ 有反函数。</div></div>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>口诀：</strong>$$\begin{cases} \text{铅直直线定单、多（单值函数、多值函数）}, \\ \text{水平直线定反、直（反函数、直接函数）}. \end{cases}$$</div></div>
+
+  <p><strong>重要关系：</strong>$f[f^{-1}(x)] = x$，$f^{-1}[f(x)] = x$。如：$e^{\ln 2^x} = 2^x$。</p>
+
+  <!-- 例1.3 -->
+  <div class="example" id="ex1-3">
+    <div class="example-head"><span class="ex-title">例1.3</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-3"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>求函数 $y = f(x) = \ln\left(x + \sqrt{x^{2} + 1}\right)$ 的反函数 $f^{-1}(x)$ 的表达式及其定义域。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$y=f^{-1}(x)=\frac{1}{2}\left(\mathrm{e}^{x}-\mathrm{e}^{-x}\right),\ -\infty < x < +\infty$</p>
+          <p>由 $y=\ln\left(x+\sqrt{x^{2}+1}\right)$：</p>
+          <p>$$-y=-\ln\left(x+\sqrt{x^{2}+1}\right)=\ln\frac{1}{x+\sqrt{x^{2}+1}}$$</p>
+          <p>分母有理化：$$=\ln\frac{\sqrt{x^{2}+1}-x}{\left(\sqrt{x^{2}+1}+x\right)\left(\sqrt{x^{2}+1}-x\right)}=\ln\left(\sqrt{x^{2}+1}-x\right)$$</p>
+          <p>所以 $\mathrm{e}^{-y}=\sqrt{x^{2}+1}-x$ ①，再由原式 $\mathrm{e}^{y}=\sqrt{x^{2}+1}+x$ ②</p>
+          <p>②-①，得 $x=\frac{1}{2}\left(\mathrm{e}^{y}-\mathrm{e}^{-y}\right)$，交换 $x$, $y$ 得反函数。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;利用对数的性质，巧妙地反解 $x$。</div></div>
+      <div class="fbox">$\ln(x+\sqrt{x^{2}+1})$ 是常见的奇函数。</div>
+      <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>三个重要函数：</strong><br>
+        ① $y = \ln(x + \sqrt{x^2 + 1})$（反双曲正弦，奇函数）<br>
+        ② $y = \frac{e^x - e^{-x}}{2}$（双曲正弦，奇函数）<br>
+        ③ $y = \frac{e^x + e^{-x}}{2}$（双曲余弦，偶函数，悬链线）<br>
+        <strong>重要结论：</strong>当 $x \to 0$ 时，$\ln\left(x + \sqrt{x^2 + 1}\right) \sim x$；$\left[\ln\left(x+\sqrt{x^{2}+1}\right)\right]'=\frac{1}{\sqrt{x^{2}+1}}$。</div></div>
+    </div>
+  </div>
+
+  <h3 id="s1-2">3 复合函数</h3>
+  <p>设函数 $y = f(u)$ 的定义域为 $D_1$，函数 $u = g(x)$ 在 $D$ 上有定义，且 $g(D) \subset D_1$，则由 $y=f[g(x)](x\in D)$ 确定的函数称为由函数 $u = g(x)$ 和函数 $y = f(u)$ 构成的<strong>复合函数</strong>，$u$ 称为中间变量。</p>
+
+  <!-- 例1.4 -->
+  <div class="example" id="ex1-4">
+    <div class="example-head"><span class="ex-title">例1.4</span><span class="flex-center"><span class="ex-star" data-diff="easy">基础</span><button class="wb-add" data-target="ex1-4"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $f(x)=x^{2}$，$f[\varphi(x)]=-x^{2}+2x+3$，且 $\varphi(x)\geq0$，求 $\varphi(x)$ 及其定义域与值域。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$\varphi(x)=\sqrt{-x^2+2x+3}$，定义域 $[-1,3]$，值域 $[0,2]$</p>
+          <p>$f[\varphi(x)]=\varphi^2(x)=-x^2+2x+3$，因 $\varphi(x)\geq0$，得 $\varphi(x)=\sqrt{-x^2+2x+3}$。</p>
+          <p>由 $-x^{2}+2x+3\geqslant0$，得 $(x-3)(x+1)\leqslant0$，定义域 $[-1,3]$。</p>
+          <p>又 $\sqrt{-x^2+2x+3}=\sqrt{-(x-1)^2+4}$，当 $x=1$ 时 $\varphi(1)=2$ 为最大值，故值域 $[0,2]$。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;将 $\varphi(x)$ 视为一个整体 $\square$，由 $f[\varphi(x)]$ 已知，可求出 $\varphi(x)$。</div></div>
+    </div>
+  </div>
+
+  <!-- 例1.5 -->
+  <div class="example" id="ex1-5">
+    <div class="example-head"><span class="ex-title">例1.5</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-5"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $g(x)=\begin{cases}2-x, & x\leq 0, \\ 2+x, & x>0,\end{cases}$ $f(x)=\begin{cases}x^2, & x<0, \\ -x-1, & x\geq 0,\end{cases}$ 则 $g[f(x)]=$ ___。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$g[f(x)]=\begin{cases}3+x, & x\geqslant0, \\ 2+x^{2}, & x<0.\end{cases}$</p>
+          <p>$$g[f(x)]=\begin{cases}2-f(x), & f(x)\leq0, \\ 2+f(x), & f(x)>0.\end{cases}$$</p>
+          <p>当 $f(x)\leq0$ 时，$x\geq0$，此时 $f(x)=-x-1$；当 $f(x)>0$ 时，$x<0$，此时 $f(x)=x^{2}$。</p>
+          <p>综上：$g[f(x)]=\begin{cases}2-(-x-1), & x\geqslant0, \\ 2+x^{2}, & x<0\end{cases}=\begin{cases}3+x, & x\geqslant0, \\ 2+x^{2}, & x<0.\end{cases}$</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;画出内层函数的图形，数形结合。</div></div>
+    </div>
+  </div>
+
+  <h3 id="s1-2a">4 隐函数</h3>
+  <p>设方程 $F(x, y) = 0$，若当 $x$ 取某区间内的任一值时，总有满足该方程的唯一的值 $y$ 存在，则称方程 $F(x, y) = 0$ 在上述区间内确定了一个<strong>隐函数</strong> $y = y(x)$。</p>
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body">一般来说，由 $F(x, y) = 0$ 所确定的隐函数求 $y(x_0)$，若代入 $x_0$ 易求出 $y(x_0)$，则直接求之；若不易求出，则用<strong>观察法</strong>。</div></div>
+
+  <h3 id="s1-3">5 函数的四种特性</h3>
+
+  <h4 id="s1-3a">(1) 有界性</h4>
+  <p>设 $f(x)$ 的定义域为 $D$，数集 $I\subset D$。如果存在某个正数 $M$，使对任一 $x\in I$，有 $|f(x)|\leq M$，则称 $f(x)$ 在 $I$ 上有界。</p>
+  <div class="note tip"><div class="n-icon"></div><div class="n-body">从几何上看，如果在给定的区间，函数 $y = f(x)$ 的图形能够被直线 $y = -M$ 和 $y = M$ "完全包起来"，则为有界。有界还是无界的讨论首先需指明区间 $I$。</div></div>
+
+  <!-- 例1.6 -->
+  <div class="example" id="ex1-6">
+    <div class="example-head"><span class="ex-title">例1.6</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-6"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>证明函数 $f(x)=\frac{x}{1+x^{2}}$ 在 $(-\infty,+\infty)$ 内有界。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$|f(x)|\leq\frac{1}{2}$，函数有界</p>
+          <p><strong>方法一：</strong>当 $x \neq 0$ 时，$|f(x)|=\frac{|x|}{1+x^{2}}=\frac{1}{\frac{1}{|x|}+|x|}$。</p>
+          <p>由 $\frac{a+b}{2} \geqslant \sqrt{ab}(a, b > 0)$，有 $\frac{1}{|x|} + |x| \geqslant 2$，即 $|f(x)| \leqslant \frac{1}{2}$。当 $x=0$ 时 $f(0)=0$。综上，函数有界。</p>
+          <p><strong>方法二：</strong>当 $x \neq 0$ 时，$\frac{1+x^2}{2} \geq \sqrt{1\cdot x^2} = |x|$，则 $1+x^2 \geq 2|x|$，故 $\frac{1}{1+x^2} \leq \frac{1}{2|x|}$，得 $|f(x)|\leq\frac{1}{2}$。当 $x=0$ 时 $f(0)=0$。综上，函数有界。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;用基本不等式，找 $M$，使 $|f(x)|\leq M$。</div></div>
+      <div class="fbox">$\frac{a+b}{2} \geq \sqrt{ab}(a, b > 0)$；$\frac{2}{\frac{1}{a}+\frac{1}{b}} \leq \sqrt{ab} \leq \frac{a+b}{2} \leq \sqrt{\frac{a^2+b^2}{2}}$。</div>
+    </div>
+  </div>
+
+  <h4 id="s1-3b">(2) 单调性</h4>
+  <p>对任意 $x_1, x_2 \in D$，$x_1 \ne x_2$：</p>
+  <ul>
+    <li>$f(x)$ 是严格单调增函数 $\Leftrightarrow (x_1-x_2)[f(x_1)-f(x_2)] > 0$</li>
+    <li>$f(x)$ 是严格单调减函数 $\Leftrightarrow (x_1-x_2)[f(x_1)-f(x_2)] < 0$</li>
+    <li>$f(x)$ 是单调不减函数 $\Leftrightarrow (x_1-x_2)[f(x_1)-f(x_2)] \geq 0$</li>
+    <li>$f(x)$ 是单调不增函数 $\Leftrightarrow (x_1-x_2)[f(x_1)-f(x_2)] \leq 0$</li>
+  </ul>
+
+  <!-- 例1.7 -->
+  <div class="example" id="ex1-7">
+    <div class="example-head"><span class="ex-title">例1.7</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-7"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $f(x)$ 在 $(-\infty,+\infty)$ 上有定义，任给 $x_1,x_2,x_1\neq x_2$，均有 $(x_1-x_2)\cdot[f(x_1)-f(x_2)]>0$，则以下函数一定单调增加的是（ ）。</p>
+      <p>(A) $|f(x)|$ (B) $f(|x|)$ (C) $f(-x)$ (D) $-f(-x)$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(D)</p>
+          <p>由条件知 $f(x)$ 是单调增函数，又 $f(-x)$ 与 $f(x)$ 的图像关于 $y$ 轴对称，$-f(-x)$ 与 $f(x)$ 的图像关于原点对称，可知 $f(-x)$ 单调减少，$-f(-x)$ 单调增加。</p>
+          <p>$|f(x)|$ 是否具有单调性与 $f(x)$ 的正负相关，$f(|x|)$ 为偶函数，在 $(-\infty,+\infty)$ 上无单调性，故选 (D)。</p>
+        </div>
+      </details>
+      <div class="fbox">$f(x)$ 与 $f(-x)$ 关于 $y$ 轴对称；$f(x)$ 与 $-f(x)$ 关于 $x$ 轴对称；$f(x)$ 与 $-f(-x)$ 关于原点对称。</div>
+    </div>
+  </div>
+
+  <h4 id="s1-3c">(3) 奇偶性</h4>
+  <p>设 $f(x)$ 的定义域 $D$ 关于原点对称。如果对于任一 $x \in D$，恒有 $f(-x) = f(x)$，则称 $f(x)$ 为偶函数；恒有 $f(-x) = -f(x)$，则称 $f(x)$ 为奇函数。</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>核心结论：</strong><br>
+    ① $f(x)+f(-x)$ 必是偶函数（如 $\frac{e^x+e^{-x}}{2}$）；<br>
+    ② $f(x)-f(-x)$ 必是奇函数（如 $\frac{e^x-e^{-x}}{2}$）；<br>
+    ③ 任一函数可写成一个奇函数与一个偶函数之和：$f(x)=\frac{1}{2}[f(x)+f(-x)]+\frac{1}{2}[f(x)-f(-x)]$；<br>
+    ④ $f[\varphi(x)]$：<strong>内偶则偶，内奇同外</strong>；<br>
+    ⑤ $f(x)$ 奇 $\Rightarrow f'(x)$ 偶 $\Rightarrow f''(x)$ 奇（求导一次，奇偶性互换）；<br>
+    ⑥ $f(x)$ 奇 $\Rightarrow \int_{0}^{x}f(t)dt$ 偶；<br>
+    ⑦ 若对任意 $x,y$ 都有 $f(x+y)=f(x)+f(y)$，则 $f(x)$ 是奇函数。</div></div>
+
+  <!-- 例1.8 -->
+  <div class="example" id="ex1-8">
+    <div class="example-head"><span class="ex-title">例1.8</span><span class="flex-center"><span class="ex-star" data-diff="easy">基础</span><button class="wb-add" data-target="ex1-8"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设对任意 $x, y$，都有 $f(x+y)=f(x)+f(y)$，证明：$f(x)$ 是奇函数。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">证明</span>$f(x)$ 是奇函数</p>
+          <p>令 $x = y = 0$，则 $f(0) = f(0) + f(0)$，于是 $f(0) = 0$。</p>
+          <p>再令 $y = -x$，则 $f(0) = f(x) + f(-x)$，即 $f(-x) = -f(x)$，故 $f(x)$ 是奇函数。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;用定义法证明 $f(-x) = -f(x)$。</div></div>
+    </div>
+  </div>
+
+  <h4 id="s1-3d">(4) 周期性</h4>
+  <p>如果存在一个正数 $T$，使得对于任一 $x\in D$，有 $x\pm T\in D$，且 $f(x+T)=f(x)$，则称 $f(x)$ 为周期函数，$T$ 称为 $f(x)$ 的周期。</p>
+  <div class="note tip"><div class="n-icon"></div><div class="n-body">① 若 $f(x)$ 以 $T$ 为周期，则 $f(ax+b)$ 以 $\frac{T}{|a|}$ 为周期；<br>
+    ② 若 $g(x)$ 是周期函数，则复合函数 $f[g(x)]$ 也是周期函数；<br>
+    ③ 若 $f(x)$ 是以 $T$ 为周期的可导函数，则 $f'(x)$ 也以 $T$ 为周期；<br>
+    ④ 若 $f(x)$ 是以 $T$ 为周期的连续函数，则只有在 $\int_0^T f(x) \mathrm{d}x = 0$ 时，$\int_0^x f(t) \mathrm{d}t$ 也以 $T$ 为周期。</div></div>
+
+  <!-- 例1.9 -->
+  <div class="example" id="ex1-9">
+    <div class="example-head"><span class="ex-title">例1.9</span><span class="flex-center"><span class="ex-star" data-diff="easy">基础</span><button class="wb-add" data-target="ex1-9"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上满足 $f(x)=f(x-\pi)+\sin x$。证明：$f(x)$ 是以 $T=2\pi$ 为周期的周期函数。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">证明</span>$f(x)$ 以 $T=2\pi$ 为周期</p>
+          <p>多次利用题目等式条件：</p>
+          <p>$f(x+2\pi)=f(x+\pi)+\sin(x+2\pi)=f(x)+\sin(x+\pi)+\sin(x+2\pi)=f(x)$，故 $f(x)$ 以 $T=2\pi$ 为周期。</p>
+        </div>
+      </details>
+      <div class="fbox">诱导公式：$\sin(x+2\pi)=\sin x$，$\sin(x+\pi)=-\sin x$。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: 函数的图像 -->
+<section class="card" id="s2" data-num="2"><div class="sec-label">函数的图像</div>
+  <h2>函数的图像</h2>
+
+  <h3 id="s2-1">1 基本初等函数与初等函数</h3>
+
+  <h4>(1) 常数函数</h4>
+  <p>$y = A$，$A$ 为常数，图形为平行于 $x$ 轴的水平直线，是偶函数。易考"找交点个数"或在概率论中求概率。</p>
+
+  <h4>(2) 幂函数</h4>
+  <p>$y = x^{\mu}$（$\mu$ 是实数）。常用：$y=x$, $y=x^{2}$, $y=\sqrt{x}$, $y=x^{3}$, $y=\sqrt[3]{x}$, $y=\frac{1}{x}$。</p>
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>最值研究技巧（简洁美）：</strong><br>
+    ① 见到 $\sqrt{u}$，$\sqrt[3]{u}$ 时，可用 $u$ 来研究最值；<br>
+    ② 见到 $|u|$ 时，由 $|u| = \sqrt{u^2}$，可用 $u^2$ 来研究最值；<br>
+    ③ 见到 $u_1u_2u_3$ 时，可用 $\ln(u_1u_2u_3)=\ln u_1+\ln u_2+\ln u_3$ 来研究最值；<br>
+    ④ 见到 $\frac{1}{u}$ 时，可用 $u$ 来研究最值（结论相反）。</div></div>
+
+  <!-- 例1.10 -->
+  <div class="example" id="ex1-10">
+    <div class="example-head"><span class="ex-title">例1.10</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-10"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $0 < x < \frac{1}{2}$，求 $y(x) = x^6 (1 - x)^2 (1 - 2x)^4$ 的最大值点。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$x = \frac{7 - \sqrt{13}}{12}$</p>
+          <p>取对数，得 $\ln y(x)=6\ln x+2\ln(1-x)+4\ln(1-2x)$。</p>
+          <p>令 $\frac{\mathrm{d}[\ln y(x)]}{\mathrm{d}x}=\frac{6}{x}-\frac{2}{1-x}-\frac{8}{1-2x}=0$，即 $12x^2 - 14x + 3 = 0$。</p>
+          <p>解得 $x = \frac{7 \pm \sqrt{13}}{12}$，$\frac{7 + \sqrt{13}}{12} > \frac{1}{2}$ 不符合题意，又端点函数值为 $0$，故最大值点为 $x = \frac{7 - \sqrt{13}}{12}$。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;遇到多项相乘（除）函数的最值问题，常用对数求导法。</div></div>
+    </div>
+  </div>
+
+  <h4>(3) 指数函数</h4>
+  <p>$y = a^x (a > 0, a \neq 1)$。常用：$y = e^x$。</p>
+  <p>定义域：$(-\infty,+\infty)$，值域：$(0,+\infty)$；当 $a > 1$ 时单调增加，当 $0 < a < 1$ 时单调减少。</p>
+  <p>极限：$\lim_{x \to -\infty} e^x = 0$，$\lim_{x \to +\infty} e^x = +\infty$。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>关于"∞"：</strong>"∞"符号是华里士给出的（华里士是牛顿的老师）。"∞"不是常数，它是一个广义的数，是一个特殊的存在。在很多定理中，"∞"的作用与任意常数的作用是一样的，比如夹逼准则中：$\begin{array}{ccccc} y_{n} &amp; \leq &amp; x_{n} &amp; \leq &amp; z_{n}\\ \downarrow &amp;  &amp; \Downarrow &amp;  &amp; \downarrow\\ a &amp; \Rightarrow &amp; a &amp; \Leftarrow &amp; a \\ +\infty &amp; \Rightarrow &amp; +\infty &amp; \Leftarrow &amp; +\infty \\ -\infty &amp; \Rightarrow &amp; -\infty &amp; \Leftarrow &amp; -\infty \end{array}$。</div></div>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body">特殊函数值：$a^{0}=1$, $e^{0}=1$。考题中 $e^{x} - 1 = e^{x} - e^{0}$ 是常见的包装。</div></div>
+  <p>运算法则：$a^{\alpha}\cdot a^{\beta}=a^{\alpha+\beta}$, $\frac{a^{\alpha}}{a^{\beta}}=a^{\alpha-\beta}$, $(a^{\alpha})^{\beta}=a^{\alpha\beta}$, $(ab)^{\alpha}=a^{\alpha}b^{\alpha}$, $(\frac{a}{b})^{\alpha}=\frac{a^{\alpha}}{b^{\alpha}}$。</p>
+  <p>如：$\mathrm{e}^{\tan x}-\mathrm{e}^{\sin x}=\mathrm{e}^{\sin x}\left(\mathrm{e}^{\tan x-\sin x}-1\right)$。神秘的数字"1"和"0"，这个是解题时常见的包装。统一美后面就可以用"拉格朗日中值定理"的学习捅破这层"窗户纸"。</p>
+
+  <h4>(4) 对数函数</h4>
+  <p>$y = \log_a x (a > 0, a \neq 1)$ 是 $y = a^x$ 的反函数。常用：$y = \ln x$（自然对数：$\ln x = \log_e x$，$e = 2.71828\cdots$）。</p>
+  <p>定义域：$(0, +\infty)$，值域：$(-\infty, +\infty)$。极限：$\lim_{x \to 0^+} \ln x = -\infty$，$\lim_{x \to +\infty} \ln x = +\infty$。</p>
+  <p>当 $x \to +\infty$ 时，$e^x \to +\infty$ 的速度越来越快，$\ln x \to +\infty$ 的速度越来越慢。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>特殊函数值（神秘的 "0" 和 "1"）：</strong><br>
+    $\log_{a}1=0$，$\log_{a}a=1$，$\ln1=0$，$\ln e=1$。<br><br>
+    <strong>统一美与简洁美（命题老师的包装术）：</strong><br>
+    $e^{x_n} - 1 = e^{x_n} - e^0$，$\ln x_n = \ln x_n - \ln 1$。<br>
+    再如 $\ln\left(e+\frac{1}{x}\right)-1=\ln\left(e+\frac{1}{x}\right)-\ln e$，<br>
+    $\Rightarrow \lim_{x\to\infty}x\left[\ln\left(e+\frac{1}{x}\right)-1\right]=\lim_{x\to\infty}x\cdot\frac{1}{ex}=\frac{1}{e}$。<br>
+    考研需要区分度，考生要掌握一些解题技巧。从辩证法去看，实现"统一美"。</div></div>
+
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>常用公式（极为重要）：</strong><br>
+    $x = e^{\ln x} (x > 0)$，$u^v = e^{\ln u^v} = e^{v \ln u} (u > 0)$。<br>
+    $x^x = e^{\ln x^x} = e^{x \ln x}$，从而可看到，$x^x$ 是初等函数。<br>
+    $e^{\ln\sqrt{f^{2}(x)-f(x)+1}}=\sqrt{f^{2}(x)-f(x)+1}$。</div></div>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>常考对数变形（当 $x > 0$ 时）：</strong><br>
+    $\ln\sqrt{x}=\frac{1}{2}\ln x$；$\ln\frac{1}{x}=-\ln x$；$\ln\left(1+\frac{1}{x}\right)=\ln\frac{x+1}{x}=\ln(x+1)-\ln x$。</div></div>
+
+  <p>对数运算法则：$\log_{a}(MN)=\log_{a}M+\log_{a}N$（积变和）；$\log_{a}\frac{M}{N}=\log_{a}M-\log_{a}N$（商变差）；$\log_{a}M^{n}=n\log_{a}M$（幂次变倍数）；$\log_{a}\sqrt[n]{M}=\frac{1}{n}\log_{a}M$（根式变分数）。</p>
+
+  <!-- 例1.11 -->
+  <div class="example" id="ex1-11">
+    <div class="example-head"><span class="ex-title">例1.11</span><span class="flex-center"><span class="ex-star" data-diff="easy">基础</span><button class="wb-add" data-target="ex1-11"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>已知 $\mathrm{e}^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}$，$x \in \mathbf{R}$，则 $2^x = (\quad)$。</p>
+      <p>(A) $\sum_{n=1}^{\infty} \frac{(x \ln 2)^n}{n!}$ (B) $\sum_{n=0}^{\infty} \frac{(x \ln 2)^n}{n!}$ (C) $\sum_{n=1}^{\infty} \frac{(\ln 2)x^n}{n!}$ (D) $\sum_{n=0}^{\infty} \frac{(\ln 2)x^n}{n!}$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(B)</p>
+          <p>由于 $2^x = e^{x \ln 2}$，又 $e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}$，因此 $2^x = \sum_{n=0}^{\infty} \frac{(x \ln 2)^n}{n!}$。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;$e^{x}=\sum_{n=0}^{\infty}\frac{x^{n}}{n!}$，广义化：$2^{x}=e^{x\ln2}=\sum_{n=0}^{\infty}\frac{(x\ln2)^{n}}{n!}$。</div></div>
+    </div>
+  </div>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body">三角函数与反三角函数这里公式多、杂，是区分度比较高的部分。</div></div>
+
+  <h4>(5) 三角函数</h4>
+
+  <h5>① 正弦函数与余弦函数</h5>
+  <p>正弦函数 $y = \sin x$，余弦函数 $y = \cos x$。</p>
+  <p><strong>注 (1)</strong> 定义域：均为 $(-\infty, +\infty)$，值域：均为 $[-1, 1]$。当 $x \to 0^{+}$ 时，$\sin x < x$。</p>
+  <p><strong>(2)</strong> 奇偶性：$y = \sin x$ 是奇函数，$y = \cos x$ 是偶函数。</p>
+  <p><strong>(3)</strong> 周期性：$y = \sin x$ 和 $y = \cos x$ 均以 $2\pi$ 为最小正周期。</p>
+  <p><strong>(4)</strong> 有界性：$|\sin x| \leq 1$，$|\cos x| \leq 1$。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>(5) 特殊函数值：</strong><br>
+    $\sin 0 = 0$, $\sin \frac{\pi}{6} = \frac{1}{2}$, $\sin \frac{\pi}{4} = \frac{\sqrt{2}}{2}$, $\sin \frac{\pi}{3} = \frac{\sqrt{3}}{2}$,
+    $\sin\frac{\pi}{2}=1$, $\sin\pi=0$, $\sin\frac{3\pi}{2}=-1$, $\sin2\pi=0$。<br>
+    $\cos0=1$, $\cos\frac{\pi}{6}=\frac{\sqrt{3}}{2}$, $\cos\frac{\pi}{4}=\frac{\sqrt{2}}{2}$, $\cos\frac{\pi}{3}=\frac{1}{2}$,
+    $\cos\frac{\pi}{2}=0$, $\cos\pi=-1$, $\cos\frac{3\pi}{2}=0$, $\cos2\pi=1$。</div></div>
+
+  <p><strong>(6)</strong> $\sin^{2}\alpha + \cos^{2}\alpha = 1$。恒等变形的一个办法，如：$\sin^2 \alpha + \cos^2 \alpha = 1$，$\sqrt{\sin^2 x - \cos^2 a} = \sqrt{1 - \cos^2 x - \cos^2 a} = \sqrt{\sin^2 a - \cos^2 x}$，命题老师常用"手段"。</p>
+
+  <h5>② 正切函数与余切函数</h5>
+  <p>正切函数 $y = \tan x = \frac{\sin x}{\cos x}$，余切函数 $y = \cot x = \frac{\cos x}{\sin x} = \frac{1}{\tan x}$。</p>
+  <p><strong>(1)</strong> 定义域：$y = \tan x$ 的定义域为 $\{x \mid x \neq k\pi + \frac{\pi}{2} (k \in \mathbf{Z})\}$；$y = \cot x$ 的定义域为 $\{x \mid x \neq k\pi (k \in \mathbf{Z})\}$。值域：均为 $(-\infty,+\infty)$。</p>
+  <p><strong>(2)</strong> 奇偶性：$y = \tan x$ 和 $y = \cot x$ 均为奇函数（在其定义域内）。</p>
+  <p><strong>(3)</strong> 周期性：$y = \tan x$ 和 $y = \cot x$ 均以 $\pi$ 为最小正周期。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>(4) 特殊函数值：</strong><br>
+    $\tan0=0$, $\tan\frac{\pi}{6}=\frac{\sqrt{3}}{3}$, $\tan\frac{\pi}{4}=1$, $\tan\frac{\pi}{3}=\sqrt{3}$,
+    $\lim_{x\to\frac{\pi}{2}}\tan x=\infty$, $\tan\pi=0$, $\lim_{x\to\frac{3\pi}{2}}\tan x=\infty$, $\tan2\pi=0$。<br>
+    $\lim_{x\to0}\cot x=\infty$, $\cot\frac{\pi}{6}=\sqrt{3}$, $\cot\frac{\pi}{4}=1$, $\cot\frac{\pi}{3}=\frac{\sqrt{3}}{3}$,
+    $\cot\frac{\pi}{2}=0$, $\lim_{x\to\pi}\cot x=\infty$, $\cot\frac{3\pi}{2}=0$, $\lim_{x\to2\pi}\cot x=\infty$。</div></div>
+
+  <h5>③ 正割函数与余割函数</h5>
+  <p>正割函数 $y = \sec x = \frac{1}{\cos x}$，余割函数 $y = \csc x = \frac{1}{\sin x}$。</p>
+  <p><strong>(1)</strong> 定义域：$y = \sec x$ 的定义域为 $\{x \mid x \neq k\pi + \frac{\pi}{2} (k \in \mathbf{Z})\}$；$y = \csc x$ 的定义域为 $\{x \mid x \neq k\pi (k \in \mathbf{Z})\}$。值域：均为 $(-\infty, -1] \cup [1, +\infty)$。</p>
+  <p><strong>(2)</strong> 奇偶性：$y = \sec x$ 为偶函数，$y = \csc x$ 为奇函数（在其定义域内）。</p>
+  <p><strong>(3)</strong> 周期性：$y = \sec x$ 和 $y = \csc x$ 均以 $2\pi$ 为最小正周期。</p>
+  <p><strong>(4)</strong> $1 + \tan^2 \alpha = \sec^2 \alpha$；$1 + \cot^2 \alpha = \csc^2 \alpha$。★非常重要。</p>
+
+  <h4>(6) 反三角函数</h4>
+
+  <h5>① 反正弦函数与反余弦函数</h5>
+  <p>$y = \arcsin x$ 是 $y = \sin x (-\frac{\pi}{2} \leq x \leq \frac{\pi}{2})$ 的反函数，$y = \arccos x$ 是 $y = \cos x (0 \leq x \leq \pi)$ 的反函数。</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>主值区间：</strong><br>
+    $y = \arcsin x$ 的主值区间为 $[-\frac{\pi}{2}, \frac{\pi}{2}]$，$y = \arccos x$ 的主值区间为 $[0, \pi]$。</div></div>
+
+  <p><strong>反三角函数的恒等式：</strong></p>
+  <p>$$\sin(\arcsin x)=x,\; x\in[-1,1],\quad \sin(\arccos x)=\sqrt{1-x^{2}},\; x\in[-1,1]$$</p>
+  <p>$$\cos(\arccos x)=x,\; x\in[-1,1],\quad \cos(\arcsin x)=\sqrt{1-x^{2}},\; x\in[-1,1]$$</p>
+  <p>$$\arcsin(\sin x)=x,\; x\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right];\quad \arccos(\cos x)=x,\; x\in[0,\pi]$$</p>
+  <p>$\arcsin x + \arccos x = \frac{\pi}{2} (-1 \leq x \leq 1)$，这个结论记住，证明中值定理处讲。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>特殊函数值：</strong><br>
+    $\arcsin0=0$, $\arcsin\frac{1}{2}=\frac{\pi}{6}$, $\arcsin\frac{\sqrt{2}}{2}=\frac{\pi}{4}$, $\arcsin\frac{\sqrt{3}}{2}=\frac{\pi}{3}$, $\arcsin1=\frac{\pi}{2}$。<br>
+    $\arccos1=0$, $\arccos\frac{\sqrt{3}}{2}=\frac{\pi}{6}$, $\arccos\frac{\sqrt{2}}{2}=\frac{\pi}{4}$, $\arccos\frac{1}{2}=\frac{\pi}{3}$, $\arccos0=\frac{\pi}{2}$。</div></div>
+
+  <!-- 例1.12 -->
+  <div class="example" id="ex1-12">
+    <div class="example-head"><span class="ex-title">例1.12</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-12"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $y = \sin x$, $0 \leq x \leq 2\pi$，求其所有单调区间上的反函数。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>分段反函数</p>
+          <p>当 $0 \leq x \leq \frac{\pi}{2}$ 时：$x = \arcsin y$，$y \in [0, 1]$，反函数 $y = \arcsin x$，$x \in [0, 1]$。</p>
+          <p>当 $\frac{\pi}{2} < x \leq \frac{3\pi}{2}$ 时：$x = \pi - \arcsin y$，$y \in [-1, 1)$，反函数 $y = \pi - \arcsin x$，$x \in [-1, 1)$。</p>
+          <p>当 $\frac{3\pi}{2} < x \leq 2\pi$ 时：$x = 2\pi + \arcsin y$，$y \in (-1, 0]$，反函数 $y = 2\pi + \arcsin x$，$x \in (-1, 0]$。</p>
+        </div>
+      </details>
+      <div class="fbox">若 $y = \sin x$, $x \in (\frac{\pi}{2}, \frac{3\pi}{2})$，则 $x = \pi - \arcsin y$。</div>
+      <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><p><strong>用处：</strong>如二重积分中，</p>
+        <p>$$\int_{-1}^{0}\mathrm{d}y\int_{\pi-\arcsin y}^{2\pi+\arcsin y}f(x,y)\mathrm{d}x$$</p>
+        <p><strong>为什么不写成一个分段函数？</strong></p>
+        <p>如果写成</p>
+        <p>$$y=\left\{\begin{aligned}&\arcsin x, &&0\leq y\leq\frac{\pi}{2},\\ &\pi-\arcsin x, &&\frac{\pi}{2}\lt y\leq\frac{3}{2}\pi,\\ &2\pi+\arcsin x, &&\frac{3}{2}\pi\lt y\leq2\pi.\end{aligned}\right.$$</p>
+        <p>这个图就是 $y=\sin x$ 在 $[0,2\pi]$ 的沿 $y=x$ 镜像的函数，就变成多值函数了。</p></div></div>
+    </div>
+  </div>
+
+  <h5>② 反正切函数与反余切函数 ★★非常重要的函数</h5>
+  <p>$y = \arctan x$ 是 $y = \tan x(-\frac{\pi}{2} < x < \frac{\pi}{2})$ 的反函数，$y = \operatorname{arccot} x$ 是 $y = \cot x (0 < x < \pi)$ 的反函数。</p>
+  <p><strong>(1)</strong> 定义域：均为 $(-\infty,+\infty)$。值域：$y = \arctan x$ 的值域为 $(-\frac{\pi}{2}, \frac{\pi}{2})$，$y = \operatorname{arccot} x$ 的值域为 $(0, \pi)$。</p>
+  <p><strong>(2)</strong> 单调性：$y = \arctan x$ 单调增加，$y = \operatorname{arccot} x$ 单调减少。</p>
+
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>解题启示（命题老师的逆运算）：</strong><br>
+    若 $a_n > 0$，$\arctan a_n + a_n = \arctan b_n$，则 $\arctan b_n - \arctan a_n = a_n > 0$（因 $y = \arctan x$ 是单调增加函数），因此 $b_n > a_n > 0$。<br>
+    若 $b_n = a_{n-1}$，则 $\{a_n\}$ 有下界且单调减少，从而 $\{a_n\}$ 极限存在。若再加条件 $\lim_{n\to\infty}b_n=0$，由夹逼准则 $\lim_{n\to\infty}a_n=0$。<br><br>
+    <strong>命题老师通过做逆运算来迷惑你，要跟他唱反调，这是非常重要的解题经验。</strong></div></div>
+
+  <p><strong>(3)</strong> 奇偶性：$y = \arctan x$ 为奇函数（在其定义域内）。</p>
+  <p><strong>(4)</strong> 有界性：两个函数在其定义域内有界，$-\frac{\pi}{2} < \arctan x < \frac{\pi}{2}$，$0 < \operatorname{arccot} x < \pi$。</p>
+  <p><strong>(5)</strong> 性质：$\arctan x + \operatorname{arccot} x = \frac{\pi}{2}(-\infty < x < +\infty)$。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>(6) 特殊函数值：</strong><br>
+    $\arctan0=0$, $\arctan\frac{\sqrt{3}}{3}=\frac{\pi}{6}$, $\arctan1=\frac{\pi}{4}$, $\arctan\sqrt{3}=\frac{\pi}{3}$。<br>
+    $\operatorname{arccot}0=\frac{\pi}{2}$, $\operatorname{arccot}\sqrt{3}=\frac{\pi}{6}$, $\operatorname{arccot}1=\frac{\pi}{4}$, $\operatorname{arccot}\frac{\sqrt{3}}{3}=\frac{\pi}{3}$。</div></div>
+
+  <p><strong>(7) 极限：</strong></p>
+  <p>$$\lim_{x\to-\infty}\arctan x=-\frac{\pi}{2},\quad\lim_{x\to+\infty}\arctan x=\frac{\pi}{2},\quad\lim_{x\to-\infty}\operatorname{arccot} x=\pi,\quad\lim_{x\to+\infty}\operatorname{arccot} x=0$$</p>
+
+  <h4>(7) 初等函数</h4>
+  <p>由基本初等函数经过有限次的四则运算，以及有限次的复合步骤所构成的并且可以由一个式子所表示的函数称为<strong>初等函数</strong>。</p>
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>注 (1)</strong> 初等函数的定义域可以是一个区间，也可以是几个区间的并集，甚至可以是一些孤立的点。例如，$y = \sqrt{\cos \pi x - 1}$ 的定义域是 $\{x \mid x = 0, \pm 2, \pm 4, \cdots\}$。<br>
+    <strong>★ (2)</strong> 幂指函数 $u(x)^{\nu(x)} = e^{\nu(x)\ln u(x)}$ 也是初等函数，如 $x > 0$ 时，$f(x) = x^x = e^{x\ln x}$ 是初等函数，其图形如图 1-17 所示。具体作图过程见例 5.12。<br>
+    等到学完工具后再画图，如 $x^{x}$，$x^{2x}$，$x^{3x}$ 的图像都类似。</div></div>
+
+  <h3 id="s2-2">2 分段函数</h3>
+  <p>在自变量的不同变化范围中，对应法则用不同式子来表示的函数称为<strong>分段函数</strong>。需要强调一句，分段函数是用几个式子来表示的一个（不是几个）函数。一般来说，它不是初等函数。</p>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body">分段函数很重要，原因在于其形式的复杂性所带来的命题的丰富性。后面会看到，不论是求极限、求导数，还是求积分，出现最多的研究对象之一便是分段函数。</div></div>
+
+  <p><strong>分段函数的典型形式：</strong></p>
+  <p>$$f(x)=\begin{cases}\varphi_{1}(x), & x > x_{0}, \\ a, & x = x_{0}, \\ \varphi_{2}(x), & x < x_{0}\end{cases} \quad\text{或}\quad f(x)=\begin{cases}\varphi(x), & x \neq x_{0}, \\ a, & x = x_{0}.\end{cases}$$</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>三个重要的分段函数：</strong><br>
+    ① $y=|x|=\begin{cases}x,&x\geq0,\\-x,&x<0\end{cases}$，绝对值函数（是初等函数，因为 $|x| = \sqrt{x^2}$）；<br>
+    ② $y = \text{sgn}\, x = \begin{cases} 1, & x > 0, \\ 0, & x = 0, \\ -1, & x < 0 \end{cases}$，符号函数，$x = |x| \text{sgn}\, x$；<br>
+    ③ $y=[x]$，取整函数，定义域为 $\mathbb{R}$，值域为 $\mathbb{Z}$。<br>
+    &nbsp;&nbsp;&nbsp;$[x+n]=[x]+n$；$x-1<[x]\leq x$；$\lim_{x \to 0^{+}} [x] = 0$；$\lim_{x \to 0^{-}} [x] = -1$。</div></div>
+
+  <!-- 例1.13 -->
+  <div class="example" id="ex1-13">
+    <div class="example-head"><span class="ex-title">例1.13</span><span class="flex-center"><span class="ex-star" data-diff="easy">基础</span><button class="wb-add" data-target="ex1-13"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $[x]$ 表示不超过 $x$ 的最大整数，则 $y = x - [x]$ 是（ ）。</p>
+      <p>(A) 无界函数 &nbsp; (B) 单调函数 &nbsp; (C) 偶函数 &nbsp; (D) 周期函数</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(D)</p>
+          <p>$y(x+1)=x+1-[x+1]=x+1-([x]+1)=x-[x]=y(x)$，即 $y(x)$ 是周期为 $1$ 的周期函数，故选 (D)。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;$x-[x]$ 是 $x$ 的小数部分，是以 $1$ 为周期的函数。</div></div>
+      <div class="fbox">$[x+n]=[x]+n$，$[x+1]=[x]+1$。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 函数极限的概念与性质 -->
+<section class="card" id="s3" data-num="3"><div class="sec-label">函数极限的概念与性质</div>
+  <h2>函数极限的概念与性质</h2>
+
+  <h3 id="s3-1">1 邻域</h3>
+  <ul>
+    <li><strong>$\delta$ 邻域：</strong>$U(x_{0},\delta)=\{x \mid |x-x_{0}|<\delta\}$</li>
+    <li><strong>去心 $\delta$ 邻域：</strong>$\mathring{U}(x_0, \delta) = \{x \mid 0 < |x - x_0| < \delta\}$</li>
+    <li><strong>左、右 $\delta$ 邻域：</strong>$U^-(x_0, \delta) = \{x \mid 0 < x_0 - x < \delta\}$，$U^+(x_0, \delta) = \{x \mid 0 < x - x_0 < \delta\}$</li>
+  </ul>
+
+  <h3 id="s3-1b">2 函数极限的定义</h3>
+  <p>$\lim_{x \to x_0} f(x) = A \Leftrightarrow \forall \varepsilon > 0, \exists \delta > 0$，当 $0 < |x - x_0| < \delta$ 时，有 $|f(x) - A| < \varepsilon$。</p>
+  <p>函数极限一共有 24 个定义，其中自变量趋近方式有 6 种（$x\to x_0$, $x\to x_0^+$, $x\to x_0^-$, $x\to\infty$, $x\to+\infty$, $x\to-\infty$），函数趋近方式有 4 种（$f(x)\to A$, $f(x)\to\infty$, $f(x)\to+\infty$, $f(x)\to-\infty$）。</p>
+
+  <!-- 例1.14 -->
+  <div class="example" id="ex1-14">
+    <div class="example-head"><span class="ex-title">例1.14</span><span class="flex-center"><span class="ex-star" data-diff="hard">较难</span><button class="wb-add" data-target="ex1-14"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>已知 $\lim_{x\to0}\frac{f(x)}{x^{2}}$ 存在，且函数 $f(x)=\frac{x-\sin x}{x}+x^{2}\lim_{x\to0}\frac{f(x)}{1-\cos x}$，则 $\lim_{x \to 0} \frac{f(x)}{x^2} = (\quad)$。</p>
+      <p>(A) $-\frac{1}{3}$ (B) $\frac{1}{3}$ (C) $\frac{1}{6}$ (D) $-\frac{1}{6}$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(D) $-\frac{1}{6}$</p>
+          <p>记 $\lim_{x\to0}\frac{f(x)}{x^{2}}=A$，且当 $x\to0$ 时，</p>
+          <p>$$\frac{f(x)}{x^{2}}=\frac{x-\sin x}{x^{3}}+\lim_{x\to0}\frac{f(x)}{1-\cos x}=\frac{x-\sin x}{x^{3}}+\lim_{x\to0}\frac{f(x)}{x^{2}}\cdot\frac{x^{2}}{1-\cos x}$$</p>
+          <p>则 $A=\lim_{x\to0}\frac{x-\sin x}{x^3}+2A$，故 $A=\frac{1}{6}+2A$，得 $A=-\frac{1}{6}$。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3 id="s3-2">3 超实数及其在极限中的应用</h3>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body">下面讲一个极为重要的概念及其应用，帮助考生进一步深刻理解"极限"。</div></div>
+
+  <h4>(1) 定义</h4>
+  <p>实数系 $\mathbb{R}$ 中有如下公理：若对任意大的自然数 $n$，均有 $|x|<\frac{1}{n}$，则 $x=0$。这使得实数系 $\mathbb{R}$ 中不存在非零无穷小量及其倒数——无穷大量。</p>
+
+  <p><strong>① 非零无穷小量与无穷大量</strong></p>
+  <p>若对任意大的自然数 $n$，均有 $|x^{*}| < \frac{1}{n}$ 且 $x^{*} \neq 0$，则 $x^{*}$ 为<strong>非零无穷小量</strong>，其倒数 $\frac{1}{x^{*}}$ 为<strong>无穷大量</strong>。</p>
+
+  <p><strong>② 超实数</strong></p>
+  <p>设 $x_{0}$ 为任一实数，则 $x_{0}+x^{*}$ 为<strong>有限超实数</strong>，$x_{0}+\frac{1}{x^{*}}$ 为<strong>无穷超实数</strong>（无穷大量）。</p>
+
+  <p><strong>③ 超实数系 $\mathbb{R}^{*}$</strong></p>
+  <p>实数系 $\mathbb{R}$、非零无穷小量 $x^{*}$、无穷大量 $\frac{1}{x^{*}}$ 构成超实数系 $\mathbb{R}^{*}$。$x_{0} + x^{*}$、$x_{0} + \frac{1}{x^{*}}$ 不在实数系 $\mathbb{R}$ 中。</p>
+
+  <h4>(2) 实数与超实数的关系</h4>
+  <p>在实数轴上任取一点 $x_{0}$，称为<strong>核</strong>。$x_{0}+x^{*}$ 是以 $x_{0}$ 为核的有限超实数，称为核 $x_{0}$ 的<strong>光环</strong>，由于 $x^{*}$ 是任意一个非零无穷小，故 $x_{0}$ 的光环有无穷多个。</p>
+
+  <p>为方便，记 $X^{*} = x_{0} + x^{*} = \text{std}(X^{*}) + [X^{*} - \text{std}(X^{*})]$，$x_{0} = \text{std}(X^{*})$ 也称为超实数 $X^{*}$ 的<strong>标准实数部分</strong>，$x^{*} = X^{*} - \text{std}(X^{*})$ 即为非零无穷小量。</p>
+
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>四个具体例子（极为重要）：</strong><br>
+    ① $x_{0}=0$，$x_{1}^{*}=\sin x\;(x\to0)$，则 $X_{1}^{*}=x_{0}+x_{1}^{*}=\sin x\;(x\to0)$ 是以 $0$ 为核，以 $\sin x$ 为无穷小量的超实数。<br>
+    ② $x_{0}=0$，$x_{2}^{*}=2x\;(x\to0)$，则 $X_{2}^{*}=x_{0}+x_{2}^{*}=2x\;(x\to0)$ 是以 $0$ 为核，以 $2x$ 为无穷小量的超实数。<br>
+    ③ $x_{0}=0$，$x_{3}^{*}=\frac{1}{x}\;(x\to0)$，则 $X_{3}^{*}=x_{0}+x_{3}^{*}=\frac{1}{x}\;(x\to0)$ 是以 $0$ 为核，以 $\frac{1}{x}$ 为无穷大量的超实数。<br>
+    ④ $x_{0}=0$，$x_{4}^{*}=\frac{1}{x^{2}}\;(x\to0)$，则 $X_{4}^{*}=x_{0}+x_{4}^{*}=\frac{1}{x^{2}}\;(x\to0)$ 是以 $0$ 为核，以 $\frac{1}{x^{2}}$ 为无穷大量的超实数。</div></div>
+
+  <p>显然，上述 $4$ 个超实数到它们的核的距离 $|\sin x|$、$|2x|$、$\left|\frac{1}{x}\right|$、$\left|\frac{1}{x^{2}}\right|(x\to0)$ 均不是实数，$|\sin x|$、$|2x|(x\to0)$ 是比任何正实数都小的量，$\left|\frac{1}{x}\right|$、$\left|\frac{1}{x^{2}}\right|(x\to0)$ 是比任何正实数都大的量。</p>
+
+  <h4>(3) 超实数与极限的关系与运算</h4>
+
+  <p>先举个例子：$\lim_{x\to0}\frac{\sin x}{x}=1$。</p>
+  <p>其中，① $\frac{\sin x}{x}$ 在未作极限运算时，为<strong>实数运算</strong>。② $\lim_{x \to 0} \frac{\sin x}{x}$ 称为<strong>趋核运算</strong>，此时的 $\frac{\sin x}{x}$ 称为<strong>超实数</strong>，$\lim_{x \to 0} \frac{\sin x}{x}$ 的结果为<strong>其核值 $1$</strong>。</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>于是设 $\lim_{x \to x_0} f(x) = A$，其运算（及其运算顺序）为：</strong><br>
+    a. $f(x)$ 为<strong>实数运算</strong>。<br>
+    b. $\lim_{x \to x_0} f(x)$ 为<strong>趋核运算</strong>，$A$ 为核值。当 $A$ 唯一时，称趋核运算存在，$\lim_{x \to x_0} f(x)$ 存在；否则称趋核运算不存在，$\lim_{x \to x_0} f(x)$ 不存在。<br><br>
+    <strong>例：</strong>$\lim_{x \to 0} \frac{(x - x)}{x} = \lim_{x \to 0} 0 = 0$（先实数运算：$\frac{x-x}{x}=0$，再趋核运算：$\lim_{x\to0}0=0$）。</div></div>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>常见严重错误！</strong><br>
+    ① $\lim_{x \to 0} (x - \sin x) \neq \lim_{x \to 0} (x - x) = 0$。因为第一步要作实数运算，由于 $\sin x \neq x$，$x - \sin x \neq x - x$，故趋核运算便无从谈起了。<br><br>
+    ② 计算 $\lim_{x \to \infty} \frac{\left(1 + \frac{1}{x}\right)^{x^2}}{\mathrm{e}^x}$，若写 $\lim_{x \to \infty} \frac{\left[\left(1 + \frac{1}{x}\right)^x\right]^x}{\mathrm{e}^x} = \lim_{x \to \infty} \frac{\mathrm{e}^x}{\mathrm{e}^x} = 1$，也是错误的！因为第一步要作 $\frac{\left(1 + \frac{1}{x}\right)^{x^2}}{\mathrm{e}^x}$ 的实数运算，即 $$\frac{\left(1+\frac{1}{x}\right)^{x^{2}}}{\mathrm{e}^{x}}=\frac{\mathrm{e}^{x^{2}\ln\left(1+\frac{1}{x}\right)}}{\mathrm{e}^{x}}=\mathrm{e}^{x^{2}\ln\left(1+\frac{1}{x}\right)-x}$$ 第二步再作 $\lim_{x \to \infty} e^{x^2 \ln(1 + \frac{1}{x}) - x}$ 的趋核运算。上述错误是将 $\left(1+\frac{1}{x}\right)^{x}$ 换成了 $e$，而在实数运算中 $\left(1+\frac{1}{x}\right)^{x}\neq e$。</div></div>
+
+  <h4>等价无穷小替换的正确理解</h4>
+  <p>有考生会问，等价无穷小替换的方法是否违背上述规则呢？举例来说：</p>
+  <p>$$\lim_{x\to0}\frac{1-\cos x}{x^{2}}\xlongequal{\text{等价无穷小替换}} \lim_{x\to0}\frac{\frac{1}{2}x^{2}}{x^{2}}=\frac{1}{2}$$</p>
+  <p>这里是不是在实数运算中将 $1 - \cos x$ 写成了 $\frac{1}{2}x^2$？请注意，如果认为这是在实数运算中进行的，显然是错误的。事实上，$\lim_{x\to0}\frac{1-\cos x}{x^{2}}$ 是这样算的：</p>
+
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>正确步骤：</strong><br>
+    <strong>第一步（实数运算）：</strong>$\frac{1-\cos x}{x^2}=\frac{\frac{1}{2}x^2}{x^2}\cdot\frac{1-\cos x}{\frac{1}{2}x^2}$（注意：这里没有把 $1-\cos x$ 直接替换成 $\frac{1}{2}x^2$，而是配了一个乘积因子）。<br>
+    <strong>第二步（趋核运算）：</strong>$$\lim_{x\to0}\frac{1-\cos x}{x^{2}}=\lim_{x\to0}\frac{\frac{1}{2}x^{2}}{x^{2}}\cdot\lim_{x\to0}\frac{1-\cos x}{\frac{1}{2}x^{2}}$$由于当 $x \to 0$ 时，$1 - \cos x$ 与 $\frac{1}{2}x^2$ 是等价无穷小量，即它们趋核速度相同，用趋核运算来刻画，即 $\lim_{x \to 0} \frac{1 - \cos x}{\frac{1}{2}x^2} = 1$，故 $\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \lim_{x \to 0} \frac{\frac{1}{2}x^2}{x^2} \cdot 1$，这是此问题的正确来由。</div></div>
+
+  <h4>(4) 趋核速度</h4>
+  <p>既然一个核值 $x_{0}$ 周围有无数个光环，这些光环的本质区别是什么呢？这就要提出"趋核速度"的问题了。</p>
+  <p>$\sin x(x\to0)$ 与 $x(x\to0)$ 均以 $0$ 为核值，且趋核速度相同，则用 $\lim_{x\to0}\frac{\sin x}{x}=1$ 来刻画这种关系。</p>
+
+  <p>若 $f(x)(x \to x_0)$ 与 $g(x)(x \to x_0)$ 均以 $0$ 为核值，则：</p>
+  <ul>
+    <li>$\lim_{x \to x_0} \frac{f(x)}{g(x)} = a \neq 0 \Leftrightarrow f(x)(x \to x_0)$ 与 $g(x)(x \to x_0)$ 趋核速度相同</li>
+    <li>$\lim_{x \to x_0} \frac{f(x)}{g(x)} = 0 \Leftrightarrow f(x)(x \to x_0)$ 比 $g(x)(x \to x_0)$ 趋核速度快</li>
+    <li>$\lim_{x \to x_0} \frac{f(x)}{g(x)} = \infty \Leftrightarrow f(x)(x \to x_0)$ 比 $g(x)(x \to x_0)$ 趋核速度慢</li>
+  </ul>
+
+  <h4>(5) 极限四则运算规则（超实数趋核四则运算规则）</h4>
+  <p>设 $\lim_{x \to x_0} f(x) = A$，$\lim_{x \to x_0} g(x) = B$，则有：</p>
+  <p>① $\lim_{x \to x_0} [f(x) \pm g(x)] = A \pm B$；② $\lim_{x\to x_0}f(x)g(x)=AB$；③ $\lim_{x \to x_0} \frac{f(x)}{g(x)} = \frac{A}{B} (B \neq 0)$。</p>
+  <p>例如：$\lim_{x\to0}(x+\sin x)=\lim_{x\to0}x+\lim_{x\to0}\sin x=0+0=0$；$\lim_{x\to1}\frac{\sin x}{x}=\frac{\sin1}{1}=\sin1$。</p>
+
+  <h4>两种特殊情况</h4>
+
+  <p><strong>情况①：$f(x)$，$g(x)$ 中恰有一个不存在核值</strong></p>
+  <p>设 $\lim_{x \to x_0} f(x) = A$，$\lim_{x \to x_0} g(x)$ 不存在或为无穷大量，则：</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>a.</strong> $\lim_{x \to x_0} [f(x) \pm g(x)] = A \pm$ (不存在或 $\infty$) $=$ 不存在或 $\infty$。<br>
+    如 $\lim_{x \to 0} (\frac{\sin x}{x} + \sin \frac{1}{x})$，其中 $\lim_{x \to 0} \frac{\sin x}{x} = 1$，$\lim_{x \to 0} \sin \frac{1}{x}$ 不存在（在 $-1$ 到 $1$ 之间振荡），则极限 $=$ 不存在。<br><br>
+    <strong>b.</strong> $\lim_{x \to x_0} f(x)g(x) = A \cdot$ (不存在或 $\infty$) —— 这里的趋核运算有多种情况：<br>
+    (i) $\lim_{x \to 0} x \sin \frac{1}{x}$，其中 $\lim_{x \to 0} x = 0$，$\lim_{x \to 0} \sin \frac{1}{x}$ 不存在。此时 $A=0$，可以将"$-1$ 到 $1$ 之间振荡"的情形压缩成 $0$，故极限 $=0$。<br>
+    (ii) $\lim_{x \to \infty} \sin \frac{1}{x^2} \cdot x$，其中 $\lim_{x \to \infty} \sin \frac{1}{x^2} = 0$，$\lim_{x \to \infty} x = \infty$，理由同 (i)，极限 $=0$。<br>
+    (iii) $\lim_{x \to 0} \cos x \cdot \sin \frac{1}{x}$，其中 $A = 1 \neq 0$，放缩结果不变，故极限不存在。<br>
+    <strong>c.</strong> $\lim_{x \to x_0} \frac{f(x)}{g(x)} = \lim_{x \to x_0} f(x) \cdot \frac{1}{g(x)}$，讨论与 b. 类似。</div></div>
+
+  <p><strong>情况②：$f(x)$，$g(x)$ 均不存在核值</strong></p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>a.</strong> $\lim_{x \to x_0} [f(x) \pm g(x)] =$ 不存在 $\pm$ 不存在 —— 这里的趋核运算有多种情况：<br>
+    (i) $\lim_{x \to 0} (\frac{1}{x} - \frac{1}{x}) = \lim_{x \to 0} 0 = 0$，其中 $\lim_{x \to 0} \frac{1}{x} = \infty$。此时应先算实数运算，不能拆开算。<br>
+    (ii) $\lim_{x \to 0} (\frac{1}{x} - \frac{2}{x}) = -\lim_{x \to 0} \frac{1}{x} = \infty$。趋核运算可能存在，亦可能不存在。<br><br>
+    <strong>b.</strong> $\lim_{x \to x_0} f(x)g(x) =$ (不存在或 $\infty$) $\cdot$ (不存在或 $\infty$) —— 有多种情况：<br>
+    (i) 可取 $f(x)=\begin{cases}1, & x\text{为有理数} \\ -1, & x\text{为无理数}\end{cases}$，$g(x)$ 同理，则 $\lim_{x \to 0} f(x)$、$\lim_{x \to 0} g(x)$ 均不存在，而 $f(x)\cdot g(x)=1$，故 $\lim_{x \to 0} f(x)\cdot g(x)=1$。<br>
+    (ii) $f(x)=\sin\frac{1}{x}$，$g(x)=\cos\frac{1}{x}$，则 $\lim_{x \to 0} f(x)g(x)$ 不存在。<br>
+    (iii) $f(x)=\sin\frac{1}{x}$，$g(x)=\frac{1}{x}$，则 $\lim_{x \to 0} f(x)g(x)$ 的趋核结果既有实数 $0$，也有无穷大量，称为"<strong>无界变量</strong>"。<br>
+    (iv) 显然，$\infty \cdot \infty = \infty$。<br>
+    <strong>c.</strong> $\lim_{x \to x_0} \frac{f(x)}{g(x)} = \lim_{x \to x_0} f(x) \cdot \frac{1}{g(x)}$，讨论与 b. 类似。</div></div>
+
+  <h4>总结表</h4>
+  <table>
+    <tr><th>条件</th><th>结论</th></tr>
+    <tr><td>$f(x)$, $g(x)$ 均存在核值</td><td>$f(x) \pm g(x)$, $f(x) \cdot g(x)$, $\frac{f(x)}{g(x)}$（$g(x)$ 核值不为 $0$）均存在核值</td></tr>
+    <tr><td>$f(x)$, $g(x)$ 中恰有一个不存在核值</td><td>$f(x) \pm g(x)$ 不存在核值；$f(x) \cdot g(x)$ 和 $\frac{f(x)}{g(x)}$ 可能存在核值，也可能不存在</td></tr>
+    <tr><td>$f(x)$, $g(x)$ 均不存在核值</td><td>$f(x) \pm g(x)$, $f(x) \cdot g(x)$, $\frac{f(x)}{g(x)}$ 均可能存在核值，也可能不存在</td></tr>
+  </table>
+
+  <h3 id="s3-3">4 函数极限的性质</h3>
+
+  <h4 id="s3-3a">(1) 唯一性</h4>
+  <p>极限是谁呢？是<strong>标准实数部分</strong>，是唯一的。如果极限 $\lim_{x \to x_0} f(x)$ 存在，那么极限唯一。任何一个实数，周围有无数个光环。</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>前面表中的 $24$ 种情况</strong>（自变量 $6$ 种趋近方式 × 函数 $4$ 种趋近方式），好好写一遍。</div></div>
+
+  <p><strong>函数极限存在的充要条件：</strong>左右极限存在且相等。</p>
+
+  <h5>关于唯一性的说明（双向性）</h5>
+  <p>① 对于 $x\to\infty$，意味着 $\underline{x\to+\infty}$ 且 $\underline{x\to-\infty}$（两个方向）；<br>
+  ② 对于 $x\to x_{0}$，意味着 $x\to x_{0}^{+}$ 且 $x\to x_{0}^{-}$。</p>
+
+  <p>我们称这个细节的问题为自变量取值的<strong>"双向性（有正有负）"</strong>，基于此，我们看几个重要的函数极限问题：</p>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>① $\lim_{x \to \infty} e^x$ 不存在</strong><br>
+    因为 $\lim_{x \to +\infty} e^x = +\infty$，$\lim_{x \to -\infty} e^x = 0$，根据"<strong>极限若存在，必唯一</strong>"，得原极限不存在。<br><br>
+
+    <strong>② $\lim_{x \to 0} \frac{\sin x}{|x|}$ 不存在</strong><br>
+    因为 $\lim_{x \to 0^+} \frac{\sin x}{|x|} = \lim_{x \to 0^+} \frac{\sin x}{x} = 1$，$\lim_{x \to 0^-} \frac{\sin x}{|x|} = \lim_{x \to 0^-} \frac{\sin x}{-x} = -1$。<br><br>
+
+    <strong>③ $\lim_{x \to \infty} \arctan x$ 不存在</strong><br>
+    因为 $\lim_{x \to +\infty} \arctan x = \frac{\pi}{2}$，$\lim_{x \to -\infty} \arctan x = -\frac{\pi}{2}$。<br><br>
+
+    <strong>④ $\lim_{x\to0}[x]$ 不存在</strong><br>
+    因为 $\lim_{x\to0^{+}}[x]=0$，$\lim_{x\to0^{-}}[x]=-1$。这里 $[x]$ 为不超过 $x$ 的最大整数，也就是 $x$ 的整数部分。<br><br>
+
+    <strong>⑤ 分段函数分段点两侧表达式不同，需分别求左、右极限。</strong><br><br>
+
+    在实际考试中，主要是这些函数：<strong>一个是指数函数，一个是带绝对值的函数，也就是分段函数</strong>。如果分段函数在分段点处两端的解析式不同，是需要分别求左、右极限的，这个考点在研究生考试中几乎是必考的。所以考生不仅要知道这些唯一性，而且研究生考试中更会通过这些具体的例子去考查考生对唯一性的认识。</div></div>
+
+  <!-- 例1.15 -->
+  <div class="example" id="ex1-15">
+    <div class="example-head"><span class="ex-title">例1.15</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-15"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>$\lim_{x \to 1} \frac{\mathrm{e}^{\frac{1}{x-1}}\ln\left|1+x\right|}{(\mathrm{e}^{x}-1)(x-2)} = (\quad)$。</p>
+      <p>(A) 等于 1 &nbsp; (B) 等于 0 &nbsp; (C) 为 $\infty$ &nbsp; (D) 不存在且不为 $\infty$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(D)</p>
+          <p>$x \to 1^{+}$ 时，$x-1 \to 0^{+}$，$\frac{1}{x-1} \to +\infty$；$x \to 1^{-}$ 时，$x-1 \to 0^{-}$，$\frac{1}{x-1} \to -\infty$。</p>
+          <p>$$\lim_{x\to1^{-}}\frac{\mathrm{e}^{\frac{1}{x-1}}\ln|1+x|}{(\mathrm{e}^{x}-1)(x-2)}=0,\quad \lim_{x\to1^{+}}\frac{\mathrm{e}^{\frac{1}{x-1}}\ln|1+x|}{(\mathrm{e}^{x}-1)(x-2)}=-\infty$$</p>
+          <p>可知当 $x\to1$ 时极限不存在且不为 $\infty$，故选 (D)。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;遇到 $e^{\infty}$，需讨论 $e^{+\infty}$ 和 $e^{-\infty}$。</div></div>
+      <div class="fbox">$\lim_{u\to+\infty}e^u=+\infty$，$\lim_{u\to-\infty}e^u=0$。</div>
+    </div>
+  </div>
+
+  <!-- 例1.16 -->
+  <div class="example" id="ex1-16">
+    <div class="example-head"><span class="ex-title">例1.16</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-16"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $g(x)=\begin{cases}2-x, & x\leq0, \\ 2+x, & x>0,\end{cases}$ $f(x)=\begin{cases}x^2, & x<0, \\ -x-1, & x\geq0,\end{cases}$ 则 $\lim_{x\to0}g[f(x)]$（ ）。</p>
+      <p>(A)为3 &nbsp; (B)为2 &nbsp; (C)为1 &nbsp; (D)不存在</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(D)</p>
+          <p>由例1.5可知，$g[f(x)]=\begin{cases}3+x, & x\geq0, \\ 2+x^{2}, & x<0.\end{cases}$</p>
+          <p>$\lim_{x \to 0^{+}} g[f(x)] = \lim_{x \to 0^{+}} (3+x) = 3 \neq \lim_{x \to 0^{-}} g[f(x)] = \lim_{x \to 0^{-}} (2+x^2) = 2$，故 $\lim_{x \to 0} g[f(x)]$ 不存在。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;分段函数在分段点处的极限要考虑左、右极限。</div></div>
+      <div class="fbox">若 $\lim_{x \to x_0^+} f(x) \neq \lim_{x \to x_0^-} f(x)$，则 $\lim_{x \to x_0} f(x)$ 不存在。</div>
+    </div>
+  </div>
+
+  <h4 id="s3-3b">(2) 局部有界性</h4>
+  <p>如果 $\lim_{x\to x_0}f(x)=A$，则存在正常数 $M$ 和 $\delta$，使得当 $0<|x-x_0|<\delta$ 时，有 $|f(x)|\leq M$。</p>
+
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>证明：</strong>$\lim_{x \to x_0} f(x) = A \Leftrightarrow \forall \varepsilon > 0, \exists \delta > 0$，当 $0 < |x - x_0| < \delta$ 时，$|f(x) - A| < \varepsilon$。
+    则 $|f(x)| = |f(x) - A + A| \leq |f(x) - A| + |A|$。取 $\varepsilon = 1$，$|f(x)| \leq 1 + |A| \triangleq M$。</div></div>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>这个 $M$ 必须是个确定的数！</strong>比如 2023 年考研试题中出现<br>
+    $|b_n| = |b_n - a_n + a_n| \leq |b_n - a_n| + |a_n|$<br>
+    这是整个过程中的最关键环节。下面 4 条都有可能在考场出现：</div></div>
+
+  <p><strong>①</strong> 设 $\lim_{x\to\bullet}f(x)$ 存在，则当 $x\to\bullet$ 时，$f(x)$ 有界。其中"$x\to\bullet$"是指 $x\to x_0$，$x\to x_0^-$，$x\to x_0^+$，$x\to\infty$，$x\to-\infty$，$x\to+\infty$ 六种情形。值得注意的是，极限存在只是函数局部有界的<strong>充分条件</strong>，并非必要条件。如 $y=\sin x$ 在任意区间上有界，但 $\lim_{x\to+\infty}\sin x$ 不存在。</p>
+
+  <p><strong>②</strong> 若 $y = f(x)$ 在 $[a, b]$ 上为连续函数，则 $f(x)$ 在 $[a, b]$ 上必定有界。<br>
+  <span style="font-size:12px;color:var(--text-dim)">直观理解：在黑板上拿粉笔点A点，一直到B点，中间不要离开黑板。</span></p>
+
+  <p><strong>③</strong> 若 $f(x)$ 在 $(a,b)$ 内为连续函数，且 $\lim_{x\to a^+}f(x)$ 与 $\lim_{x\to b^-}f(x)$ 都存在，则 $f(x)$ 在 $(a,b)$ 内必定有界。<span style="font-size:12px;color:var(--text-dim)">（上界与下界都不是唯一的，这条极为重要）</span></p>
+
+  <p><strong>④</strong> 有界函数与有界函数的和、差、积仍为有界函数。（商没有这个结论）</p>
+
+  <div class="fbox">若 $\lim_{x \to a^+} f(x)$ 存在，则存在 $\delta > 0$，当 $x \in (a, a+\delta)$ 时，$f(x)$ 有界。</div>
+
+  <!-- 例1.17 -->
+  <div class="example" id="ex1-17">
+    <div class="example-head"><span class="ex-title">例1.17</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-17"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>在下列区间内，函数 $f(x)=\frac{x\sin(x-3)}{(x-1)(x-3)^2}$ 有界的是（ ）。</p>
+      <p>(A) $(-2,1)$ &nbsp; (B) $(-1,0)$ &nbsp; (C) $(1,2)$ &nbsp; (D) $(2,3)$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(B)</p>
+          <p>由于 $f(x)$ 在 $x_1=1$, $x_2=3$ 处没有定义，$x\neq1$, $x\neq3$ 时 $f(x)$ 为初等函数且连续。</p>
+          <p>$$\lim_{x\to1}f(x)=\lim_{x\to1}\frac{x\sin(x-3)}{(x-1)(x-3)^{2}}=\infty,\quad \lim_{x\to3}f(x)=\infty$$</p>
+          <p>可知在区间端点为 $1$ 或 $3$ 的开区间内，$f(x)$ 均为无界函数，故选 (B)。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;若 $f(x)$ 在 $(a, b)$ 内是连续函数，且 $\lim_{x \to a^+} f(x), \lim_{x \to b^-} f(x)$ 都存在，则 $f(x)$ 在 $(a, b)$ 内必定有界。</div></div>
+    </div>
+  </div>
+
+  <h4 id="s3-3c">(3) 局部保号性</h4>
+  <p>如果 $f(x) \to A(x \to x_0)$ 且 $A > 0$（或 $A < 0$），那么存在常数 $\delta > 0$，使得当 $0 < |x - x_0| < \delta$ 时，有 $f(x) > 0$（或 $f(x) < 0$）。</p>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>保号性口诀（极为重要）：</strong><br>
+    <strong>脱帽严格不等：</strong>$\lim f > 0 \Rightarrow f > 0$，$\lim f < 0 \Rightarrow f < 0$<br>
+    <strong>戴帽非严格不等：</strong>$f \geq 0 \Rightarrow \lim f \geq 0$，$f \leq 0 \Rightarrow \lim f \leq 0$</div></div>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>证明：</strong>$\lim_{x \to x_0} f(x) = A (A > 0)$，取 $\varepsilon = \frac{A}{2} > 0$，即有 $|f(x) - A| < \frac{A}{2}$，所以 $f(x) > \frac{A}{2} > 0$。<br>
+    <strong>超实数视角：</strong>只要核心大于零，它的所有光晕都大于零。但即使 $f(x)>0$，它的极限也有可能等于零。</div></div>
+
+  <!-- 例1.18 -->
+  <div class="example" id="ex1-18">
+    <div class="example-head"><span class="ex-title">例1.18</span><span class="flex-center"><span class="ex-star" data-diff="hard">较难</span><button class="wb-add" data-target="ex1-18"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>已知 $f(x)$ 在 $x=0$ 的某个邻域内连续，且 $\lim_{x \to 0} \frac{f(x)}{1 - \cos x} = -1$，则存在 $\delta > 0$，（ ）。</p>
+      <p>(A) 当 $x \in (-\delta, 0)$ 时，$f(x) > 0$；当 $x \in (0, \delta)$ 时，$f(x) < 0$</p>
+      <p>(B) 当 $x \in (-\delta, 0)$ 时，$f(x) < 0$；当 $x \in (0, \delta)$ 时，$f(x) > 0$</p>
+      <p>(C) 当 $x \in (-\delta, 0)$ 时，$f(x) > 0$；当 $x \in (0, \delta)$ 时，$f(x) > 0$</p>
+      <p>(D) 当 $x \in (-\delta, 0)$ 时，$f(x) < 0$；当 $x \in (0, \delta)$ 时，$f(x) < 0$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(D)</p>
+          <p>由 $\lim_{x \to 0} \frac{f(x)}{1 - \cos x} = -1 < 0$，根据保号性，存在 $\delta > 0$，当 $0 < |x| < \delta$ 时，$\frac{f(x)}{1 - \cos x} < 0$。</p>
+          <p>又 $1 - \cos x > 0$（$x \neq 0$），故在去心邻域内 $f(x) < 0$，即当 $x \in (-\delta, 0)$ 和 $x \in (0, \delta)$ 时，均有 $f(x) < 0$，故选 (D)。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;本题考查保号性，关键在于极限是负数。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: 无穷小与无穷大 -->
+<section class="card" id="s4" data-num="4"><div class="sec-label">无穷小与无穷大</div>
+  <h2>无穷小与无穷大</h2>
+
+  <h3 id="s4-1">5 无穷小的定义</h3>
+  <p>如果当 $x \to x_0$（或 $x \to \infty$）时，函数 $f(x)$ 的极限为零，那么称函数 $f(x)$ 为当 $x \to x_0$（或 $x \to \infty$）时的<strong>无穷小</strong>，记为 $\lim_{x\to x_{0}}f(x)=0$（或 $\lim_{x\to\infty}f(x)=0$）。</p>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>两种无穷小：</strong><br>
+    ① 本身就是 $0$ —— 是一个常数，唯一一个常数的无穷小（$0$ 是最高阶的无穷小）；<br>
+    ② 本身不是 $0$，是趋于 $0$ 的 $f(x)$ 或 $\{x_n\}$ —— 是一个极限过程。</div></div>
+
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>脱帽法：</strong>$\lim_{x \to \infty} f(x) = A \Leftrightarrow f(x) = A + \alpha$，这里 $\lim_{x \to \infty} \alpha = 0$，即 $\alpha$ 是无穷小。</div></div>
+
+  <p>把 $A$ 换成 $0$，从牛顿、莱布尼茨开始，无穷小一直是一个无法解释的话题。超实数系引入了无穷小量和无穷大量的概念：任何一个实数 $x_0$，自带光环，边上有无限个以它作为极限的超实数。</p>
+
+  <div class="fbox">$\lim f(x) = \mathrm{std}[f(x)]$ —— 实数部分（最终归属）。<br>
+    当 $x \to 0$ 时，$\sin x = \underbrace{\mathrm{std}(\sin x)}_{0} + \underbrace{\sin x - \mathrm{std}(\sin x)}_{\text{无穷小量}}$。<br>
+    如：$\lim_{x\to0}\sin x=0$，$\lim_{x\to0}(e^{x}-1)=0$，$\lim_{x\to0}\tan x=0$，$\lim_{x\to0}\ln(1+x)=0$。<br>
+    $\lim_{x \to x_0} f(x) = A \Leftrightarrow f(x) = A + \alpha$（$A$ 是超实数的实数部分）。无穷小的实数部分是零，无穷小是超实数。</div>
+
+  <h3 id="s4-2">6 无穷小的性质</h3>
+  <p><strong>① 有限个无穷小的和是无穷小。</strong>$0 < |\alpha_1+\alpha_2| \leqslant |\alpha_1|+|\alpha_2| \to 0$。</p>
+  <p><strong>② 有界函数与无穷小的乘积是无穷小。</strong>若 $|\alpha_1|\leq m$，$\alpha_2\to0$，则 $0\leq|\alpha_1\cdot\alpha_2| = |\alpha_1|\cdot|\alpha_2| \leq m\cdot|\alpha_2| \to 0$。</p>
+  <p><strong>③ 有限个无穷小的乘积是无穷小。</strong>$\alpha_2\to0 \Rightarrow |\alpha_2| < 1$，则 $0 \leq |\alpha_1\alpha_2| < |\alpha_1|\cdot 1 \to 0$。</p>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>注意：</strong>无穷个无穷小的和可能不再是无穷小，如$$\lim_{n\to\infty}\left(\frac{1}{n+1}+\frac{1}{n+2}+\cdots+\frac{1}{n+n}\right)=\ln2.$$通俗理解：人多力量大。</div></div>
+
+  <h3 id="s4-3">7 无穷小的比阶</h3>
+  <p>设在自变量的同一变化过程中，$\lim \alpha(x) = 0$，$\lim \beta(x) = 0$，且 $\beta(x) \neq 0$，则</p>
+  <ul>
+    <li>① 若 $\lim\frac{\alpha(x)}{\beta(x)} = 0$，则称 $\alpha(x)$ 是比 $\beta(x)$ <strong>高阶</strong>的无穷小，记为 $\alpha(x)=o(\beta(x))$；</li>
+    <li>② 若 $\lim\frac{\alpha(x)}{\beta(x)} = \infty$，则称 $\alpha(x)$ 是比 $\beta(x)$ <strong>低阶</strong>的无穷小；</li>
+    <li>③ 若 $\lim\frac{\alpha(x)}{\beta(x)} = c \neq 0$，则称 $\alpha(x)$ 与 $\beta(x)$ 是<strong>同阶</strong>无穷小；</li>
+    <li>④ 若 $\lim\frac{\alpha(x)}{\beta(x)} = 1$，则称 $\alpha(x)$ 与 $\beta(x)$ 是<strong>等价无穷小</strong>，记为 $\alpha(x) \sim \beta(x)$；</li>
+    <li>⑤ 若 $\lim\frac{\alpha(x)}{[\beta(x)]^{k}} = c \neq 0, k > 0$，则称 $\alpha(x)$ 是 $\beta(x)$ 的 $k$ 阶无穷小。</li>
+  </ul>
+
+  <div class="note tip"><div class="n-icon"></div><div class="n-body"><strong>注：</strong>不是任意两个无穷小都可进行比阶。例如，当 $x \to 0$ 时，$x\sin\frac{1}{x}$ 与 $x^2$ 虽然都是无穷小，但却不可以比阶，因为 $\lim_{x\to0}\frac{x\sin\frac{1}{x}}{x^2}=\lim_{x\to0}\frac{1}{x}\sin\frac{1}{x}$ 不存在。</div></div>
+
+  <h3 id="s4-4">8 常用的等价无穷小</h3>
+  <p>当 $x \to 0$ 时，常用的等价无穷小有</p>
+  <div class="fbox">$$\sin x \sim x,\quad \tan x \sim x,\quad \arcsin x \sim x,\quad \arctan x \sim x,$$
+    $$\ln(1+x) \sim x,\quad e^{x}-1 \sim x,$$
+    $$a^{x}-1 \sim x\ln a,\quad 1-\cos x \sim \frac{1}{2}x^{2},\quad (1+x)^{a}-1 \sim ax.$$</div>
+
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>使用时要广义化：</strong>可将 $x$ 替换为趋向于 $0$ 的函数，如$$\lim_{x\to0}\frac{\sin x}{x}=1;\quad \lim_{g(x)\to0}\frac{\sin[g(x)]}{g(x)}=1;\quad \lim_{\text{狗}\to0}\frac{\sin(\text{狗})}{\text{狗}}=1.$$</div></div>
+
+  <h3 id="s4-5">9 无穷大的定义</h3>
+  <p>如果当 $x \to x_0$（或 $x \to \infty$）时，函数 $|f(x)|$ 无限增大，那么称函数 $f(x)$ 为当 $x \to x_0$（或 $x \to \infty$）时的<strong>无穷大</strong>，记为 $\lim_{x\to x_{0}}f(x)=\infty$（或 $\lim_{x\to\infty}f(x)=\infty$）。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>无穷小与无穷大的关系：</strong>在自变量的同一变化过程中，如果 $f(x)$ 为无穷大，则 $\frac{1}{f(x)}$ 为无穷小；反之，如果 $f(x)$ 为无穷小，且 $f(x)\neq0$，则 $\frac{1}{f(x)}$ 为无穷大。<br>
+    <strong>重要区别：</strong>无穷大量一定无界，但无界不一定是无穷大量。</div></div>
+
+  <!-- 例1.19 -->
+  <div class="example" id="ex1-19">
+    <div class="example-head"><span class="ex-title">例1.19</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-19"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $x \to 0$ 时，$e^{\tan x} - e^{\sin x}$ 与 $x^n$ 是同阶无穷小，则 $n$ 为（ ）。</p>
+      <p>(A) 1 &nbsp;&nbsp;&nbsp;(B) 2 &nbsp;&nbsp;&nbsp;(C) 3 &nbsp;&nbsp;&nbsp;(D) 4</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(C) $n=3$</p>
+          <p>当 $x \to 0$ 时，$$e^{\tan x} - e^{\sin x} = e^{\sin x}(e^{\tan x - \sin x} - 1).$$</p>
+          <p>由 $e^{\text{狗}} - 1 \sim \text{狗}$（狗 $\to 0$），得$$e^{\tan x} - e^{\sin x} \sim \tan x - \sin x = \tan x(1 - \cos x) \sim x \cdot \frac{1}{2}x^{2} = \frac{1}{2}x^{3}.$$</p>
+          <p>因此选 (C)。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;$e^{\tan x} - e^{\sin x}$，通常要提公因式出现 $e^{\circ}-1$ 的形式。</div></div>
+      <div class="fbox">当 $x \to 0$ 时，$\tan x - \sin x = \tan x (1 - \cos x) \sim \frac{1}{2} x^3$。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: 函数极限的计算 -->
+<section class="card" id="s5" data-num="5"><div class="sec-label">函数极限的计算</div>
+  <h2>函数极限的计算</h2>
+
+  <p>在学习了极限的定义和性质后，对于极限的计算方法有了完整、全面的认识。更为重要的是，什么位置该替换，什么位置不能替换，能从新的角度去分析。</p>
+
+  <h3 id="s5-1">1 极限四则运算规则</h3>
+  <p>若 $\lim f(x)=A$，$\lim g(x)=B$，那么</p>
+  <ul>
+    <li>① $\lim[kf(x) \pm lg(x)] = k\lim f(x) \pm l\lim g(x) = kA \pm lB$，其中 $k$, $l$ 为常数。</li>
+    <li>② $\lim[f(x) \cdot g(x)] = \lim f(x) \cdot \lim g(x) = A \cdot B$。特别地，若 $\lim f(x)$ 存在，$n$ 为正整数，则 $\lim[f(x)]^{n} = [\lim f(x)]^{n}$。</li>
+    <li>③ $\lim\frac{f(x)}{g(x)} = \frac{\lim f(x)}{\lim g(x)} = \frac{A}{B}\ (B \neq 0)$。</li>
+  </ul>
+  <p>一句话概括：当 $f(x)$ 与 $g(x)$ 极限都存在时，函数的加减乘除的极限分别等于极限的加减乘除（除要求分母的极限不为零）。</p>
+
+  <!-- 例1.20 -->
+  <div class="example" id="ex1-20">
+    <div class="example-head"><span class="ex-title">例1.20</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-20"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>证明：(1) 若 $\lim\frac{f(x)}{g(x)} = A$，且 $\lim g(x) = 0$，则 $\lim f(x) = 0$；</p>
+      <p>(2) 若 $\lim\frac{f(x)}{g(x)} = A \neq 0$，且 $\lim f(x) = 0$，则 $\lim g(x) = 0$。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p><strong>证 (1)</strong> 由于 $f(x) = \frac{f(x)}{g(x)} \cdot g(x)$，则</p>
+          <p>$$\lim f(x) = \lim\frac{f(x)}{g(x)} \cdot g(x) \xlongequal{\text{四则运算法则}} \lim\frac{f(x)}{g(x)} \cdot \lim g(x) = A \cdot 0 = 0.$$</p>
+          <p><strong>(2)</strong> 由于 $g(x) = \frac{f(x)}{\frac{f(x)}{g(x)}}$，则</p>
+          <p>$$\lim g(x) = \lim\frac{f(x)}{\frac{f(x)}{g(x)}} \xlongequal{\text{四则运算法则}} \frac{\lim f(x)}{\lim\frac{f(x)}{g(x)}} = \frac{0}{A} = 0.$$</p>
+        </div>
+      </details>
+      <div class="note note-blue"><div class="n-icon"></div><div class="n-body">以上结论非常重要，以后在有关定参数的题目中可直接使用。</div></div>
+    </div>
+  </div>
+
+  <!-- 例1.21 -->
+  <div class="example" id="ex1-21">
+    <div class="example-head"><span class="ex-title">例1.21</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-21"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $\lim_{x \to 0} \frac{\sin x}{e^x - a} (\cos x - b) = 5$，则 $b = (\ )$。</p>
+      <p>(A) $-4$ &nbsp;&nbsp;(B) $-3$ &nbsp;&nbsp;(C) $-2$ &nbsp;&nbsp;(D) $-1$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(A) $b=-4$</p>
+          <p>由 $\lim_{x\to0}\frac{\sin x}{e^x-a}(\cos x-b)=5 \neq 0$，由例1.20(2)知 $\lim_{x\to0}(e^x-a)=0$，故 $a=1$。</p>
+          <p>此时原极限变为$$\lim_{x\to0}\frac{\sin x}{e^x-1}(\cos x-b)=\lim_{x\to0}(\cos x-b)=1-b=5,$$故 $b=-4$。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;若 $\lim\frac{f(x)}{g(x)} = A \neq 0$，且 $\lim f(x) = 0$，则 $\lim g(x) = 0$。</div></div>
+      <div class="fbox">当 $x \to 0$ 时，$e^x - 1 \sim x \sim \sin x$。</div>
+    </div>
+  </div>
+
+  <p>后面会遇到复杂的极限情况，需要请两个了不起的数学人物"登场"——洛必达和伯努利。</p>
+
+  <h3 id="s5-2">2 洛必达法则</h3>
+
+  <p><strong>法则一（$\frac{0}{0}$ 型）：</strong>设 ① 当 $x \to a$（或 $x \to \infty$）时，函数 $f(x)$ 及 $F(x)$ 都趋于零；② $f'(x)$ 及 $F'(x)$ 在点 $a$ 的某去心邻域内（或当 $|x|>X$）存在，且 $F'(x) \neq 0$；③ $\lim\frac{f'(x)}{F'(x)}$ 存在或为无穷大，则</p>
+  <p>$$\lim_{x\to a}\frac{f(x)}{F(x)}=\lim_{x\to a}\frac{f'(x)}{F'(x)}\quad(\text{或}\ \lim_{x\to\infty}\frac{f(x)}{F(x)}=\lim_{x\to\infty}\frac{f'(x)}{F'(x)}).$$</p>
+
+  <p><strong>法则二（$\frac{\infty}{\infty}$ 型）：</strong>设 ① 当 $x \to a$（或 $x \to \infty$）时，$f(x)$ 及 $F(x)$ 都趋于无穷大；条件 ② ③ 同法则一。这两个是用柯西中值定理证明的。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>历史故事：</strong>洛必达法则不是洛必达的，而是他老师约翰·伯努利的。1694年，洛必达赞助伯努利结婚费用，换取了这篇论文。莱布尼茨后来也把"行列式的概念"卖给了洛必达。洛必达可称之为"伟大的"数学知识传播者。</div></div>
+
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>注意事项：</strong><br>
+    (1) 洛必达法则只能用于"$\frac{0}{0}$"型或"$\frac{\infty}{\infty}$"型未定式；<br>
+    (2) 如果 $\lim\frac{f'(x)}{F'(x)}$ 仍属于"$\frac{0}{0}$"或"$\frac{\infty}{\infty}$"型，可继续使用洛必达法则；<br>
+    (3) 如果 $\lim\frac{f'(x)}{F'(x)}$ 不存在也不为 $\infty$，<strong>不能推出</strong> $\lim\frac{f(x)}{F(x)}$ 不存在也不为 $\infty$。<br>
+    即：右存在，则左存在；但左存在，并不意味着右一定存在。如$$\lim_{x\to0}\frac{x^{2}\cdot\sin\frac{1}{x}}{x}=\lim_{x\to0}x\cdot\sin\frac{1}{x}=0$$存在，而使用洛必达则得 $\lim_{x\to0}(2x\cdot\sin\frac{1}{x}-\cos\frac{1}{x})$ 不存在。</div></div>
+
+  <!-- 例1.22 -->
+  <div class="example" id="ex1-22">
+    <div class="example-head"><span class="ex-title">例1.22</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-22"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>证明：(1) 当 $x \to 0$ 时，$\ln(x + \sqrt{1 + x^2}) \sim x$；</p>
+      <p>(2) 当 $x \to 0$ 时，$1 - (\cos x)^a \sim \frac{1}{2} a x^2$，$a \ne 0$。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p><strong>证 (1)</strong> $\lim_{x \to 0} \frac{\ln(x + \sqrt{1 + x^2})}{x} \xrightarrow{\text{洛必达}} \lim_{x \to 0} \frac{\frac{1}{\sqrt{1 + x^2}}}{1} = 1$，因此当 $x \to 0$ 时，$\ln(x + \sqrt{1 + x^2}) \sim x$。</p>
+          <p><strong>(2)</strong> $\lim_{x \to 0} \frac{1 - (\cos x)^a}{\frac{1}{2} a x^2} \xlongequal{\text{洛必达}} \lim_{x \to 0} \frac{-a (\cos x)^{a-1} (-\sin x)}{a x} = \lim_{x \to 0} (\cos x)^{a-1} = 1$。证毕。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;用洛必达法则解决"$\frac{0}{0}$"型未定式。</div></div>
+      <div class="fbox">当 $x \to 0$ 时，$\ln(x + \sqrt{1 + x^2}) \sim x$。<br>
+        当 $x \to 0$ 时，$1 - (\cos x)^a \sim \frac{1}{2} a x^2$，$a \ne 0$。如：$1 - \cos x \sim \frac{1}{2} x^2$，$1 - \sqrt{\cos x} \sim \frac{1}{4} x^2$。</div>
+    </div>
+  </div>
+
+  <!-- 例1.23 -->
+  <div class="example" id="ex1-23">
+    <div class="example-head"><span class="ex-title">例1.23</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-23"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设 $f(x)=\ln^{10}x$，$g(x)=x$，$h(x)=e^{\frac{x}{10}}$，则当 $x$ 充分大时，有（ ）。</p>
+      <p>(A) $g(x) < h(x) < f(x)$ &nbsp; (B) $h(x) < g(x) < f(x)$</p>
+      <p>(C) $f(x) < g(x) < h(x)$ &nbsp; (D) $g(x) < f(x) < h(x)$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(C)</p>
+          <p>因为 $\lim_{x \to +\infty} \frac{g(x)}{f(x)} = +\infty$，$\lim_{x \to +\infty} \frac{h(x)}{g(x)} = +\infty$，所以当 $x$ 充分大时，有 $f(x) < g(x) < h(x)$。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;用洛必达法则比较无穷大的增长速率。</div></div>
+      <div class="fbox"><strong>重要结论：</strong><br>
+        当 $x \to +\infty$ 时，$\ln^{\alpha} x \ll x^{\beta} \ll a^{x}$，其中 $\alpha, \beta > 0, a > 1$；<br>
+        当 $n \to \infty$ 时，$\ln^{\alpha} n \ll n^{\beta} \ll a^{n} \ll n! \ll n^{n}$，其中 $\alpha, \beta > 0, a > 1$。</div>
+    </div>
+  </div>
+
+  <h3 id="s5-3">3 泰勒公式</h3>
+  <p>设 $f(x)$ 在点 $x=0$ 处 $n$ 阶可导，则存在 $x=0$ 的一个邻域，对于该邻域内的任一点 $x$，有</p>
+  <p>$$f(x)=f(0)+f'(0)x+\frac{f''(0)}{2!}x^{2}+\cdots+\frac{f^{(n)}(0)}{n!}x^{n}+o(x^{n}).$$</p>
+
+  <p>泰勒有一双火眼金睛，一眼看穿所有函数。泰勒公式背后的思想比拉格朗日中值定理的思想更精确——可以用多项式来表达任何一个函数。</p>
+
+  <p>如 $\sin x = \sin 0 + (\sin x)'|_{x=0} \cdot x + \frac{(\sin x)''|_{x=0}}{2!}x^2 + \frac{(\sin x)'''|_{x=0}}{3!}x^3 + o(x^3)$，即 $\sin x = x - \frac{1}{6}x^3 + o(x^3)$。</p>
+
+  <p>常用函数的泰勒公式（都要背熟，一站直达）：</p>
+
+  <div class="fbox">$$\sin x = x - \frac{x^{3}}{3!} + o(x^{3}),$$
+    $$\cos x = 1 - \frac{x^{2}}{2!} + \frac{x^{4}}{4!} + o(x^{4}),$$
+    $$\arcsin x = x + \frac{x^{3}}{3!} + o(x^{3}),$$
+    $$\tan x = x + \frac{x^{3}}{3} + o(x^{3}),$$
+    $$\arctan x = x - \frac{x^{3}}{3} + o(x^{3}),$$
+    $$\ln(1+x) = x - \frac{x^{2}}{2} + \frac{x^{3}}{3} + o(x^{3}),$$
+    $$e^{x} = 1 + x + \frac{x^{2}}{2!} + \frac{x^{3}}{3!} + o(x^{3}),$$
+    $$(1+x)^{\alpha} = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^{2} + o(x^{2}).$$</div>
+
+  <p>泰勒公式是远远优于洛必达法则的。不仅因为泰勒公式用多项式逼近可导函数的方法意义深刻，还因为其计算的简洁性。</p>
+
+  <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>差函数的等价无穷小（可从泰勒公式推出）：</strong><br>
+    $x - \sin x \sim \frac{1}{6}x^{3}(x \to 0)$，广义化：$\text{狗} - \sin(\text{狗}) \sim \frac{1}{6}(\text{狗})^{3}$（$\text{狗} \to 0$）；<br>
+    $\arcsin x - x \sim \frac{1}{6}x^{3}(x \to 0)$；<br>
+    $\tan x - x \sim \frac{1}{3}x^{3}(x \to 0)$；<br>
+    $x - \arctan x \sim \frac{x^{3}}{3}(x \to 0)$。</div></div>
+
+  <h3 id="s5-4">4 无穷小的运算</h3>
+  <p>设 $m$, $n$ 为正整数，则</p>
+  <ul>
+    <li>① $o(x^{m}) \pm o(x^{n}) = o(x^{l})$，$l \geq \min\{m, n\}$（加减法时低阶"吸收"高阶）；</li>
+    <li>② $o(x^{m}) \cdot o(x^{n}) = o(x^{m+n})$，$x^{m} \cdot o(x^{n}) = o(x^{m+n})$（乘法时阶数"累加"）；</li>
+    <li>③ $o(x^{m}) = o(kx^{m}) = k \cdot o(x^{m})$，$k \neq 0$ 且为常数（非零常数相乘不影响阶数）。</li>
+  </ul>
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body">如：$o(x^{2}) - o(x^{3}) = o(x^{2})$。$o(x^{2}) = 2o(x^{2})$ 是记号运算不是符号运算，$o(x^{2}) - o(x^{2}) = o(x^{2})$。</div></div>
+
+  <h3 id="s5-5">5 泰勒公式应用时的展开原则</h3>
+
+  <h4 id="s5-5a">① $\frac{A}{B}$ 型，适用"上下同阶"原则</h4>
+  <p>如果分母（或分子）是 $x$ 的 $k$ 次幂，则应把分子（或分母）展开到 $x$ 的 $k$ 次幂。</p>
+  <p>例如，计算 $\lim_{x\to0}\frac{x-\ln(1+x)}{x^2}$。</p>
+  <p>$\ln(1+x)=x+o(x)$（不够）$\to$ $\ln(1+x)=x-\frac{x^{2}}{2}+o(x^{2})$（恰到好处）$\to$ $\ln(1+x)=x-\frac{x^{2}}{2}+\frac{x^{3}}{3}+o(x^{3})$（多了）。</p>
+  <p>因此$$\lim_{x\to0}\frac{x-\ln(1+x)}{x^{2}}=\lim_{x\to0}\frac{x-[x-\frac{x^{2}}{2}+o(x^{2})]}{x^{2}}=\frac{1}{2}.$$</p>
+  <div class="fbox">$x - \ln(1+x) \sim 1 - \cos x \sim \frac{1}{2}x^{2}\ (x \to 0)$。</div>
+
+  <h4 id="s5-5b">② $A-B$ 型，适用"幂次最低"原则</h4>
+  <p>将 $A$，$B$ 分别展开到它们的系数不相等的 $x$ 的最低次幂为止。</p>
+  <p>例如，已知当 $x\to0$ 时，$\cos x - e^{-\frac{x^{2}}{2}}$ 与 $ax^{b}$ 为等价无穷小，求 $a$, $b$。</p>
+  <p>$$\cos x = 1 - \frac{x^{2}}{2!} + \frac{x^{4}}{4!} + o(x^{4}),\quad e^{-\frac{x^{2}}{2}} = 1 - \frac{x^{2}}{2} + \frac{1}{2!}\frac{x^{4}}{4} + o(x^{4}).$$</p>
+  <p>$$\cos x - e^{-\frac{x^{2}}{2}} = \left[1-\frac{x^{2}}{2!}+\frac{x^{4}}{4!}+o(x^{4})\right] - \left[1-\frac{x^{2}}{2}+\frac{1}{2!}\frac{x^{4}}{4}+o(x^{4})\right] = -\frac{1}{12}x^{4}+o(x^{4}),$$</p>
+  <p>于是 $\cos x - e^{-\frac{x^2}{2}} \sim -\frac{1}{12} x^4 (x \to 0)$，故 $a = -\frac{1}{12}$，$b = 4$。</p>
+
+  <h3 id="s5-6">6 两个重要极限</h3>
+  <div class="fbox">$$\lim_{x\to0}\frac{\sin x}{x}=1,\quad \lim_{x\to\infty}\left(1+\frac{1}{x}\right)^{x}=e.$$</div>
+  <p>常考变量广义化：如 $\lim_{x\to\infty}x\sin\frac{1}{x}=1$，$\lim_{x\to0}(1+x)^{\frac{1}{x}}=e$。</p>
+
+  <h3 id="s5-7">7 夹逼准则</h3>
+  <p>如果函数 $f(x)$，$g(x)$ 及 $h(x)$ 满足：① $h(x) \leq f(x) \leq g(x)$；② $\lim g(x) = A$，$\lim h(x) = A$。则 $\lim f(x) = A$。</p>
+
+  <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>夹逼准则的条件是 $\lim g(x)=\lim h(x)=A$，仅凭 $\lim[g(x)-h(x)]=0$ 不能推出 $\lim f(x)$ 存在。反例：$h(x)=x+\frac{1}{x+1}$，$f(x)=x+\frac{2}{x+1}$，$g(x)=x+\frac{3}{x+1}$，三者之差趋于 $0$，但 $f(x)\to+\infty$。</p></div></div>
+
+
+  <h3 id="s5-types">七种未定式的计算</h3>
+  <p>考研的函数极限计算题一般归纳为七种未定式："未定"是由你来定，有可能存在有可能不存在。七种未定式中，都是超实数的状态。</p>
+  <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>考研中最常见的题型：直接计算、反求参数、已知某一极限求另一极限、无穷小的比阶。其中无穷小比阶出现频率最高。</p></div></div>
+  <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>拿到极限题先化简（提因式、等价代换、恒等变形、换元），再判断未定式类型，最后选择洛必达、泰勒或夹逼等方法。不化简直接算，往往很复杂甚至算不出来。</p></div></div>
+  <p>如：$\lim_{x \to 0} \left( \frac{1 + \sin x}{x} - \frac{1}{e^x - 1} \right) = \lim_{x \to 0} \left( \frac{1}{x} - \frac{1}{e^x - 1} \right) + \lim_{x \to 0} \frac{\sin x}{x}$。解题的方法，我们不能蛮干，一定要注意这些细节，细节决定成败。</p>
+
+  <h4>(1) "$\frac{0}{0}$"，"$\frac{\infty}{\infty}$"，"$0 \cdot \infty$"</h4>
+  <p>太重要了，"火眼金睛"泰勒。</p>
+
+  <!-- 例1.24 -->
+  <div class="example" id="ex1-24">
+    <div class="example-head"><span class="ex-title">例1.24</span><span class="flex-center"><span class="ex-star" data-diff="hard">较难</span><button class="wb-add" data-target="ex1-24"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>$\lim_{x \to 0^{+}} \frac{(1+x)^{\frac{1}{x}} - e}{x} = $ ___。这是考研中喜欢出的一种类型（提前告诉存在了，实际上问是几）。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$-\frac{e}{2}$</p>
+          <p>$$\begin{aligned}\text{原极限}&=\lim_{x\to0^{+}}\frac{e^{\frac{1}{x}\ln(1+x)}-e}{x}=e\lim_{x\to0^{+}}\frac{e^{\frac{1}{x}\ln(1+x)-1}-1}{x}\\&\xlongequal{e^{\text{狗}}-1\sim\text{狗}}e\lim_{x\to0^{+}}\frac{\frac{1}{x}\ln(1+x)-1}{x}\xlongequal{\text{通分}}e\lim_{x\to0^{+}}\frac{\ln(1+x)-x}{x^{2}}\\&=e\lim_{x\to0^{+}}\frac{-\frac{1}{2}x^{2}}{x^{2}}=-\frac{e}{2}.\end{aligned}$$</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>碰到幂指函数，用 $e$ 括起来：$u(x)^{\nu(x)} = e^{\nu(x)\ln u(x)}$。</p></div></div>
+      <div class="fbox">当 $x \to 0$ 时，$\ln(1+x) - x \sim -\frac{1}{2}x^{2}$。</div>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>$f(x)=(1+x)^{\frac{1}{x}}$ 在 $x>0$ 时有以下性质：<br>
+      ① $f(x)$ 单调减少；② $\lim_{x\to0^{+}}f(x)=e$；③ $(1+x)^{\frac{1}{x}} - e \sim -\frac{e}{2}x(x \to 0^{+})$。<br>
+      $\lim_{x\to0}(1+x)^{\frac{1}{x}}=e$，$\lim_{x\to\infty}\left(1+\frac{1}{x}\right)^{x}=e$。</p></div></div>
+    </div>
+  </div>
+
+  <!-- 例1.25 -->
+  <div class="example" id="ex1-25">
+    <div class="example-head"><span class="ex-title">例1.25</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-25"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>求极限 $I = \lim_{x \to \infty} \frac{a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0}{b_m x^m + b_{m-1} x^{m-1} + \cdots + b_1 x + b_0}$，其中 $a_n (\neq 0)$，$b_m (\neq 0)$ 为常数。纸老虎。</p>
+      <p>抓主要矛盾，找"带头大哥"，若"带头大哥"次数一致，结果就是系数比。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$$\lim_{x\to\infty}\frac{a_nx^n+\cdots+a_0}{b_mx^m+\cdots+b_0}=\begin{cases}\frac{a_n}{b_m}, &amp; n=m,\\\infty, &amp; n&gt;m,\\0, &amp; n&lt;m.\end{cases}$$</p>
+          <p>若 $n=m$，上下都除以 $x^n$，极限为 $\frac{a_n}{b_m}$；若 $n&gt;m$，提出 $x^{n-m}$，极限为 $\infty$；若 $n&lt;m$，极限为 $0$。</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>抓大头——分子分母同除最高次幂，极限由"带头大哥"的系数比决定。注意 $x\to0$ 时抓最低次项。</p></div></div>
+      <div class="fbox">$\lim_{x \to \infty} \frac{a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0}{b_m x^m + b_{m-1} x^{m-1} + \cdots + b_1 x + b_0} = \begin{cases} \frac{a_n}{b_m}, & n = m, \\ \infty, & n > m, \\ 0, & n < m. \end{cases}$</div>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>本题的结果要记住，以后直接使用。若 $x \to 0$，则应该分别抓分子、分母中关于 $x$ 的最低次项。特别注意 $\sqrt{4x^2 + x - 1}$，$\sqrt{x^2}=|x|=-x$（$x\to-\infty$ 时）。如 $\lim_{x \to -\infty} \frac{\sqrt{4x^2 + x - 1} + x + 1}{\sqrt{x^2 + \sin x}} = 1$。</p></div></div>
+    </div>
+  </div>
+
+  <!-- 例1.26 -->
+  <div class="example" id="ex1-26">
+    <div class="example-head"><span class="ex-title">例1.26</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-26"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设函数 $f(x)=\lim_{n\to\infty}\frac{x^2+nx(1-x)\sin^2\pi x}{1+n\sin^2\pi x}$，则 $f(x)=$ ___。</p>
+      <p>这道题是近几年常考的用极限来定义对应法则的题。找特点：抓带头大哥，$n$ 在变，$x$ 在求极限过程中视为常数。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$f(x)=\begin{cases}x^{2}, & x=0,\pm1,\pm2,\cdots,\\ x(1-x), & \text{其他}.\end{cases}$</p>
+          <p>当 $\sin\pi x=0$，即 $x=k$（整数）时，$f(x)=\lim_{n\to\infty}\frac{x^2+nx(1-x)\cdot0}{1+n\cdot0}=x^2$；</p>
+          <p>当 $\sin\pi x \neq 0$，即 $x \neq k$ 时，$f(x)=\lim_{n\to\infty}\frac{\frac{x^2}{n}+x(1-x)\sin^2\pi x}{\frac{1}{n}+\sin^2\pi x}=x(1-x)$。</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>$n$ 趋于无穷时，关注 $n$ 前面的系数——系数为零则该项消失，系数非零则该项主导。</p></div></div>
+      <div class="fbox">$\lim_{n \to \infty} n \cdot 0 = 0$。</div>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>这个题目精彩的地方在于，若 $n$ 的系数为零，即 $\sin^{2}\pi x=0$，此时含 $n$ 的项消失了，结果就是 $x^{2}$。这个题目有"前世今生"，后面仍会用到它。这是构造函数的最高难度了。</p></div></div>
+    </div>
+  </div>
+
+  <!-- 例1.27 -->
+  <div class="example" id="ex1-27">
+    <div class="example-head"><span class="ex-title">例1.27</span><span class="flex-center"><span class="ex-star" data-diff="hard">较难</span><button class="wb-add" data-target="ex1-27"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>已知极限 $\lim_{x \to 0} \frac{\tan 2x + x f(x)}{\sin x^3} = 0$，则 $\lim_{x \to 0} \frac{2 + f(x)}{x^2} = (\quad)$。</p>
+      <p>(A) $\frac{13}{9}$ (B) $4$ (C) $\frac{10}{3}$ (D) $-\frac{8}{3}$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(D) $-\frac{8}{3}$</p>
+          <p><strong>方法一（脱帽法）：</strong>$\frac{\tan 2x + xf(x)}{x^3} = \alpha(x)$，其中 $\alpha(x)$ 为 $x \to 0$ 时的无穷小。因此 $f(x)=\frac{x^{3}\cdot\alpha(x)-\tan2x}{x}$，</p>
+          <p>$$\begin{aligned}\lim_{x\to0}\frac{2+f(x)}{x^{2}}&=\lim_{x\to0}\frac{2+\frac{x^{3}\cdot\alpha(x)-\tan2x}{x}}{x^{2}}\\&\xlongequal{\text{通分}}\lim_{x\to0}\frac{2x-\tan2x+x^{3}\alpha(x)}{x^{3}}\\&=\lim_{x\to0}\frac{2x-[2x+\frac{1}{3}(2x)^{3}+o(x^{3})]+x^{3}\alpha(x)}{x^{3}}=-\frac{8}{3}.\end{aligned}$$</p>
+          <p><strong>方法二（泰勒展开）：</strong>$\lim_{x\to0}\frac{2x+\frac{1}{3}(2x)^3+o(x^3)+xf(x)}{x^3}=0$，故 $\lim_{x\to0}\frac{2+f(x)}{x^{2}}=-\frac{8}{3}$。</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>泰勒展开和脱帽法是处理此类问题的两大利器：已知极限值时，令 $f(x)=A+\alpha(x)$（$\alpha\to0$）可解出 $f(x)$。</p></div></div>
+      <div class="fbox">当 $\text{狗}\to0$ 时，$\text{狗} - \tan(\text{狗}) \sim -\frac{1}{3}(\text{狗})^{3}$。<br>脱帽法：若 $\lim_{x \to 0} f(x) = A$，则 $f(x) = A + \alpha(x)$（$\lim_{x \to 0} \alpha(x) = 0$）。</div>
+    </div>
+  </div>
+
+  <!-- 例1.28 -->
+  <div class="example" id="ex1-28">
+    <div class="example-head"><span class="ex-title">例1.28</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-28"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>求极限 $\lim_{x \to 1^-} \ln x \ln (1 - x)$。$0 \cdot \infty$ 型。</p>
+      <p>这是"$0\cdot\infty$"型未定式。设置分母有原则，简单因式才下放。简单因式有 $x^{\alpha}$，$e^{\beta x}$，$\sin rx$ 等。复杂因式有 $\arctan x$，$\arcsin x$，$\ln x$ 等。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$0$</p>
+          <p>这是"$0 \cdot \infty$"型未定式，注意一个事实：当 $x \to 0$ 时，$\ln(1+x) \sim x$，将其广义化，得 $\ln(1+u)\sim u(u\to0)$。于是在考研中常考的一个式子是 $\ln x = \ln(1 + x - 1) \sim x - 1 (x \to 1)$。</p>
+          <p>$$\begin{aligned}\lim_{x\to1^{-}}\ln x\ln(1-x)&=\lim_{x\to1^{-}}\ln(1+x-1)\ln(1-x)\\&=\lim_{x\to1^{-}}(x-1)\ln(1-x)\\&\xlongequal{\text{令 }1-x=t}-\lim_{t\to0^{+}}t\ln t=0.\end{aligned}$$</p>
+          <p>事实上，当 $\alpha > 0$ 时，$\lim_{x \to 0^{+}} x^{\alpha} \ln x = \lim_{x \to 0^{+}} \frac{\ln x}{x^{-\alpha}} = \lim_{x \to 0^{+}} \frac{x^{-1}}{-\alpha x^{-\alpha-1}} = -\frac{1}{\alpha} \lim_{x \to 0^{+}} x^{\alpha} = 0$。</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>$\ln x = \ln(1+(x-1)) \sim x-1\ (x\to1)$ 是常考公式。换元有两处：表达式中的超实数换、极限符号下方换。</p></div></div>
+      <div class="fbox">一般形式：$\lim_{x \to 0^{+}} x^{\alpha} \ln^{\beta} x = 0$（$\beta, \alpha > 0$）。$\ln x$ 趋于无穷大速度太慢了，如 $x$ 的开一亿次方根，$x^{\alpha} \to 0$ 的速度再慢，都能抵消掉 $\ln x \to \infty$ 的速度。</div>
+    </div>
+  </div>
+
+  <!-- 例1.29 -->
+  <div class="example" id="ex1-29">
+    <div class="example-head"><span class="ex-title">例1.29</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-29"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>求 $I = \lim_{x \to 0} x \left[ \frac{10}{x} \right]$，其中 $[\cdot]$ 为取整符号。$[\infty]$ 特殊不存在。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$10$</p>
+          <p>当 $x \to 0$ 时，$\frac{10}{x} \to \infty$，想到极限计算的利器——夹逼准则。根据 $x-1 < [x] \leq x$，有 $\frac{10}{x}-1 < \left[\frac{10}{x}\right] \leq \frac{10}{x}$。</p>
+          <p>于是 $\begin{cases}x>0\text{ 时},\ 10-x < x\cdot\left[\frac{10}{x}\right] \leq 10,\\ x<0\text{ 时},\ 10-x > x\cdot\left[\frac{10}{x}\right] \geq 10.\end{cases}$</p>
+          <p>可见，无论 $x>0$ 还是 $x<0$，不等式两边均可趋于同一极限，故 $I=10$。</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>当等价代换、泰勒、洛必达都不好用时，别忘了夹逼准则——"两边夹击"。</p></div></div>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>这个题目还是蛮难的，从考试的角度看，还是要把这个取整函数搞明白。数学一以前大题中考过取整函数。命题老师对这种题也是很青睐的，一旦出现，都是很有区分度的。</p></div></div>
+    </div>
+  </div>
+
+  <h4>(2) "$\infty - \infty$"</h4>
+  <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>"$\infty-\infty$"型的处理：有分母就通分，没分母就倒代换或提公因式造出分母，把加减法化为乘除法。</p></div></div>
+
+  <!-- 例1.30 -->
+  <div class="example" id="ex1-30">
+    <div class="example-head"><span class="ex-title">例1.30</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-30"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>极限 $\lim_{x \to 0}\left[\frac{1}{\ln(1+x)}-\frac{1}{x}\right]=$（）。</p>
+      <p>(A) $2$ (B) $\frac{3}{2}$ (C) $1$ (D) $\frac{1}{2}$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(D) $\frac{1}{2}$</p>
+          <p>$\infty-\infty$ 常见考题：$\lim_{x \to 0} \left( \frac{1}{x} - \frac{1}{0} \right)$，简洁美，统一美。</p>
+          <p><strong>方法一（洛必达法则）：</strong></p>
+          <p>$$\begin{aligned}\lim_{x\to0}\left[\frac{1}{\ln(1+x)}-\frac{1}{x}\right]&=\lim_{x\to0}\frac{x-\ln(1+x)}{x\ln(1+x)}\\&=\lim_{x\to0}\frac{x-\ln(1+x)}{x^{2}}=\lim_{x\to0}\frac{1-\frac{1}{1+x}}{2x}\\&=\lim_{x\to0}\frac{x}{2x(1+x)}=\lim_{x\to0}\frac{1}{2(1+x)}=\frac{1}{2}.\end{aligned}$$</p>
+          <p><strong>方法二（泰勒公式）：</strong></p>
+          <p>$$\begin{aligned}\text{原式}&=\lim_{x\to0}\frac{x-\ln(1+x)}{x\ln(1+x)}\\&=\lim_{x\to0}\frac{\frac{1}{2}x^{2}}{x^{2}}=\frac{1}{2}.\end{aligned}$$</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>带分母的 "$\infty-\infty$"型，优先通分。越复杂的情形，泰勒公式越能体现优越性。</p></div></div>
+      <div class="fbox">当 $x \to 0$ 时，$x - \ln(1 + x) \sim \frac{1}{2}x^{2}$。</div>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>作为常见考题，在历年的考研数学题中，总会出现的。命题老师觉得这个题是送给你的，可很多同学不要。这种分数一定要拿到手。</p></div></div>
+    </div>
+  </div>
+
+  <!-- 例1.31 -->
+  <div class="example" id="ex1-31">
+    <div class="example-head"><span class="ex-title">例1.31</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-31"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>求极限 $\lim_{x \to +\infty} \left[ x^2 \left( e^{\frac{1}{x}} - 1 \right) - x \right]$。</p>
+      <p>对于"$\infty - \infty$"型，若无分母可以考虑倒代换，造出分母，或者考虑提公因式出来。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$\frac{1}{2}$</p>
+          <p>$$\begin{aligned}\text{原式}&=\lim_{x\to+\infty}x\cdot\left[x\left(e^{\frac{1}{x}}-1\right)-1\right]\\&=\lim_{x\to+\infty}\frac{x\left(e^{\frac{1}{x}}-1\right)-1}{\frac{1}{x}}\\&\xlongequal{\text{令 }u=\frac{1}{x}}\lim_{u\to0^{+}}\frac{e^{u}-1-u}{u^{2}}=\lim_{u\to0^{+}}\frac{e^{u}-1}{2u}=\frac{1}{2}.\end{aligned}$$</p>
+          <p>设置分母有原则，简单因子才下放，先不用洛必达法则，分子、分母求导较烦琐。$e^{u}-1-u\sim\frac{1}{2}u^{2}$。</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>无分母的 "$\infty-\infty$"型，用倒代换（令 $u=1/x$）造出分母，或提公因式。</p></div></div>
+      <div class="fbox">$e^{u}-1-u\sim\frac{1}{2}u^{2}$。</div>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>建议考生把这类题也练练，在《张宇考研数学题源探析经典1000题》中布置了这类题目，一定要把里面的每一道题反复地练。</p></div></div>
+    </div>
+  </div>
+
+  <h4>(3) "$\infty^{0}$" 和 "$0^{0}$"</h4>
+  <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>"$\infty^{0}$"和"$0^{0}$"型：取对数化为 $\lim \nu\ln u$，转化为 "$\frac{0}{0}$""$\frac{\infty}{\infty}$""$0\cdot\infty$" 型处理。</p></div></div>
+
+  <!-- 例1.32 -->
+  <div class="example" id="ex1-32">
+    <div class="example-head"><span class="ex-title">例1.32</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-32"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>求极限 $\lim_{x \to +\infty} \left( x + \sqrt{1 + x^2} \right)^{\frac{1}{x}}$。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$1$</p>
+          <p>这是"$\infty^{0}$"型未定式，幂指函数极限，$\lim u^{\nu}=e^{\lim \nu\ln u}$。</p>
+          <p>原式 $= \exp\left\{\lim_{x\to+\infty}\frac{1}{x}\ln\left(x+\sqrt{1+x^2}\right)\right\}$。</p>
+          <p>因为 $\lim_{x \to +\infty} \frac{1}{x} \ln \left(x + \sqrt{1 + x^2}\right) = \lim_{x \to +\infty} \frac{1}{x + \sqrt{1 + x^2}} \left(1 + \frac{x}{\sqrt{1 + x^2}}\right) = \lim_{x \to +\infty} \frac{1}{\sqrt{1 + x^2}} = 0$，</p>
+          <p>所以原式 $= e^0 = 1$。</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>幂指函数恒等变形：$u^{\nu}=e^{\nu\ln u}$，简记为 $\exp\{\lim \nu\ln u\}$。</p></div></div>
+    </div>
+  </div>
+
+  <h4>(4) "$1^{\infty}$"</h4>
+  <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>"$1^{\infty}$"型简化公式：$\lim u^{\nu} = e^{\lim \nu(u-1)}$，不必凑重要极限，直接套公式更快。</p></div></div>
+
+  <!-- 例1.33 -->
+  <div class="example" id="ex1-33">
+    <div class="example-head"><span class="ex-title">例1.33</span><span class="flex-center"><span class="ex-star" data-diff="hard">较难</span><button class="wb-add" data-target="ex1-33"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>求极限 $\lim_{x \to 0} \left( \frac{e^x + e^{2x} + e^{3x}}{3} \right)^{\frac{e}{x}}$。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$e^{2e}$</p>
+          <p>这是"$1^{\infty}$"型未定式。如果 $\lim u^{\nu}$ 属于"$1^{\infty}$"型，则有一个重要且简单的计算方法：$\lim u^{\nu} = e^{\lim(u-1)\nu}$。</p>
+          <p>推导：$\lim u^{\nu}=\lim\{[1+(u-1)]^{\frac{1}{u-1}}\}^{(u-1)\nu}=e^{\lim(u-1)\nu}$。</p>
+          <p>$$\begin{aligned}\text{原式}&=\exp\left\{\lim_{x\to0}\frac{e}{x}\left(\frac{e^{x}+e^{2x}+e^{3x}}{3}-1\right)\right\}=\exp\left\{\lim_{x\to0}\frac{e}{3}\left(\frac{e^{x}-1}{x}+\frac{e^{2x}-1}{x}+\frac{e^{3x}-1}{x}\right)\right\}\\&=\exp\left\{\frac{e}{3}\left(\lim_{x\to0}\frac{e^{x}-1}{x}+\lim_{x\to0}\frac{e^{2x}-1}{x}+\lim_{x\to0}\frac{e^{3x}-1}{x}\right)\right\}=e^{\frac{e}{3}(1+2+3)}=e^{2e}.\end{aligned}$$</p>
+        </div>
+      </details>
+      <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>$\lim u^{\nu} = e^{\lim \nu(u-1)}$，"$1^{\infty}$"型直接套公式。注意整体代入，不要只算指数部分。</p></div></div>
+    </div>
+  </div>
+
+  <h4>(5) 泰勒公式（续）</h4>
+  <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>方法总结</strong><p>泰勒公式处理 "$\frac{0}{0}$"型极为好用，是考研极限计算的核心工具。</p></div></div>
+
+  <!-- 例1.34 -->
+  <div class="example" id="ex1-34">
+    <div class="example-head"><span class="ex-title">例1.34</span><span class="flex-center"><span class="ex-star" data-diff="hard">较难</span><button class="wb-add" data-target="ex1-34"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设当 $x \to 0$ 时，$e^x - (ax^2 + bx + 1)$ 是比 $x^2$ 高阶的无穷小，则（）。</p>
+      <p>(A) $a = \frac{1}{2}$，$b = 1$ (B) $a = 1$，$b = 1$</p>
+      <p>(C) $a = -\frac{1}{2}$，$b = -1$ (D) $a = -1$，$b = 1$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(A)</p>
+          <p><strong>方法一（泰勒公式）：</strong>$e^{x}=1+x+\frac{x^{2}}{2!}+o(x^{2})$。</p>
+          <p>$\lim_{x\to0}\frac{e^{x}-(ax^{2}+bx+1)}{x^{2}}=0$，即 $\lim_{x\to0}\frac{(\frac{1}{2}-a)x^{2}+(1-b)x+o(x^{2})}{x^{2}}=0$，则 $a=\frac{1}{2}$，$b=1$。</p>
+          <p><strong>方法二（洛必达法则）：</strong>$\lim_{x\to0}\frac{e^{x}-(ax^{2}+bx+1)}{x^{2}}=\lim_{x\to0}\frac{e^{x}-2ax-b}{2x}$。</p>
+          <p>若 $b \neq 1$，上式右端趋于无穷，矛盾，所以 $b = 1$。因此 $\lim_{x\to0}\frac{e^{x}-2ax-b}{2x}=\lim_{x\to0}\frac{e^{x}-1}{2x}-a=\frac{1}{2}-a=0$，故 $a=\frac{1}{2}$。</p>
+        </div>
+      </details>
+      <div class="fbox">当 $x \to 0$ 时，$e^x = 1 + x + \frac{x^2}{2!} + o(x^2)$。</div>
+    </div>
+  </div>
+
+  <!-- 例1.35 -->
+  <div class="example" id="ex1-35">
+    <div class="example-head"><span class="ex-title">例1.35</span><span class="flex-center"><span class="ex-star" data-diff="hard">较难</span><button class="wb-add" data-target="ex1-35"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设函数 $f(x)=\frac{\sin x}{1+x^{2}}$ 在 $x=0$ 处的3次泰勒多项式为 $ax+bx^{2}+cx^{3}$，则（）。</p>
+      <p>(A) $a=1$，$b=0$，$c=-\frac{7}{6}$</p>
+      <p>(B) $a=1$，$b=0$，$c=\frac{7}{6}$</p>
+      <p>(C) $a=-1$，$b=-1$，$c=-\frac{7}{6}$</p>
+      <p>(D) $a=-1$，$b=-1$，$c=\frac{7}{6}$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(A)</p>
+          <p><strong>方法一：</strong>由于 $\sin x=x-\frac{x^{3}}{3!}+\cdots$，$\frac{1}{1+x^{2}}=1-x^{2}+x^{4}-\cdots$，</p>
+          <p>因此 $\frac{\sin x}{1+x^{2}}=\left(x-\frac{x^{3}}{3!}+\cdots\right)\left(1-x^{2}+x^{4}-\cdots\right)=x-\frac{7}{6}x^{3}+\cdots$。</p>
+          <p>所以 $a=1$，$b=0$，$c=-\frac{7}{6}$。</p>
+          <p><strong>方法二：</strong>由题设 $\sin x=(1+x^{2})(ax+bx^{2}+cx^{3}+\cdots)$，</p>
+          <p>$\lim_{x\to0}\frac{\sin x}{x}=\lim_{x\to0}(1+x^{2})(a+bx+cx^{2}+\cdots)=a$，故 $a=1$。</p>
+          <p>又因 $\sin x$ 为奇函数，所以 $b=0$。从而 $c=\lim_{x\to0}\frac{\sin x-(1+x^{2})x}{x^{3}}=\lim_{x\to0}\frac{\sin x-x}{x^{3}}-1=-\frac{7}{6}$。</p>
+        </div>
+      </details>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>此题 $f(x)$ 是奇函数，既然写"="，则两边性质是一样的，即左边是奇函数，所以右边不能有偶次方，故 $b=0$，(C)(D)排除。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: 函数的连续与间断 -->
+<section class="card" id="s6" data-num="6"><div class="sec-label">函数的连续与间断</div>
+  <h2>函数的连续与间断</h2>
+
+  <h3 id="s6-1">1 连续点的定义</h3>
+  <p>设函数 $f(x)$ 在点 $x_{0}$ 的某一邻域内有定义，且有 $\lim_{x\to x_{0}}f(x)=f(x_{0})$，则称函数 $f(x)$ 在点 $x_{0}$ 处连续。</p>
+  <p>什么叫函数连续？先说什么叫函数存在。存在是说，给了一个 $x$，就有一个 $y$ 对应在那里，它附近的点 $X$ 们所对应的 $Y$ 们也是如此，它们只是在那里，无牵无挂；连续是说，$Y$ 们充分靠近 $y$，它们彼此的距离小到无法用任何小的正实数表达，只能用超实数"无穷小"来衡量，它们并不只是在那里，它们相依相偎。</p>
+  <p>所以，函数存在，是 $y$ 和 $Y$ 们无牵无挂地待在那里；函数连续，是 $y$ 和 $Y$ 们充分靠近。连续并不是真的连着，连续只是 $Y$ 们彼此充分靠近而已，也可以说，连续就是一种离散。我们对于客观事物的刻画，严格说来，都是一种近似。</p>
+
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>注 (1)</strong> 当需要讨论左、右极限时，用以下结论：$\lim_{x\to x_{0}^{+}}f(x)=\lim_{x\to x_{0}^{-}}f(x)=f(x_{0})\Leftrightarrow f(x)$ 在点 $x_{0}$ 处连续。</div></div>
+
+  <p><strong>(2) 连续性运算法则：</strong></p>
+  <p>①（连续性的四则运算法则）设 $f(x)$ 与 $g(x)$ 都在点 $x=x_0$ 处连续，则 $f(x)\pm g(x)$ 与 $f(x)g(x)$ 在点 $x=x_0$ 处连续，当 $g(x_0)\neq0$ 时，$f(x)/g(x)$ 在点 $x=x_0$ 处也连续。</p>
+  <p>②（复合函数的连续性）设 $u=\varphi(x)$ 在点 $x=x_{0}$ 处连续，$y=f(u)$ 在点 $u=u_{0}$ 处连续，且 $u_{0}=\varphi(x_{0})$，则 $f[\varphi(x)]$ 在点 $x=x_{0}$ 处连续。</p>
+  <p>③（反函数的连续性）设 $y = f(x)$ 在区间 $I_x$ 上单调且连续，则反函数 $x = \varphi(y)$ 在对应的区间 $I_y = \{y \mid y = f(x), x \in I_x\}$ 上连续且有相同的单调性。</p>
+  <p><strong>★(3)</strong> 设 $f(x)$ 在点 $x = x_0$ 处连续，且 $f(x_0) > 0$（或 $f(x_0) < 0$），则存在 $\delta > 0$，使得当 $|x - x_0| < \delta$ 时，$f(x) > 0$（或 $f(x) < 0$）。<strong>这句话非常重要！</strong></p>
+
+  <h3 id="s6-2">2 间断点的定义与分类</h3>
+  <p>以下设函数 $f(x)$ 在点 $x_{0}$ 的某去心邻域内有定义。</p>
+  <p>讨论间断点只看无定义点和分段点，一个初等函数在其定义区间内都是连续的。区间 $[a,b]$ 上连续，是指 $a$ 处（左端点）右连续，$b$ 处（右端点）左连续。在间断点中，无单侧间断的概念（考研数学中）。区间端点是不考虑间断的。</p>
+
+  <h4 id="s6-2a">(1) 可去间断点</h4>
+  <p>若 $\lim_{x\to x_0}f(x)=A\neq f(x_0)$（$f(x_0)$ 甚至可以无定义），则 $x=x_0$ 称为可去间断点（可补间断点）。</p>
+  <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>如：$f(x)=\begin{cases}\frac{\sin x}{x}, & x\neq0,\\ 1, & x=0,\end{cases}$ 则 $f(x)$ 在 $x=0$ 处就连续。</p></div></div>
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>注</strong> 只要修改或者补充 $f(x_{0})$，使得 $f(x_{0})=A=\lim_{x\to x_{0}}f(x)$，就会使得函数在点 $x_{0}$ 处连续，于是，这个点叫作可去间断点，也叫作可补间断点。</div></div>
+
+  <h4 id="s6-2b">(2) 跳跃间断点</h4>
+  <p>若 $\lim_{x \to x_0^-} f(x)$ 与 $\lim_{x \to x_0^+} f(x)$ 都存在，但 $\lim_{x \to x_0^-} f(x) \neq \lim_{x \to x_0^+} f(x)$，则 $x = x_0$ 称为跳跃间断点。</p>
+  <p>可去间断点和跳跃间断点统称为<strong>第一类间断点</strong>。第一类间断点在考研中是要求考生区分的。</p>
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>注</strong> 按此定义，跳跃间断点和 $f(x_{0})$ 的值无关。</div></div>
+
+  <h4 id="s6-2c">(3) 无穷间断点</h4>
+  <p>若 $\lim_{x \to x_0} f(x) = \infty$ 或 $\lim_{x \to x_0^+} f(x) = \infty$ 或 $\lim_{x \to x_0^-} f(x) = \infty$，则 $x = x_0$ 称为无穷间断点，如点 $x = 0$ 为函数 $y = \frac{1}{x}$ 的无穷间断点。$x_{0}$ 点的左、右极限至少有一个无穷大。</p>
+  <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>说明：</strong>① 无穷间断点，不是说这一点的值是无穷大，是说这一点的左、右两侧，至少有一个极限值趋向无穷大。② 无穷间断点是第二类间断点。</div></div>
+
+  <h4 id="s6-2d">(4) 振荡间断点</h4>
+  <p>若 $\lim_{x \to x_0} f(x)$ 振荡不存在，则 $x = x_0$ 称为振荡间断点，如函数 $y = \sin \frac{1}{x}$ 在点 $x = 0$ 处没有定义，且当 $x \to 0$ 时，函数值在 $-1$ 与 $1$ 这两个数之间交替振荡取值，极限不存在，故点 $x = 0$ 为函数 $y = \sin \frac{1}{x}$ 的振荡间断点。</p>
+  <p>无穷间断点和振荡间断点都属于<strong>第二类间断点</strong>。（第二类还有其他，但与考研无关）</p>
+
+  <p>研究对象 $\begin{cases}\lim\limits_{x\rightarrow x_{0}^{+}}f(x);\\ \lim\limits_{x\rightarrow x_{0}^{-}}f(x);\\ f(x_{0}).\end{cases}$ 情况：① 可去间断点；② 跳跃间断点；③ 第二类间断点；④ $f(x_{0})\triangleq\lim_{x\to x_{0}}f(x)$。</p>
+
+  <!-- 例1.36 -->
+  <div class="example" id="ex1-36">
+    <div class="example-head"><span class="ex-title">例1.36</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-36"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>已知 $f(x)=\begin{cases}(\cos x)^{x^{-2}}, & x\neq0,\\ a, & x=0\end{cases}$，在 $x=0$ 处连续，则 $a=$ ___。</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>$e^{-\frac{1}{2}}$</p>
+          <p>$\lim_{x \to 0} f(x) = \lim_{x \to 0} (\cos x)^{x^{-2}}$ 为"$1^{\infty}$"型，$\lim u^{\nu}=e^{\lim \nu(u-1)}$，式中 $\lim_{x \to 0} \frac{\cos x - 1}{x^2} = -\frac{1}{2}$，故 $\lim_{x \to 0} f(x) = e^{-\frac{1}{2}}$。</p>
+          <p>又 $f(x)$ 在 $x = 0$ 处连续，所以 $a = \lim_{x \to 0} f(x) = e^{-\frac{1}{2}}$。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;计算 $\lim_{x \to x_0} f(x)$ 即可。</div></div>
+      <div class="fbox">$\lim u(x)^{\nu(x)} = e^{\lim \nu(x)[u(x)-1]}$。</div>
+    </div>
+  </div>
+
+  <!-- 例1.37 -->
+  <div class="example" id="ex1-37">
+    <div class="example-head"><span class="ex-title">例1.37</span><span class="flex-center"><span class="ex-star" data-diff="medium">中等</span><button class="wb-add" data-target="ex1-37"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>函数 $f(x)=\frac{e^{\frac{1}{x-1}}\ln|1+x|}{(e^{x}-1)(x-2)}$ 的第二类间断点的个数为（）。</p>
+      <p>(A) $1$ (B) $2$ (C) $3$ (D) $4$</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(C)</p>
+          <p>本题考查初等函数的连续性、间断点、间断点分类等基本概念。$f(x)$ 的定义域为 $\{x|x\in(-\infty,+\infty),x\neq-1,x\neq0,x\neq1,x\neq2\}$，所有间断点是 $-1$，$0$，$1$，$2$。</p>
+          <p>$$\lim_{x\to-1}f(x)=\lim_{x\to-1}\frac{e^{\frac{1}{x-1}}\ln|1+x|}{(e^{x}-1)(x-2)}=-\infty,$$</p>
+          <p>$$\lim_{x\to2}f(x)=\lim_{x\to2}\frac{e^{\frac{1}{x-1}}\ln|1+x|}{(e^{x}-1)(x-2)}=\infty,$$</p>
+          <p>$$\lim_{x\to1^{+}}f(x)=+\infty,$$</p>
+          <p>$$\lim_{x\to0}f(x)=\lim_{x\to0}\frac{e^{\frac{1}{x-1}}\ln|1+x|}{(e^{x}-1)(x-2)}=-\frac{1}{2e}\lim_{x\to0}\frac{\ln(1+x)}{e^{x}-1}=-\frac{1}{2e},$$</p>
+          <p>因此 $x=0$ 是函数的可去间断点，而其余 $3$ 个点均为函数的第二类间断点，故选(C)。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;间断点找无定义点和分段函数的分界点。</div></div>
+      <div class="fbox">$e^{\infty}$ 要分 $e^{+\infty}$，$e^{-\infty}$。</div>
+      <div class="note note-blue"><div class="n-icon"></div><div class="n-body">这个题目的计算量还是比较大的，对于极限计算，命题老师的要求还是比较高的。</div></div>
+    </div>
+  </div>
+
+  <!-- 例1.38 -->
+  <div class="example" id="ex1-38">
+    <div class="example-head"><span class="ex-title">例1.38</span><span class="flex-center"><span class="ex-star" data-diff="hard">较难</span><button class="wb-add" data-target="ex1-38"><span class="wb-icon">+</span> 错题本</button></span></div>
+    <div class="example-body">
+      <p>设函数 $f(x)=\lim_{n\to\infty}\frac{x^2+nx(1-x)\sin^2\pi x}{1+n\sin^2\pi x}$，则 $f(x)$（）。</p>
+      <p>(A) 处处连续</p>
+      <p>(B) 只有第一类间断点</p>
+      <p>(C) 只有第二类间断点</p>
+      <p>(D) 既有第一类间断点，又有第二类间断点</p>
+      <details class="answer">
+        <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+        <div class="answer-body">
+          <p class="answer-box"><span class="ans-badge">答案</span>(B)</p>
+          <p>由例1.26可知，$f(x)=\begin{cases}x^{2}, & x=0,\pm1,\pm2,\cdots,\\ x(1-x), & \text{其他}.\end{cases}$</p>
+          <p>可见 $f(x)$ 有第一类间断点，没有第二类间断点，故选(B)。</p>
+        </div>
+      </details>
+      <div class="note meth"><div class="n-icon"></div><div class="n-body"><strong>方法</strong>&ensp;求分段函数的分界点的极限值，进而判定间断点类型。若 $\lim_{x \to x_0} f(x)$ 存在，但 $\lim_{x \to x_0} f(x) \neq f(x_0)$，则 $x_0$ 为 $f(x)$ 的可去间断点。</div></div>
+      <div class="note note-blue"><div class="n-icon"></div><div class="n-body">学好基础知识任重道远，数学成绩的提高，第一要靠理解，第二要通过做题，逐渐提高解题能力。第1讲就到这里，考生们需要：① 要把整个第1讲讲的内容好好地进行复习，复盘，熟练地掌握讲过的各种概念、知识、定理、方法；② 要把《张宇考研数学题源探析经典1000题》基础篇全部做完。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section exercises: 基础习题精练 -->
+<section class="card" id="exercises" data-num="题"><div class="sec-label">基础习题精练</div>
+  <h2>基础习题精练</h2>
+
+  <h3>习题</h3>
+
+  <div class="example" id="exer1-1">
+          <div class="example-head">
+            <span class="ex-title">习题 1.1</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-1"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>若 $\lim_{x \to 0} \frac{\sin x + x f(x)}{x^3} = 0$，则 $\lim_{x \to 0} \frac{1 + f(x)}{x^2}$ 为（）。</p>
+    <p>(A) $0$ (B) $\frac{1}{3}$ (C) $\frac{1}{6}$ (D) $\infty$</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>(C)</p>
+        <p><strong>方法一</strong> $$\begin{aligned}\lim_{x\to0}\frac{\sin x+xf(x)}{x^{3}}&=\lim_{x\to0}\frac{\sin x-x+x+xf(x)}{x^{3}}=\lim_{x\to0}\frac{\sin x-x}{x^{3}}+\lim_{x\to0}\frac{x+xf(x)}{x^{3}}\\&=-\frac{1}{6}+\lim_{x\to0}\frac{1+f(x)}{x^{2}}=0,\end{aligned}$$ 则 $\lim_{x\to0}\frac{1+f(x)}{x^2}=\frac{1}{6}$。</p>
+        <p><strong>方法二</strong> 对 $\sin x$ 使用泰勒展开，$$\lim_{x\to0}\frac{\sin x+xf(x)}{x^{3}}=\lim_{x\to0}\frac{x-\frac{1}{6}x^{3}+o(x^{3})+xf(x)}{x^{3}}=\lim_{x\to0}\frac{1+f(x)}{x^{2}}-\frac{1}{6}=0,$$ 故 $\lim_{x\to0}\frac{1+f(x)}{x^{2}}=\frac{1}{6}$。</p>
+        <p><strong>方法三</strong> 由 $\lim_{x\to0}\frac{\sin x+xf(x)}{x^3}=0$，得 $\frac{\sin x+xf(x)}{x^3}=0+\alpha$，其中 $\lim_{x\to0}\alpha=0$，于是 $xf(x)=-\sin x+o(x^{3})$。故 $\lim_{x\to0}\frac{1+f(x)}{x^{2}}=\lim_{x\to0}\frac{x-\sin x+o(x^{3})}{x^{3}}=\frac{1}{6}$。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-2">
+          <div class="example-head">
+            <span class="ex-title">习题 1.2</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-2"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $f(x)$ 在 $(-\infty, +\infty)$ 内有定义，且 $\lim_{x \to \infty} f(x) = a$，$g(x) = \begin{cases} f\left(\frac{1}{x}\right), & x \neq 0, \\ 0, & x = 0, \end{cases}$ 则（）。</p>
+    <p>(A) $x=0$ 必是 $g(x)$ 的第一类间断点 (B) $x=0$ 必是 $g(x)$ 的第二类间断点</p>
+    <p>(C) $x=0$ 必是 $g(x)$ 的连续点 (D) $g(x)$ 点 $x=0$ 处的连续性与 $a$ 的取值有关</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>(D)</p>
+        <p>因为 $\lim_{x \to 0} g(x) = \lim_{x \to 0} f\left(\frac{1}{x}\right) = \lim_{x \to \infty} f(x) = a$，而 $g(0) = 0$，所以当 $a = 0$ 时，函数 $g(x)$ 在点 $x = 0$ 处连续；当 $a \neq 0$ 时，函数 $g(x)$ 在点 $x = 0$ 处不连续。故选 (D)。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-3">
+          <div class="example-head">
+            <span class="ex-title">习题 1.3</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-3"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $f(x)=\frac{1}{e^{\frac{x}{x-1}}-1}$，则（）。</p>
+    <p>(A) $x=0$，$x=1$ 都是 $f(x)$ 的第一类间断点</p>
+    <p>(B) $x=0$，$x=1$ 都是 $f(x)$ 的第二类间断点</p>
+    <p>(C) $x=0$ 是 $f(x)$ 的第一类间断点，$x=1$ 是 $f(x)$ 的第二类间断点</p>
+    <p>(D) $x=0$ 是 $f(x)$ 的第二类间断点，$x=1$ 是 $f(x)$ 的第一类间断点</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>(D)</p>
+        <p>$f(x)$ 非分段函数，只需讨论函数的无定义点 $x=0$，$1$。因为</p>
+        <p>$$\lim_{x\to0}f(x)=\lim_{x\to0}\frac{1}{e^{\frac{x}{x-1}}-1}=\infty,$$</p>
+        <p>$$\lim_{x\to1^{+}}f(x)=\lim_{x\to1^{+}}\frac{1}{e^{\frac{x}{x-1}}-1}=0,\quad\lim_{x\to1^{-}}f(x)=\lim_{x\to1^{-}}\frac{1}{e^{\frac{x}{x-1}}-1}=-1,$$</p>
+        <p>故 $x=0$ 是 $f(x)$ 的第二类间断点，$x=1$ 是 $f(x)$ 的第一类间断点。故选(D)。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-4">
+          <div class="example-head">
+            <span class="ex-title">习题 1.4</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-4"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>函数 $f(x)=\lim_{t\to0}\left(1+\frac{\sin t}{x}\right)^{\frac{x^{2}}{t}}$ 在 $(-\infty,+\infty)$ 内（）。</p>
+    <p>(A) 连续 (B) 有可去间断点 (C) 有跳跃间断点 (D) 有无穷间断点</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>(B)</p>
+        <p>这是"$1^{\infty}$"型未定式，于是 $$f(x)=\lim_{t\to0}\left(1+\frac{\sin t}{x}\right)^{\frac{x^{2}}{t}}=e^{\lim_{t\to0}\frac{x^2}{t}\cdot\left(1+\frac{\sin t}{x}-1\right)}=e^{\lim_{t\to0}x\cdot\frac{\sin t}{t}}=e^{x},\quad x\neq0.$$</p>
+        <p>又 $f(x)$ 在 $x=0$ 处无定义，且 $\lim_{x\to0}f(x)=\lim_{x\to0}e^x=1$，故 $x=0$ 是 $f(x)$ 的可去间断点。选(B)。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-5">
+          <div class="example-head">
+            <span class="ex-title">习题 1.5</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-5"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $f(x)=\lim_{n\to\infty}\frac{1+x}{1+x^{2n}}$，关于该函数的间断点，下列结论正确的是（）。</p>
+    <p>(A) 不存在间断点 (B) 存在间断点 $x = 1$ (C) 存在间断点 $x = 0$ (D) 存在间断点 $x = -1$</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>(B)</p>
+        <p>函数 $f(x)=\lim_{n\to\infty}\frac{1+x}{1+x^{2n}}$ 是以 $x$ 为自变量的函数，当 $n\to\infty$ 求极限时，$x$ 被看成常数。因分式中有 $x^{2n}$，应先把 $x = -1$ 和 $x = 1$ 作为分段点。</p>
+        <p>当 $|x| < 1$ 时，$\lim_{n \to \infty} x^{2n} = 0$，所以 $f(x) = 1 + x$；当 $|x| > 1$ 时，$f(x) = 0$。</p>
+        <p>又 $f(1) = 1$，$f(-1) = 0$，所以 $$f(x)=\begin{cases}0, &amp; x\leq-1,\\ 1+x, &amp; -1&lt;x&lt;1,\\ 1, &amp; x=1,\\ 0, &amp; x&gt;1.\end{cases}$$</p>
+        <p>由此可知 $x=1$ 为间断点。故选(B)。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-6">
+          <div class="example-head">
+            <span class="ex-title">习题 1.6</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-6"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $f(x)=\frac{x}{1+x}$，$x\in[0,1]$，定义函数列：$f_1(x)=f(x)$，$f_2(x)=f[f_1(x)]$，$\cdots$，$f_n(x)=f[f_{n-1}(x)](n=1,2,3,\cdots)$，则 $f_n(x)=$ ___。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$\frac{x}{1+nx}\ (n=1,2,3,\cdots)$</p>
+        <p>$f_{2}(x)=f[f_{1}(x)]=\frac{f_{1}(x)}{1+f_{1}(x)}=\frac{\frac{x}{1+x}}{1+\frac{x}{1+x}}=\frac{x}{1+2x}$，</p>
+        <p>$f_{3}(x)=f[f_{2}(x)]=\frac{f_{2}(x)}{1+f_{2}(x)}=\frac{\frac{x}{1+2x}}{1+\frac{x}{1+2x}}=\frac{x}{1+3x}$，$\cdots\cdots$</p>
+        <p>由数学归纳法得 $f_{n}(x)=\frac{x}{1+nx}(n=1,2,3,\cdots)$。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-7">
+          <div class="example-head">
+            <span class="ex-title">习题 1.7</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-7"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>$\lim_{x \to 0^{+}} \frac{1 - \sqrt{\cos x}}{x(1 - \cos \sqrt{x})} = $ ___。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$\frac{1}{2}$</p>
+        <p>原式 $= \lim_{x \to 0^{+}} \frac{1 - \cos x}{x(1 - \cos \sqrt{x})(1 + \sqrt{\cos x})} = \lim_{x \to 0^{+}} \frac{\frac{1}{2} x^{2}}{x \cdot \frac{1}{2} x \cdot (1 + \sqrt{\cos x})} = \frac{1}{2}$。</p>
+        <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>注</strong> 若想到了例 1.22 的"当 $x \to 0$ 时，$1 - \cos^a x \sim \frac{a}{2} x^2$，$a \neq 0$"，则解题就更简单了。</div></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-8">
+          <div class="example-head">
+            <span class="ex-title">习题 1.8</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-8"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>$\lim_{x \to \infty} \left( \frac{x+2}{x-1} \right)^x = $ ___。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$e^{3}$</p>
+        <p>$$\lim_{x \to \infty} \left( \frac{x+2}{x-1} \right)^{x} = \lim_{x \to \infty} \left( \frac{1+\frac{2}{x}}{1-\frac{1}{x}} \right)^{x} = \frac{\lim\limits_{x \to \infty} \left( 1+\frac{2}{x} \right)^{x}}{\lim\limits_{x \to \infty} \left( 1-\frac{1}{x} \right)^{x}} = \frac{e^{2}}{e^{-1}} = e^{3}.$$</p>
+        <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>注</strong> $\lim_{x \to \infty} \left(1 + \frac{a}{x}\right)^{bx+d} = e^{ab}$ 是常用的公式。<br>相仿：$\lim_{x\to\infty}\left(\frac{x+a}{x-a}\right)^{x}=e^{2a}$。上述两种表达式变形是求极限运算的常见技巧，应熟记。</div></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-9">
+          <div class="example-head">
+            <span class="ex-title">习题 1.9</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-9"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>已知 $a > 0, b > 0$，则 $\lim_{x \to +\infty} x \left( a^{\frac{1}{x}} - b^{\frac{1}{x}} \right) = $ ___。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$\ln\frac{a}{b}$</p>
+        <p>利用变量代换。令 $\frac{1}{x}=t$，则 $$\lim_{x\to+\infty}x\left(a^{\frac{1}{x}}-b^{\frac{1}{x}}\right)=\lim_{t\to0^{+}}\frac{a^{t}-b^{t}}{t}=\lim_{t\to0^{+}}(a^{t}\ln a-b^{t}\ln b)=\ln\frac{a}{b}(a>0,b>0).$$</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-10">
+          <div class="example-head">
+            <span class="ex-title">习题 1.10</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-10"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $f(x)=\begin{cases}\dfrac{1-e^{\tan x}}{\arcsin\frac{x}{2}},&x>0,\\a e^{2x},&x\leq0\end{cases}$，在 $x=0$ 处连续，则 $a=$ ___。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$-2$</p>
+        <p>因为 $f(x)$ 在 $x=0$ 处连续，所以 $\lim_{x\to0^{+}}f(x)=\lim_{x\to0^{-}}f(x)=f(0)$。又</p>
+        <p>$$\lim_{x\to0^{+}}f(x)=\lim_{x\to0^{+}}\frac{1-e^{\tan x}}{\arcsin\frac{x}{2}}=\lim_{x\to0^{+}}\frac{-\tan x}{\frac{x}{2}}=-2,$$</p>
+        <p>$$\lim_{x\to0^{-}}f(x)=\lim_{x\to0^{-}}a e^{2x}=a,$$</p>
+        <p>所以 $a=-2$。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-11">
+          <div class="example-head">
+            <span class="ex-title">习题 1.11</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-11"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $f(x) = \arcsin(\sin x)$，画出 $f(x)$ 的图形。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p>$f(x+2\pi)=\arcsin[\sin(x+2\pi)]=\arcsin(\sin x)=f(x)$，故 $f(x)$ 以 $2\pi$ 为周期。</p>
+        <p>当 $x\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right)$ 时，有 $\arcsin(\sin x)=x$；</p>
+        <p>当 $x\in\left[\frac{\pi}{2},\pi\right)$ 时，有 $\arcsin(\sin x)=\arcsin[\sin(\pi-x)]=\pi-x$；</p>
+        <p>当 $x\in\left[\pi,\frac{3}{2}\pi\right)$ 时，有 $\arcsin(\sin x)=\arcsin[-\sin(x-\pi)]=\pi-x$。</p>
+        <p>故在 $\left[-\frac{\pi}{2}, \frac{3}{2}\pi\right)$ 上，$f(x)=\begin{cases}x, & x\in\left[-\frac{\pi}{2}, \frac{\pi}{2}\right), \\ \pi-x, & x\in\left[\frac{\pi}{2}, \frac{3\pi}{2}\right),\end{cases}$</p>
+        <p>于是在 $(-\infty, +\infty)$ 上，$$f(x)=\arcsin(\sin x)=\begin{cases}x-2k\pi, & x\in\left[-\frac{\pi}{2}+2k\pi,\frac{\pi}{2}+2k\pi\right),\\ (2k+1)\pi-x, & x\in\left[\frac{\pi}{2}+2k\pi,\frac{3}{2}\pi+2k\pi\right),\end{cases}k\text{ 为整数}.$$</p>
+        <p>其图形如图1-29所示（锯齿形周期函数）。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-12">
+          <div class="example-head">
+            <span class="ex-title">习题 1.12</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-12"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求极限 $\lim_{x \to 0} \left( \frac{e^x + xe^x}{e^x - 1} - \frac{1}{x} \right)$。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$\frac{3}{2}$</p>
+        <p>利用等价无穷小量代换，$e^{x}-1\sim x(x\to0)$，则</p>
+        <p>$$\begin{aligned}\lim_{x\to0}\left(\frac{e^{x}+xe^{x}}{e^{x}-1}-\frac{1}{x}\right)&=\lim_{x\to0}\frac{xe^{x}(1+x)+1-e^{x}}{x(e^{x}-1)}=\lim_{x\to0}\frac{xe^{x}(1+x)+1-e^{x}}{x^{2}}\\&=\lim_{x\to0}\frac{3xe^{x}+x^{2}e^{x}}{2x}=\lim_{x\to0}\frac{3e^{x}+xe^{x}}{2}=\frac{3}{2}.\end{aligned}$$</p>
+        <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>注</strong> 下面的做法是错误的：$$\lim_{x\to0}\left(\frac{e^{x}+xe^{x}}{e^{x}-1}-\frac{1}{x}\right)=\lim_{x\to0}\left(\frac{e^{x}+xe^{x}}{x}-\frac{1}{x}\right)=\lim_{x\to0}\frac{e^{x}+xe^{x}-1}{x}=\lim_{x\to0}(2e^{x}+xe^{x})=2.$$</div></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-13">
+          <div class="example-head">
+            <span class="ex-title">习题 1.13</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-13"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求极限 $\lim_{x \to 0} \left( \frac{a_1^x + a_2^x + \cdots + a_n^x}{n} \right)^{\frac{n}{x}}$，其中 $a_i > 0, i = 1, 2, \cdots, n$。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$a_1 a_2 \cdots a_n$</p>
+        <p>因为 $\lim_{x\to0}a_i^x=1$，所以原极限为"$1^{\infty}$"型未定式。</p>
+        <p><strong>方法一</strong> $$\begin{aligned}\lim_{x\to0}\left(\frac{a_{1}^{x}+a_{2}^{x}+\cdots+a_{n}^{x}}{n}\right)^{\frac{n}{x}}&=\exp\left\{\lim_{x\to0}\frac{n}{x}\left(\frac{a_{1}^{x}+a_{2}^{x}+\cdots+a_{n}^{x}}{n}-1\right)\right\}\\&=\exp\left\{\lim_{x\to0}\frac{a_{1}^{x}-1}{x}+\cdots+\lim_{x\to0}\frac{a_{n}^{x}-1}{x}\right\}\\&=\exp\{\lim_{x\to0}(a_{1}^{x}\ln a_{1}+\cdots+a_{n}^{x}\ln a_{n})\}=a_{1}a_{2}\cdots a_{n}.\end{aligned}$$</p>
+        <p><strong>方法二</strong> 凑成第二个重要极限。$$\lim_{x\to0}\left(\frac{a_{1}^{x}+\cdots+a_{n}^{x}}{n}\right)^{\frac{n}{x}}=\lim_{x\to0}\left(1+\frac{a_{1}^{x}+\cdots+a_{n}^{x}-n}{n}\right)^{\frac{n}{a_{1}^{x}+\cdots+a_{n}^{x}-n}\cdot\frac{a_{1}^{x}+\cdots+a_{n}^{x}-n}{x}},$$ 其中 $\lim_{x\to0}\frac{a_{1}^{x}+\cdots+a_{n}^{x}-n}{x}=\ln(a_{1}a_{2}\cdots a_{n})$。所以原式 $=a_{1}a_{2}\cdots a_{n}$。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-14">
+          <div class="example-head">
+            <span class="ex-title">习题 1.14</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-14"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>已知 $\lim_{x \to 0} \left[ a \frac{2 + e^{\frac{1}{x}}}{1 + e^{\frac{4}{x}}} + (1 + |x|)^{\frac{1}{x}} \right]$ 存在，求 $a$ 的值。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$a=\frac{e}{2}-\frac{1}{2e}$</p>
+        <p>$$\lim_{x\to0^{+}}\left[a\frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}}+(1+|x|)^{\frac{1}{x}}\right]=\lim_{x\to0^{+}}\left[a\frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}}+(1+x)^{\frac{1}{x}}\right]=0+e=e,$$</p>
+        <p>$$\lim_{x\to0^{-}}\left[a\frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}}+(1+|x|)^{\frac{1}{x}}\right]=\lim_{x\to0^{-}}\left[a\frac{2+e^{\frac{1}{x}}}{1+e^{\frac{4}{x}}}+(1-x)^{\frac{1}{x}}\right]=2a+\frac{1}{e},$$</p>
+        <p>所以 $e=2a+\frac{1}{e}$，解得 $a=\frac{e}{2}-\frac{1}{2e}$。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-15">
+          <div class="example-head">
+            <span class="ex-title">习题 1.15</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-15"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $\lim_{x \to 0} \frac{\ln(1+x) - (ax + bx^2)}{x^2} = 2$，求常数 $a, b$。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$a=1$，$b=-\frac{5}{2}$</p>
+        <p>原极限 $= \lim_{x\to0}\frac{x-\frac{1}{2}x^2+o(x^2)-ax-bx^2}{x^2}=\lim_{x\to0}\frac{(1-a)x-(\frac{1}{2}+b)x^2+o(x^2)}{x^2}=2$，</p>
+        <p>从而 $1-a=0$，$-(\frac{1}{2}+b)=2$，解得 $a=1$，$b=-\frac{5}{2}$。</p>
+        <div class="note note-blue"><div class="n-icon"></div><div class="n-body"><strong>注</strong> 本题还有一个值得借鉴的解法。根据泰勒公式：$x - \ln(1+x) \sim \frac{1}{2} x^2 (x \to 0)$。$$\begin{aligned}2&=\lim_{x\to0}\frac{\ln(1+x)-(ax+bx^{2})}{x^{2}}=-\lim_{x\to0}\frac{x-\ln(1+x)-x+(ax+bx^{2})}{x^{2}}\\&=-\lim_{x\to0}\frac{x-\ln(1+x)}{x^{2}}-\lim_{x\to0}\frac{(a-1)x}{x^{2}}-\lim_{x\to0}\frac{bx^{2}}{x^{2}}=-\frac{1}{2}-b-\lim_{x\to0}\frac{(a-1)x}{x^{2}},\end{aligned}$$ 故 $a-1=0$，得 $a=1$。因而 $-\frac{1}{2}-b=2$，得 $b=-\frac{5}{2}$。</div></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="example" id="exer1-16">
+          <div class="example-head">
+            <span class="ex-title">习题 1.16</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">中等</span>
+              <button class="wb-add" data-target="exer1-16"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求常数 $a$ 和 $b$ 的值，使得函数 $f(x)=x-(a+b\cos x)\sin x$ 在 $x \to 0$ 时是 $x$ 的 $5$ 阶无穷小。</p>
+          </div>
+          <details class="answer">
+      <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+      <div class="answer-body">
+        <p class="answer-box"><span class="ans-badge">答案</span>$a = \frac{4}{3}$，$b = -\frac{1}{3}$</p>
+        <p>先作恒等变形：$f(x)=x-a\sin x-\frac{1}{2}b\sin 2x$，再利用泰勒展开式：</p>
+        <p>$$\sin x=x-\frac{x^{3}}{6}+\frac{x^{5}}{120}+o(x^{5}),$$</p>
+        <p>$$\sin2x=2x-\frac{(2x)^{3}}{6}+\frac{(2x)^{5}}{120}+o(x^{5})=2x-\frac{4}{3}x^{3}+\frac{4}{15}x^{5}+o(x^{5}),$$</p>
+        <p>可得 $$f(x)=(1-a-b)x+\left(\frac{a}{6}+\frac{2b}{3}\right)x^{3}-\left(\frac{a}{120}+\frac{2b}{15}\right)x^{5}+o(x^{5}).$$</p>
+        <p>欲使在 $x \to 0$ 时，函数 $f(x)$ 是 $x$ 的 $5$ 阶无穷小，则 $$\begin{cases} 1 - a - b = 0, \\ \frac{a}{6} + \frac{2b}{3} = 0, \\ \frac{a}{120} + \frac{2b}{15} \neq 0, \end{cases}$$ 解得 $a = \frac{4}{3}$，$b = -\frac{1}{3}$。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- Section: 公式汇总 -->
+<section class="card" id="formulas" data-num="∑"><div class="sec-label">公式汇总</div>
+  <h2>公式汇总</h2>
+
+  <!-- ====== 一、函数与极限基础 ====== -->
+  <h3>一、函数与极限基础</h3>
+
+  <h4>函数恒等式与反函数</h4>
+  <ul>
+    <li>$x^{2}+\frac{1}{x^{2}}=\left(x+\frac{1}{x}\right)^{2}-2$</li>
+    <li>对应法则与自变量无关：$f(x)=x^{2} \Rightarrow f\left(\frac{1}{x}\right)=\left(\frac{1}{x}\right)^{2}$</li>
+    <li>$f[f^{-1}(x)] = x$，$f^{-1}[f(x)] = x$</li>
+    <li>$\ln(x+\sqrt{x^{2}+1})$ 是奇函数，当 $x \to 0$ 时 $\ln(x+\sqrt{x^{2}+1}) \sim x$</li>
+    <li>$\left[\ln\left(x+\sqrt{x^{2}+1}\right)\right]'=\frac{1}{\sqrt{x^{2}+1}}$</li>
+  </ul>
+
+  <h4>函数四大特性</h4>
+  <ul>
+    <li><strong>有界性：</strong>$\frac{a+b}{2} \geq \sqrt{ab}(a, b &gt; 0)$；若 $f(x)$ 在 $(a,b)$ 内连续且两端极限存在，则 $f(x)$ 在 $(a,b)$ 内有界</li>
+    <li><strong>单调性：</strong>$f(x)$ 严格单调 $\Leftrightarrow (x_1-x_2)[f(x_1)-f(x_2)] &gt; 0$（或 $&lt;0$）</li>
+    <li><strong>对称性：</strong>$f(x)$ 与 $f(-x)$ 关于 $y$ 轴对称；$f(x)$ 与 $-f(x)$ 关于 $x$ 轴对称；$f(x)$ 与 $-f(-x)$ 关于原点对称</li>
+    <li><strong>奇偶分解：</strong>$f(x) = \frac{1}{2}[f(x)+f(-x)] + \frac{1}{2}[f(x)-f(-x)]$</li>
+    <li>$f(x)$ 奇 $\Rightarrow f'(x)$ 偶 $\Rightarrow f''(x)$ 奇（求导一次，奇偶性互换）</li>
+    <li>$f(x)$ 奇 $\Rightarrow \int_{0}^{x}f(t)dt$ 偶</li>
+    <li><strong>周期性：</strong>若 $f(x)$ 以 $T$ 为周期，则 $f(ax+b)$ 以 $\frac{T}{|a|}$ 为周期</li>
+  </ul>
+
+  <h4>基本初等函数</h4>
+  <table>
+    <tr><th style="width:22%">类别</th><th>核心公式</th></tr>
+    <tr><td><strong>对数/指数</strong></td><td>$(\ln x)' = \frac{1}{x}$；$x = e^{\ln x} (x &gt; 0)$；$u^y = e^{y \ln u} (u &gt; 0)$</td></tr>
+    <tr><td><strong>三角恒等式</strong></td><td>$\sin^{2}\alpha + \cos^{2}\alpha = 1$；$1 + \tan^2 \alpha = \sec^2 \alpha$；$1 + \cot^2 \alpha = \csc^2 \alpha$</td></tr>
+    <tr><td><strong>反三角恒等式</strong></td><td>$\arcsin x + \arccos x = \frac{\pi}{2} (-1 \leq x \leq 1)$；$\arctan x + \operatorname{arccot} x = \frac{\pi}{2}$</td></tr>
+    <tr><td><strong>arctan 极限</strong></td><td>$\lim_{x\to-\infty}\arctan x=-\frac{\pi}{2}$，$\lim_{x\to+\infty}\arctan x=\frac{\pi}{2}$</td></tr>
+    <tr><td><strong>取整函数</strong></td><td>$[x+n]=[x]+n$（$n$ 为整数）；$x-1 &lt; [x] \leq x$</td></tr>
+  </table>
+
+  <h4>极限性质</h4>
+  <ul>
+    <li><strong>唯一性（双向性）：</strong>$\lim f(x)=A \Leftrightarrow \lim f(x^+)=\lim f(x^-)=A$</li>
+    <li>若 $\lim_{x \to x_0^+} f(x) \neq \lim_{x \to x_0^-} f(x)$，则 $\lim_{x \to x_0} f(x)$ 不存在</li>
+    <li>$\lim_{u\to+\infty}e^u=+\infty$，$\lim_{u\to-\infty}e^u=0$；<strong>遇 $e^{\infty}$ 必分左右讨论</strong></li>
+    <li><strong>保号性：</strong>脱帽严格不等 $\lim f &gt; 0 \Rightarrow f &gt; 0$；戴帽非严格不等 $f \geq 0 \Rightarrow \lim f \geq 0$</li>
+    <li><strong>定参数利器：</strong>若 $\lim\frac{f(x)}{g(x)} = A \neq 0$ 且 $\lim f(x) = 0$，则 $\lim g(x) = 0$</li>
+  </ul>
+
+  <h4>无穷小与无穷大</h4>
+  <ul>
+    <li><strong>脱帽法：</strong>$\lim f(x)=A \Leftrightarrow f(x)=A+\alpha$（$\lim\alpha=0$）——已知极限求函数表达式的核心工具</li>
+    <li>有限个无穷小的和/积仍是无穷小；无穷个无穷小的和可能不再是无穷小</li>
+    <li>有界函数与无穷小的乘积是无穷小（$\sin\frac{1}{x} \cdot x \to 0$）</li>
+    <li>$f(x) \to \infty \Leftrightarrow \frac{1}{f(x)} \to 0$（$f(x)\neq0$）——无穷小与无穷大互为倒数</li>
+    <li>无穷大一定无界，但无界不一定是无穷大（如 $x\sin x$ 在 $x\to\infty$ 时）</li>
+  </ul>
+
+  <!-- ====== 二、极限计算方法 ====== -->
+  <h3>二、极限计算方法</h3>
+
+  <h4>两个重要极限</h4>
+  <div class="fbox">$$\lim_{x\to0}\frac{\sin x}{x}=1,\quad \lim_{x\to\infty}\left(1+\frac{1}{x}\right)^{x}=e.$$</div>
+  <ul>
+    <li>广义化：$\lim_{x\to\infty}x\sin\frac{1}{x}=1$；$\lim_{x\to0}(1+x)^{\frac{1}{x}}=e$</li>
+    <li>延伸：$\lim_{x \to \infty} \left(1 + \frac{a}{x}\right)^{bx+d} = e^{ab}$</li>
+    <li>延伸：$\lim_{x \to \infty} \left(\frac{x+a}{x-a}\right)^{x} = e^{2a}$</li>
+  </ul>
+
+  <h4>$1^{\infty}$ 型速算</h4>
+  <ul>
+    <li><strong>核心公式：</strong>$\lim u^{\nu} = e^{\lim \nu (u-1)}$（比凑重要极限更快）</li>
+    <li>推导：$\lim u^{\nu} = \lim\{[1+(u-1)]^{\frac{1}{u-1}}\}^{(u-1)\nu} = e^{\lim(u-1)\nu}$</li>
+    <li><strong>通用幂指变形：</strong>$u(x)^{v(x)} = e^{v(x)\ln u(x)}$，$\lim u^{\nu} = e^{\lim \nu \ln u}$</li>
+  </ul>
+
+  <h4>极限四则运算</h4>
+  <p>若 $\lim f(x)=A$，$\lim g(x)=B$（均存在），则</p>
+  <ul>
+    <li>$\lim[kf(x) \pm lg(x)] = kA \pm lB$（$k$, $l$ 为常数）</li>
+    <li>$\lim[f(x) \cdot g(x)] = A \cdot B$</li>
+    <li>$\lim\frac{f(x)}{g(x)} = \frac{A}{B}\ (B \neq 0)$</li>
+  </ul>
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>⚠ 前提条件不可忽略：</strong>拆分的前提是拆开后各极限均存在。如 $\lim_{x\to0}(\frac{1}{x}-\frac{1}{x})$ 不能拆，应先算实数运算得 $0$。</div></div>
+
+  <h4>洛必达法则</h4>
+  <ul>
+    <li><strong>适用：</strong>仅限 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$ 型未定式，可反复使用</li>
+    <li><strong>注意：</strong>若 $\lim\frac{f'(x)}{F'(x)}$ 不存在（非 $\infty$），<strong>不能推出</strong>原极限不存在</li>
+    <li>反例：$\lim_{x\to0}\frac{x^{2}\sin\frac{1}{x}}{x}=0$ 存在，但洛必达后 $\lim(2x\sin\frac{1}{x}-\cos\frac{1}{x})$ 不存在</li>
+  </ul>
+
+  <h4>夹逼准则</h4>
+  <p>若 $h(x) \leq f(x) \leq g(x)$ 且 $\lim h(x) = \lim g(x) = A$，则 $\lim f(x) = A$。</p>
+  <div class="note warn"><div class="n-icon"></div><div class="n-body"><strong>⚠ 常见陷阱：</strong>$h(x) \leq f(x) \leq g(x)$ 且 $\lim[g(x)-h(x)] = 0$ <strong>不能推出</strong> $\lim f(x)$ 存在！</div></div>
+
+  <h4>函数增长与抓大头</h4>
+  <ul>
+    <li>$x\to+\infty$：$\ln^{\alpha} x \ll x^{\beta} \ll a^{x}$（$\alpha,\beta&gt;0, a&gt;1$）</li>
+    <li>$n\to\infty$：$\ln^{\alpha} n \ll n^{\beta} \ll a^{n} \ll n! \ll n^{n}$</li>
+    <li>抓大头：$\lim_{x\to\infty}\frac{a_nx^n+\cdots+a_0}{b_mx^m+\cdots+b_0}=\begin{cases}\frac{a_n}{b_m},&amp;n=m,\\\infty,&amp;n&gt;m,\\0,&amp;n&lt;m\end{cases}$</li>
+    <li>$x\to0$ 时反向：<strong>抓最低次项</strong>（不是最高次）</li>
+    <li>$x\to-\infty$ 时注意 $\sqrt{x^2}=|x|=-x$</li>
+  </ul>
+
+  <h4>七种未定式策略速查</h4>
+  <table>
+    <tr><th style="width:18%">未定式</th><th>核心策略</th></tr>
+    <tr><td>$\frac{0}{0}$ / $\frac{\infty}{\infty}$</td><td>泰勒展开 &gt; 等价代换 &gt; 洛必达；先化简（提非零因子、等价代换、恒等变形）</td></tr>
+    <tr><td>$0 \cdot \infty$</td><td>简单因式下放造分母：$x^{\alpha}$、$e^{\beta x}$、$\sin rx$ 优先下放；$\ln x$、$\arctan x$ 保留分子</td></tr>
+    <tr><td>$\infty - \infty$</td><td>有分母→通分；无分母→提公因式或倒代换造分母</td></tr>
+    <tr><td>$\infty^{0}$ / $0^{0}$</td><td>恒等变形：$u^{v}=e^{v\ln u}$，化为 $\frac{0}{0}$ / $\frac{\infty}{\infty}$ / $0\cdot\infty$</td></tr>
+    <tr><td>$1^{\infty}$</td><td>速算公式：$\lim u^{\nu}=e^{\lim \nu(u-1)}$（最优先）</td></tr>
+  </table>
+  <ul>
+    <li>核心公式：$\ln x = \ln(1+x-1) \sim x-1\ (x\to1)$——常考必记</li>
+    <li>$\lim_{x\to0^{+}} x^{\alpha} \ln^{\beta} x = 0$（$\alpha,\beta &gt; 0$，$\ln x$ 增长极慢）</li>
+  </ul>
+
+  <!-- ====== 三、无穷小与泰勒 ====== -->
+  <h3>三、无穷小与泰勒展开</h3>
+
+  <h4>常用等价无穷小（$x \to 0$）</h4>
+  <table>
+    <tr><th style="width:35%">等价关系</th><th style="width:35%">等价关系</th><th>备注</th></tr>
+    <tr><td>$\sin x \sim x$</td><td>$\tan x \sim x$</td><td>最基本，务必脱口而出</td></tr>
+    <tr><td>$\arcsin x \sim x$</td><td>$\arctan x \sim x$</td><td>反三角与正三角对称</td></tr>
+    <tr><td>$\ln(1+x) \sim x$</td><td>$e^{x}-1 \sim x$</td><td>对数与指数对称</td></tr>
+    <tr><td>$a^{x}-1 \sim x\ln a$</td><td>$1-\cos x \sim \frac{1}{2}x^{2}$</td><td>$a=e$ 时退化为 $e^x-1\sim x$</td></tr>
+    <tr><td>$(1+x)^{a}-1 \sim ax$</td><td>$1-(\cos x)^a \sim \frac{1}{2}ax^2$</td><td>如 $1-\sqrt{\cos x} \sim \frac{1}{4}x^{2}$</td></tr>
+    <tr><td colspan="3"><strong>广义化原则：</strong>$\frac{\sin(\text{狗})}{\text{狗}} \to 1$，$\ln(1+\text{狗})\sim\text{狗}$（$\text{狗}\to0$）——所有等价无穷小均可广义化</td></tr>
+  </table>
+
+  <h4>差函数的等价无穷小（$x \to 0$，可从泰勒推出）</h4>
+  <table>
+    <tr><th style="width:35%">差函数</th><th style="width:15%">等价于</th><th style="width:35%">差函数</th><th style="width:15%">等价于</th></tr>
+    <tr><td>$x-\sin x$</td><td>$\frac{1}{6}x^{3}$</td><td>$\arcsin x-x$</td><td>$\frac{1}{6}x^{3}$</td></tr>
+    <tr><td>$\tan x-x$</td><td>$\frac{1}{3}x^{3}$</td><td>$x-\arctan x$</td><td>$\frac{1}{3}x^{3}$</td></tr>
+    <tr><td>$x-\ln(1+x)$</td><td>$\frac{1}{2}x^{2}$</td><td>$\ln(1+x)-x$</td><td>$-\frac{1}{2}x^{2}$</td></tr>
+    <tr><td>$e^{x}-1-x$</td><td>$\frac{1}{2}x^{2}$</td><td>$1+x-e^{x}$</td><td>$-\frac{1}{2}x^{2}$</td></tr>
+    <tr><td>$\tan x-\sin x$</td><td>$\frac{1}{2}x^{3}$</td><td>$(1+x)^{\frac{1}{x}}-e$</td><td>$-\frac{e}{2}x$</td></tr>
+    <tr><td colspan="4"><strong>广义化：</strong>狗 $-\sin$ 狗 $\sim \frac{1}{6}(\text{狗})^{3}$；狗 $-\tan$ 狗 $\sim -\frac{1}{3}(\text{狗})^{3}$</td></tr>
+  </table>
+
+  <h4>常用泰勒展开（$x=0$，务必背熟）</h4>
+  <table>
+    <tr><th style="width:22%">函数</th><th>展开式</th></tr>
+    <tr><td>$\sin x$</td><td>$x - \frac{x^{3}}{3!} + o(x^{3})$</td></tr>
+    <tr><td>$\cos x$</td><td>$1 - \frac{x^{2}}{2!} + \frac{x^{4}}{4!} + o(x^{4})$</td></tr>
+    <tr><td>$\arcsin x$</td><td>$x + \frac{x^{3}}{3!} + o(x^{3})$</td></tr>
+    <tr><td>$\tan x$</td><td>$x + \frac{x^{3}}{3} + o(x^{3})$</td></tr>
+    <tr><td>$\arctan x$</td><td>$x - \frac{x^{3}}{3} + o(x^{3})$</td></tr>
+    <tr><td>$\ln(1+x)$</td><td>$x - \frac{x^{2}}{2} + \frac{x^{3}}{3} + o(x^{3})$</td></tr>
+    <tr><td>$e^{x}$</td><td>$1 + x + \frac{x^{2}}{2!} + \frac{x^{3}}{3!} + o(x^{3})$</td></tr>
+    <tr><td>$(1+x)^{\alpha}$</td><td>$1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^{2} + o(x^{2})$</td></tr>
+  </table>
+
+  <h4>无穷小运算规则</h4>
+  <ul>
+    <li>$o(x^{m}) \pm o(x^{n}) = o(x^{l})$，$l \geq \min\{m, n\}$——低阶"吸收"高阶</li>
+    <li>$o(x^{m}) \cdot o(x^{n}) = o(x^{m+n})$，$x^{m} \cdot o(x^{n}) = o(x^{m+n})$——乘法阶数累加</li>
+    <li>$o(x^{m}) = o(kx^{m}) = k \cdot o(x^{m})$（$k\neq0$ 常数）——非零常数不影响阶数</li>
+    <li>注意：$o(x^{2}) - o(x^{2}) = o(x^{2})$，不是 $0$（这是记号运算，非普通减法）</li>
+  </ul>
+
+  <h4>泰勒展开两大原则</h4>
+  <ul>
+    <li><strong>① 上下同阶（$\frac{A}{B}$ 型）：</strong>分母为 $x^{k}$，则分子展到 $x^{k}$ 次幂——不多不少刚刚好</li>
+    <li><strong>② 幂次最低（$A-B$ 型）：</strong>分别展到系数不相等的 $x$ 的最低次幂——第一个系数不同的项就是答案</li>
+  </ul>
+
+  <!-- ====== 四、连续与间断 ====== -->
+  <h3>四、连续与间断</h3>
+
+  <h4>连续性定义</h4>
+  <ul>
+    <li><strong>连续：</strong>$\lim_{x\to x_0}f(x)=f(x_0)$；等价于 $\lim_{x\to x_0^{+}}f(x)=\lim_{x\to x_0^{-}}f(x)=f(x_0)$</li>
+    <li><strong>运算法则：</strong>连续函数的四则运算（分母不为零）、复合、反函数均保持连续性</li>
+    <li><strong>保号性（连续版）：</strong>若 $f(x)$ 在 $x_0$ 连续且 $f(x_0)&gt;0$，则在某邻域内 $f(x)&gt;0$——非常重要！</li>
+    <li>初等函数在其定义区间内都是连续的</li>
+  </ul>
+
+  <h4>间断点分类表</h4>
+  <table>
+    <tr><th style="width:18%">类型</th><th style="width:12%">分类</th><th>判定条件</th></tr>
+    <tr><td><strong>可去间断点</strong></td><td>第一类</td><td>$\lim_{x\to x_0}f(x)=A \neq f(x_0)$ 或 $f(x_0)$ 无定义；可通过修改/补充 $f(x_0)$ 使其连续</td></tr>
+    <tr><td><strong>跳跃间断点</strong></td><td>第一类</td><td>$\lim_{x\to x_0^-}f(x)$ 与 $\lim_{x\to x_0^+}f(x)$ 都存在但不相等（与 $f(x_0)$ 取值无关）</td></tr>
+    <tr><td><strong>无穷间断点</strong></td><td>第二类</td><td>$x_0$ 左右至少一侧极限为 $\infty$（如 $y=\frac{1}{x}$ 在 $x=0$）</td></tr>
+    <tr><td><strong>振荡间断点</strong></td><td>第二类</td><td>$x\to x_0$ 时函数值振荡无极限（如 $y=\sin\frac{1}{x}$ 在 $x=0$）</td></tr>
+  </table>
+
+  <h4>间断点讨论技巧</h4>
+  <ul>
+    <li><strong>找点原则：</strong>只看无定义点和分段点，初等函数的定义区间内无间断点</li>
+    <li><strong>研究对象三要素：</strong>$\lim_{x\to x_0^{+}}f(x)$；$\lim_{x\to x_0^{-}}f(x)$；$f(x_0)$</li>
+    <li><strong>$e^{\infty}$ 必分左右：</strong>$e^{+\infty}\to+\infty$，$e^{-\infty}\to0$，这是判断间断点类型的关键</li>
+    <li>第一类间断点仅两种：可去 + 跳跃；第二类常见：无穷 + 振荡</li>
+    <li>区间端点不考虑间断（$[a,b]$ 上连续只需 $a$ 点右连续、$b$ 点左连续）</li>
+  </ul>
+</section>    </main>
+  </div>
+
+
+</div>
+
+<!-- ═══ 固定 UI：返回顶部 + 错题本（契约 C5：整套保留，勿删勿改 id） ═══ -->
+<button id="back-to-top" title="回到顶部">↑</button>
+
+<div class="wb-overlay" id="wb-overlay"></div>
+<div class="wb-panel" id="wb-panel">
+  <div class="wb-panel-head">
+    <h3>错题本</h3>
+    <button class="wb-close" id="wb-close" title="关闭">✕</button>
+  </div>
+  <div class="wb-stats" id="wb-stats">
+    <div class="wb-stat st-total"><div class="wb-stat-num" id="wb-total">0</div><div class="wb-stat-label">收录</div></div>
+    <div class="wb-stat st-mastered"><div class="wb-stat-num" id="wb-mastered">0</div><div class="wb-stat-label">已掌握</div></div>
+    <div class="wb-stat st-pending"><div class="wb-stat-num" id="wb-pending">0</div><div class="wb-stat-label">待复习</div></div>
+  </div>
+  <div class="wb-filters" id="wb-filters">
+    <button class="wb-filter-btn active" data-filter="all">全部</button>
+    <button class="wb-filter-btn" data-filter="pending">待复习</button>
+    <button class="wb-filter-btn" data-filter="mastered">已掌握</button>
+  </div>
+  <div class="wb-list" id="wb-list"></div>
+  <div class="wb-panel-foot">
+    <button class="wb-clear-btn" id="wb-clear">清空错题本</button>
+  </div>
+</div>
+<button class="wb-fab" id="wb-fab" title="错题本">
+  <span>✦</span>
+  <span class="wb-badge" id="wb-badge"></span>
+</button>
+
+<!-- ═══ 第三方库：KaTeX（须先于 math 模块加载） ═══ -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<!-- ═══ 功能模块 1/4：math（KaTeX 渲染） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   math.js — KaTeX 公式渲染
+   正文立即渲染；折叠的答案区首次展开时才渲染（惰性渲染）。
+   依赖：katex.min.js + auto-render.min.js（须先于本文件加载）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const DELIMITERS = [
+    { left: '$$', right: '$$', display: true },
+    { left: '\\[', right: '\\]', display: true },
+    { left: '$', right: '$', display: false },
+    { left: '\\(', right: '\\)', display: false },
+  ];
+
+  const renderIn = (el) =>
+    renderMathInElement(el, { delimiters: DELIMITERS, throwOnError: false });
+
+  /* 初始渲染：用 ignoredClasses 直接跳过折叠的答案区，
+     替代原版「先备份 innerHTML → 清空 → 展开时回填」的绕行写法 */
+  renderMathInElement(document.body, {
+    delimiters: DELIMITERS,
+    throwOnError: false,
+    ignoredClasses: ['prettyprint', 'source', 'answer-body'],
+  });
+
+  /* 答案首次展开时渲染其中的公式（once: 只补渲染一次） */
+  document.querySelectorAll('details.answer').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) renderIn(d.querySelector('.answer-body'));
+    }, { once: true });
+  });
+
+  /* 暴露给 wrongbook.js（错题本面板里的题目也需要渲染公式） */
+  window.LT = Object.assign(window.LT || {}, { renderMath: renderIn });
+})();
+</script>
+<!-- ═══ 功能模块 2/4：nav（导航与滚动，依赖无） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   nav.js — 导航与滚动
+   包含：平滑锚点跳转、阅读进度条、返回顶部、目录高亮、卡片入场动画
+   无外部依赖
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* 目录锚点跳转（目录与错题本共用）。
+     布局全程使用真实高度（.card 不再用 content-visibility），所以第一次量到的坐标
+     就是真的、一次点击即可到位。这里额外守一会儿，是因为 Web 字体换字
+     与公式渲染可能迟到，会把已对准的位置再推偏一点；发现偏移就补一次对齐。
+     用户一旦自己滚动就立即收手，不跟用户抢。 */
+  let navToken = 0;
+
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const root = document.documentElement;
+    const OFFSET = 32;
+    const token = ++navToken;
+    const maxY = () => Math.max(0, root.scrollHeight - window.innerHeight);
+    /* 取「布局位置」（offsetTop 累加），而不是 getBoundingClientRect。
+       原因：卡片入场动画是 transform: translateY(20px) → 0 的过渡，rect 量到的是
+       「画在哪」而不是「排在哪」；动画没结束时量它会差整整 20px（实测落点 11.9，
+       正好是 32-20）。offsetTop 不受 transform 影响，量的是真实排版位置。 */
+    const layoutTop = (node) => {
+      let y = 0, n = node;
+      while (n) { y += n.offsetTop; n = n.offsetParent; }
+      return y;
+    };
+    const want = () => Math.max(0, Math.min(layoutTop(el) - OFFSET, maxY()));
+    /* 瞬时落位：用内联 style 压掉 html{scroll-behavior:smooth}，
+       比 behavior:'instant' 兼容性好（旧引擎不认 'instant' 会直接抛错） */
+    const jump = (top) => {
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: top, behavior: 'auto' });
+      root.style.scrollBehavior = '';
+    };
+
+    window.scrollTo({ top: want(), behavior: 'smooth' });
+
+    /* 用 setTimeout 而不是 requestAnimationFrame：rAF 在后台标签页里会被节流
+       甚至完全不触发，那样校正永远不会执行。 */
+    let last = window.scrollY, calm = 0, fixes = 0, polls = 0, userMoved = false;
+    const giveUp = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) =>
+      window.addEventListener(ev, giveUp, { once: true, passive: true }));
+
+    const t0 = Date.now();
+    (function settle() {
+      if (token !== navToken || userMoved) return;      /* 被新跳转接管／用户在操作 */
+      if (Date.now() - t0 > 6000 || ++polls > 2000) return;
+
+      const y = window.scrollY;
+      calm = Math.abs(y - last) < 0.5 ? calm + 1 : 0;
+      last = y;
+      if (calm < 6) { setTimeout(settle, 16); return; }  /* 还在滚，等它停 */
+
+      const w = want();
+      if (Math.abs(y - w) > 1 && fixes < 12) {          /* 补一次精确对齐 */
+        fixes += 1;
+        jump(w);
+        last = window.scrollY;
+        calm = 0;
+        setTimeout(settle, 16);
+        return;
+      }
+      /* 已对准：放慢节奏继续守一会儿，专等迟到的排版位移（Web 字体换字、
+         公式迟到渲染都会在上方悄悄改变高度，把已对准的位置再推偏）。 */
+      setTimeout(settle, 120);
+    })();
+  }
+  window.LT = Object.assign(window.LT || {}, { scrollToId });
+
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToId(a.getAttribute('href').slice(1));
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  /* ── 进度条 + 返回顶部：合并为单个 rAF 节流的滚动监听 ──
+     （原版是 3 个独立 scroll 监听，每次滚动都强制同步布局） */
+  const bar = document.getElementById('progress');
+  const topBtn = document.getElementById('back-to-top');
+  let ticking = false;
+
+  function onScroll() {
+    ticking = false;
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    topBtn.classList.toggle('show', h.scrollTop > 500);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── 目录高亮：IntersectionObserver ──
+     （原版每次滚动对所有目标调 getBoundingClientRect，是主要卡顿源） */
+  const links = new Map();
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    links.set(a.getAttribute('href').slice(1), a);
+  });
+  const orderedIds = [...links.keys()];
+  const visible = new Set();
+  let activeId = null;
+
+  function setActive(id) {
+    if (id === activeId) return;
+    if (activeId && links.has(activeId)) links.get(activeId).classList.remove('active');
+    activeId = id;
+    if (id && links.has(id)) links.get(id).classList.add('active');
+  }
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) visible.add(en.target.id);
+      else visible.delete(en.target.id);
+    });
+    const next = orderedIds.find((id) => visible.has(id));
+    if (next) setActive(next); /* 无可见目标时保持上次高亮，避免闪烁 */
+  }, { rootMargin: '-15% 0px -75% 0px' });
+
+  orderedIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  /* ── 卡片入场：进入视口时加 .in 触发 CSS 过渡 ──
+     （原版用 animationPlayState + setTimeout 兜底，绕弯路） */
+  const cardIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        cardIO.unobserve(en.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.card').forEach((c) => cardIO.observe(c));
+})();
+</script>
+<!-- ═══ 功能模块 3/4：theme（主题切换） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   theme.js — 明暗主题切换
+   初始主题由 <head> 里的内联引导脚本在首帧前设置（防闪烁），
+   本文件只负责点击切换与持久化。
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const toggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* 隐私模式下静默降级 */ }
+  });
+})();
+</script>
+<!-- ═══ 功能模块 4/4：wrongbook（错题本，依赖 math 与 nav） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   wrongbook.js — 错题本
+   收录例题到 localStorage，侧滑面板管理（掌握/移除/筛选/清空）。
+   依赖：js/math.js（LT.renderMath）、js/nav.js（LT.scrollToId）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const LS_KEY = 'wrong-book';
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  /* ── 存储层：加载一次驻留内存，改动即保存 ──
+     （原版每次操作都重新 JSON.parse 整个 localStorage） */
+  const DB = {
+    items: [],
+    load() {
+      try { this.items = JSON.parse(localStorage.getItem(LS_KEY)).items || []; }
+      catch (e) { this.items = []; }
+    },
+    save() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ items: this.items })); }
+      catch (e) { /* 存储不可用时静默降级 */ }
+    },
+    add(item) {
+      if (this.items.some((i) => i.id === item.id)) return false;
+      this.items.unshift(item);
+      this.save();
+      return true;
+    },
+    remove(id) {
+      this.items = this.items.filter((i) => i.id !== id);
+      this.save();
+    },
+    toggleMaster(id) {
+      const item = this.items.find((i) => i.id === id);
+      if (item) { item.mastered = !item.mastered; this.save(); }
+    },
+    clear() {
+      this.items = [];
+      this.save();
+    },
+  };
+
+  /* ── 工具函数 ── */
+  const getChapter = (exEl) => {
+    const label = exEl.closest('.card')?.querySelector('.sec-label');
+    return label ? label.textContent.trim() : '';
+  };
+  const getTitle = (exEl) =>
+    exEl.querySelector('.ex-title')?.textContent.trim() || '未知题目';
+  const getContent = (exEl) =>
+    exEl.querySelector('.example-body')?.innerHTML.trim() || '';
+
+  function timeAgo(ts) {
+    const m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return '刚刚';
+    if (m < 60) return m + ' 分钟前';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + ' 小时前';
+    return Math.floor(h / 24) + ' 天前';
+  }
+
+  function badgeBump() {
+    const b = $('#wb-badge');
+    b.classList.remove('bump');
+    void b.offsetWidth; /* 强制重排以重启动画 */
+    b.classList.add('bump');
+  }
+
+  /* ── 渲染 ── */
+  let currentFilter = 'all';
+
+  const EMPTY_TEXT = {
+    all: '还没有收录错题<br>点击例题旁的「+ 错题本」按钮添加',
+    mastered: '暂无已掌握的题目',
+    pending: '太棒了！所有错题都已掌握',
+  };
+
+  function render() {
+    const items = DB.items;
+    const mastered = items.filter((i) => i.mastered).length;
+    const pending = items.length - mastered;
+
+    $('#wb-total').textContent = items.length;
+    $('#wb-mastered').textContent = mastered;
+    $('#wb-pending').textContent = pending;
+
+    const badge = $('#wb-badge');
+    badge.textContent = pending || '';
+    badge.dataset.count = pending;
+
+    $$('.wb-add').forEach((btn) => {
+      const inBook = items.some((i) => i.id === btn.dataset.target);
+      btn.classList.toggle('added', inBook);
+      btn.innerHTML = inBook
+        ? '<span class="wb-icon">✓</span> 已收录'
+        : '<span class="wb-icon">+</span> 错题本';
+    });
+
+    const filtered = currentFilter === 'all' ? items
+      : items.filter((i) => currentFilter === 'mastered' ? i.mastered : !i.mastered);
+
+    const list = $('#wb-list');
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="wb-empty">
+          <div class="wb-empty-icon">✦</div>
+          <div class="wb-empty-text">${EMPTY_TEXT[currentFilter]}</div>
+          <div class="wb-empty-hint">点击题目可跳转到原题</div>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((item) => `
+      <div class="wb-item${item.mastered ? ' mastered' : ''}" data-id="${item.id}">
+        <div class="wb-item-head">
+          <span class="wb-item-title">${item.title}</span>
+          <span class="wb-item-ch">${item.chapter}</span>
+        </div>
+        <div class="wb-item-content">${item.content}</div>
+        <div class="wb-item-foot">
+          <span class="wb-item-time">${timeAgo(item.addedAt)}</span>
+          <div class="wb-item-actions">
+            <button class="wb-item-btn btn-master" data-action="master" data-id="${item.id}">
+              ${item.mastered ? '撤回' : '已掌握'}
+            </button>
+            <button class="wb-item-btn btn-delete" data-action="delete" data-id="${item.id}">移除</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    try { window.LT.renderMath(list); } catch (e) { /* 公式渲染失败不阻塞面板 */ }
+  }
+
+  /* ── 面板开关 ── */
+  const panel = $('#wb-panel');
+  const overlay = $('#wb-overlay');
+  const openPanel = () => { render(); panel.classList.add('open'); overlay.classList.add('open'); };
+  const closePanel = () => { panel.classList.remove('open'); overlay.classList.remove('open'); };
+
+  $('#wb-fab').addEventListener('click', () =>
+    panel.classList.contains('open') ? closePanel() : openPanel());
+  overlay.addEventListener('click', closePanel);
+  $('#wb-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+
+  /* ── 收录按钮（事件委托，一次绑定） ── */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-add');
+    if (!btn || btn.classList.contains('added')) return;
+    const exEl = document.getElementById(btn.dataset.target);
+    if (!exEl || !exEl.classList.contains('example')) return;
+    DB.add({
+      id: btn.dataset.target,
+      title: getTitle(exEl),
+      chapter: getChapter(exEl),
+      content: getContent(exEl),
+      addedAt: Date.now(),
+      mastered: false,
+    });
+    badgeBump();
+    render();
+  });
+
+  /* ── 列表操作：掌握/移除/跳转原题 ── */
+  $('#wb-list').addEventListener('click', (e) => {
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+      e.stopPropagation();
+      const id = actionBtn.dataset.id;
+      if (actionBtn.dataset.action === 'master') DB.toggleMaster(id);
+      else if (actionBtn.dataset.action === 'delete') DB.remove(id);
+      render();
+      return;
+    }
+    const item = e.target.closest('.wb-item');
+    if (item) {
+      const el = document.getElementById(item.dataset.id);
+      if (el) {
+        closePanel();
+        window.LT.scrollToId(item.dataset.id);
+        el.style.boxShadow = '0 0 0 3px var(--accent), var(--shadow-md)';
+        setTimeout(() => { el.style.boxShadow = ''; }, 1500);
+      }
+    }
+  });
+
+  /* ── 筛选 ── */
+  $('#wb-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-filter-btn');
+    if (!btn) return;
+    $$('.wb-filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+
+  $('#wb-clear').addEventListener('click', () => {
+    if (!confirm('确定清空所有错题？此操作不可撤销。')) return;
+    DB.clear();
+    render();
+  });
+
+  /* ── 初始化 ── */
+  DB.load();
+  render();
+})();
+</script>
+</body>
+</html>

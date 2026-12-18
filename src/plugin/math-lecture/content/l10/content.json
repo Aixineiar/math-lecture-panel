@@ -1,0 +1,2235 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 10,
+    "key": "l10",
+    "title": "一元函数积分学的应用（一）—— 几何应用",
+    "chapterId": "ch3",
+    "sourceFile": "第10讲_一元函数积分学的应用(一)_几何应用.html",
+    "outputFile": "第10讲_一元函数积分学的应用（一）—— 几何应用.html",
+    "description": "几何应用"
+  },
+  "hero": {
+    "watermark": "10",
+    "eyebrow": "考研数学基础 30 讲 · 高等数学分册",
+    "label": "第 10 讲",
+    "title": "一元函数积分学的应用（一）",
+    "subtitle": "几何应用",
+    "meta": [
+      "考题：平面图形面积、旋转体体积、函数平均值、形心、弧长、侧面积（数一/二）",
+      "题型：选择题、填空题、解答题",
+      "重难点：平面图形的面积、旋转体的体积"
+    ]
+  },
+  "toc": [
+    {
+      "href": "#top",
+      "cls": "",
+      "html": "总目标与考情"
+    },
+    {
+      "href": "#s0",
+      "cls": "",
+      "html": "<span class=\"ch-no\">导</span> 知识结构总览"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s1",
+      "cls": "",
+      "html": "<span class=\"ch-no\">01</span> 用定积分计算平面图形的面积"
+    },
+    {
+      "href": "#e1",
+      "cls": "l4",
+      "html": "例 10.1"
+    },
+    {
+      "href": "#e2",
+      "cls": "l4",
+      "html": "例 10.2（摆线）"
+    },
+    {
+      "href": "#e3",
+      "cls": "l4",
+      "html": "例 10.3（双纽线）"
+    },
+    {
+      "href": "#e4",
+      "cls": "l4",
+      "html": "例 10.4（无穷区间）"
+    },
+    {
+      "href": "#s2",
+      "cls": "",
+      "html": "<span class=\"ch-no\">02</span> 用定积分计算旋转体的体积"
+    },
+    {
+      "href": "#e5",
+      "cls": "l4",
+      "html": "例 10.5"
+    },
+    {
+      "href": "#e6",
+      "cls": "l4",
+      "html": "例 10.6"
+    },
+    {
+      "href": "#e7",
+      "cls": "l4",
+      "html": "例 10.7"
+    },
+    {
+      "href": "#s3",
+      "cls": "",
+      "html": "<span class=\"ch-no\">03</span> 用定积分计算函数的平均值"
+    },
+    {
+      "href": "#e8",
+      "cls": "l4",
+      "html": "例 10.8"
+    },
+    {
+      "href": "#s4",
+      "cls": "",
+      "html": "<span class=\"ch-no\">04</span> 其他几何应用（仅数一、数二）"
+    },
+    {
+      "href": "#s4-1",
+      "cls": "l2",
+      "html": "(1) 形心坐标公式"
+    },
+    {
+      "href": "#e9",
+      "cls": "l4",
+      "html": "例 10.9"
+    },
+    {
+      "href": "#s4-2",
+      "cls": "l2",
+      "html": "(2) 平面曲线的弧长"
+    },
+    {
+      "href": "#e10",
+      "cls": "l4",
+      "html": "例 10.10"
+    },
+    {
+      "href": "#e11",
+      "cls": "l4",
+      "html": "例 10.11"
+    },
+    {
+      "href": "#s4-3",
+      "cls": "l2",
+      "html": "(3) 旋转曲面的面积"
+    },
+    {
+      "href": "#e12",
+      "cls": "l4",
+      "html": "例 10.12"
+    },
+    {
+      "href": "#e13",
+      "cls": "l4",
+      "html": "例 10.13"
+    },
+    {
+      "href": "#s4-4",
+      "cls": "l2",
+      "html": "(4) 平行截面面积为已知的立体体积"
+    },
+    {
+      "href": "#e14",
+      "cls": "l4",
+      "html": "例 10.14"
+    },
+    {
+      "href": "#sf",
+      "cls": "",
+      "html": "<span class=\"ch-no\">式</span> 公式汇总（核心公式速查）"
+    },
+    {
+      "href": "#hw",
+      "cls": "",
+      "html": "<span class=\"ch-no\">题</span> 基础习题精练"
+    },
+    {
+      "href": "#h1",
+      "cls": "l4",
+      "html": "10.1"
+    },
+    {
+      "href": "#h2",
+      "cls": "l4",
+      "html": "10.2"
+    },
+    {
+      "href": "#h3",
+      "cls": "l4",
+      "html": "10.3"
+    },
+    {
+      "href": "#h4",
+      "cls": "l4",
+      "html": "10.4"
+    },
+    {
+      "href": "#h5",
+      "cls": "l4",
+      "html": "10.5"
+    },
+    {
+      "href": "#h6",
+      "cls": "l4",
+      "html": "10.6"
+    },
+    {
+      "href": "#h7",
+      "cls": "l4",
+      "html": "10.7"
+    },
+    {
+      "href": "#h8",
+      "cls": "l4",
+      "html": "10.8"
+    },
+    {
+      "href": "#h9",
+      "cls": "l4",
+      "html": "10.9"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "l10-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l10-card-001",
+      "title": "考题、题型、目标与重难点",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>考题、题型、目标与重难点</h2>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-tbl-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-001"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考情"
+      }
+    },
+    {
+      "id": "l10-tbl-001",
+      "type": "table",
+      "parent": "l10-card-001",
+      "order": 0,
+      "anchor": "l10-tbl-001",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table class=\"goals mlp-goals\">\n        <tr><th>考题</th><td>①平面图形的面积，旋转体的体积，函数的平均值；②形心坐标公式，平面曲线的弧长，旋转曲面的面积（侧面积）（仅数学一、数学二）</td></tr>\n        <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>\n        <tr><th>目标</th>\n          <td>①掌握用定积分表达和计算一些几何量（平面图形的面积、平面曲线的弧长、旋转体的体积及侧面积、平行截面面积为已知的立体体积、质心、形心等）及函数的平均值（仅数学一、数学二）；<br>\n          ②会利用定积分计算平面图形的面积、旋转体的体积和函数的平均值（仅数学三）。</td></tr>\n        <tr><th>重难点</th><td>平面图形的面积、旋转体的体积</td></tr>\n      </table>"
+        }
+      ],
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l10-note-001",
+      "type": "note",
+      "parent": "l10-card-001",
+      "order": 1,
+      "anchor": "l10-note-001",
+      "title": "一句话",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>一句话</strong><p>微分学几何应用研究<b>性态</b>（比较复杂），积分学几何应用研究<b>测度</b>（相对简单），套公式，做计算即可。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "sourceAnchor": "s0",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>知识结构总览</h2>\n      <p>本讲按几何量的类型组织，三大体系（<b>直角坐标、参数方程、极坐标</b>）贯穿始终：</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-map-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-tbl-002"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-002"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "导",
+        "secLabel": "OVERVIEW · 总览"
+      }
+    },
+    {
+      "id": "l10-map-001",
+      "type": "map-box",
+      "parent": "l10-s0",
+      "order": 0,
+      "anchor": "l10-map-001",
+      "title": "知识地图",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <p><b>公共部分（数一/二/三）：</b></p>\n        <ul>\n          <li>平面图形的面积（三大体系）</li>\n          <li>旋转体的体积（绕 x 轴、绕 y 轴、绕定直线）</li>\n          <li>函数的平均值</li>\n        </ul>\n        <p><b>仅数学一、数学二：</b></p>\n        <ul>\n          <li>形心坐标公式</li>\n          <li>平面曲线的弧长（三大体系）</li>\n          <li>旋转曲面的面积（侧面积）（三大体系）</li>\n          <li>平行截面面积为已知的立体体积</li>\n        </ul>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-tbl-002",
+      "type": "table",
+      "parent": "l10-s0",
+      "order": 1,
+      "anchor": "l10-tbl-002",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table><thead><tr><th>微分学几何应用</th><th>积分学几何应用</th></tr></thead><tbody><tr><td><b>微分学几何应用</b><br>研究性态：极值、最值、拐点、单调性、凹凸性、渐近线 → 比较复杂</td><td><b>积分学几何应用</b><br>研究测度：面积、体积、弧长 → 相对简单，套公式，做计算</td></tr></tbody></table>"
+        }
+      ],
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l10-note-002",
+      "type": "note",
+      "parent": "l10-s0",
+      "order": 2,
+      "anchor": "l10-note-002",
+      "title": "引言",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>引言</strong><p>假设以下各题中曲线都是光滑的。三大体系下的图形：①<strong>直角坐标系</strong>下（直接算）；②<strong>参数方程</strong>下（直接算(少) 或 换元法）；③<strong>极坐标系</strong>下（直接算）。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "用定积分表达和计算平面图形的面积",
+      "sourceAnchor": "s1",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>用定积分表达和计算平面图形的面积</h2>\n      <p>本部分核心是<b>微元法</b>：取微元 → 表达面积微元 → 积分。推广：可能用到在收敛情况下的反常积分，及时回看、补上，以免遗忘。</p>\n\n      <h3>(1) 直角坐标情形</h3>\n      <p>曲线 $y = y_1(x)$ 与 $y = y_2(x)$ 及 $x = a, x = b\\ (a &lt; b)$ 所围成的平面图形的面积：</p>\n      $$ S=\\int_{a}^{b}\\left|y_{1}(x)-y_{2}(x)\\right|\\mathrm{d}x $$\n      <p>计算一个带绝对值的函数的定积分。</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3>(2) 极坐标情形</h3>\n      <p>曲线 $r = r_1(\\theta)$ 与 $r = r_2(\\theta)$ 与两射线 $\\theta = \\alpha$ 与 $\\theta = \\beta$（$0 &lt; \\beta - \\alpha \\leq 2\\pi$）所围成的曲边扇形的面积：</p>\n      $$ S=\\frac{1}{2}\\int_{\\alpha}^{\\beta}\\left|r_{1}^{2}(\\theta)-r_{2}^{2}(\\theta)\\right|\\mathrm{d}\\theta $$\n      <p>绝对值：保证差值非负。</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-002"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3>(3) 参数方程情形</h3>\n      <p>参数方程下的面积计算本质是直角坐标系下面积公式的换元法形式。给定参数方程：</p>\n      $$ \\begin{cases} x=x(t) \\\\ y=y(t) \\end{cases} \\Rightarrow y=f(x)=f[x(t)]=y(t) $$\n      $$ S=\\int_{a}^{b}f(x)\\mathrm{d}x=\\int_{x^{-1}(a)}^{x^{-1}(b)}f[x(t)]\\,\\mathrm{d}[x(t)]=\\int_{\\alpha}^{\\beta}y(t)\\,x'(t)\\,\\mathrm{d}t $$\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e1"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e2"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e3"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e4"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l10-fbox-001",
+      "type": "fbox",
+      "parent": "l10-s1",
+      "order": 0,
+      "anchor": "l10-fbox-001",
+      "title": "微元法推导",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">微元法推导</div>\n        <p>用大的面积减去小的面积，即 $S=\\int_{a}^{b}y_{1}\\mathrm{d}x-\\int_{a}^{b}y_{2}\\mathrm{d}x$</p>\n        <p>①取微元：$\\Delta S = |y_1(x) - y_2(x)| \\mathrm{d}x$</p>\n        <p>②积分：$S = \\int_{a}^{b} |y_1 - y_2| \\mathrm{d}x$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-note-003",
+      "type": "note",
+      "parent": "l10-s1",
+      "order": 1,
+      "anchor": "l10-note-003",
+      "title": "小提示",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>小提示</strong><p>随着学习的进行，知识会遗忘，所以要及时进行复习。及时复习的话，遗忘曲线就会出现许多\"跳跃间断点\"，复习2~3次，遗忘内容大幅度减少。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-fbox-002",
+      "type": "fbox",
+      "parent": "l10-s1",
+      "order": 2,
+      "anchor": "l10-fbox-002",
+      "title": "微元法推导",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">微元法推导</div>\n        <p>当 $\\mathrm{d}\\theta \\to 0$ 时，可将扇形区域近似看作三角形。</p>\n        <p>①用经过 O 的射线去切分扇形区域。</p>\n        <p>②取微元：用大\"三角形\"面积减去小\"三角形\"面积。</p>\n        $$ \\Delta S=\\frac{1}{2}r_{2}(\\theta) \\cdot r_{2}(\\theta)\\mathrm{d}\\theta-\\frac{1}{2}r_{1}(\\theta) \\cdot r_{1}(\\theta)\\mathrm{d}\\theta=\\frac{1}{2}\\left|r_{2}^{2}(\\theta)-r_{1}^{2}(\\theta)\\right|\\mathrm{d}\\theta $$\n        <p>③积分：$S = \\int_{\\alpha}^{\\beta} \\frac{1}{2} \\left| r_{2}^{2}(\\theta) - r_{1}^{2}(\\theta) \\right| \\mathrm{d}\\theta$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-e1",
+      "type": "example",
+      "parent": "l10-s1",
+      "order": 3,
+      "anchor": "e1",
+      "title": "例 10.1",
+      "sourceAnchor": "e1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-001"
+        }
+      ],
+      "label": "例 10.1",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n设 $A_n$ 是曲线 $y = x^n$ 与 $y = x^{n+1}\\ (n=1,2,\\cdots)$ 所围区域的面积，则 $\\lim\\limits_{n \\to \\infty} \\left( 2 \\sum\\limits_{k=1}^{n} A_k \\right)^n =$ ______。\n          "
+    },
+    {
+      "id": "l10-ans-001",
+      "type": "answer",
+      "parent": "l10-e1",
+      "order": 0,
+      "anchor": "l10-ans-001",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①求交点；②画图（见图10-1）；③套公式，做计算，得到 $A_n$ 的具体表达式；④代入 $A_n$，求极限。</div>"
+        },
+        {
+          "k": "child",
+          "id": "l10-fig-001"
+        },
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>由</p>\n            $$ \\begin{cases} y=x^{n}, \\\\ y=x^{n+1} \\end{cases} \\Rightarrow x^{n+1}-x^{n}=0 \\Rightarrow x^{n}(x-1)=0 \\Rightarrow x=0,\\ x=1, $$\n            <p>得 $y=x^{n}$ 与 $y=x^{n+1}$ 的交点为 $(0,0)$，$(1,1)$，故</p>\n            $$ A_{n}=\\int_{0}^{1}(x^{n}-x^{n+1})\\mathrm{d}x=\\left(\\frac{1}{n+1}x^{n+1}-\\frac{1}{n+2}x^{n+2}\\right)\\bigg|_{0}^{1}=\\frac{1}{n+1}-\\frac{1}{n+2} $$\n            <p>则</p>\n            $$ \\begin{aligned}\\lim_{n\\to\\infty}\\left(2\\sum_{k=1}^{n}A_{k}\\right)^{n}&amp;=\\lim_{n\\to\\infty}\\left[\\sum_{k=1}^{n}\\left(\\frac{2}{k+1}-\\frac{2}{k+2}\\right)\\right]^{n}\\\\&amp;=\\lim_{n\\to\\infty}\\left(\\frac{2}{2}-\\frac{2}{3}+\\frac{2}{3}-\\frac{2}{4}+\\cdots+\\frac{2}{n+1}-\\frac{2}{n+2}\\right)^{n}\\\\&amp;=\\lim_{n\\to\\infty}\\left(1-\\frac{2}{n+2}\\right)^{n}=\\mathrm{e}^{-2}.\\end{aligned} $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-004"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\mathrm{e}^{-2}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-fig-001",
+      "type": "figure-placeholder",
+      "parent": "l10-ans-001",
+      "order": 0,
+      "anchor": "l10-fig-001",
+      "title": "图10-1",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图10-1"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l10-note-004",
+      "type": "note",
+      "parent": "l10-ans-001",
+      "order": 1,
+      "anchor": "l10-note-004",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>可以把 $n$ 当作 $x$，无须用归结原则化为函数极限。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-e2",
+      "type": "example",
+      "parent": "l10-s1",
+      "order": 4,
+      "anchor": "e2",
+      "title": "例 10.2",
+      "sourceAnchor": "e2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-fig-002"
+        },
+        {
+          "k": "child",
+          "id": "l10-ans-002"
+        }
+      ],
+      "label": "例 10.2",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n求由摆线 $\\begin{cases} x=a(t-\\sin t), \\\\ y=a(1-\\cos t) \\end{cases}\\ (a&gt;0)$ 的一拱（见图10-2）与 $x$ 轴所围平面图形的面积。\n          "
+    },
+    {
+      "id": "l10-fig-002",
+      "type": "figure-placeholder",
+      "parent": "l10-e2",
+      "order": 0,
+      "anchor": "l10-fig-002",
+      "title": "图10-2",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图10-2"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l10-ans-002",
+      "type": "answer",
+      "parent": "l10-e2",
+      "order": 1,
+      "anchor": "l10-ans-002",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①画出摆线（考试不会给出图！！！）；②按照直角坐标系去理解参数方程，套直角坐标系下的面积公式进行计算。</div>\n<p>参数方程下所有对应点的函数值均相同：$\\begin{cases} x=x(t) \\\\ y=y(t) \\end{cases} \\Rightarrow y=f(x)=f[x(t)]=y(t)$。</p>\n            <p>例如：$\\begin{cases} x=2t \\\\ y=t^2 \\end{cases} \\Rightarrow y=\\frac{1}{4}x^2=f(x)=f[x(t)]=\\frac{1}{4}(2t)^2=t^2=y(t)$。</p>\n            <p><b>解：</b>当 $t=0$ 或 $t=2\\pi$ 时，$y=0$。故当 $t$ 由 $0$ 变到 $2\\pi$ 时，曲线正好成一拱，所以</p>\n            $$ \\begin{aligned}S&amp;=\\int_{0}^{2\\pi}y(x)\\mathrm{d}x\\xlongequal{x=a(t-\\sin t)}\\int_{0}^{2\\pi}a(1-\\cos t)[a(t-\\sin t)]'\\mathrm{d}t\\\\&amp;=\\int_{0}^{2\\pi}a^{2}(1-\\cos t)^{2}\\mathrm{d}t=a^{2}\\int_{0}^{2\\pi}(1-2\\cos t+\\cos^{2}t)\\mathrm{d}t\\\\&amp;=a^{2}\\int_{0}^{2\\pi}\\mathrm{d}t-2a^{2}\\int_{0}^{2\\pi}\\cos t\\mathrm{d}t+a^{2}\\int_{0}^{2\\pi}\\cos^{2}t\\mathrm{d}t\\\\&amp;=2a^{2}\\pi+4a^{2}\\int_{0}^{\\frac{\\pi}{2}}\\cos^{2}t\\mathrm{d}t=3a^{2}\\pi.\\end{aligned} $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-005"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$3a^{2}\\pi$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-005",
+      "type": "note",
+      "parent": "l10-ans-002",
+      "order": 0,
+      "anchor": "l10-note-005",
+      "title": "方法总结",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>方法总结</strong><p>参数方程下面积公式的本质：直角坐标系下的面积公式的换元法形式。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l10-e3",
+      "type": "example",
+      "parent": "l10-s1",
+      "order": 5,
+      "anchor": "e3",
+      "title": "例 10.3",
+      "sourceAnchor": "e3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-003"
+        }
+      ],
+      "label": "例 10.3",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n伯努利双纽线 $r^{2}=a^{2}\\cos 2\\theta$ 围成的图形的面积为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-003",
+      "type": "answer",
+      "parent": "l10-e3",
+      "order": 0,
+      "anchor": "l10-ans-003",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①画图；②套公式，做计算（借助对称性简化计算）。</div>\n<p><b>解：</b>如图10-3所示，利用对称性，所求图形面积是阴影部分面积的4倍。阴影部分的图形由射线 $\\theta=0$，$\\theta=\\frac{\\pi}{4}$ 与伯努利双纽线 $r^{2}=a^{2}\\cos 2\\theta$ 围成，于是所求的平面图形面积为</p>"
+        },
+        {
+          "k": "child",
+          "id": "l10-fig-003"
+        },
+        {
+          "k": "html",
+          "html": "\n            $$ S=4\\int_{0}^{\\frac{\\pi}{4}}\\frac{1}{2}a^{2}\\cos 2\\theta\\,\\mathrm{d}\\theta=a^{2}\\sin 2\\theta\\Big|_{0}^{\\frac{\\pi}{4}}=a^{2}. $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$a^{2}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-fig-003",
+      "type": "figure-placeholder",
+      "parent": "l10-ans-003",
+      "order": 0,
+      "anchor": "l10-fig-003",
+      "title": "图10-3",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图10-3"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l10-e4",
+      "type": "example",
+      "parent": "l10-s1",
+      "order": 6,
+      "anchor": "e4",
+      "title": "例 10.4",
+      "sourceAnchor": "e4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-004"
+        }
+      ],
+      "label": "例 10.4",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n求曲线 $y = e^{-x} \\sin x\\ (x \\geq 0)$ 与 $x$ 轴所围平面图形的面积。\n          "
+    },
+    {
+      "id": "l10-ans-004",
+      "type": "answer",
+      "parent": "l10-e4",
+      "order": 0,
+      "anchor": "l10-ans-004",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①画图（如图10-4所示）；②套公式：$S = \\int_{0}^{+\\infty} e^{-x} |\\sin x| \\mathrm{d}x$（保持非负，对应图形在x轴下方的部分向上翻折）；③做计算（难度在于处理绝对值）。</div>"
+        },
+        {
+          "k": "child",
+          "id": "l10-fig-004"
+        },
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>$S = \\int_{0}^{+\\infty} e^{-x} |\\sin x| \\mathrm{d}x = \\lim\\limits_{n \\to \\infty} \\sum\\limits_{k=0}^{n} \\left| \\int_{k\\pi}^{(k+1)\\pi} e^{-x} \\sin x \\mathrm{d}x \\right|$，其中\"前世今生\"见例8.5③：</p>\n            $$ \\begin{aligned}\\int_{k\\pi}^{(k+1)\\pi}\\mathrm{e}^{-x}\\sin x\\mathrm{d}x&amp;=\\frac{1}{2}\\left|\\begin{matrix}(\\mathrm{e}^{-x})'&amp;(\\sin x)'\\\\ \\mathrm{e}^{-x}&amp;\\sin x\\end{matrix}\\right|_{k\\pi}^{(k+1)\\pi}\\\\&amp;=-\\frac{1}{2}\\mathrm{e}^{-x}(\\cos x+\\sin x)\\Bigg|_{k\\pi}^{(k+1)\\pi}\\\\&amp;=-\\frac{1}{2}\\mathrm{e}^{-(k+1)\\pi}\\cdot(-1)^{k+1}+\\frac{1}{2}\\mathrm{e}^{-k\\pi}\\cdot(-1)^{k}\\\\&amp;=\\frac{(-1)^{k}}{2}\\mathrm{e}^{-k\\pi}(\\mathrm{e}^{-\\pi}+1),\\end{aligned} $$\n            <p>故</p>\n            $$ S=\\frac{\\mathrm{e}^{-\\pi}+1}{2}\\lim_{n\\to\\infty}\\sum_{k=0}^{n}\\left(\\mathrm{e}^{-\\pi}\\right)^{k}=\\frac{\\mathrm{e}^{-\\pi}+1}{2}\\cdot\\frac{1}{1-\\mathrm{e}^{-\\pi}}=\\frac{\\mathrm{e}^{-\\pi}+1}{2(1-\\mathrm{e}^{-\\pi})}. $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{\\mathrm{e}^{-\\pi}+1}{2(1-\\mathrm{e}^{-\\pi})}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-fig-004",
+      "type": "figure-placeholder",
+      "parent": "l10-ans-004",
+      "order": 0,
+      "anchor": "l10-fig-004",
+      "title": "图10-4",
+      "sourceAnchor": null,
+      "content": [],
+      "data": {
+        "figures": [
+          "图10-4"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l10-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "用定积分表达和计算旋转体的体积",
+      "sourceAnchor": "s2",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>用定积分表达和计算旋转体的体积</h2>\n\n      <h3>(1) 绕 x 轴旋转</h3>\n      <p>曲线 $y = y(x)$ 与 $x = a$，$x = b\\ (a &lt; b)$ 及 $x$ 轴围成的曲边梯形绕 $x$ 轴旋转一周所得到的旋转体的体积为：</p>\n      $$ V_{x}=\\int_{a}^{b}\\pi y^{2}(x)\\,\\mathrm{d}x $$\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e5"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3>(2) 绕 y 轴旋转</h3>\n      <p>曲线 $y = y(x)$ 与 $x = a$，$x = b\\ (0 \\leq a &lt; b)$ 及 $x$ 轴围成的曲边梯形绕 $y$ 轴旋转一周所得到的旋转体的体积为：</p>\n      $$ V_{y}=2\\pi\\int_{a}^{b}x\\left|y(x)\\right|\\mathrm{d}x $$\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-004"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-sum-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e6"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3>(3) 平面曲线绕定直线旋转</h3>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-008"
+        },
+        {
+          "k": "html",
+          "html": "\n      <p>平面曲线 $L: y = f(x)$，$a \\leq x \\leq b$，且 $f(x)$ 可导。定直线 $L_0: Ax+By+C=0$，且过 $L_0$ 的任一条垂线与 $L$ 至多有一个交点，则 $L$ 绕 $L_0$ 旋转一周所得旋转体的体积为：</p>\n      $$ V=\\frac{\\pi}{(A^{2}+B^{2})^{\\frac{3}{2}}}\\int_{a}^{b}[Ax+Bf(x)+C]^{2}\\left|Af'(x)-B\\right|\\mathrm{d}x $$\n      <p>特别地，若 $A = C = 0$，$B \\neq 0$，则 $L_0$ 为 $y = 0$（$x$ 轴），公式退化为：</p>\n      $$ V=\\pi\\int_{a}^{b}f^{2}(x)\\mathrm{d}x $$\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e7"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l10-fbox-003",
+      "type": "fbox",
+      "parent": "l10-s2",
+      "order": 0,
+      "anchor": "l10-fbox-003",
+      "title": "微元法推导",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">微元法推导</div>\n        <p>①取微元 → $y(x)$ \"小硬币\"</p>\n        <p>②$\\Delta V=\\pi y^{2}(x)\\mathrm{d}x$</p>\n        <p>③积分：$V_x = \\int_a^b \\pi y^2(x) \\mathrm{d}x$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-e5",
+      "type": "example",
+      "parent": "l10-s2",
+      "order": 1,
+      "anchor": "e5",
+      "title": "例 10.5",
+      "sourceAnchor": "e5",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-005"
+        }
+      ],
+      "label": "例 10.5",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n求曲线 $y = e^{-\\frac{x}{2}} \\sqrt{\\sin x}$ 在 $[0, 2\\pi]$ 部分与 $x$ 轴围成的平面图形绕 $x$ 轴旋转一周所成的旋转体的体积。\n          "
+    },
+    {
+      "id": "l10-ans-005",
+      "type": "answer",
+      "parent": "l10-e5",
+      "order": 0,
+      "anchor": "l10-ans-005",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①确定 $x$ 的取值范围：$\\sqrt{\\sin x} \\Rightarrow \\sin x \\geqslant 0 \\Rightarrow x \\in [0, \\pi]$；②套公式：$V_{x}=\\int_{0}^{\\pi}\\pi(e^{-\\frac{x}{2}}\\sqrt{\\sin x})^{2}\\mathrm{d}x$。</div>\n<p><b>解：</b>$y = e^{-\\frac{x}{2}} \\sqrt{\\sin x}$ 在 $[0, \\pi]$ 上存在，在 $(\\pi, 2\\pi)$ 内不存在，故</p>\n            $$ V=\\int_{0}^{\\pi}\\pi y^{2}(x)\\mathrm{d}x=\\int_{0}^{\\pi}\\pi\\mathrm{e}^{-x}\\sin x\\mathrm{d}x\\xlongequal{\\text{见注}}\\frac{1}{2}\\pi(1+\\mathrm{e}^{-\\pi}) $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-006"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{1}{2}\\pi(1+\\mathrm{e}^{-\\pi})$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-006",
+      "type": "note",
+      "parent": "l10-ans-005",
+      "order": 0,
+      "anchor": "l10-note-006",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>$\\int_{0}^{\\pi}\\pi\\mathrm{e}^{-x}\\sin x\\mathrm{d}x=\\frac{\\pi}{2}\\left|\\begin{matrix}(\\mathrm{e}^{-x})'&amp;(\\sin x)'\\\\ \\mathrm{e}^{-x}&amp;\\sin x\\end{matrix}\\right|_{0}^{\\pi}=-\\frac{\\pi}{2}(\\cos x+\\sin x)\\mathrm{e}^{-x}\\bigg|_{0}^{\\pi}=\\frac{\\pi}{2}(\\mathrm{e}^{-\\pi}+1)$。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-fbox-004",
+      "type": "fbox",
+      "parent": "l10-s2",
+      "order": 2,
+      "anchor": "l10-fbox-004",
+      "title": "微元法推导（柱壳法）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">微元法推导（柱壳法）</div>\n        <p>取 $[x, x+\\Delta x]\\ (\\Delta x &gt; 0)$，得到一个小竖条，此小竖条绕着 $y$ 轴旋转一周，成为一个\"圆柱壳\"，将其沿任何一条竖线\"切开\"，可展开为一个\"长方体\"，其体积为：</p>\n        $$ \\mathrm{d}V_{y}=2\\pi x\\,|y(x)|\\,\\mathrm{d}x $$\n        $$ V_{y}=2\\pi\\int_{a}^{b}x\\left|y(x)\\right|\\mathrm{d}x $$\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-sum-001",
+      "type": "summary",
+      "parent": "l10-s2",
+      "order": 3,
+      "anchor": "l10-sum-001",
+      "title": "总结",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">总结</div>\n        <p>$V_x = \\pi \\int_a^b \\square^2 \\mathrm{d}x$，往\"$\\square$\"里代</p>\n        <p>$V_y = 2\\pi \\int_a^b x |\\square| \\mathrm{d}x$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-e6",
+      "type": "example",
+      "parent": "l10-s2",
+      "order": 4,
+      "anchor": "e6",
+      "title": "例 10.6",
+      "sourceAnchor": "e6",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-006"
+        }
+      ],
+      "label": "例 10.6",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n设函数 $f(x)$ 的定义域为 $(0, +\\infty)$，且满足 $2f(x) + x^2 f\\left(\\frac{1}{x}\\right) = \\frac{x^2 + 2x}{\\sqrt{1 + x^2}}$。求 $f(x)$，并求曲线 $y = f(x)$，直线 $y = \\frac{1}{2}$，$y = \\frac{\\sqrt{3}}{2}$ 及 $y$ 轴所围图形绕 $x$ 轴旋转一周所成旋转体的体积。\n          "
+    },
+    {
+      "id": "l10-ans-006",
+      "type": "answer",
+      "parent": "l10-e6",
+      "order": 0,
+      "anchor": "l10-ans-006",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①$x$ 与 $y$ 地位交换，求出 $y=f(x) \\Rightarrow x=\\varphi(y)$；②套 $V_y$ 体积公式，$y$ 作自变量，$x$ 作因变量，有 $V = 2\\pi\\int_{\\frac{1}{2}}^{\\frac{\\sqrt{3}}{2}} x y \\mathrm{d}y$。</div>\n<p><b>解：</b>由例1.2知</p>\n            $$ \\frac{x}{\\sqrt{1+x^2}}=f(x)\\ (x&gt;0). $$\n            <p>由 $y=\\frac{x}{\\sqrt{1+x^2}}$ 得 $x=\\frac{y}{\\sqrt{1-y^2}}\\ (0&lt;y&lt;1)$，从而旋转体的体积为</p>\n            $$ \\begin{aligned}V&amp;=2\\pi\\int_{\\frac{1}{2}}^{\\frac{\\sqrt{3}}{2}}xy\\mathrm{d}y=2\\pi\\int_{\\frac{1}{2}}^{\\frac{\\sqrt{3}}{2}}\\frac{y^{2}}{\\sqrt{1-y^{2}}}\\mathrm{d}y\\\\ &amp;\\xlongequal{\\text{令 } y=\\sin t}2\\pi\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\sin^{2}t\\mathrm{d}t=2\\pi\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\frac{1-\\cos 2t}{2}\\mathrm{d}t\\\\ &amp;=\\frac{\\pi^{2}}{6}.\\end{aligned} $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-007"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$f(x)=\\dfrac{x}{\\sqrt{1+x^2}}\\ (x&gt;0)$；体积 $V=\\dfrac{\\pi^2}{6}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-007",
+      "type": "note",
+      "parent": "l10-ans-006",
+      "order": 0,
+      "anchor": "l10-note-007",
+      "title": "方法总结",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>方法总结</strong>学会利用反函数，将绕 $x$ 轴旋转用 $V_y$ 的体积公式表示出来。\n\n            <p><b>注：</b>此题增加了2个综合性考查：①要把 $f(x)$ 求出来；② $x, y$ 地位交换，先反解，再套公式计算。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l10-note-008",
+      "type": "note",
+      "parent": "l10-s2",
+      "order": 5,
+      "anchor": "l10-note-008",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>若出现2个及以上的交点，则不适用。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-note-009",
+      "type": "note",
+      "parent": "l10-s2",
+      "order": 6,
+      "anchor": "l10-note-009",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>掌握住此结论，会套公式即可。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-e7",
+      "type": "example",
+      "parent": "l10-s2",
+      "order": 7,
+      "anchor": "e7",
+      "title": "例 10.7",
+      "sourceAnchor": "e7",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-007"
+        }
+      ],
+      "label": "例 10.7",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n过坐标原点作曲线 $y = e^{x}$ 的切线，该切线与曲线 $y = e^{x}$ 以及 $x$ 轴围成的向 $x$ 轴负向无限伸展的平面图形记为 $D$。求：\n        <p>(1) $D$ 的面积 $A$；</p>\n        <p>(2) $D$ 绕直线 $x=1$ 旋转一周所成的旋转体的体积 $V$。</p>\n          "
+    },
+    {
+      "id": "l10-ans-007",
+      "type": "answer",
+      "parent": "l10-e7",
+      "order": 0,
+      "anchor": "l10-ans-007",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>先求切点与切线方程，进而套面积公式和旋转体体积公式。</div>\n<p><b>解：</b>设切点坐标为 $P(x_0, y_0)$，曲线 $y=e^x$ 在点 $P$ 的切线斜率为 $y'(x_0)=e^{x_0}$，切线方程为 $y-y_0=e^{x_0}(x-x_0)$。因为该切线经过点 $(0,0)$，所以 $-y_0=-x_0e^{x_0}$。又因为 $y_0=e^{x_0}$，代入求得 $x_0=1$，从而 $y_0=e$，切线方程为 $y=ex$。</p>\n            <p><b>(1)</b>取<b>水平条面积</b>微元（若取竖直条面积微元则较为麻烦，故不建议），则 $D$ 的面积：</p>\n            $$ \\begin{aligned}A&amp;=\\int_{0}^{\\mathrm{e}}\\left(\\frac{y}{\\mathrm{e}}-\\ln y\\right)\\mathrm{d}y\\xrightarrow{\\int\\ln y\\mathrm{d}y=y\\ln y-y+C}\\\\&amp;=\\frac{1}{\\mathrm{e}}\\cdot\\frac{y^{2}}{2}\\bigg|_{0}^{\\mathrm{e}}-(y\\ln y-y)\\Bigg|_{\\substack{\\mathrm{e}\\\\0\\\\ \\downarrow\\\\ \\text{求极限 } y\\to 0^{+}}}^{\\mathrm{e}}\\\\&amp;=\\frac{\\mathrm{e}}{2}+\\lim_{y\\to 0^{+}}y\\ln y=\\frac{\\mathrm{e}}{2}.\\end{aligned} $$\n            <p><b>(2)</b>方法一：$D$ 绕直线 $x=1$ 旋转一周所成的旋转体的体积微元为（先取微元，用\"大体积\"减去\"小体积\"）：</p>\n            $$ \\mathrm{d}V=\\left[\\pi(1-\\ln y)^2-\\pi\\left(1-\\frac{y}{\\mathrm{e}}\\right)^2\\right]\\mathrm{d}y $$\n            <p>从而</p>\n            $$ \\begin{aligned}V&amp;=\\pi\\int_{0}^{\\mathrm{e}}\\left(\\ln^{2}y-2\\ln y+\\frac{2y}{\\mathrm{e}}-\\frac{y^{2}}{\\mathrm{e}^{2}}\\right)\\mathrm{d}y\\\\&amp;=\\pi\\left(y\\ln^{2}y-4y\\ln y+4y+\\frac{y^{2}}{\\mathrm{e}}-\\frac{y^{3}}{3\\mathrm{e}^{2}}\\right)\\bigg|_{0}^{\\mathrm{e}}=\\frac{5}{3}\\pi\\mathrm{e}.\\end{aligned} $$\n            <p>方法二（直接套公式）：$L_0: x=1 \\Rightarrow A=1, B=0, C=-1$。$L: y_{\\text{大}}=e^{x}, y_{\\text{小}}=ex$。由</p>\n            $$ V=\\frac{\\pi}{(A^{2}+B^{2})^{\\frac{3}{2}}}\\int_{a}^{b}[Ax+Bf(x)+C]^{2}\\left|Af'(x)-B\\right|\\mathrm{d}x $$\n            <p>得</p>\n            $$ \\begin{aligned}V_{\\text{大}}&amp;=\\pi\\int_{-\\infty}^{1}(x-1)^{2}\\mathrm{e}^{x}\\mathrm{d}x,\\quad V_{\\text{小}}=\\pi\\int_{0}^{1}(x-1)^{2}e\\mathrm{d}x,\\\\ V&amp;=V_{\\text{大}}-V_{\\text{小}}=\\frac{5\\pi\\mathrm{e}}{3}.\\end{aligned} $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>(1) $A=\\dfrac{\\mathrm{e}}{2}$；(2) $V=\\dfrac{5}{3}\\pi\\mathrm{e}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-s3",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s3",
+      "title": "用定积分表达和计算函数的平均值",
+      "sourceAnchor": "s3",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>用定积分表达和计算函数的平均值</h2>\n      <p>设 $x \\in [a, b]$，函数 $y(x)$ 在 $[a, b]$ 上的平均值为：</p>\n      $$ \\bar{y} = \\frac{1}{b - a} \\int_{a}^{b} y(x) \\mathrm{d}x \\Rightarrow \\bar{y} = y(\\xi),\\ \\xi \\in [a, b] $$\n      <p>（由积分中值定理可得）</p>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e8"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "03",
+        "secLabel": "SECTION 03"
+      }
+    },
+    {
+      "id": "l10-e8",
+      "type": "example",
+      "parent": "l10-s3",
+      "order": 0,
+      "anchor": "e8",
+      "title": "例 10.8",
+      "sourceAnchor": "e8",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-008"
+        }
+      ],
+      "label": "例 10.8",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n设 $f(x)$ 连续，且 $f(x+2)-f(x)=x$，$\\int_{0}^{2}f(x)\\mathrm{d}x=0$，则 $f(x)$ 在 $[1,3]$ 上的平均值为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-008",
+      "type": "answer",
+      "parent": "l10-e8",
+      "order": 0,
+      "anchor": "l10-ans-008",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①套公式：$\\overline{f}=\\frac{1}{3-1}\\int_{1}^{3}f(x)\\mathrm{d}x$；②观察 $f(x+2)-f(x)$ 联想到：令 $F(x)=\\int_{x}^{x+2}f(t)\\mathrm{d}t$，则 $F'(x)=f(x+2)-f(x)=x$。</div>\n<p><b>解：</b>记 $F(x)=\\int_{x}^{x+2}f(t)\\mathrm{d}t$，则</p>\n            $$ F'(x)=f(x+2)-f(x)=x, $$\n            <p>故</p>\n            $$ F(x)=\\int x\\mathrm{d}x=\\frac{1}{2}x^{2}+C. $$\n            <p>由 $F(0)=\\int_{0}^{2}f(x)\\mathrm{d}x=0=C$，得 $F(x)=\\frac{1}{2}x^{2}$，则 $\\int_{1}^{3}f(x)\\mathrm{d}x=F(1)=\\frac{1}{2}$，故</p>\n            $$ \\overline{f}=\\frac{1}{3-1}\\int_{1}^{3}f(x)\\mathrm{d}x=\\frac{1}{2}F(1)=\\frac{1}{4}. $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-010"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{1}{4}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-010",
+      "type": "note",
+      "parent": "l10-ans-008",
+      "order": 0,
+      "anchor": "l10-note-010",
+      "title": "方法总结",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>方法总结</strong><p>学会观察条件，得到有效信息，产生联想，进而快速解题。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l10-s4",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "s4",
+      "title": "其他几何应用（仅数学一、数学二）",
+      "sourceAnchor": "s4",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>其他几何应用（仅数学一、数学二）</h2>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-011"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s4-1\">(1) 平面上的曲边梯形的形心坐标公式</h3>\n      <p>设平面区域 $D=\\{(x,y) \\mid 0 \\leq y \\leq f(x),\\ a \\leq x \\leq b\\}$，$y = f(x)$ 在 $[a,b]$ 上连续。形心坐标 $\\bar{x}$、$\\bar{y}$ 的计算公式为（套公式，记住结论即可）：</p>\n      $$ \\overline{x}=\\frac{\\iint\\limits_{D}x\\mathrm{d}\\sigma}{\\iint\\limits_{D}\\mathrm{d}\\sigma}=\\frac{\\int_{a}^{b}\\mathrm{d}x\\int_{0}^{f(x)}x\\mathrm{d}y}{\\int_{a}^{b}\\mathrm{d}x\\int_{0}^{f(x)}\\mathrm{d}y}=\\frac{\\int_{a}^{b}x f(x)\\mathrm{d}x}{\\int_{a}^{b}f(x)\\mathrm{d}x} $$\n      $$ \\overline{y}=\\frac{\\iint\\limits_{D}y\\mathrm{d}\\sigma}{\\iint\\limits_{D}\\mathrm{d}\\sigma}=\\frac{\\int_{a}^{b}\\mathrm{d}x\\int_{0}^{f(x)}y\\mathrm{d}y}{\\int_{a}^{b}\\mathrm{d}x\\int_{0}^{f(x)}\\mathrm{d}y}=\\frac{\\frac{1}{2}\\int_{a}^{b}f^{2}(x)\\mathrm{d}x}{\\int_{a}^{b}f(x)\\mathrm{d}x} $$\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e9"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s4-2\">(2) 平面曲线的弧长</h3>\n      <p>三种坐标系下的弧长公式：</p>\n      <ul>\n        <li><b>①直角坐标：</b>若平面光滑曲线由 $y = y(x)\\ (a \\leq x \\leq b)$ 给出，则 $s = \\int_{a}^{b} \\sqrt{1 + [y'(x)]^2} \\mathrm{d}x$。</li>\n        <li><b>②参数方程：</b>若由 $\\begin{cases} x=x(t) \\\\ y=y(t) \\end{cases}\\ (\\alpha \\leq t \\leq \\beta)$ 给出，则 $s = \\int_{\\alpha}^{\\beta} \\sqrt{[x'(t)]^2 + [y'(t)]^2} \\mathrm{d}t$。</li>\n        <li><b>③极坐标：</b>若由 $r = r(\\theta)\\ (\\alpha \\leq \\theta \\leq \\beta)$ 给出，则 $s = \\int_{\\alpha}^{\\beta} \\sqrt{[r(\\theta)]^2 + [r'(\\theta)]^2} \\mathrm{d}\\theta$。</li>\n      </ul>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e10"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e11"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s4-3\">(3) 旋转曲面的面积（侧面积）</h3>\n      <p>在弧长公式基础上多乘了 $2\\pi|y(x)|$。算体积用 $\\mathrm{d}x$，算侧面积用 $\\mathrm{d}s$。</p>\n      $$ S=\\int_{a}^{b}2\\pi\\left|f(x)\\right|\\mathrm{d}s $$\n      <p>三种坐标系下的侧面积公式：</p>\n      <ul>\n        <li><b>①直角坐标：</b>$S=2\\pi\\int_{a}^{b}\\left|y\\right|\\sqrt{1+\\left(y'\\right)^{2}}\\mathrm{d}x$</li>\n        <li><b>②参数方程：</b>$S=2\\pi\\int_{\\alpha}^{\\beta}\\left|y(t)\\right|\\sqrt{\\left(x'\\right)^{2}+\\left(y'\\right)^{2}}\\mathrm{d}t$</li>\n        <li><b>③极坐标：</b>$S=2\\pi\\int_{\\alpha}^{\\beta}\\left|r(\\theta)\\sin\\theta\\right|\\sqrt{\\left[r(\\theta)\\right]^{2}+\\left[r'(\\theta)\\right]^{2}}\\mathrm{d}\\theta$</li>\n      </ul>\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e12"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e13"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s4-4\">(4) 平行截面面积为已知的立体体积</h3>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-014"
+        },
+        {
+          "k": "html",
+          "html": "\n      <p>在区间 $[a, b]$ 上，垂直于 $x$ 轴的平面截立体 $\\Omega$ 所得到的截面面积为 $x$ 的连续函数 $A(x)$，取体积微元：$\\mathrm{d}V=A(x)\\mathrm{d}x$，则 $\\Omega$ 的体积为：</p>\n      $$ V=\\int_{a}^{b}A(x)\\mathrm{d}x $$\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-e14"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "04",
+        "secLabel": "SECTION 04"
+      }
+    },
+    {
+      "id": "l10-note-011",
+      "type": "note",
+      "parent": "l10-s4",
+      "order": 0,
+      "anchor": "l10-note-011",
+      "title": "说明",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>说明</strong><p>以下内容仅数学一、数学二考查。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-e9",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 1,
+      "anchor": "e9",
+      "title": "例 10.9",
+      "sourceAnchor": "e9",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-009"
+        }
+      ],
+      "label": "例 10.9",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n设曲线 $L$ 的方程为 $y = \\frac{1}{4}x^2 - \\frac{1}{2}\\ln x$，$1 \\leq x \\leq e$，$D$ 是由曲线 $L$ 和直线 $x = 1$，$x = e$ 及 $x$ 轴围成的平面图形，则 $D$ 的形心的横坐标为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-009",
+      "type": "answer",
+      "parent": "l10-e9",
+      "order": 0,
+      "anchor": "l10-ans-009",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>直接套公式得 $\\overline{x} = \\dfrac{\\int_{1}^{e} x \\left( \\frac{1}{4} x^{2} - \\frac{1}{2} \\ln x \\right) \\mathrm{d}x}{\\int_{1}^{e} \\left( \\frac{1}{4} x^{2} - \\frac{1}{2} \\ln x \\right) \\mathrm{d}x}$。</div>\n<p><b>解：</b>平面图形 $D$ 的形心的横坐标的计算公式为 $\\overline{x}=\\frac{\\int_{1}^{e}xy\\mathrm{d}x}{\\int_{1}^{e}y\\mathrm{d}x}$，其中</p>\n            $$ \\int_{1}^{e}xy\\mathrm{d}x=\\int_{1}^{e}x\\left(\\frac{1}{4}x^{2}-\\frac{1}{2}\\ln x\\right)\\mathrm{d}x=\\left(\\frac{1}{16}x^{4}-\\frac{1}{4}x^{2}\\ln x+\\frac{1}{8}x^{2}\\right)\\bigg|_{1}^{e}=\\frac{1}{16}(e^{2}+1)(e^{2}-3) $$\n            $$ \\int_{1}^{e}y\\mathrm{d}x=\\int_{1}^{e}\\left(\\frac{1}{4}x^{2}-\\frac{1}{2}\\ln x\\right)\\mathrm{d}x=\\left(\\frac{1}{12}x^{3}-\\frac{1}{2}x\\ln x+\\frac{1}{2}x\\right)\\bigg|_{1}^{e}=\\frac{1}{12}e^{3}-\\frac{7}{12} $$\n            <p>所以 $D$ 的形心的横坐标为</p>\n            $$ \\overline{x}=\\frac{\\frac{1}{16}(e^{2}+1)(e^{2}-3)}{\\frac{1}{12}e^{3}-\\frac{7}{12}}=\\frac{3(e^{2}+1)(e^{2}-3)}{4(e^{3}-7)}. $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-012"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{3(e^{2}+1)(e^{2}-3)}{4(e^{3}-7)}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-012",
+      "type": "note",
+      "parent": "l10-ans-009",
+      "order": 0,
+      "anchor": "l10-note-012",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>考研题答案未必简洁，要多做计算。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-e10",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 2,
+      "anchor": "e10",
+      "title": "例 10.10",
+      "sourceAnchor": "e10",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-010"
+        }
+      ],
+      "label": "例 10.10",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n曲线 $y = \\ln(1 - x^2)$ 上相应于 $0 \\leq x \\leq \\frac{1}{2}$ 的一段弧的长度为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-010",
+      "type": "answer",
+      "parent": "l10-e10",
+      "order": 0,
+      "anchor": "l10-ans-010",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>只需套公式，做计算即可，不用画图。</div>\n<p><b>解：</b></p>\n            $$ \\begin{aligned}s&amp;=\\int_{0}^{\\frac{1}{2}}\\sqrt{1+(y')^{2}}\\mathrm{d}x=\\int_{0}^{\\frac{1}{2}}\\sqrt{1+\\left(\\frac{-2x}{1-x^{2}}\\right)^{2}}\\mathrm{d}x=\\int_{0}^{\\frac{1}{2}}\\frac{1+x^{2}}{1-x^{2}}\\mathrm{d}x\\\\ &amp;=\\int_{0}^{\\frac{1}{2}}\\frac{x^{2}-1+2}{1-x^{2}}\\mathrm{d}x=\\int_{0}^{\\frac{1}{2}}\\left(\\frac{2}{1-x^{2}}-1\\right)\\mathrm{d}x\\\\ &amp;=\\int_{0}^{\\frac{1}{2}}\\left(\\frac{1}{1+x}+\\frac{1}{1-x}-1\\right)\\mathrm{d}x=\\ln 3-\\frac{1}{2}.\\end{aligned} $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\ln 3 - \\dfrac{1}{2}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-e11",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 3,
+      "anchor": "e11",
+      "title": "例 10.11",
+      "sourceAnchor": "e11",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-011"
+        }
+      ],
+      "label": "例 10.11",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n阿基米德螺线 $r = \\theta$ 上相应于 $\\theta$ 从 $0$ 到 $2\\pi$ 一段的弧长为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-011",
+      "type": "answer",
+      "parent": "l10-e11",
+      "order": 0,
+      "anchor": "l10-ans-011",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>套极坐标求弧长的公式。</div>\n<p><b>解：</b>由题意，所求弧长为</p>\n            $$ \\begin{aligned}s&amp;=\\int_{0}^{2\\pi}\\sqrt{[r(\\theta)]^{2}+[r'(\\theta)]^{2}}\\mathrm{d}\\theta=\\int_{0}^{2\\pi}\\sqrt{\\theta^{2}+1^{2}}\\mathrm{d}\\theta\\\\ &amp;=\\int_{0}^{2\\pi}\\sqrt{1+\\theta^{2}}\\mathrm{d}\\theta\\\\ &amp;=\\left[\\frac{\\theta}{2}\\sqrt{1+\\theta^{2}}+\\frac{1}{2}\\ln\\left(\\theta+\\sqrt{1+\\theta^{2}}\\right)\\right]\\Bigg|_{0}^{2\\pi}\\\\ &amp;=\\pi\\sqrt{1+4\\pi^{2}}+\\frac{1}{2}\\ln\\left(2\\pi+\\sqrt{1+4\\pi^{2}}\\right).\\end{aligned} $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\pi\\sqrt{1+4\\pi^{2}}+\\dfrac{1}{2}\\ln\\left(2\\pi+\\sqrt{1+4\\pi^{2}}\\right)$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-e12",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 4,
+      "anchor": "e12",
+      "title": "例 10.12",
+      "sourceAnchor": "e12",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-012"
+        }
+      ],
+      "label": "例 10.12",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n曲线 $y = \\sqrt{x-1}$（$1 \\leq x \\leq 2$）绕 $x$ 轴旋转一周所得到的旋转体的表面积为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-012",
+      "type": "answer",
+      "parent": "l10-e12",
+      "order": 0,
+      "anchor": "l10-ans-012",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>曲线 $y = \\sqrt{x-1}$（$1 \\leq x \\leq 2$）绕 $x$ 轴旋转一周所得到的旋转体的表面积为</p>\n            $$ S=\\int_{1}^{2}2\\pi y\\sqrt{1+(y')^{2}}\\mathrm{d}x=\\pi\\int_{1}^{2}\\sqrt{4x-3}\\mathrm{d}x=\\frac{\\pi}{6}(5\\sqrt{5}-1). $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-013"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{\\pi}{6}(5\\sqrt{5}-1)$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-013",
+      "type": "note",
+      "parent": "l10-ans-012",
+      "order": 0,
+      "anchor": "l10-note-013",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>算出来多少就是多少，不用担心结果古怪。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-e13",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 5,
+      "anchor": "e13",
+      "title": "例 10.13",
+      "sourceAnchor": "e13",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-013"
+        }
+      ],
+      "label": "例 10.13",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n已知星形线的方程为 $\\begin{cases} x=2\\cos^{3}t, \\\\ y=2\\sin^{3}t, \\end{cases}$ 则它绕 $x$ 轴旋转一周而成的旋转体的表面积为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-013",
+      "type": "answer",
+      "parent": "l10-e13",
+      "order": 0,
+      "anchor": "l10-ans-013",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>利用对称性算出 $y$ 轴右侧的表面积，再乘以 $2$ 即可。套公式：$S = \\int_{\\alpha}^{\\beta} 2\\pi |y(t)| \\sqrt{(x_t')^{2} + (y_t')^{2}} \\mathrm{d}t$，再做计算。</div>\n<p><b>解：</b>旋转体的表面积为</p>\n            $$ \\begin{aligned}S&amp;=2\\int_{0}^{\\frac{\\pi}{2}}2\\pi y\\sqrt{\\left(x_t'\\right)^{2}+\\left(y_t'\\right)^{2}}\\mathrm{d}t\\\\&amp;=4\\pi\\int_{0}^{\\frac{\\pi}{2}}2\\sin^{3}t\\cdot 6\\sin t\\cos t\\mathrm{d}t\\\\&amp;=48\\pi\\int_{0}^{\\frac{\\pi}{2}}\\sin^{4}t\\mathrm{d}(\\sin t)\\\\&amp;=48\\pi\\cdot\\frac{\\sin^{5}t}{5}\\Bigg|_{0}^{\\frac{\\pi}{2}}=\\frac{48}{5}\\pi.\\end{aligned} $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{48}{5}\\pi$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-014",
+      "type": "note",
+      "parent": "l10-s4",
+      "order": 6,
+      "anchor": "l10-note-014",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>考研历史上尚未出现过，考题不太好出。旋转体体积是其特例。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-e14",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 7,
+      "anchor": "e14",
+      "title": "例 10.14",
+      "sourceAnchor": "e14",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-014"
+        }
+      ],
+      "label": "例 10.14",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n曲线 $y=\\sqrt{x}$ 与 $y=x$ 所围平面有界区域绕直线 $y=x$ 旋转一周所得旋转体的体积为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-014",
+      "type": "answer",
+      "parent": "l10-e14",
+      "order": 0,
+      "anchor": "l10-ans-014",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>$r=\\frac{\\sqrt{x}-x}{\\sqrt{2}}$。取微元：$\\mathrm{d}V = \\pi \\cdot \\left( \\frac{\\sqrt{x} - x}{\\sqrt{2}} \\right)^2 \\cdot \\sqrt{2} \\mathrm{d}x$。</div>\n<p><b>解：</b>$y=\\sqrt{x}$ 与 $y=x$ 交于点 $(0,0)$，$(1,1)$。曲线 $y=\\sqrt{x}$ 上的点到 $y=x$ 的距离为 $r=\\frac{\\sqrt{x}-x}{\\sqrt{2}}$，故垂直于 $x$ 轴的平面截\"该旋转体\"所得的截面面积为 $A(x)=\\sqrt{2}\\pi\\left(\\frac{\\sqrt{x}-x}{\\sqrt{2}}\\right)^{2}$。因此，旋转体的体积为</p>\n            $$ V=\\int_{0}^{1}\\sqrt{2}\\pi\\left(\\frac{\\sqrt{x}-x}{\\sqrt{2}}\\right)^{2}\\mathrm{d}x=\\int_{0}^{1}\\frac{\\pi}{\\sqrt{2}}(x-2x^{\\frac{3}{2}}+x^{2})\\mathrm{d}x=\\frac{\\sqrt{2}}{60}\\pi. $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-015"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{\\sqrt{2}}{60}\\pi$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-015",
+      "type": "note",
+      "parent": "l10-ans-014",
+      "order": 0,
+      "anchor": "l10-note-015",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>①事实上，$V=\\int_{a}^{b}A(x)\\mathrm{d}x$ 就是 $V=\\int_{a}^{b}\\pi f^{2}(x)\\mathrm{d}x$ 的一般化。②本题所用方法要有足够的经验，才能作上述等价变换，这是一种数学\"直觉\"，此方法要视具体情况而定，不能一味套公式，要求较高，供参考。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-sf",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "sf",
+      "title": "核心公式速查",
+      "sourceAnchor": "sf",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>核心公式速查</h2>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-006"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-007"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-008"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-fbox-010"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "式",
+        "secLabel": "FORMULAS · 公式速查"
+      }
+    },
+    {
+      "id": "l10-fbox-005",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 0,
+      "anchor": "l10-fbox-005",
+      "title": "① 平面图形的面积",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">① 平面图形的面积</div>\n        <p>直角坐标：<b>$S=\\int_{a}^{b}\\left|y_{1}(x)-y_{2}(x)\\right|\\mathrm{d}x$</b></p>\n        <p>极坐标：<b>$S=\\frac{1}{2}\\int_{\\alpha}^{\\beta}\\left|r_{1}^{2}(\\theta)-r_{2}^{2}(\\theta)\\right|\\mathrm{d}\\theta$</b></p>\n        <p>参数方程：<b>$S=\\int_{\\alpha}^{\\beta}y(t)x'(t)\\mathrm{d}t$</b></p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-fbox-006",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 1,
+      "anchor": "l10-fbox-006",
+      "title": "② 旋转体的体积",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">② 旋转体的体积</div>\n        <p>绕 $x$ 轴：<b>$V_{x}=\\int_{a}^{b}\\pi y^{2}(x)\\mathrm{d}x$</b></p>\n        <p>绕 $y$ 轴：<b>$V_{y}=2\\pi\\int_{a}^{b}x\\left|y(x)\\right|\\mathrm{d}x$</b></p>\n        <p>绕定直线 $Ax+By+C=0$：<b>$V=\\frac{\\pi}{(A^{2}+B^{2})^{\\frac{3}{2}}}\\int_{a}^{b}[Ax+Bf(x)+C]^{2}\\left|Af'(x)-B\\right|\\mathrm{d}x$</b></p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-fbox-007",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 2,
+      "anchor": "l10-fbox-007",
+      "title": "③ 函数的平均值",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">③ 函数的平均值</div>\n        <p><b>$\\bar{y} = \\frac{1}{b - a} \\int_{a}^{b} y(x) \\mathrm{d}x$</b></p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-fbox-008",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 3,
+      "anchor": "l10-fbox-008",
+      "title": "④ 形心坐标公式（仅数一/二）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">④ 形心坐标公式（仅数一/二）</div>\n        <p>$\\bar{x}=\\dfrac{\\int_{a}^{b}x f(x)\\mathrm{d}x}{\\int_{a}^{b}f(x)\\mathrm{d}x}$，$\\bar{y}=\\dfrac{\\frac{1}{2}\\int_{a}^{b}f^{2}(x)\\mathrm{d}x}{\\int_{a}^{b}f(x)\\mathrm{d}x}$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-fbox-009",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 4,
+      "anchor": "l10-fbox-009",
+      "title": "⑤ 平面曲线的弧长（仅数一/二）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑤ 平面曲线的弧长（仅数一/二）</div>\n        <p>直角坐标：<b>$s=\\int_{a}^{b}\\sqrt{1+[y'(x)]^{2}}\\mathrm{d}x$</b></p>\n        <p>参数方程：<b>$s=\\int_{\\alpha}^{\\beta}\\sqrt{[x'(t)]^{2}+[y'(t)]^{2}}\\mathrm{d}t$</b></p>\n        <p>极坐标：<b>$s=\\int_{\\alpha}^{\\beta}\\sqrt{[r(\\theta)]^{2}+[r'(\\theta)]^{2}}\\mathrm{d}\\theta$</b></p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-fbox-010",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 5,
+      "anchor": "l10-fbox-010",
+      "title": "⑥ 旋转曲面的面积（侧面积）（仅数一/二）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑥ 旋转曲面的面积（侧面积）（仅数一/二）</div>\n        <p>直角坐标：<b>$S=2\\pi\\int_{a}^{b}|y|\\sqrt{1+(y')^{2}}\\mathrm{d}x$</b></p>\n        <p>参数方程：<b>$S=2\\pi\\int_{\\alpha}^{\\beta}|y(t)|\\sqrt{(x')^{2}+(y')^{2}}\\mathrm{d}t$</b></p>\n        <p>极坐标：<b>$S=2\\pi\\int_{\\alpha}^{\\beta}|r\\sin\\theta|\\sqrt{r^{2}+(r')^{2}}\\mathrm{d}\\theta$</b></p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l10-hw",
+      "type": "card",
+      "parent": null,
+      "order": 7,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "sourceAnchor": "hw",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>基础习题精练</h2>\n      <p>以下9道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h1"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h2"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h3"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h4"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h5"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h6"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h7"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h8"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l10-h9"
+        },
+        {
+          "k": "html",
+          "html": "\n    \n        <div class=\"signature\">整理自《考研数学基础 30 讲 · 高等数学分册》第 10 讲（第268-286页）</div>\n      "
+        }
+      ],
+      "data": {
+        "num": "题",
+        "secLabel": "EXERCISES · 习题精练"
+      }
+    },
+    {
+      "id": "l10-h1",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 10.1",
+      "sourceAnchor": "h1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-015"
+        }
+      ],
+      "label": "习题 10.1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n位于曲线 $y = \\frac{1}{\\sqrt{1 + x^2}}$（$0 \\leq x &lt; +\\infty$）下方，$x$ 轴上方的无界区域绕 $x$ 轴旋转一周所得旋转体的体积为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-015",
+      "type": "answer",
+      "parent": "l10-h1",
+      "order": 0,
+      "anchor": "l10-ans-015",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>所求体积为</p>\n        $$ \\int_{0}^{+\\infty}\\pi\\left(\\frac{1}{\\sqrt{1+x^{2}}}\\right)^{2}\\mathrm{d}x=\\lim_{b\\to+\\infty}\\pi\\int_{0}^{b}\\frac{1}{1+x^{2}}\\mathrm{d}x=\\pi\\lim_{b\\to+\\infty}\\arctan x\\bigg|_{0}^{b}=\\frac{\\pi^{2}}{2}. $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{\\pi^{2}}{2}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h2",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 10.2",
+      "sourceAnchor": "h2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-016"
+        }
+      ],
+      "label": "习题 10.2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n圆域 $x^{2} + (y - b)^{2} \\leq k^{2}\\ (0 &lt; k &lt; b)$ 绕 $x$ 轴旋转一周所得旋转体的体积 $V =$ ______。\n          "
+    },
+    {
+      "id": "l10-ans-016",
+      "type": "answer",
+      "parent": "l10-h2",
+      "order": 0,
+      "anchor": "l10-ans-016",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>上半圆周为 $y_{2}=b+\\sqrt{k^{2}-x^{2}}$，下半圆周为 $y_{1}=b-\\sqrt{k^{2}-x^{2}}$。其体积微元为</p>\n        $$ \\begin{aligned}\\mathrm{d}V&amp;=(\\pi y_{2}^{2}-\\pi y_{1}^{2})\\mathrm{d}x\\\\&amp;=\\pi[(b+\\sqrt{k^{2}-x^{2}})^{2}-(b-\\sqrt{k^{2}-x^{2}})^{2}]\\mathrm{d}x\\\\&amp;=4\\pi b\\sqrt{k^{2}-x^{2}}\\mathrm{d}x,\\end{aligned} $$\n        <p>则所求旋转体的体积为</p>\n        $$ \\begin{aligned}V&amp;=4\\pi b\\int_{-k}^{k}\\sqrt{k^{2}-x^{2}}\\mathrm{d}x=8\\pi b\\int_{0}^{k}\\sqrt{k^{2}-x^{2}}\\mathrm{d}x\\\\&amp;=8\\pi b\\cdot\\frac{\\pi k^{2}}{4}=2\\pi^{2}k^{2}b.\\end{aligned} $$\n        "
+        },
+        {
+          "k": "child",
+          "id": "l10-note-016"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$2\\pi^{2}k^{2}b$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-016",
+      "type": "note",
+      "parent": "l10-ans-016",
+      "order": 0,
+      "anchor": "l10-note-016",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>采用对 $y$ 积分，即取微元 $[y, y+\\mathrm{d}y]$ 亦可算出 $V$。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-h3",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 10.3",
+      "sourceAnchor": "h3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-017"
+        }
+      ],
+      "label": "习题 10.3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数学一、数学二）曲线 $x = \\frac{1}{4}y^{2} - \\frac{1}{2}\\ln y$ 相应于 $1 \\leq y \\leq e$ 的一段弧的长度为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-017",
+      "type": "answer",
+      "parent": "l10-h3",
+      "order": 0,
+      "anchor": "l10-ans-017",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>以 $y$ 作为参数，则</p>\n        $$ \\mathrm{d}s=\\sqrt{\\left(\\frac{\\mathrm{d}x}{\\mathrm{d}y}\\right)^{2}+1}\\mathrm{d}y=\\sqrt{\\left(\\frac{y}{2}-\\frac{1}{2y}\\right)^{2}+1}\\mathrm{d}y=\\frac{1}{2}\\left(y+\\frac{1}{y}\\right)\\mathrm{d}y $$\n        <p>故弧长为</p>\n        $$ s=\\int_{1}^{e}\\frac{1}{2}\\left(y+\\frac{1}{y}\\right)\\mathrm{d}y=\\frac{1}{4}\\left(e^{2}+1\\right). $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{1}{4}(e^{2}+1)$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h4",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 10.4",
+      "sourceAnchor": "h4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-018"
+        }
+      ],
+      "label": "习题 10.4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数学一、数学二）星形线 $x = \\cos^{3} t$，$y = \\sin^{3} t\\ (0 \\leq t \\leq 2\\pi)$ 的弧长为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-018",
+      "type": "answer",
+      "parent": "l10-h4",
+      "order": 0,
+      "anchor": "l10-ans-018",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>曲线具有对称性，只需计算在第一象限的弧段，即 $t \\in \\left[0, \\frac{\\pi}{2}\\right]$ 对应部分的弧长。故</p>\n        $$ \\begin{aligned}s&amp;=4\\int_{0}^{\\frac{\\pi}{2}}\\sqrt{[x'(t)]^{2}+[y'(t)]^{2}}\\mathrm{d}t\\\\&amp;=4\\int_{0}^{\\frac{\\pi}{2}}\\sqrt{(-3\\cos^{2}t\\sin t)^{2}+(3\\sin^{2}t\\cos t)^{2}}\\mathrm{d}t\\\\&amp;=4\\int_{0}^{\\frac{\\pi}{2}}3|\\sin t\\cos t|\\mathrm{d}t=12\\int_{0}^{\\frac{\\pi}{2}}\\sin t\\cos t\\mathrm{d}t=6.\\end{aligned} $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$6$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h5",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 4,
+      "anchor": "h5",
+      "title": "习题 10.5",
+      "sourceAnchor": "h5",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-019"
+        }
+      ],
+      "label": "习题 10.5",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n函数 $y=\\frac{x^{2}}{\\sqrt{1-x^{2}}}$ 在区间 $\\left[\\frac{1}{2},\\frac{\\sqrt{3}}{2}\\right]$ 上的平均值为 ______。\n          "
+    },
+    {
+      "id": "l10-ans-019",
+      "type": "answer",
+      "parent": "l10-h5",
+      "order": 0,
+      "anchor": "l10-ans-019",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>函数 $y=f(x)$ 在区间 $[a,b]$ 上的平均值是指 $\\frac{1}{b-a}\\int_{a}^{b}f(x)\\mathrm{d}x$，故所求的平均值为</p>\n        $$ \\frac{2}{\\sqrt{3}-1}\\int_{\\frac{1}{2}}^{\\frac{\\sqrt{3}}{2}}\\frac{x^{2}}{\\sqrt{1-x^{2}}}\\mathrm{d}x $$\n        <p>令 $x=\\sin\\theta$，则</p>\n        $$ \\frac{2}{\\sqrt{3}-1}\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\sin^{2}\\theta\\mathrm{d}\\theta=\\frac{2}{\\sqrt{3}-1}\\left(\\frac{1}{2}\\theta-\\frac{1}{4}\\sin 2\\theta\\right)\\bigg|_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}=\\frac{\\sqrt{3}+1}{12}\\pi. $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{\\sqrt{3}+1}{12}\\pi$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h6",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 5,
+      "anchor": "h6",
+      "title": "习题 10.6",
+      "sourceAnchor": "h6",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-020"
+        }
+      ],
+      "label": "习题 10.6",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n求曲线 $y = \\sqrt{x}$ 的一条切线 $l$，使该曲线与切线 $l$ 及直线 $x = 0$，$x = 2$ 所围成图形的面积最小。\n          "
+    },
+    {
+      "id": "l10-ans-020",
+      "type": "answer",
+      "parent": "l10-h6",
+      "order": 0,
+      "anchor": "l10-ans-020",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>因为 $y'=\\frac{1}{2\\sqrt{x}}$，所以 $y=\\sqrt{x}$ 在点 $(t,\\sqrt{t})$ 处的切线 $l$ 的方程为</p>\n        $$ y-\\sqrt{t}=\\frac{1}{2\\sqrt{t}}\\left(x-t\\right),\\quad \\text{即 } y=\\frac{1}{2\\sqrt{t}}x+\\frac{\\sqrt{t}}{2}. $$\n        <p>所围面积为</p>\n        $$ S(t)=\\int_{0}^{2}\\left[\\left(\\frac{1}{2\\sqrt{t}}x+\\frac{\\sqrt{t}}{2}\\right)-\\sqrt{x}\\right]\\mathrm{d}x=\\frac{1}{\\sqrt{t}}+\\sqrt{t}-\\frac{4\\sqrt{2}}{3}. $$\n        <p>令 $S'(t)=-\\frac{1}{2}t^{-\\frac{3}{2}}+\\frac{1}{2}t^{-\\frac{1}{2}}=0$，得 $t=1$。又 $S''(1)&gt;0$，故当 $t=1$ 时，$S$ 取最小值，此时 $l$ 的方程为 $y=\\frac{x}{2}+\\frac{1}{2}$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$y=\\dfrac{x}{2}+\\dfrac{1}{2}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h7",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 6,
+      "anchor": "h7",
+      "title": "习题 10.7",
+      "sourceAnchor": "h7",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-021"
+        }
+      ],
+      "label": "习题 10.7",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n设 $D_1$ 是由抛物线 $y=2x^{2}$ 和直线 $x=a$，$x=2$ 及 $y=0$ 所围成的平面区域，$D_2$ 是由抛物线 $y=2x^{2}$ 和直线 $y=0$，$x=a$ 所围成的平面区域，其中 $0&lt;a&lt;2$。\n        <p>(1) 求 $D_1$ 绕 $x$ 轴旋转一周而成的旋转体体积 $V_1$，$D_2$ 绕 $y$ 轴旋转一周而成的旋转体体积 $V_2$；</p>\n        <p>(2) 问当 $a$ 为何值时，$V_1+V_2$ 取得最大值？并求此最大值。</p>\n          "
+    },
+    {
+      "id": "l10-ans-021",
+      "type": "answer",
+      "parent": "l10-h7",
+      "order": 0,
+      "anchor": "l10-ans-021",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>(1) 由题意得</p>\n        $$ V_{1}=\\pi\\int_{a}^{2}(2x^{2})^{2}\\mathrm{d}x=\\frac{4}{5}\\pi(32-a^{5}), $$\n        $$ V_{2}=\\pi a^{2}\\cdot 2a^{2}-\\pi\\int_{0}^{2a^{2}}\\frac{y}{2}\\mathrm{d}y=\\pi a^{4}. $$\n        <p>(2) 由(1)得 $V=V_{1}+V_{2}=\\frac{4}{5}\\pi(32-a^{5})+\\pi a^{4}$。令 $V'=4\\pi a^{3}(1-a)=0$，得区间 $(0,2)$ 内唯一的驻点 $a=1$，且 $V''(1)=-4\\pi&lt;0$，因此 $a=1$ 是极大值点，即最大值点，此时 $V_{\\max}=\\frac{129}{5}\\pi$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>(1) $V_1=\\frac{4}{5}\\pi(32-a^{5})$，$V_2=\\pi a^{4}$；(2) $a=1$ 时最大，$V_{\\max}=\\frac{129}{5}\\pi$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h8",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 7,
+      "anchor": "h8",
+      "title": "习题 10.8",
+      "sourceAnchor": "h8",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-022"
+        }
+      ],
+      "label": "习题 10.8",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n计算由摆线 $\\begin{cases} x=a(t-\\sin t), \\\\ y=a(1-\\cos t) \\end{cases}\\ (a&gt;0,\\ 0\\leq t\\leq 2\\pi)$ 与 $x$ 轴所围平面图形绕 $y$ 轴旋转一周所得旋转体的体积。\n          "
+    },
+    {
+      "id": "l10-ans-022",
+      "type": "answer",
+      "parent": "l10-h8",
+      "order": 0,
+      "anchor": "l10-ans-022",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>方法一：</b>平面图形绕 $y$ 轴旋转一周所得旋转体体积为</p>\n        $$ \\begin{aligned}V_{y}&amp;=\\pi\\left[\\int_{0}^{2a}x_{2}^{2}(y)\\mathrm{d}y-\\int_{0}^{2a}x_{1}^{2}(y)\\mathrm{d}y\\right]\\\\&amp;=-\\pi a^{3}\\int_{0}^{2\\pi}(t-\\sin t)^{2}\\sin t\\mathrm{d}t,\\end{aligned} $$\n        <p>其中 $\\int_{0}^{2\\pi}(t-\\sin t)^{2}\\sin t\\mathrm{d}t=-6\\pi^{2}$，则 $V_{y}=-\\pi a^{3}\\cdot(-6\\pi^{2})=6\\pi^{3}a^{3}$。</p>\n        <p><b>方法二：</b>$V_{y}=2\\pi\\int_{0}^{2\\pi a}xy(x)\\mathrm{d}x=2\\pi\\int_{0}^{2\\pi}a(t-\\sin t)a(1-\\cos t)a(1-\\cos t)\\mathrm{d}t=6\\pi^{3}a^{3}$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$6\\pi^{3}a^{3}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h9",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 8,
+      "anchor": "h9",
+      "title": "习题 10.9",
+      "sourceAnchor": "h9",
+      "content": [
+        {
+          "k": "child",
+          "id": "l10-ans-023"
+        }
+      ],
+      "label": "习题 10.9",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n求曲线 $y = 3 - |x^{2} - 1|$ 与 $x$ 轴围成的封闭图形绕直线 $y = 3$ 旋转一周所得旋转体的体积。\n          "
+    },
+    {
+      "id": "l10-ans-023",
+      "type": "answer",
+      "parent": "l10-h9",
+      "order": 0,
+      "anchor": "l10-ans-023",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>$\\widehat{AB}$ 的方程为 $y=x^{2}+2\\ (0\\leq x\\leq 1)$，$\\widehat{BC}$ 的方程为 $y=4-x^{2}\\ (1\\leq x\\leq 2)$。设旋转体在区间 $[0,1]$ 上的体积为 $V_1$，在区间 $[1,2]$ 上的体积为 $V_2$，则它们的体积微元分别为</p>\n        $$ \\mathrm{d}V_{1}=\\pi\\{3^{2}-[3-(x^{2}+2)]^{2}\\}\\mathrm{d}x=\\pi(8+2x^{2}-x^{4})\\mathrm{d}x, $$\n        $$ \\mathrm{d}V_{2}=\\pi\\{3^{2}-[3-(4-x^{2})]^{2}\\}\\mathrm{d}x=\\pi(8+2x^{2}-x^{4})\\mathrm{d}x. $$\n        <p>由对称性得</p>\n        $$ \\begin{aligned}V&amp;=2(V_{1}+V_{2})=2\\pi\\int_{0}^{1}(8+2x^{2}-x^{4})\\mathrm{d}x+2\\pi\\int_{1}^{2}(8+2x^{2}-x^{4})\\mathrm{d}x\\\\&amp;=2\\pi\\int_{0}^{2}(8+2x^{2}-x^{4})\\mathrm{d}x=\\frac{448}{15}\\pi.\\end{aligned} $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{448}{15}\\pi$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    }
+  ],
+  "missingFigures": [
+    {
+      "lecture": "l10",
+      "figure": "图10-1",
+      "variants": [],
+      "blockId": "l10-fig-001",
+      "caption": "",
+      "context": "分析：①求交点；②画图（见图10-1）；③套公式，做计算，得到 $A_n$ 的具体表达式；④代入 $A_n$，求极限。",
+      "references": 1
+    },
+    {
+      "lecture": "l10",
+      "figure": "图10-2",
+      "variants": [],
+      "blockId": "l10-fig-002",
+      "caption": "",
+      "context": "s} x=a(t-\\sin t), \\\\ y=a(1-\\cos t) \\end{cases}\\ (a>0)$ 的一拱（见图10-2）与 $x$ 轴所围平面图形的面积。",
+      "references": 1
+    },
+    {
+      "lecture": "l10",
+      "figure": "图10-3",
+      "variants": [],
+      "blockId": "l10-fig-003",
+      "caption": "",
+      "context": "解：如图10-3所示，利用对称性，所求图形面积是阴影部分面积的4倍。阴影部分的图形由射线 $\\theta=0$，$\\theta",
+      "references": 1
+    },
+    {
+      "lecture": "l10",
+      "figure": "图10-4",
+      "variants": [],
+      "blockId": "l10-fig-004",
+      "caption": "",
+      "context": "分析：①画图（如图10-4所示）；②套公式：$S = \\int_{0}^{+\\infty} e^{-x} |\\sin x| \\mathr",
+      "references": 1
+    }
+  ]
+}

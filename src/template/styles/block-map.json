@@ -1,0 +1,634 @@
+{
+  "name": "math-lecture-panel-style-contract",
+  "version": "1.0.0",
+  "updatedFor": "P2 第3讲双样张",
+  "packages": {
+    "lecture-paper": {
+      "label": "讲义纸风",
+      "css": "generated/lecture-paper/style.css",
+      "chrome": "lecture-paper/chrome.html",
+      "bodyAttr": "data-mlp-pack=\"lecture-paper\"",
+      "fontFamily": "serif",
+      "accent": "#9f5a42"
+    },
+    "host": {
+      "label": "宿主风",
+      "css": "generated/host/style.css",
+      "chrome": "host/chrome.html",
+      "bodyAttr": "data-mlp-pack=\"host\"",
+      "fontFamily": "sans-serif（--dsw-font-family 系统栈）",
+      "accent": "--dsw-alias-link"
+    }
+  },
+  "layers": {
+    "single": [
+      "base.css（结构 + 共享令牌 + 图标）",
+      "<pack>/pack.css（该包令牌与形态）",
+      "base 的媒体规则（响应式/打印/动效降级）压轴"
+    ],
+    "dual": [
+      "lecture-paper 层：base + lecture-paper/pack，全部选择器前缀 html[data-mlp-pack=\"lecture-paper\"]",
+      "host 层：base + host/pack，前缀 html[data-mlp-pack=\"host\"]",
+      "两层顺序拼接，互不命中；@keyframes 名字按包加后缀，animation 值同步改写"
+    ],
+    "generator": "src/template/styles/compose-css.mjs（外部 import checkAll；CLI 支持 --check，退出码 2 表示未同步）",
+    "gate": "build.mjs 入口直接调用 checkAll()，裸调构建也过同步门禁"
+  },
+  "injection": {
+    "note": "两套包的 chrome 槽位完全一致，构建脚本只换路径，不换拼装逻辑",
+    "slots": [
+      "{{THEME_ATTR}}",
+      "{{TITLE}}",
+      "{{DESCRIPTION}}",
+      "{{STYLE_CSS}}",
+      "{{HEAD_EXTRA}}",
+      "{{LECTURE_NO}}",
+      "{{EYEBROW}}",
+      "{{LECTURE_LABEL}}",
+      "{{LECTURE_TITLE}}",
+      "{{SUBTITLE}}",
+      "{{HERO_META}}",
+      "{{TOC}}",
+      "{{CONTENT}}",
+      "{{FOOT_EXTRA}}"
+    ],
+    "cssOnlyOutput": "只取 CSS 全文时，用 generated/lecture-paper/style.css 或 generated/host/style.css 内联进既有模板的 <style>，骨架与槽位可忽略"
+  },
+  "themeHooks": {
+    "dayAttr": "data-mlp-theme=\"light\"",
+    "darkAttrs": [
+      "data-mlp-theme=\"dark\"",
+      "data-theme=\"dark\"",
+      "data-ds-dark-theme"
+    ],
+    "target": "html 元素",
+    "standaloneStorageKey": "mlp-theme",
+    "legacyStorageKey": "theme（引导脚本兼容读取；写回只写 mlp-theme）",
+    "bridgeNote": "面板经 postMessage 收到 theme-sync 后，同步写 html 上的 data-mlp-theme 与 data-ds-dark-theme；CSS 同时认三个属性，任写其一即可生效"
+  },
+  "stateHooks": {
+    "progress": "#mlp-progress 写 style.transform = scaleX(0..1)",
+    "tocActive": ".mlp-toc-item 加 .is-active（兼容 .active）",
+    "backToTop": "#mlp-back-to-top 加 .is-shown（兼容 .show）",
+    "answerOpen": "details.mlp-answer 加 open 属性，summary 文案由 data-open-label / data-close-label 提供",
+    "difficulty": ".mlp-ex-star 的 data-diff 取 easy | medium | hard",
+    "packToggle": "点击 #mlp-pack-toggle 切到另一套；按钮 aria-pressed 在 host 时为 true，label 随包名变化"
+  },
+  "chromeBlocks": [
+    {
+      "type": "progress",
+      "selector": "#mlp-progress",
+      "legacy": "#progress",
+      "markup": "<div id=\"mlp-progress\" role=\"presentation\"></div>"
+    },
+    {
+      "type": "theme-toggle",
+      "selector": "#mlp-theme-toggle",
+      "legacy": "#theme-toggle",
+      "markup": "<button id=\"mlp-theme-toggle\" type=\"button\" title=\"切换明暗\" aria-label=\"切换明暗主题\">◑</button>"
+    },
+    {
+      "type": "back-to-top",
+      "selector": "#mlp-back-to-top",
+      "legacy": "#back-to-top",
+      "markup": "<button id=\"mlp-back-to-top\" type=\"button\" title=\"回到顶部\" aria-label=\"回到顶部\">↑</button>"
+    },
+    {
+      "type": "hero",
+      "selector": ".hero",
+      "legacy": ".hero",
+      "markup": "<header class=\"mlp-hero\" id=\"top\"><div class=\"mlp-hero-watermark\" aria-hidden=\"true\">{{LECTURE_NO}}</div><div class=\"mlp-hero-inner\"><p class=\"mlp-eyebrow\">{{EYEBROW}}</p><h1>{{LECTURE_LABEL}}<span class=\"mlp-accent\">{{LECTURE_TITLE}}</span></h1><p class=\"mlp-subtitle\">{{SUBTITLE}}</p><div class=\"mlp-hero-meta\">{{HERO_META}}</div></div><div class=\"mlp-hero-rule\" aria-hidden=\"true\"></div></header>"
+    },
+    {
+      "type": "toc",
+      "selector": ".sidebar",
+      "legacy": ".sidebar",
+      "markup": "<aside class=\"mlp-sidebar\" aria-label=\"目录\"><div class=\"mlp-sidebar-label\">目录 · Contents</div><a class=\"mlp-toc-item\" href=\"#s1\"><span class=\"mlp-ch-no\">精</span> 基础内容精讲</a><a class=\"mlp-toc-item mlp-toc-l2\" href=\"#s1-1\">1. 导数</a><a class=\"mlp-toc-item mlp-toc-l4\" href=\"#e3-1\">例 3.1 可导函数的性质</a><div class=\"mlp-toc-divider\"></div></aside>"
+    },
+    {
+      "type": "pack-toggle",
+      "selector": "#mlp-pack-toggle",
+      "legacy": null,
+      "markup": "<button id=\"mlp-pack-toggle\" type=\"button\" title=\"切换正文风格\" aria-label=\"切换正文风格\" aria-pressed=\"false\"></button>",
+      "notes": [
+        "只在双风格文件显示：body.mlp-dual 存在时 display:inline-flex，否则阅读脚本直接把按钮移除",
+        "文案由阅读脚本写入，样式里不写字符，避免与主题按钮的图标规则互相干扰"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "selector": ".card",
+      "legacy": ".card",
+      "markup": "<section class=\"mlp-card\" id=\"s1-1\" data-num=\"1\"><div class=\"mlp-sec-label\">第一节</div><h2>导数</h2><!-- 子块 --></section>",
+      "notes": [
+        "data-num 是右上角装饰编号，可省略",
+        "h2 为空时 CSS 自动隐藏，不必再留空标题",
+        "卡片 id 作为目录锚点，须与 TOC 的 href 对应"
+      ]
+    },
+    {
+      "type": "example",
+      "selector": ".example",
+      "legacy": ".example",
+      "markup": "<article class=\"mlp-example\" id=\"e3-1\" data-type=\"example\" data-index=\"3.1\"><div class=\"mlp-example-head\"><span class=\"mlp-ex-title\">例 3.1</span><span class=\"mlp-ex-meta\"><span class=\"mlp-ex-star\" data-diff=\"medium\">★★</span><button class=\"mlp-wb-add\" type=\"button\" data-target=\"e3-1\" disabled>＋ 错题本</button></span></div><div class=\"mlp-example-body\"><!-- 题干 --></div><!-- answer 子块 --></article>",
+      "notes": [
+        "例号保留原文（例 3.5 就是「例 3.5」），id 用稳定块 id（e3-5）",
+        "收录按钮在单文件独立打开时置 disabled，面板接桥后由脚本启用"
+      ]
+    },
+    {
+      "type": "answer",
+      "selector": "details.mlp-answer",
+      "legacy": "details.answer",
+      "markup": "<details class=\"mlp-answer\"><summary data-open-label=\"展开解析\" data-close-label=\"收起解析\"></summary><div class=\"mlp-answer-body\"><!-- 解析正文 --></div></details>",
+      "notes": [
+        "summary 文案由 data-* 提供，CSS 用 attr() 渲染，无需文本节点",
+        "展开态由 open 属性表达；打印前由脚本统一置 open"
+      ]
+    },
+    {
+      "type": "answer-box",
+      "selector": ".mlp-answer-box",
+      "legacy": ".answer-box",
+      "markup": "<div class=\"mlp-answer-box\"><span class=\"mlp-ans-badge\">答案</span><p>应选 (D)。</p></div>"
+    },
+    {
+      "type": "analysis",
+      "selector": ".mlp-analysis",
+      "legacy": ".analysis",
+      "markup": "<div class=\"mlp-analysis\"><b>分析：</b>利用函数的奇偶性与周期性。</div>"
+    },
+    {
+      "type": "note",
+      "selector": ".mlp-note",
+      "legacy": ".note",
+      "variants": {
+        "tip": ".mlp-note--tip",
+        "warn": ".mlp-note--warn",
+        "meth": ".mlp-note--meth",
+        "note-blue": ".mlp-note--info"
+      },
+      "legacyVariants": {
+        "tip": ".note.tip",
+        "warn": ".note.warn",
+        "meth": ".note.meth",
+        "note-blue": ".note.note-blue"
+      },
+      "markup": "<div class=\"mlp-note mlp-note--tip\"><span class=\"mlp-n-icon\" aria-hidden=\"true\"></span><div class=\"mlp-note-body\"><p><strong>技巧</strong>导数的性质，选项当结论记住即可。</p></div></div>",
+      "notes": [
+        "n-icon 留空即可，图标由 CSS 的 mask-image 画在这一格上；四种变体只换 --mlp-icon-* 与颜色令牌",
+        "变体类名与块类型一一对应：tip→--tip、warn→--warn、meth→--meth、note-blue→--info"
+      ]
+    },
+    {
+      "type": "fbox",
+      "selector": ".fbox",
+      "legacy": ".fbox",
+      "markup": "<div class=\"mlp-fbox\"><div class=\"mlp-ftitle\">增量式 → 广义化</div><p>…</p></div>"
+    },
+    {
+      "type": "map-box",
+      "selector": ".map-box",
+      "legacy": ".map-box",
+      "markup": "<div class=\"mlp-map\"><p><b>微积分体系：</b></p><ul><li><b>极限</b>—— 工具</li></ul></div>"
+    },
+    {
+      "type": "summary",
+      "selector": ".mlp-summary",
+      "legacy": null,
+      "markup": "<section class=\"mlp-summary\"><span class=\"mlp-summary-title\">本节小结</span><ul><li>…</li></ul></section>",
+      "notes": [
+        "原讲义没有独立的总结块，本类型供构建期把段末归纳收拢成块"
+      ]
+    },
+    {
+      "type": "table",
+      "selector": ".mlp-table",
+      "legacy": ".card table",
+      "markup": "<table class=\"mlp-table\"><thead><tr><th>项目</th><th>详情</th></tr></thead><tbody><tr><td>考题</td><td>…</td></tr></tbody></table>",
+      "variant": {
+        "goals": "<table class=\"mlp-goals\"><thead><tr><th>目标</th><td>…</td></tr></thead></table>"
+      }
+    },
+    {
+      "type": "figure-placeholder",
+      "selector": ".mlp-figure",
+      "legacy": null,
+      "markup": "<figure class=\"mlp-figure\" data-fig=\"图3-5\"><div class=\"mlp-fig-frame\"><span class=\"mlp-fig-id\">图3-5</span><span class=\"mlp-fig-note\">缺图，待补</span></div><figcaption>图3-5（时间-位移图像）</figcaption></figure>",
+      "notes": [
+        "正文图号引用保留在文字里，占位框只承载缺图登记，不参与内容保真比对"
+      ]
+    },
+    {
+      "type": "signature",
+      "selector": ".signature",
+      "legacy": ".signature",
+      "markup": "<div class=\"mlp-signature\">整理自《考研数学基础 30 讲 · 高等数学分册》第 3 讲<br>…</div>"
+    },
+    {
+      "type": "separator",
+      "selector": ".mlp-sep",
+      "legacy": "hr.sep",
+      "markup": "<hr class=\"mlp-sep\">"
+    },
+    {
+      "type": "math-display",
+      "selector": ".katex-display",
+      "legacy": ".katex-display",
+      "markup": "<div class=\"mlp-math\"><span class=\"katex-display\" data-latex=\"原公式\">…</span></div>",
+      "notes": [
+        "公式由构建期预渲染为 KaTeX 静态 HTML，data-latex 保留原始 LaTeX 供保真校验与复制",
+        "行间公式外包 .mlp-math 时由 CSS 负责横向滚动"
+      ]
+    }
+  ],
+  "semanticLayer": {
+    "rule": "两套包的每一条块规则同时挂三类选择器：mlp-* 标准类名、原讲义旧类名、语义属性 [data-block-type] 与 [data-subtype]",
+    "attributeMap": {
+      "card": "[data-block-type=\"card\"]",
+      "example": "[data-block-type=\"example\"]",
+      "answer-fold": "[data-block-type=\"answer\"]（details，展开态用 open 属性）",
+      "answer-box": "[data-block-type=\"answer\"][data-subtype=\"box\"]",
+      "note-tip": "[data-block-type=\"note\"][data-subtype=\"tip\"]",
+      "note-warn": "[data-block-type=\"note\"][data-subtype=\"warn\"]",
+      "note-meth": "[data-block-type=\"note\"][data-subtype=\"meth\"]",
+      "note-blue": "[data-block-type=\"note\"][data-subtype=\"note-blue\"]",
+      "fbox": "[data-block-type=\"fbox\"]",
+      "map-box": "[data-block-type=\"map-box\"]",
+      "summary": "[data-block-type=\"summary\"]",
+      "table": "[data-block-type=\"table\"]",
+      "figure-placeholder": "[data-block-type=\"figure-placeholder\"]",
+      "signature": "[data-block-type=\"signature\"]"
+    },
+    "summaryFromFbox": "§schema/block-types.json 把 ftitle 以「总结」开头的 fbox 归入 summary。这类块同时命中 fbox 与 summary 两段规则，summary 段写在后面并覆盖底色、圆角与内边距，标题走 [data-block-type=\"summary\"] .mlp-ftitle",
+    "consequence": "构建脚本按 schema 只写 data-block-type 也能得到完整样式；写成 mlp-* 或旧类名同样生效"
+  },
+  "coexistence": {
+    "rule": "两套包同时支持 mlp-* 标准类名、原讲义类名（.card/.example/.note.tip/.fbox/.map-box/.answer-box/.analysis/.goals/.signature）与 schema 的语义属性（data-block-type / data-subtype）",
+    "consequence": "构建脚本沿用任何一套 DOM 都能得到完整样式，不必先做类名迁移"
+  },
+  "qa": {
+    "preview": "preview.html（本目录），顶部可切风格包与明暗",
+    "renderer": "Microsoft Edge headless，1500x5600，用于版面核对，不参与构建"
+  },
+  "layout": {
+    "model": "外层容器宽度 = 目录列 + 列间距 + 正文列，margin-inline auto 居中；内部两列 grid，目录在容器内 sticky",
+    "container": ".mlp-wrap",
+    "grid": ".mlp-row",
+    "columns": "var(--mlp-sidebar-w) minmax(0, 1fr)",
+    "values": {
+      "lecture-paper": {
+        "sidebar": "17rem",
+        "gap": "2.5rem",
+        "reading": "48rem",
+        "wrapPadding": "2rem",
+        "bodyFont": "18px",
+        "bodyLineHeight": "1.85"
+      },
+      "host": {
+        "sidebar": "17rem",
+        "gap": "2.5rem",
+        "reading": "48rem",
+        "wrapPadding": "1.5rem",
+        "bodyFont": "16px",
+        "bodyLineHeight": "1.72"
+      }
+    },
+    "breakpoints": {
+      "1080px": "单列，目录取消 sticky",
+      "960px": "收内边距",
+      "640px": "正文字号与图标降一档"
+    },
+    "anchorOffset": {
+      "lecture-paper": "1.5rem",
+      "host": "1.25rem"
+    },
+    "doc": "docs/motion.md 第 1 至 2 节"
+  },
+  "icons": {
+    "method": "CSS mask-image 承载内联 SVG 数据 URI，元素本身留空，颜色由 background-color 取语义令牌",
+    "viewBox": "0 0 24 24",
+    "stroke": 1.7,
+    "linecap": "round",
+    "linejoin": "round",
+    "displaySize": {
+      "default": "1.125rem",
+      "narrow": "1rem"
+    },
+    "frameSize": {
+      "lecture-paper": "1.375rem",
+      "host": "1.25rem"
+    },
+    "notes": "图标由 mask-image 承载，元素本身留空；换图只改 --mlp-icon-* 令牌，不再有字符字形与 :empty::after",
+    "items": [
+      {
+        "role": "tip",
+        "selector": ".mlp-note--tip .mlp-n-icon",
+        "maskVar": "--mlp-icon-tip",
+        "colorToken": "--mlp-green",
+        "glyph": "灯泡（线框，1.5 描边）",
+        "description": "技巧"
+      },
+      {
+        "role": "warn",
+        "selector": ".mlp-note--warn .mlp-n-icon",
+        "maskVar": "--mlp-icon-warn",
+        "colorToken": "--mlp-amber",
+        "glyph": "三角警示（线框）",
+        "description": "易错"
+      },
+      {
+        "role": "meth",
+        "selector": ".mlp-note--meth .mlp-n-icon",
+        "maskVar": "--mlp-icon-meth",
+        "colorToken": "--mlp-indigo",
+        "glyph": "罗盘（线框）",
+        "description": "方法"
+      },
+      {
+        "role": "info",
+        "selector": ".mlp-note--info .mlp-n-icon",
+        "maskVar": "--mlp-icon-info",
+        "colorToken": "--mlp-ink-3",
+        "glyph": "圆形感叹号倒置的信息符（线框）",
+        "description": "注释"
+      },
+      {
+        "role": "fbox",
+        "selector": ".mlp-ftitle::before",
+        "maskVar": "--mlp-icon-star",
+        "colorToken": "--mlp-accent",
+        "glyph": "五角星（线框）",
+        "description": "重点框"
+      },
+      {
+        "role": "summary",
+        "selector": ".mlp-summary-title::before",
+        "maskVar": "--mlp-icon-layers",
+        "colorToken": "--mlp-accent / --mlp-ink-3",
+        "glyph": "三层堆叠（线框）",
+        "description": "总结"
+      },
+      {
+        "role": "figure",
+        "selector": ".mlp-fig-frame::before",
+        "maskVar": "--mlp-icon-figure",
+        "colorToken": "--mlp-ink-4",
+        "glyph": "图片框加山形折线（线框）",
+        "description": "图占位"
+      },
+      {
+        "role": "backToTop",
+        "selector": "#mlp-back-to-top::before",
+        "maskVar": "--mlp-icon-top",
+        "colorToken": "currentColor",
+        "glyph": "向上箭头",
+        "description": "回到顶部"
+      },
+      {
+        "role": "themeDark",
+        "selector": "#mlp-theme-toggle::before",
+        "maskVar": "--mlp-icon-moon",
+        "colorToken": "currentColor",
+        "glyph": "月牙",
+        "description": "当前为亮色时显示"
+      },
+      {
+        "role": "themeLight",
+        "selector": "[data-mlp-theme=\"dark\"] #mlp-theme-toggle::before",
+        "maskVar": "--mlp-icon-sun",
+        "colorToken": "currentColor",
+        "glyph": "太阳",
+        "description": "当前为暗色时显示"
+      }
+    ]
+  },
+  "typographyRoles": {
+    "doc": "docs/typography.md",
+    "systems": {
+      "lecture-paper": {
+        "body": "Georgia, \"Songti SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"SimSun\", serif",
+        "ui": "PingFang SC / Microsoft YaHei 系统栈",
+        "mono": "Consolas 系统栈"
+      },
+      "host": {
+        "body": "var(--dsw-font-family) 系统无衬线栈",
+        "ui": "同 body",
+        "mono": "SF Mono / Consolas 系统栈"
+      }
+    },
+    "roles": [
+      {
+        "role": "页头主标题",
+        "selector": ".mlp-hero h1",
+        "size": "clamp(2.1rem, 4.2vw, 3.1rem)",
+        "weight": "700",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "页头眉题",
+        "selector": ".mlp-eyebrow",
+        "size": "--mlp-fs-micro",
+        "weight": "600",
+        "color": "--mlp-accent"
+      },
+      {
+        "role": "卡片标题",
+        "selector": ".mlp-card h2",
+        "size": "--mlp-fs-h2",
+        "weight": "700 / 600",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "小节标题",
+        "selector": ".mlp-card h3",
+        "size": "--mlp-fs-h3",
+        "weight": "600",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "定理定义名",
+        "selector": ".mlp-def-name",
+        "size": "1em",
+        "weight": "700 / 600",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "例题编号",
+        "selector": ".mlp-ex-title",
+        "size": "--mlp-fs-small / --mlp-fs-tiny",
+        "weight": "700 / 600",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "例题题干",
+        "selector": ".mlp-stem, .mlp-example-body > div:first-child",
+        "size": "--mlp-fs-body",
+        "weight": "500",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "选项行",
+        "selector": ".mlp-opt",
+        "size": "--mlp-fs-body",
+        "weight": "400",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "答案徽标",
+        "selector": ".mlp-ans-badge",
+        "size": "--mlp-fs-micro",
+        "weight": "600 / 500",
+        "color": "--mlp-accent-ink 字 + --mlp-accent-line 下划线，无填充底"
+      },
+      {
+        "role": "判定结论",
+        "selector": ".mlp-concl, .mlp-verdict",
+        "size": "--mlp-fs-small",
+        "weight": "700 / 600",
+        "color": "--mlp-accent-ink"
+      },
+      {
+        "role": "注释标签",
+        "selector": ".mlp-note-head, .mlp-note-body strong",
+        "size": "--mlp-fs-micro",
+        "weight": "700 / 600",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "注释正文",
+        "selector": ".mlp-note-body p",
+        "size": "--mlp-fs-small",
+        "weight": "400",
+        "color": "--mlp-ink-2"
+      },
+      {
+        "role": "重点框标题",
+        "selector": ".mlp-ftitle",
+        "size": "--mlp-fs-h4 / --mlp-fs-small",
+        "weight": "700 / 600",
+        "color": "--mlp-ink"
+      },
+      {
+        "role": "总结标签",
+        "selector": ".mlp-summary-title",
+        "size": "--mlp-fs-micro",
+        "weight": "700 / 600",
+        "color": "--mlp-accent"
+      },
+      {
+        "role": "表格表头",
+        "selector": ".mlp-table thead th",
+        "size": "--mlp-fs-tiny",
+        "weight": "600 / 500",
+        "color": "--mlp-ink-3"
+      },
+      {
+        "role": "行间公式",
+        "selector": ".katex-display",
+        "size": "1.04em",
+        "weight": "—",
+        "color": "继承正文"
+      },
+      {
+        "role": "行内公式",
+        "selector": ".katex",
+        "size": "1.04em / 1.03em",
+        "weight": "—",
+        "color": "继承正文"
+      },
+      {
+        "role": "代码",
+        "selector": "code, pre",
+        "size": "0.9em / --mlp-fs-tiny",
+        "weight": "400",
+        "color": "--mlp-ink-2"
+      },
+      {
+        "role": "图注表注",
+        "selector": "figcaption, .mlp-fig-caption",
+        "size": "--mlp-fs-tiny",
+        "weight": "400",
+        "color": "--mlp-ink-4 / --mlp-ink-3"
+      },
+      {
+        "role": "目录项",
+        "selector": ".mlp-toc-item",
+        "size": "--mlp-fs-small",
+        "weight": "400（当前项 600）",
+        "color": "--mlp-ink-2 / ink-3"
+      }
+    ],
+    "emphasisRules": [
+      "关键条件与结论用 .mlp-key 加粗，颜色留在墨色",
+      "最终答案行用 .mlp-concl，颜色升到主色，便于一眼定位",
+      "括注与出处用 .mlp-aside / .mlp-src 降一档字号与对比度",
+      "易错内容由注释框类型承担语义色，正文保持次级墨色，避免整段染色",
+      "正文 <b>/<strong>：纸风 700、宿主风 600，无衬线 700 在屏幕上偏黑"
+    ]
+  },
+  "motionHooks": {
+    "doc": "docs/motion.md",
+    "jump": {
+      "trigger": ".mlp-toc-item[href^=\"#\"] 点击",
+      "target": "对应 id 的卡片、例题、图占位或标题",
+      "offset": "scroll-margin-top = --mlp-anchor-offset（纸风 1.5rem / 宿主风 1.25rem）",
+      "behavior": "window.scrollTo smooth；prefers-reduced-motion 时 auto",
+      "sidebar": "sticky，跳转时不移动，只有目标块位置变化",
+      "activeState": "点击瞬间加 .is-active，颜色 180ms 过渡；滚动后由 IntersectionObserver 接管",
+      "flash": "目标块加 .mlp-target-flash，320ms 描边提示，只改 box-shadow",
+      "history": "history.replaceState 写入 #id"
+    },
+    "details": {
+      "open": "240ms 高度与透明度，Web Animations API，过程中 details 带 data-anim",
+      "close": "200ms，结束后移除 open",
+      "arrow": "summary::after 旋转 90 度，180ms",
+      "reduced": "脚本不接管，交还原生 details 行为"
+    },
+    "hoverFocus": {
+      "card": "180ms 描边与阴影",
+      "tocItem": "180ms 文字色与底色",
+      "answerSummary": "180ms 反色",
+      "focusVisible": "2px 描边，偏移 2px，圆角 3px",
+      "progress": "rAF 写 transform: scaleX，不触发重排"
+    },
+    "reducedMotion": "html scroll-behavior auto；动画与过渡压到 0.01ms；根元素带 data-mlp-motion=\"reduced\""
+  },
+  "knownIssues": [
+    {
+      "id": "katex-array-row-overlap",
+      "scope": "渲染层",
+      "status": "resolved",
+      "symptom": "\\\\begin{array}{rl} 单元格内用 \\\\displaystyle 时，KaTeX 0.16.9 的行高按文本样式计算，行间会压字、分数线穿行",
+      "evidence": "out/samples/ 第3讲 例3.1 选项(B)、(C)；换成完整 katex.min.css 同样复现，与风格包无关",
+      "suggestion": "构建期渲染前把 array 转成 aligned，或在行末加 \\\\\\\\[1.2ex]；data-latex 保留原公式以满足保真校验",
+      "resolution": "已修复（TK-162 / D3-#23 登记）：构建期渲染层 src/template/build/katex.mjs 的 transformForRender（arrayToAligned）在 KaTeX 渲染前把 array 转成 aligned，data-latex 仍写原始 LaTeX，保真校验不受影响。闭环记录见 src/template/verify/reports/verify-report.md「渲染层等价变换」节。"
+    },
+    {
+      "id": "xlongequal-fraction-look",
+      "scope": "渲染层",
+      "status": "resolved",
+      "symptom": "自定义宏 \\\\xlongequal{...} 渲染成「注文压在等号上」，观感接近缺分母的分式",
+      "evidence": "第3讲共 14 处，如 引例 与 例3.1 选项(C)",
+      "suggestion": "改用 \\\\overset{\\\\text{...}}{=} 或 \\\\stackrel{\\\\text{...}}{=} 的等效宏",
+      "resolution": "已修复（TK-162 / D3-#23 登记）：构建期渲染层 src/template/build/katex.mjs 的 transformForRender（replaceXlongequal）把该宏展开为等效的 overset 写法，第3讲 14 处据此修正，data-latex 仍写原始 LaTeX。闭环记录见 src/template/verify/reports/verify-report.md「渲染层等价变换」节。"
+    }
+  ],
+  "packHooks": {
+    "note": "风格包与明暗正交：pack 管版式与配色体系，theme 管明暗，两者互不覆盖",
+    "attribute": "html[data-mlp-pack]",
+    "values": [
+      "lecture-paper",
+      "host"
+    ],
+    "default": "lecture-paper",
+    "storageKey": "mlp-pack",
+    "declaration": "html[data-mlp-packs=\"lecture-paper host\"]：双风格文件由构建期写入；单风格文件没有这个属性，切换按钮会被移除",
+    "toggle": "#mlp-pack-toggle，点击在两种取值间切换，文案由阅读脚本写入（讲义 / 宿主）",
+    "bootBeforePaint": "chrome head 引导脚本按 localStorage 的 mlp-pack 先设属性，避免首帧用错风格；单风格文件忽略该键",
+    "bridge": "pack-sync 下发选择，reader 应用后回 pack-changed；ready 里带当前 pack",
+    "dualCss": "src/template/styles/generated/dual.css：两套规则各自前缀 html[data-mlp-pack=\"…\"]，切换属性即整套切换"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "math-lecture-panel/reserved/export/1.0.0",
+  "title": "导出固化契约（已实现；P8 一键替换原目录不做）",
+  "description": "把编辑覆盖层与拖拽覆盖层写回 HTML，供使用者需要单文件自带变更时使用。已实现（W23/D62）：export.run 读 edit-overlay/drag-overlay sidecar → 应用覆盖层 → 用构建期同一渲染器重渲染 main 区 → 写 out/export/ 新文件；原讲义与 data/ 不动，一键替换原目录仍属 P8、须验收通过。",
+  "type": "object",
+  "required": ["schemaVersion", "request", "response", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "request": {
+      "type": "object",
+      "required": ["lecture", "include"],
+      "additionalProperties": false,
+      "properties": {
+        "lecture": { "type": "string", "pattern": "^l[0-9]+$" },
+        "include": { "type": "array", "minItems": 1, "items": { "enum": ["edit-overlay", "drag-overlay"] } },
+        "target": { "type": "string", "description": "输出文件路径；省略写到 out/export/" },
+        "rebuildMath": { "type": "boolean", "description": "edit-latex 改动后须重新预渲染公式并更新 data-latex" }
+      }
+    },
+    "response": {
+      "type": "object",
+      "required": ["outputFile", "appliedOps", "blockCount"],
+      "additionalProperties": false,
+      "properties": {
+        "outputFile": { "type": "string" },
+        "appliedOps": { "type": "integer", "minimum": 0 },
+        "blockCount": { "type": "integer", "minimum": 0 },
+        "contentHashChanged": { "type": "array", "items": { "type": "string" }, "description": "内容发生变化的块 id" }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["originalUntouched", "fidelityAfterExport", "orderFromOverlay"],
+      "additionalProperties": false,
+      "properties": {
+        "originalUntouched": { "const": true, "description": "导出写新文件，原讲义 HTML 与 backup/ 不动" },
+        "fidelityAfterExport": {
+          "const": true,
+          "description": "导出件须重跑保真校验；编辑改动的内容按 edit-overlay 为准，未改动部分仍须与原件零差异"
+        },
+        "orderFromOverlay": { "const": true, "description": "块顺序与父级按 drag-overlay 应用，块 id 与显示标签不变" }
+      }
+    }
+  }
+}

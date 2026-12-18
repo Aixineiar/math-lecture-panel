@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "math-lecture-panel/missing-figures/1.0.0",
+  "title": "缺图清单（全局 out/data/missing-figures.json；单讲副本 missing-figures-l{N}.json）",
+  "description": "正文引用了图号而全目录无 img，构建期为每个图号生成占位框并登记清单。全局清单只由批量聚合步骤写出；单讲构建只写本讲副本，不覆写全局清单（TK-92 / BEPIPE-#7）。使用者补图后按图号嵌入。",
+  "type": "object",
+  "required": ["schemaVersion", "figures"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lecture", "figure", "blockId", "context"],
+        "additionalProperties": false,
+        "properties": {
+          "lecture": { "type": "string", "pattern": "^l[0-9]+$" },
+          "figure": {
+            "type": "string",
+            "description": "图号，如 图3-5；子图（图3-5(a)）归并到主图号，variants 记录子图标记"
+          },
+          "variants": { "type": "array", "items": { "type": "string" } },
+          "blockId": { "type": "string", "description": "占位框块 id" },
+          "caption": { "type": "string", "description": "原图注文本" },
+          "context": { "type": "string", "description": "引用处上下文（前后各至多 60 字）" },
+          "references": { "type": "integer", "minimum": 1, "description": "正文引用次数" }
+        }
+      }
+    }
+  }
+}

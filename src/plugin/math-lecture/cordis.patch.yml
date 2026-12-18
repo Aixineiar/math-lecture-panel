@@ -1,0 +1,7 @@
+# 单包双半（TK-168-B）：本行是唯一 insert，host 供数半与 client UI 半同包装载。
+# 目录键不写死在这里：host Config 按运行形态选默认值（源码 link 用仓库根；
+# npm 安装用包内 content/schema/out，学习记录写 $DSH_HOME/math-lecture/sidecar）。
+# lectureSourceDir 默认留空（识别报 directory-not-found 软错误）；个人路径写 profile 层配置。
+- insert:
+    - id: math-lecture
+      name: '@aixineiar/math-lecture'

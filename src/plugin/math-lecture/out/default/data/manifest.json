@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18T13:25:54.496Z",
+  "lectures": [
+    {
+      "number": 1,
+      "key": "l1",
+      "title": "函数极限与连续",
+      "chapterId": "ch1",
+      "sourceFile": "第1讲-函数极限与连续-v3.html",
+      "outputFile": "第1讲_函数极限与连续.html",
+      "manifestFile": "manifest-l1.json",
+      "blockCount": 161,
+      "exampleCount": 54
+    },
+    {
+      "number": 2,
+      "key": "l2",
+      "title": "数列极限",
+      "chapterId": "ch1",
+      "sourceFile": "第2讲_数列极限_v3.html",
+      "outputFile": "第2讲_数列极限.html",
+      "manifestFile": "manifest-l2.json",
+      "blockCount": 100,
+      "exampleCount": 26
+    },
+    {
+      "number": 3,
+      "key": "l3",
+      "title": "一元函数微分学的概念",
+      "chapterId": "ch2",
+      "sourceFile": "第3讲_一元函数微分学的概念_v3.html",
+      "outputFile": "第3讲_一元函数微分学的概念.html",
+      "manifestFile": "manifest-l3.json",
+      "blockCount": 110,
+      "exampleCount": 20
+    },
+    {
+      "number": 4,
+      "key": "l4",
+      "title": "一元函数微分学的计算",
+      "chapterId": "ch2",
+      "sourceFile": "第4讲 一元函数微分学的计算_V3.html",
+      "outputFile": "第4讲_一元函数微分学的计算.html",
+      "manifestFile": "manifest-l4.json",
+      "blockCount": 113,
+      "exampleCount": 27
+    },
+    {
+      "number": 5,
+      "key": "l5",
+      "title": "（一）一元函数微分学的应用——几何应用",
+      "chapterId": "ch2",
+      "sourceFile": "第5讲（一）一元函数微分学的应用_v3.html",
+      "outputFile": "第5讲_（一）一元函数微分学的应用——几何应用.html",
+      "manifestFile": "manifest-l5.json",
+      "blockCount": 119,
+      "exampleCount": 24
+    },
+    {
+      "number": 6,
+      "key": "l6",
+      "title": "一元函数微分学的应用（二）—— 中值定理、微分等式与微分不等式",
+      "chapterId": "ch2",
+      "sourceFile": "第6讲_一元函数微分学的应用(二).html",
+      "outputFile": "第6讲_一元函数微分学的应用（二）—— 中值定理、微分等式与微分不等式.html",
+      "manifestFile": "manifest-l6.json",
+      "blockCount": 109,
+      "exampleCount": 31
+    },
+    {
+      "number": 7,
+      "key": "l7",
+      "title": "一元函数微分学的应用（三）—— 物理应用与经济应用",
+      "chapterId": "ch2",
+      "sourceFile": "第7讲 一元函数微分学的应用(三).html",
+      "outputFile": "第7讲_一元函数微分学的应用（三）—— 物理应用与经济应用.html",
+      "manifestFile": "manifest-l7.json",
+      "blockCount": 44,
+      "exampleCount": 9
+    },
+    {
+      "number": 8,
+      "key": "l8",
+      "title": "一元函数积分学的概念与性质",
+      "chapterId": "ch3",
+      "sourceFile": "第8讲_一元函数积分学的概念与性质.html",
+      "outputFile": "第8讲_一元函数积分学的概念与性质.html",
+      "manifestFile": "manifest-l8.json",
+      "blockCount": 93,
+      "exampleCount": 26
+    },
+    {
+      "number": 9,
+      "key": "l9",
+      "title": "一元函数积分学的计算",
+      "chapterId": "ch3",
+      "sourceFile": "第9讲 一元函数积分学的计算.html",
+      "outputFile": "第9讲_一元函数积分学的计算.html",
+      "manifestFile": "manifest-l9.json",
+      "blockCount": 180,
+      "exampleCount": 29
+    },
+    {
+      "number": 10,
+      "key": "l10",
+      "title": "一元函数积分学的应用（一）—— 几何应用",
+      "chapterId": "ch3",
+      "sourceFile": "第10讲_一元函数积分学的应用(一)_几何应用.html",
+      "outputFile": "第10讲_一元函数积分学的应用（一）—— 几何应用.html",
+      "manifestFile": "manifest-l10.json",
+      "blockCount": 88,
+      "exampleCount": 23
+    },
+    {
+      "number": 11,
+      "key": "l11",
+      "title": "一元函数积分学的应用（二）—— 积分等式与积分不等式",
+      "chapterId": "ch3",
+      "sourceFile": "第11讲-积分等式与积分不等式.html",
+      "outputFile": "第11讲_一元函数积分学的应用（二）—— 积分等式与积分不等式.html",
+      "manifestFile": "manifest-l11.json",
+      "blockCount": 63,
+      "exampleCount": 17
+    },
+    {
+      "number": 12,
+      "key": "l12",
+      "title": "一元函数积分学的应用（三）—— 物理应用与经济应用",
+      "chapterId": "ch3",
+      "sourceFile": "第12讲-一元函数积分学的应用（三）-物理应用与经济应用.html",
+      "outputFile": "第12讲_一元函数积分学的应用（三）—— 物理应用与经济应用.html",
+      "manifestFile": "manifest-l12.json",
+      "blockCount": 63,
+      "exampleCount": 9
+    },
+    {
+      "number": 13,
+      "key": "l13",
+      "title": "多元函数微分学",
+      "chapterId": "ch4",
+      "sourceFile": "第13讲-多元函数微分学.html",
+      "outputFile": "第13讲_多元函数微分学.html",
+      "manifestFile": "manifest-l13.json",
+      "blockCount": 117,
+      "exampleCount": 36
+    },
+    {
+      "number": 14,
+      "key": "l14",
+      "title": "二重积分",
+      "chapterId": "ch4",
+      "sourceFile": "第14讲_二重积分.html",
+      "outputFile": "第14讲_二重积分.html",
+      "manifestFile": "manifest-l14.json",
+      "blockCount": 113,
+      "exampleCount": 29
+    },
+    {
+      "number": 15,
+      "key": "l15",
+      "title": "微分方程",
+      "chapterId": "ch5",
+      "sourceFile": "第15讲 微分方程.html",
+      "outputFile": "第15讲_微分方程.html",
+      "manifestFile": "manifest-l15.json",
+      "blockCount": 126,
+      "exampleCount": 40
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "极限与连续",
+      "lectures": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "一元函数微分学",
+      "lectures": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "ch3",
+      "title": "一元函数积分学",
+      "lectures": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "ch4",
+      "title": "多元函数微积分",
+      "lectures": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "ch5",
+      "title": "微分方程",
+      "lectures": [
+        15
+      ]
+    }
+  ]
+}

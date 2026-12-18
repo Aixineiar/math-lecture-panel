@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Math lecture panel backend",
+    "description": "Indexes the 15 calculus lectures, answers cross-lecture queries such as lecture 3 example 4, aggregates the wrongbook, and reads/writes sidecar data. Provides the ctx.remote.mathLecture namespace; the Client UI is delivered (@local/math-lecture-panel), this bundle serves data only.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "math-lecture-panel/bridge-protocol/1.0.0",
+  "title": "面板 ↔ 讲义 iframe postMessage 桥协议",
+  "description": "信封统一为 {channel, version, type, id, payload}。channel 固定 mlp-bridge，version 固定 1。请求/应答用 id 关联：发送方生成 id，接收方以 reply 消息回带同一 id。核心消息类型五种：theme-sync、search、mark、jump、ready；reply 为应答，progress、pack-sync、pack-changed、wrongbook-add 为已登记的扩展。消息/能力中央表权威来源为 src/shared/bridge-contract.mjs（Node ESM）；mlp-bridge.js 由构建期注入该表 JSON，schema 枚举/载荷/能力与中央表一致性由 verify 门禁 checkBridgeContract 兜底。",
+  "type": "object",
+  "required": ["channel", "version", "type"],
+  "additionalProperties": false,
+  "properties": {
+    "channel": { "const": "mlp-bridge" },
+    "version": { "const": 1 },
+    "type": {
+      "enum": [
+        "ready",
+        "theme-sync",
+        "pack-sync",
+        "search",
+        "mark",
+        "jump",
+        "reply",
+        "progress",
+        "wrongbook-add",
+        "mark-add",
+        "mark-remove",
+        "pack-changed",
+        "select",
+        "viewport",
+        "host-tokens",
+        "selection",
+        "frame",
+        "digest-open",
+        "panel-event"
+      ]
+    },
+    "id": { "type": "string", "description": "消息关联 id；ready/progress 可省略，请求与 reply 必带" },
+    "payload": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "ready" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["lectureNumber", "title", "blocks", "capabilities"],
+            "additionalProperties": false,
+            "properties": {
+              "lectureNumber": { "type": "integer", "minimum": 1 },
+              "title": { "type": "string" },
+              "pack": { "type": "string", "description": "当前风格包（lecture-paper/host）；无风格包或读不到时省略" },
+              "blocks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "anchor", "type"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string" },
+                    "anchor": { "type": "string" },
+                    "type": { "type": "string" },
+                    "label": { "type": "string" }
+                  }
+                }
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "theme",
+                    "pack",
+                    "search",
+                    "mark",
+                    "jump",
+                    "progress",
+                    "select",
+                    "viewport",
+                    "hostTokens",
+                    "selection",
+                    "frame",
+                    "digest",
+                    "panelEvents"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "theme-sync" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["theme"],
+            "additionalProperties": false,
+            "properties": { "theme": { "enum": ["light", "dark"] } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "pack-sync" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["pack"],
+            "additionalProperties": false,
+            "properties": { "pack": { "type": "string", "description": "目标风格包 lecture-paper/host" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "pack-changed" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["pack"],
+            "additionalProperties": false,
+            "properties": { "pack": { "type": "string", "description": "页内切换后的当前风格包" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "search" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["query"],
+            "additionalProperties": false,
+            "properties": {
+              "query": { "type": "string", "description": "空串表示清除全部高亮" },
+              "caseSensitive": { "type": "boolean" },
+              "limit": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "mark" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["action"],
+            "additionalProperties": false,
+            "properties": {
+              "action": { "enum": ["add", "remove", "clear"] },
+              "mark": {
+                "type": "object",
+                "required": ["id", "blockId", "quote"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "blockId": { "type": "string" },
+                  "quote": { "type": "string" },
+                  "prefix": { "type": "string" },
+                  "suffix": { "type": "string" },
+                  "color": { "type": "string" }
+                }
+              },
+              "markId": { "type": "string", "description": "remove 时指定" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "wrongbook-add" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["blockId"],
+            "additionalProperties": false,
+            "properties": {
+              "blockId": { "type": "string", "description": "正文「＋错题本」按钮所在的例题块" },
+              "label": { "type": "string", "description": "例题显示标签，如 例3.5" },
+              "difficulty": { "enum": ["easy", "medium", "hard"] }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "mark-add" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "color": { "enum": ["green", "amber"], "description": "右键菜单里点了哪个颜色" },
+              "markId": { "type": "string", "description": "带 markId 表示给已有标记换颜色；不带表示给当前选区加一条" },
+              "selection": {
+                "type": "object",
+                "description": "右键那一刻随消息带过来的选区快照，与 selection 消息载荷同形（blockId/quote/prefix/suffix/anchor 等）"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "mark-remove" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["markId"],
+            "additionalProperties": false,
+            "properties": {
+              "markId": { "type": "string", "description": "右键菜单里点删除的那条标记" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "jump" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "blockId": { "type": "string" },
+              "anchor": { "type": "string" },
+              "behavior": { "enum": ["smooth", "instant"] }
+            },
+            "anyOf": [{ "required": ["blockId"] }, { "required": ["anchor"] }]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "reply" } } },
+      "then": {
+        "required": ["id"],
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["ok"],
+            "additionalProperties": false,
+            "properties": {
+              "ok": { "type": "boolean" },
+              "error": { "type": "string" },
+              "hits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["blockId", "anchor", "count"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "blockId": { "type": "string" },
+                    "anchor": { "type": "string" },
+                    "count": { "type": "integer", "minimum": 1 },
+                    "snippets": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              },
+              "total": { "type": "integer", "minimum": 0 },
+              "found": { "type": "boolean" },
+              "blockId": { "type": "string" },
+              "applied": { "type": "boolean" },
+              "pack": {
+                "type": "string",
+                "description": "pack-sync 应答回带的当前风格包（lecture-paper/host）；其余请求应答省略"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "progress" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["blockId", "anchor", "scrollRatio"],
+            "additionalProperties": false,
+            "properties": {
+              "blockId": { "type": "string" },
+              "anchor": { "type": "string" },
+              "scrollRatio": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "select" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["blockId", "quote"],
+            "additionalProperties": false,
+            "properties": {
+              "blockId": { "type": "string" },
+              "quote": { "type": "string", "minLength": 1 },
+              "prefix": { "type": "string", "maxLength": 32 },
+              "suffix": { "type": "string", "maxLength": 32 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "viewport" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["visibleBlocks", "scrollRatio"],
+            "additionalProperties": false,
+            "properties": {
+              "visibleBlocks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["blockId", "anchor", "topRatio"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "blockId": { "type": "string" },
+                    "anchor": { "type": "string" },
+                    "topRatio": { "type": "number" }
+                  }
+                }
+              },
+              "scrollRatio": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "host-tokens" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["tokens"],
+            "additionalProperties": false,
+            "properties": {
+              "tokens": {
+                "type": "object",
+                "additionalProperties": false,
+                "patternProperties": { "^--dsw-alias-[a-z0-9-]+$": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "selection" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["blockId", "quote", "prefix", "suffix"],
+            "additionalProperties": false,
+            "properties": {
+              "blockId": { "type": "string" },
+              "quote": { "type": "string", "minLength": 1 },
+              "prefix": { "type": "string", "maxLength": 32 },
+              "suffix": { "type": "string", "maxLength": 32 },
+              "anchor": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "frame" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["action"],
+            "additionalProperties": false,
+            "properties": {
+              "action": { "enum": ["append", "refresh", "scroll"] },
+              "html": { "type": "string" },
+              "scrollRatio": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "anyOf": [
+              { "properties": { "action": { "const": "append" } }, "required": ["html"] },
+              { "properties": { "action": { "const": "scroll" } }, "required": ["scrollRatio"] },
+              { "properties": { "action": { "const": "refresh" } } }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "digest-open" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["lecture", "blockId", "anchor"],
+            "additionalProperties": false,
+            "properties": {
+              "lecture": { "type": "string" },
+              "blockId": { "type": "string" },
+              "anchor": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "panel-event" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "enum": ["pointerdown", "escape"] }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

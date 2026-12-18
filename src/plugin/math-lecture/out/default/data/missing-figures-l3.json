@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "figures": [
+    {
+      "lecture": "l3",
+      "figure": "图3-1",
+      "variants": [],
+      "blockId": "l3-fig-001",
+      "caption": "图3-1（时间-位移图像）",
+      "context": "实际问题数学化，时间与位移图像如图3-1所示：",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-2",
+      "variants": [],
+      "blockId": "l3-fig-002",
+      "caption": "图3-2（存在） · 图3-3（连续） · 图3-4（可导）",
+      "context": "存在是说，给了一个x，就有一个y对应在那里（见图3-2），它附近的点X们所对应的Y们，也是如此，它们只是在那里，无牵无挂；",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-3",
+      "variants": [],
+      "blockId": "l3-fig-002",
+      "caption": "图3-2（存在） · 图3-3（连续） · 图3-4（可导）",
+      "context": "连续是说，Y们充分靠近y（见图3-3），它们彼此的距离小到无法用任何小的正实数表达，只能用超实数\"无穷小\"来衡量，它们并不只是在那里，它们相依相偎；",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-4",
+      "variants": [],
+      "blockId": "l3-fig-002",
+      "caption": "图3-2（存在） · 图3-3（连续） · 图3-4（可导）",
+      "context": "可导是说，它们不仅依偎在一起，而且Y们靠近y的速度不会比X们靠近x的速度慢，也就是速度一样或者速度更快（见图3-4）。",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-5",
+      "variants": [
+        "a",
+        "b",
+        "c"
+      ],
+      "blockId": "l3-fig-008",
+      "caption": "",
+      "context": "因为在 $x_{0}$ 处，$f(x)$ 的微观性态图（放大足够多倍）如图3-5(a)~(c)所示。而 $|f(x)|$ 如图3-6(a)~(c)所示。点点相依相偎的图3-5(a)~(c)，加",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-6",
+      "variants": [
+        "a",
+        "b",
+        "c"
+      ],
+      "blockId": "l3-fig-008",
+      "caption": "",
+      "context": "在 $x_{0}$ 处，$f(x)$ 的微观性态图（放大足够多倍）如图3-5(a)~(c)所示。而 $|f(x)|$ 如图3-6(a)~(c)所示。点点相依相偎的图3-5(a)~(c)，加上绝对值后依然相依相偎成为图3-6(a)~(c)，故",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-7",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l3-fig-009",
+      "caption": "",
+      "context": "为什么反过来不对？很简单，你看 $|f(x)|$ 相依相偎，连续[见图3-7(b)]，可 $f(x)$ 却相距甚远，自然不连续[见图3-7(a)]。",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-8",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l3-fig-010",
+      "caption": "",
+      "context": "比如，$f(x)$ 在 $x_0$ 点处的微观性态图如图3-8(a)所示（放大足够多倍），其在 $x_0$ 处可导，则 $|f(x)|$ 如图3-8(b)所示。",
+      "references": 4
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-9",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "blockId": "l3-fig-011",
+      "caption": "",
+      "context": "(x)$ 在 $x_0$ 处可导，且 $f(x_0) \\neq 0$，则 $|f(x)|$ 在 $x_0$ 处必可导，如图3-9(a)，图3-9(b)所示。",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-10",
+      "variants": [],
+      "blockId": "l3-fig-003",
+      "caption": "图3-10（切线几何意义示意图）",
+      "context": " $x_0$ 处的导数值 $f'(x_0)$ 就是曲线 $y = f(x)$ 在点 $(x_0, y_0)$ 处切线（见图3-10）的斜率 $k$，即 $k = f'(x_0)$，于是曲线 $y = f(x)$ 在点 $(x_0, y_0)",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-11",
+      "variants": [],
+      "blockId": "l3-fig-004",
+      "caption": "图3-11 实点（角点）",
+      "context": "图3-11 实点（角点）",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-12",
+      "variants": [],
+      "blockId": "l3-fig-005",
+      "caption": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）",
+      "context": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-13",
+      "variants": [],
+      "blockId": "l3-fig-005",
+      "caption": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）",
+      "context": "图3-12（$y=x^{1/3}$）· 图3-13（$y=-x^{1/3}$）",
+      "references": 2
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-14",
+      "variants": [],
+      "blockId": "l3-fig-006",
+      "caption": "图3-14（正方形面积增量示意图）",
+      "context": "如图3-14所示，设正方形边长为1，当其边长增加 $\\Delta x$ 时，它的面积 $S$ 增加了：",
+      "references": 4
+    },
+    {
+      "lecture": "l3",
+      "figure": "图3-15",
+      "variants": [],
+      "blockId": "l3-fig-007",
+      "caption": "图3-15（可微的几何意义示意图）",
+      "context": "图3-15可以较好地帮助考生理解以上论述。",
+      "references": 2
+    }
+  ]
+}

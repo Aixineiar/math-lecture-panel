@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "高数讲义面板后端",
+    "description": "索引 15 讲高数讲义，响应「第3讲例四」式跨讲查询，汇总错题，读写 sidecar 数据。提供 ctx.remote.mathLecture 命名空间；Client UI 已交付（@local/math-lecture-panel），本 bundle 仅供数。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

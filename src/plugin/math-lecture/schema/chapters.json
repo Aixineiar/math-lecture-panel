@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapters": [
+    { "id": "ch1", "title": "极限与连续", "lectures": [1, 2] },
+    { "id": "ch2", "title": "一元函数微分学", "lectures": [3, 4, 5, 6, 7] },
+    { "id": "ch3", "title": "一元函数积分学", "lectures": [8, 9, 10, 11, 12] },
+    { "id": "ch4", "title": "多元函数微积分", "lectures": [13, 14] },
+    { "id": "ch5", "title": "微分方程", "lectures": [15] }
+  ],
+  "chapterRule": "讲次序号落在哪个章的 lectures 区间就归哪个章；文件名识别与标题前缀规则以 src/shared/constants.mjs 为准。"
+}

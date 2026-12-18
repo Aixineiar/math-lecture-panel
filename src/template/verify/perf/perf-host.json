@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-29T22:00:16.846Z",
+  "summary": {
+    "file": "第3讲_一元函数微分学的概念_宿主风.html",
+    "pack": "host",
+    "activePack": "host",
+    "runs": 3,
+    "domContentLoadedMs": [
+      405,
+      404,
+      398
+    ],
+    "loadMs": [
+      424,
+      425,
+      416
+    ],
+    "firstContentfulPaintMs": [
+      276,
+      284,
+      276
+    ],
+    "wallMs": [
+      696,
+      691,
+      680
+    ],
+    "domNodes": 36042,
+    "mathEls": 808,
+    "decodedBodySize": 1821875,
+    "s1Pass": true
+  },
+  "results": [
+    {
+      "wallMs": 696,
+      "domInteractive": 355.20000000298023,
+      "domContentLoaded": 404.5,
+      "load": 424.1000000014901,
+      "decodedBodySize": 1821875,
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 276
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 276
+        }
+      ],
+      "domNodes": 36042,
+      "mathEls": 808,
+      "activePack": "host"
+    },
+    {
+      "wallMs": 691,
+      "domInteractive": 349.29999999701977,
+      "domContentLoaded": 404,
+      "load": 425.29999999701977,
+      "decodedBodySize": 1821875,
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 284
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 284
+        }
+      ],
+      "domNodes": 36042,
+      "mathEls": 808,
+      "activePack": "host"
+    },
+    {
+      "wallMs": 680,
+      "domInteractive": 354.1000000014901,
+      "domContentLoaded": 397.80000000447035,
+      "load": 415.6000000014901,
+      "decodedBodySize": 1821875,
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 276
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 276
+        }
+      ],
+      "domNodes": 36042,
+      "mathEls": 808,
+      "activePack": "host"
+    }
+  ]
+}

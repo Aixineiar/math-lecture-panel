@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "figures": [
+    {
+      "lecture": "l14",
+      "figure": "图14-17",
+      "variants": [],
+      "blockId": "l14-fig-001",
+      "caption": "",
+      "context": "解：积分区域D为图14-17中阴影部分，转换成直角坐标系进行计算。",
+      "references": 1
+    }
+  ]
+}

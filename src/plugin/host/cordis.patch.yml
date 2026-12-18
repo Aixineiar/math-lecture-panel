@@ -1,0 +1,10 @@
+- insert:
+    - id: math-lecture-host
+      name: '@local/math-lecture-host'
+      config:
+        # projectDir 缺省按 host 模块位置推导项目根（TK-21），目录缺失时启动即报 config-invalid；
+        # lectureSourceDir 是识别目录的唯一来源（TK-115）：不写就留空，识别报 directory-not-found（软错误）；
+        # 面板识别框留空时用的也是这里的值，个人路径写 profile 层配置，不落本文件。
+        outDir: out
+        contentDir: src/content
+        sidecarDir: data/sidecar

@@ -1,0 +1,1315 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 14,
+    "key": "l14",
+    "title": "二重积分",
+    "chapterId": "ch4",
+    "sourceFile": "第14讲_二重积分.html",
+    "outputFile": "第14讲_二重积分.html",
+    "description": "第14讲 · 二重积分"
+  },
+  "blocks": [
+    {
+      "id": "l14-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l14-card-001",
+      "title": "考题、题型、目标与重难点",
+      "contentHash": "sha256:03a74a2403b68fed3c4c5da43c742d4a528091545772eb2755c4e48a31a1b304",
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考情"
+      }
+    },
+    {
+      "id": "l14-tbl-001",
+      "type": "table",
+      "parent": "l14-card-001",
+      "order": 0,
+      "anchor": "l14-tbl-001",
+      "title": "表格",
+      "contentHash": "sha256:be85bb9a6e9754f267936f6b0c53c6793627722dd75d5b871869ac6c38789288",
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l14-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "contentHash": "sha256:c31e9710c3f54ea32867b4c120ff0ef713f4d731269b5723acd4f5387ce33935",
+      "sourceAnchor": "s0",
+      "data": {
+        "num": "导",
+        "secLabel": "OVERVIEW · 总览"
+      }
+    },
+    {
+      "id": "l14-map-001",
+      "type": "map-box",
+      "parent": "l14-s0",
+      "order": 0,
+      "anchor": "l14-map-001",
+      "title": "知识地图",
+      "contentHash": "sha256:fcddcc590d4d7ce35b049af598b3066ba670a71dd2411eff2209f73a64716f02"
+    },
+    {
+      "id": "l14-note-001",
+      "type": "note",
+      "parent": "l14-s0",
+      "order": 1,
+      "anchor": "l14-note-001",
+      "title": "思考问题",
+      "contentHash": "sha256:7ae1eb60b272a421ec8333a120008ab8ddb707d38ecd8838acd7b9071b668347",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "概念、性质与对称性",
+      "contentHash": "sha256:6676014f866a7e0cae0dadefb9bd5bd31e290580fba72ec02fa8f80d3ce35512",
+      "sourceAnchor": "s1",
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l14-note-002",
+      "type": "note",
+      "parent": "l14-s1",
+      "order": 0,
+      "anchor": "l14-note-002",
+      "title": "注",
+      "contentHash": "sha256:9f7652f39e8896c451b45bdbafb528bd55cc43c001b0ac9f7b8991e28734e634",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-note-003",
+      "type": "note",
+      "parent": "l14-s1",
+      "order": 1,
+      "anchor": "l14-note-003",
+      "title": "注",
+      "contentHash": "sha256:218808c18e07472448e72c70ce1db0f1b5f3c1c61835b2dbd2631416d8b002fb",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-note-004",
+      "type": "note",
+      "parent": "l14-s1",
+      "order": 2,
+      "anchor": "l14-note-004",
+      "title": "注",
+      "contentHash": "sha256:bf0e3472ae8fe72f5c2099af1a44a1420f650fd69c45f2473931ef755f088e8c",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-fbox-001",
+      "type": "fbox",
+      "parent": "l14-s1",
+      "order": 3,
+      "anchor": "l14-fbox-001",
+      "title": "轮换对称性总结",
+      "contentHash": "sha256:21eb3420e4b9b150d306b989d2dc03f67eb5f275a9511592d154f150682d38c1"
+    },
+    {
+      "id": "l14-note-005",
+      "type": "note",
+      "parent": "l14-s1",
+      "order": 4,
+      "anchor": "l14-note-005",
+      "title": "注",
+      "contentHash": "sha256:e7ce163a6f319171da4449bf4198d766794e77a970429d91c6766f04a4922d14",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-tbl-002",
+      "type": "table",
+      "parent": "l14-s1",
+      "order": 5,
+      "anchor": "l14-tbl-002",
+      "title": "表格",
+      "contentHash": "sha256:74274a71ab2ae22709894dfb4d1050037b7b0f9d8c83c338ed6f087a574102bf",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l14-e1",
+      "type": "example",
+      "parent": "l14-s1",
+      "order": 6,
+      "anchor": "e1",
+      "title": "例 14.1",
+      "contentHash": "sha256:b99848c5c52b635273f49117b8705a3d272c3ae0ecefa53a76f164c23db8b81e",
+      "label": "例 14.1",
+      "sourceAnchor": "e1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-001",
+      "type": "answer",
+      "parent": "l14-e1",
+      "order": 0,
+      "anchor": "l14-ans-001",
+      "title": "解析",
+      "contentHash": "sha256:f0b709b684e6e51fbd10dc36afe4f88fa406471c6e52edcd56df79783a83d459",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-006",
+      "type": "note",
+      "parent": "l14-ans-001",
+      "order": 0,
+      "anchor": "l14-note-006",
+      "title": "注",
+      "contentHash": "sha256:06a6c4c9f9adc463ee2c09e4a948e945cf798aa7118f0c234b1db4edc62aeca5",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-note-007",
+      "type": "note",
+      "parent": "l14-ans-001",
+      "order": 1,
+      "anchor": "l14-note-007",
+      "title": "方法总结",
+      "contentHash": "sha256:ae0b34d8d21c035d3a8de617a224149f4b1d4a9a872a4021997c547090c1246e",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e2",
+      "type": "example",
+      "parent": "l14-s1",
+      "order": 7,
+      "anchor": "e2",
+      "title": "例 14.2",
+      "contentHash": "sha256:be528c8153d7c2177031c4dc0e4fd2d6b0868f44a9564e7b53eff6f67a060eb3",
+      "label": "例 14.2",
+      "sourceAnchor": "e2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-002",
+      "type": "answer",
+      "parent": "l14-e2",
+      "order": 0,
+      "anchor": "l14-ans-002",
+      "title": "解析",
+      "contentHash": "sha256:9779813c96db7808e4bc9fb2543e97441af81c4fa0255c56bd6a8a98309868a0",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-008",
+      "type": "note",
+      "parent": "l14-ans-002",
+      "order": 0,
+      "anchor": "l14-note-008",
+      "title": "注",
+      "contentHash": "sha256:0a201076ed81a6f71b1a4566acdac99760d866fddab874e108cf56ed403943d6",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-note-009",
+      "type": "note",
+      "parent": "l14-ans-002",
+      "order": 1,
+      "anchor": "l14-note-009",
+      "title": "方法总结",
+      "contentHash": "sha256:481ced04f338e67e6617f78be35a12959d97d2a87dcb6d3807ff3cef41aff14d",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e3",
+      "type": "example",
+      "parent": "l14-s1",
+      "order": 8,
+      "anchor": "e3",
+      "title": "例 14.3",
+      "contentHash": "sha256:f57adcbd37238e6b665698768feaebb040a02a8942051973ba97b27d3775157b",
+      "label": "例 14.3",
+      "sourceAnchor": "e3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-003",
+      "type": "answer",
+      "parent": "l14-e3",
+      "order": 0,
+      "anchor": "l14-ans-003",
+      "title": "解析",
+      "contentHash": "sha256:9a95d8523693752e395a5142a0cebce8fbcd50cb2ae7b923f02521a2b902a8be",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-010",
+      "type": "note",
+      "parent": "l14-ans-003",
+      "order": 0,
+      "anchor": "l14-note-010",
+      "title": "方法总结",
+      "contentHash": "sha256:131e068bb747f922c741b8f6ea80771e93021343060683ce0dd77015f9b9fbe3",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e4",
+      "type": "example",
+      "parent": "l14-s1",
+      "order": 9,
+      "anchor": "e4",
+      "title": "例 14.4",
+      "contentHash": "sha256:ec3d074c892c5460b26fd22f07377762d4f9acb0783ea7e5e87f4fc20abcbb1b",
+      "label": "例 14.4",
+      "sourceAnchor": "e4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-004",
+      "type": "answer",
+      "parent": "l14-e4",
+      "order": 0,
+      "anchor": "l14-ans-004",
+      "title": "解析",
+      "contentHash": "sha256:689d350dc58b145833b86ea2cf16ba7d6d5f3496e2393df993aa7f124587c3b6",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-011",
+      "type": "note",
+      "parent": "l14-ans-004",
+      "order": 0,
+      "anchor": "l14-note-011",
+      "title": "方法总结",
+      "contentHash": "sha256:c47526e7ef0dc3a2824c949b21328ebc43361d113c827a57a4dd6f4337b29b51",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "计算",
+      "contentHash": "sha256:e66440bbf5d00824d4ea32d431cd6f042e2fb31788a67613f20b466762bb29f6",
+      "sourceAnchor": "s2",
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l14-fbox-002",
+      "type": "fbox",
+      "parent": "l14-s2",
+      "order": 0,
+      "anchor": "l14-fbox-002",
+      "title": "\"后积先定限，限内画条线，先交写下限，后交写上限\"",
+      "contentHash": "sha256:0b44bb8097f723de9e56143483707222d5e5bd2bc6f4e5114fa1a03b58de7b9a"
+    },
+    {
+      "id": "l14-note-012",
+      "type": "note",
+      "parent": "l14-s2",
+      "order": 1,
+      "anchor": "l14-note-012",
+      "title": "注",
+      "contentHash": "sha256:b3ea3fded5ec64d4a7bc6d14f74c72743ccf3252aa1a4e3d330fc4326e7dec80",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-e5",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 2,
+      "anchor": "e5",
+      "title": "例 14.5",
+      "contentHash": "sha256:1c32b7e433a0bae48dac66cb21138b2a2d5e34c8ad5e70e820c36336ac0f86f8",
+      "label": "例 14.5",
+      "sourceAnchor": "e5",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-005",
+      "type": "answer",
+      "parent": "l14-e5",
+      "order": 0,
+      "anchor": "l14-ans-005",
+      "title": "解析",
+      "contentHash": "sha256:20940de88d38398ff1c3b87113eb3d021be7a2050d72024ca4a75cea321958b8",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-013",
+      "type": "note",
+      "parent": "l14-ans-005",
+      "order": 0,
+      "anchor": "l14-note-013",
+      "title": "方法总结",
+      "contentHash": "sha256:6a374f6aed8dfb745a964d9d8d74977ccbb25d1e7ba0e9801c7edadad01e742e",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e6",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 3,
+      "anchor": "e6",
+      "title": "例 14.6",
+      "contentHash": "sha256:46821233fdd3da6de80c08be2a3a4996875d19cf267884e69d544f45c68c61ac",
+      "label": "例 14.6",
+      "sourceAnchor": "e6",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-006",
+      "type": "answer",
+      "parent": "l14-e6",
+      "order": 0,
+      "anchor": "l14-ans-006",
+      "title": "解析",
+      "contentHash": "sha256:9575c3100e09a9ef8f641e18da6275fe1687df6f474434f6f94e913f3f343ec9",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-014",
+      "type": "note",
+      "parent": "l14-ans-006",
+      "order": 0,
+      "anchor": "l14-note-014",
+      "title": "注",
+      "contentHash": "sha256:77cc66b40d76dc6d9c528533af29286d0495bb424efc6db9d2796ebeb0daef2e",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-note-015",
+      "type": "note",
+      "parent": "l14-ans-006",
+      "order": 1,
+      "anchor": "l14-note-015",
+      "title": "方法总结",
+      "contentHash": "sha256:9423c3c05b7bdc8375790afb777131cd9a6582b80279f12c4fd3ff4aa3a333a0",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e7",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 4,
+      "anchor": "e7",
+      "title": "例 14.7",
+      "contentHash": "sha256:023cbdb55790866428e3fa24510b82f79a151e104937ec2c9552f3d1d9a1db05",
+      "label": "例 14.7",
+      "sourceAnchor": "e7",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-007",
+      "type": "answer",
+      "parent": "l14-e7",
+      "order": 0,
+      "anchor": "l14-ans-007",
+      "title": "解析",
+      "contentHash": "sha256:b0ef4bc0bbbecfbaf712235c92cc39bd23ae4d9fa57ed1c3b0a2adc337053684",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-016",
+      "type": "note",
+      "parent": "l14-ans-007",
+      "order": 0,
+      "anchor": "l14-note-016",
+      "title": "方法总结",
+      "contentHash": "sha256:ce86aa7bd18052a4ece20c80751b6ffe487d4dab2c09e74446c3bac6e1ec7b5c",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-note-017",
+      "type": "note",
+      "parent": "l14-s2",
+      "order": 5,
+      "anchor": "l14-note-017",
+      "title": "注",
+      "contentHash": "sha256:71e876f19b70f13beaf2fe21a7ae04c1ddf04ac04f1446adbc0f69c05287a5b1",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-e8",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 6,
+      "anchor": "e8",
+      "title": "例 14.8",
+      "contentHash": "sha256:13bd5da26d446bf53b1d88e9da52e896f4e47fe42563319745d8cda72c6e0ad6",
+      "label": "例 14.8",
+      "sourceAnchor": "e8",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-008",
+      "type": "answer",
+      "parent": "l14-e8",
+      "order": 0,
+      "anchor": "l14-ans-008",
+      "title": "解析",
+      "contentHash": "sha256:e1bf3f818703b2d5ce241ec5a4f5b6bd78b4caaa01115c72f70d1db455ae8cfc",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-018",
+      "type": "note",
+      "parent": "l14-ans-008",
+      "order": 0,
+      "anchor": "l14-note-018",
+      "title": "方法总结",
+      "contentHash": "sha256:4520dc4145912f73f1951dc60bb1157d11fa31544ca98402b024ff22adc1dbf2",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e9",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 7,
+      "anchor": "e9",
+      "title": "例 14.9",
+      "contentHash": "sha256:7b729a3aa8fe5322e730c12f315c23338be209a7d928eaa0f0ccea03ddb45597",
+      "label": "例 14.9",
+      "sourceAnchor": "e9",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-009",
+      "type": "answer",
+      "parent": "l14-e9",
+      "order": 0,
+      "anchor": "l14-ans-009",
+      "title": "解析",
+      "contentHash": "sha256:804866def22e12e4079c0411d7893ff4d0e1e43f6ce58a0ceaa9d2830fcade74",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-019",
+      "type": "note",
+      "parent": "l14-ans-009",
+      "order": 0,
+      "anchor": "l14-note-019",
+      "title": "注",
+      "contentHash": "sha256:f463d421caa889fa2bbd9593a031a6dd17ba7eda00bf37c7c805f236f0e65fbb",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-e10",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 8,
+      "anchor": "e10",
+      "title": "例 14.10",
+      "contentHash": "sha256:0119cde94e5f6c5b996b2220a5661b41afc36374f3a84d4cdfdcb69b47cc753e",
+      "label": "例 14.10",
+      "sourceAnchor": "e10",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-010",
+      "type": "answer",
+      "parent": "l14-e10",
+      "order": 0,
+      "anchor": "l14-ans-010",
+      "title": "解析",
+      "contentHash": "sha256:a3ec675925d3dc70680a3767c93315845c81b5286a4d1dff8d047aac66cec3a4",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-020",
+      "type": "note",
+      "parent": "l14-ans-010",
+      "order": 0,
+      "anchor": "l14-note-020",
+      "title": "方法总结",
+      "contentHash": "sha256:bc1c4168d083b0c0745fc37604c69d33d4d4b8574d1c04485a17df99c6cd579a",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e11",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 9,
+      "anchor": "e11",
+      "title": "例 14.11",
+      "contentHash": "sha256:a56a824c99bd38865fd26fb3863f167833438b7539347411781ea53f48005136",
+      "label": "例 14.11",
+      "sourceAnchor": "e11",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-011",
+      "type": "answer",
+      "parent": "l14-e11",
+      "order": 0,
+      "anchor": "l14-ans-011",
+      "title": "解析",
+      "contentHash": "sha256:4942db407f435b7a5230df768a46c7c9f9ed2bd27952238df6e992cf84258768",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-021",
+      "type": "note",
+      "parent": "l14-ans-011",
+      "order": 0,
+      "anchor": "l14-note-021",
+      "title": "注",
+      "contentHash": "sha256:e971ed33a3b44a80100a123cfb5beda74efabdc5869ffdcf88840e610e7acd30",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-note-022",
+      "type": "note",
+      "parent": "l14-ans-011",
+      "order": 1,
+      "anchor": "l14-note-022",
+      "title": "方法总结",
+      "contentHash": "sha256:b4cc0c7983871c4cfd392bf638404275f818e353194ec1b69df4e1071520d8ca",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e12",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 10,
+      "anchor": "e12",
+      "title": "例 14.12",
+      "contentHash": "sha256:e9209c1bf7c2790e42f82b453f4e7c3c3fca9f733df164ad2affd5ae795a4326",
+      "label": "例 14.12",
+      "sourceAnchor": "e12",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-012",
+      "type": "answer",
+      "parent": "l14-e12",
+      "order": 0,
+      "anchor": "l14-ans-012",
+      "title": "解析",
+      "contentHash": "sha256:4c8cf20f48553d83a491904e0cbe970fbebd3e268958e35853f9168b4ebdd994",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-023",
+      "type": "note",
+      "parent": "l14-ans-012",
+      "order": 0,
+      "anchor": "l14-note-023",
+      "title": "注",
+      "contentHash": "sha256:802e235ff712dbb522c46a078f8a9796ed7473f3cdccbd3b0dac49c8fa76bbcf",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-note-024",
+      "type": "note",
+      "parent": "l14-ans-012",
+      "order": 1,
+      "anchor": "l14-note-024",
+      "title": "方法总结",
+      "contentHash": "sha256:3d57ba5e37f39fd5840003caa535e56fa2e5301b6b30c1b78d0b36186e24c266",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e13",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 11,
+      "anchor": "e13",
+      "title": "例 14.13",
+      "contentHash": "sha256:62cc5294ee91a05d1856118f6b55f8d5c43664ef29737556cfbb286b408f45ca",
+      "label": "例 14.13",
+      "sourceAnchor": "e13",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-013",
+      "type": "answer",
+      "parent": "l14-e13",
+      "order": 0,
+      "anchor": "l14-ans-013",
+      "title": "解析",
+      "contentHash": "sha256:e70e38687efad51688d08f6af4c71c8eef0f1cafbb47227896a0e89e24d55483",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-025",
+      "type": "note",
+      "parent": "l14-ans-013",
+      "order": 0,
+      "anchor": "l14-note-025",
+      "title": "方法总结",
+      "contentHash": "sha256:91e3a04b6b3f507f5b877e0a6a1494da151ed63fe9dbf33070e30556a3deb567",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-e14",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 12,
+      "anchor": "e14",
+      "title": "例 14.14",
+      "contentHash": "sha256:1b32a7b56e08a54b3602abf4bbe5ad2b9cb5823d640a030c7c926423e2fe211f",
+      "label": "例 14.14",
+      "sourceAnchor": "e14",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-014",
+      "type": "answer",
+      "parent": "l14-e14",
+      "order": 0,
+      "anchor": "l14-ans-014",
+      "title": "解析",
+      "contentHash": "sha256:745a9f86f3c544bccc7b2c45974fd20f1a426f84d0cf2fda65901b42889e5691",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-026",
+      "type": "note",
+      "parent": "l14-ans-014",
+      "order": 0,
+      "anchor": "l14-note-026",
+      "title": "方法总结",
+      "contentHash": "sha256:2e9c67ee9514b897a2023ba3877525946bc359fa25ef81aa8e6c3f92e4c0b300",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-fbox-003",
+      "type": "fbox",
+      "parent": "l14-s2",
+      "order": 13,
+      "anchor": "l14-fbox-003",
+      "title": "二重积分换元法：\"三换\"",
+      "contentHash": "sha256:9a73bcf7f76d148e53c5a36a8783ca31f1385c0af7feb650e0871b9ac6885063"
+    },
+    {
+      "id": "l14-e15",
+      "type": "example",
+      "parent": "l14-s2",
+      "order": 14,
+      "anchor": "e15",
+      "title": "例 14.15",
+      "contentHash": "sha256:19ddba5af8dafd1886915f37a14bec87492ca0e56a7d9c5209bf2f6d89b63eec",
+      "label": "例 14.15",
+      "sourceAnchor": "e15",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-015",
+      "type": "answer",
+      "parent": "l14-e15",
+      "order": 0,
+      "anchor": "l14-ans-015",
+      "title": "解析",
+      "contentHash": "sha256:0deecb76e811ef0e98650fc03d42352f82729838ea35232b0e463c19a0ef5372",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-027",
+      "type": "note",
+      "parent": "l14-ans-015",
+      "order": 0,
+      "anchor": "l14-note-027",
+      "title": "注",
+      "contentHash": "sha256:d7913424b418089ce791c492effc919f112a1f2e8ebbf2554891a6808a3bd2bf",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-note-028",
+      "type": "note",
+      "parent": "l14-ans-015",
+      "order": 1,
+      "anchor": "l14-note-028",
+      "title": "方法总结",
+      "contentHash": "sha256:a14a81427d242d14417a7ddbba890d1a7fdc0746eaf30b8741e34c936e3c47bc",
+      "subtype": "meth"
+    },
+    {
+      "id": "l14-s3",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s3",
+      "title": "古鲁金第二定理",
+      "contentHash": "sha256:c614a03e6d8f08fd2b980f9f9d63e8646d4a30ddb2c5c79fad998c7835b796f6",
+      "sourceAnchor": "s3",
+      "data": {
+        "num": "03",
+        "secLabel": "SECTION 03"
+      }
+    },
+    {
+      "id": "l14-fbox-004",
+      "type": "fbox",
+      "parent": "l14-s3",
+      "order": 0,
+      "anchor": "l14-fbox-004",
+      "title": "古鲁金第二定理公式",
+      "contentHash": "sha256:db1fa76ee0ca4744141ce29762438a4f3eb5b86d0e5e64c233bd82cb576671d3"
+    },
+    {
+      "id": "l14-e16",
+      "type": "example",
+      "parent": "l14-s3",
+      "order": 1,
+      "anchor": "e16",
+      "title": "例 14.16",
+      "contentHash": "sha256:6a86ef3d29b399f9755ab8cf700c9b09dd7e5b1cc15349dc4631b8cce5aba601",
+      "label": "例 14.16",
+      "sourceAnchor": "e16",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-016",
+      "type": "answer",
+      "parent": "l14-e16",
+      "order": 0,
+      "anchor": "l14-ans-016",
+      "title": "解析",
+      "contentHash": "sha256:af549f94757ffcc2dfafe88181e9086c35ab982329a768db3cf1320c10012d05",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-e17",
+      "type": "example",
+      "parent": "l14-s3",
+      "order": 2,
+      "anchor": "e17",
+      "title": "例 14.17",
+      "contentHash": "sha256:ad1321045ab955eacd6caa7371df4256147a1afe5069dd4ba38b750a0cc9fefc",
+      "label": "例 14.17",
+      "sourceAnchor": "e17",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-017",
+      "type": "answer",
+      "parent": "l14-e17",
+      "order": 0,
+      "anchor": "l14-ans-017",
+      "title": "解析",
+      "contentHash": "sha256:7ebb2880a93f2f3cce9b63474e4dde62cd280872cf863320b33367badf8b8423",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-note-029",
+      "type": "note",
+      "parent": "l14-ans-017",
+      "order": 0,
+      "anchor": "l14-note-029",
+      "title": "注",
+      "contentHash": "sha256:b1197600a0c91c110b9335afbcdf1498863736b28a8964b064ee079415b0b9e0",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-s4",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "s4",
+      "title": "平面区域 D 大观",
+      "contentHash": "sha256:4d09d6b23737d47daa778184b206075fcd6969444da9fa7d14d01c996d40ef63",
+      "sourceAnchor": "s4",
+      "data": {
+        "num": "04",
+        "secLabel": "SECTION 04"
+      }
+    },
+    {
+      "id": "l14-note-030",
+      "type": "note",
+      "parent": "l14-s4",
+      "order": 0,
+      "anchor": "l14-note-030",
+      "title": "注",
+      "contentHash": "sha256:e4e082e0ede699668727f49f3d6bd16d7a4abaca90f566858c54b5ce5395346d",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l14-sf",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "sf",
+      "title": "核心公式速查",
+      "contentHash": "sha256:1863cb852af2ae1d1dfc55e9d5392003320213d32836547cbe28c44ab1c6a3e4",
+      "sourceAnchor": "sf",
+      "data": {
+        "num": "式",
+        "secLabel": "FORMULAS · 公式速查"
+      }
+    },
+    {
+      "id": "l14-fbox-005",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 0,
+      "anchor": "l14-fbox-005",
+      "title": "① 二重积分定义",
+      "contentHash": "sha256:9c73bcf435a1d01224997b5ed3e1de41ac6fda0434e1acf63d6213d026e0807e"
+    },
+    {
+      "id": "l14-fbox-006",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 1,
+      "anchor": "l14-fbox-006",
+      "title": "② 对称性公式",
+      "contentHash": "sha256:09fc63f7c02f408a1eee9f8f55a92490e42bd66e45cc0427fa4ca99539ecc231"
+    },
+    {
+      "id": "l14-fbox-007",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 2,
+      "anchor": "l14-fbox-007",
+      "title": "③ 轮换对称性",
+      "contentHash": "sha256:846787958714bbdcc27748000e18b6a5c35cc326df5545288d7cff173381acd1"
+    },
+    {
+      "id": "l14-fbox-008",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 3,
+      "anchor": "l14-fbox-008",
+      "title": "④ 直角坐标计算",
+      "contentHash": "sha256:122fe0067648100064857bcbd33ab1b224b39dbe0a7b64e89635f553bf1ba888"
+    },
+    {
+      "id": "l14-fbox-009",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 4,
+      "anchor": "l14-fbox-009",
+      "title": "⑤ 极坐标计算",
+      "contentHash": "sha256:c2d7ed9809d8528ae22997abf9101f782d31cdce4c115cf968fe798fdac2a75d"
+    },
+    {
+      "id": "l14-fbox-010",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 5,
+      "anchor": "l14-fbox-010",
+      "title": "⑥ 换元法",
+      "contentHash": "sha256:608d9bf466ad519050bfbf7290d265bd473bb179e09ad6afd695599d3b99334a"
+    },
+    {
+      "id": "l14-fbox-011",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 6,
+      "anchor": "l14-fbox-011",
+      "title": "⑦ 古鲁金第二定理",
+      "contentHash": "sha256:41aec22e7e01df7d81801f132d3f86d92b8501cbd0e61e207b3f70bacdd21e45"
+    },
+    {
+      "id": "l14-fbox-012",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 7,
+      "anchor": "l14-fbox-012",
+      "title": "⑧ 高斯积分（必记）",
+      "contentHash": "sha256:fe44d259be8030bf00ade669db5a78e83aad42d5abb5ab90eb89f5ddeae4de98"
+    },
+    {
+      "id": "l14-fbox-013",
+      "type": "fbox",
+      "parent": "l14-sf",
+      "order": 8,
+      "anchor": "l14-fbox-013",
+      "title": "⑨ 二重积分中值定理",
+      "contentHash": "sha256:e4230adaaf45e6e0f866f50b410d99776425e558d603022b96179fa9c9653423"
+    },
+    {
+      "id": "l14-hw",
+      "type": "card",
+      "parent": null,
+      "order": 7,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "contentHash": "sha256:45d61aa0466db9f2fbb94c3b6e27c1f55857d9908521b822d8cf0a0550df40d5",
+      "sourceAnchor": "hw",
+      "data": {
+        "num": "题",
+        "secLabel": "EXERCISES · 习题精练"
+      }
+    },
+    {
+      "id": "l14-hw1",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 0,
+      "anchor": "hw1",
+      "title": "习题 14.1",
+      "contentHash": "sha256:851d6ece828f360b3565238e3fc35c19b04bcaed705412763fb947ab6d59eb0e",
+      "label": "习题 14.1",
+      "sourceAnchor": "hw1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-018",
+      "type": "answer",
+      "parent": "l14-hw1",
+      "order": 0,
+      "anchor": "l14-ans-018",
+      "title": "解析",
+      "contentHash": "sha256:d09ad355e6585ceb6ac2d467517291d5ac6b2149bdda47ff2efdf58b15d75e3b",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw2",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 1,
+      "anchor": "hw2",
+      "title": "习题 14.2",
+      "contentHash": "sha256:af17a9c83b33437f2d08da48b58edb723cc29795bdfd8d2c32942c1aab5bad67",
+      "label": "习题 14.2",
+      "sourceAnchor": "hw2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-019",
+      "type": "answer",
+      "parent": "l14-hw2",
+      "order": 0,
+      "anchor": "l14-ans-019",
+      "title": "解析",
+      "contentHash": "sha256:1ebbc4eae969aa3a2486d32b0cf6f253df52f372042dbf15c362843fbd3dd3be",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw3",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 2,
+      "anchor": "hw3",
+      "title": "习题 14.3",
+      "contentHash": "sha256:fa75c3ed0dab79bb21c07aeccbe5347b5a46b53bfec95117066838119e3601c7",
+      "label": "习题 14.3",
+      "sourceAnchor": "hw3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-020",
+      "type": "answer",
+      "parent": "l14-hw3",
+      "order": 0,
+      "anchor": "l14-ans-020",
+      "title": "解析",
+      "contentHash": "sha256:0451096c193e5f2362174f4c080eed0141328d19bdf998750fc5df33dbd000eb",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw4",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 3,
+      "anchor": "hw4",
+      "title": "习题 14.4",
+      "contentHash": "sha256:a9257d75673fbcb02b209dcfa0d6523f132d5bbdc65066b4f509cdd60206c149",
+      "label": "习题 14.4",
+      "sourceAnchor": "hw4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-021",
+      "type": "answer",
+      "parent": "l14-hw4",
+      "order": 0,
+      "anchor": "l14-ans-021",
+      "title": "解析",
+      "contentHash": "sha256:3e7a47826d476b6cffe1f90b31ac35765225152722ad4681954f2b0d7af2d6b0",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw5",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 4,
+      "anchor": "hw5",
+      "title": "习题 14.5",
+      "contentHash": "sha256:b2ccde2f0318c76c1988bac0c66d6d5e120e3a73489b007d5a10c8e20825b4cf",
+      "label": "习题 14.5",
+      "sourceAnchor": "hw5",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-022",
+      "type": "answer",
+      "parent": "l14-hw5",
+      "order": 0,
+      "anchor": "l14-ans-022",
+      "title": "解析",
+      "contentHash": "sha256:6bf5b060adb9e1479c9b00dbee47f88040750e0c73763334cd7559bf7b914861",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw6",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 5,
+      "anchor": "hw6",
+      "title": "习题 14.6",
+      "contentHash": "sha256:808495fe758aa5d959845dc889a6e0325207bb95ded9170521bd3898e0c0552e",
+      "label": "习题 14.6",
+      "sourceAnchor": "hw6",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-023",
+      "type": "answer",
+      "parent": "l14-hw6",
+      "order": 0,
+      "anchor": "l14-ans-023",
+      "title": "解析",
+      "contentHash": "sha256:fe5720426b24449b84c2c5156437cc8d4480246a27576a3bbaa600bb0ed0a741",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw7",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 6,
+      "anchor": "hw7",
+      "title": "习题 14.7",
+      "contentHash": "sha256:63a4f8e30186a02f21d24430f65c3fcbef21196ff789779524c7f9df60342136",
+      "label": "习题 14.7",
+      "sourceAnchor": "hw7",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-024",
+      "type": "answer",
+      "parent": "l14-hw7",
+      "order": 0,
+      "anchor": "l14-ans-024",
+      "title": "解析",
+      "contentHash": "sha256:3f6e829ba569ec33c04d0c1f2e8ace43e4cbb9627f4229fa31e0b2e303c78b04",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw8",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 7,
+      "anchor": "hw8",
+      "title": "习题 14.8",
+      "contentHash": "sha256:61f8914a19a5d9e8802ae084d76da1c56548f084d6464f4d0cc30ec9be023479",
+      "label": "习题 14.8",
+      "sourceAnchor": "hw8",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-025",
+      "type": "answer",
+      "parent": "l14-hw8",
+      "order": 0,
+      "anchor": "l14-ans-025",
+      "title": "解析",
+      "contentHash": "sha256:cc6684c5ddee48002df2bac8f2434422c3446970c787ba6994caa29348bc7272",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw9",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 8,
+      "anchor": "hw9",
+      "title": "习题 14.9",
+      "contentHash": "sha256:5e83e86e51a8cea09ee37ff9ec7390501597d46a2c26e07a62af655bd5da951f",
+      "label": "习题 14.9",
+      "sourceAnchor": "hw9",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-026",
+      "type": "answer",
+      "parent": "l14-hw9",
+      "order": 0,
+      "anchor": "l14-ans-026",
+      "title": "解析",
+      "contentHash": "sha256:18ea29c081a0ddbb97f8a254a63f8a180025a598417fdfa3024c0e25574b8c25",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw10",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 9,
+      "anchor": "hw10",
+      "title": "习题 14.10",
+      "contentHash": "sha256:8114590edb3e51025cffb3e6f35a5bef5265393dd94fa9d45f65144e6b75dc1c",
+      "label": "习题 14.10",
+      "sourceAnchor": "hw10",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-027",
+      "type": "answer",
+      "parent": "l14-hw10",
+      "order": 0,
+      "anchor": "l14-ans-027",
+      "title": "解析",
+      "contentHash": "sha256:19d75c65703e9f19d5b9854faa13bbff6d2bea4f933d28bc330c5a79fd91436f",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-hw11",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 10,
+      "anchor": "hw11",
+      "title": "习题 14.11",
+      "contentHash": "sha256:b00e50f87d4d2065e8b3de3415df62d629f164b81b2d7b21a3d502964bf6a1f9",
+      "label": "习题 14.11",
+      "sourceAnchor": "hw11",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-028",
+      "type": "answer",
+      "parent": "l14-hw11",
+      "order": 0,
+      "anchor": "l14-ans-028",
+      "title": "解析",
+      "contentHash": "sha256:af6f2fc6cb9e01a62536d143dc75f36d76a2cf075265db59dedbb20ee12cb776",
+      "subtype": "fold"
+    },
+    {
+      "id": "l14-fig-001",
+      "type": "figure-placeholder",
+      "parent": "l14-ans-028",
+      "order": 0,
+      "anchor": "l14-fig-001",
+      "title": "图14-17",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图14-17"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l14-hw12",
+      "type": "example",
+      "parent": "l14-hw",
+      "order": 11,
+      "anchor": "hw12",
+      "title": "习题 14.12",
+      "contentHash": "sha256:63187c941735b207d7531886fc16650d6185ab9dca0d5ff6caf650c9f587d274",
+      "label": "习题 14.12",
+      "sourceAnchor": "hw12",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l14-ans-029",
+      "type": "answer",
+      "parent": "l14-hw12",
+      "order": 0,
+      "anchor": "l14-ans-029",
+      "title": "解析",
+      "contentHash": "sha256:4f5fa816a8e589ae029d56de0aaa2067fe5e8d6e2fb7dbf104be11befe165cf9",
+      "subtype": "fold"
+    }
+  ]
+}

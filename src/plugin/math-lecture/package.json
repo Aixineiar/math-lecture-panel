@@ -1,0 +1,65 @@
+{
+  "name": "@aixineiar/math-lecture",
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.7",
+    "dsh": ">=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "description": "高数讲义面板单包双半：自带 15 讲讲义、schema 与预构建内容；Host 供数半（索引/查询/错题汇总/sidecar）与 Client UI 半（书式目录、双风格正文 iframe、桥同步）同包交付。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aixineiar/math-lecture-panel.git"
+  },
+  "homepage": "https://github.com/Aixineiar/math-lecture-panel#readme",
+  "bugs": {
+    "url": "https://github.com/Aixineiar/math-lecture-panel/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "vendor",
+    "content",
+    "schema",
+    "out",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "README.md",
+    "icon.svg",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": false,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "node-html-parser": "6.1.13"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-alpha.1",
+    "zod": "~4.6.6"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

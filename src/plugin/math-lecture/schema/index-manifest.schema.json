@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "math-lecture-panel/index-manifest/1.0.0",
+  "title": "全量索引清单（out/data/manifest.json）",
+  "description": "构建期输出的汇总索引，面板首屏只读本文件与各讲块清单，不运行时解析 HTML。",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "lectures", "chapters"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "lectures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["number", "key", "title", "chapterId", "sourceFile", "outputFile", "manifestFile", "blockCount"],
+        "additionalProperties": false,
+        "properties": {
+          "number": { "type": "integer", "minimum": 1 },
+          "key": { "type": "string", "pattern": "^l[0-9]+$" },
+          "title": { "type": "string" },
+          "chapterId": {
+            "type": ["string", "null"],
+            "pattern": "^ch[1-5]$",
+            "description": "章 id；未分章为 null，与 block-manifest 同口径"
+          },
+          "sourceFile": { "type": "string" },
+          "outputFile": { "type": "string" },
+          "manifestFile": { "type": "string", "description": "该讲块清单文件名，如 manifest-l3.json" },
+          "blockCount": { "type": "integer", "minimum": 0 },
+          "exampleCount": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "lectures"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "lectures": { "type": "array", "items": { "type": "integer" } }
+        }
+      }
+    }
+  }
+}

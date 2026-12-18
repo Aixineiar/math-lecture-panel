@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 12,
+    "key": "l12",
+    "title": "一元函数积分学的应用（三）—— 物理应用与经济应用",
+    "chapterId": "ch3",
+    "sourceFile": "第12讲-一元函数积分学的应用（三）-物理应用与经济应用.html",
+    "outputFile": "第12讲_一元函数积分学的应用（三）—— 物理应用与经济应用.html",
+    "description": "物理应用与经济应用"
+  },
+  "blocks": [
+    {
+      "id": "l12-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l12-card-001",
+      "title": "考题、题型、目标与重难点",
+      "contentHash": "sha256:03a74a2403b68fed3c4c5da43c742d4a528091545772eb2755c4e48a31a1b304",
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考情"
+      }
+    },
+    {
+      "id": "l12-tbl-001",
+      "type": "table",
+      "parent": "l12-card-001",
+      "order": 0,
+      "anchor": "l12-tbl-001",
+      "title": "表格",
+      "contentHash": "sha256:c898feb7dfab1752f0517c40d71d8e47d54e052309d33c1c85f241a32edc27e0",
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l12-note-001",
+      "type": "note",
+      "parent": "l12-card-001",
+      "order": 1,
+      "anchor": "l12-note-001",
+      "title": "一句话",
+      "contentHash": "sha256:30da1b5d60cae314caad41dc2aadb25dc025e893a67d91446d22bb26f95860d1",
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "contentHash": "sha256:70f751ddf378af6c7005f62cd291da6f5e055cf61e4d44768e36145bf0762408",
+      "sourceAnchor": "s0",
+      "data": {
+        "num": "导",
+        "secLabel": "OVERVIEW · 总览"
+      }
+    },
+    {
+      "id": "l12-map-001",
+      "type": "map-box",
+      "parent": "l12-s0",
+      "order": 0,
+      "anchor": "l12-map-001",
+      "title": "知识地图",
+      "contentHash": "sha256:2aba3f6836fb61cf297483fef75920e9470fde0a0114c1a95acceb67a96f5319"
+    },
+    {
+      "id": "l12-note-002",
+      "type": "note",
+      "parent": "l12-s0",
+      "order": 1,
+      "anchor": "l12-note-002",
+      "title": "引言",
+      "contentHash": "sha256:cef3f8c40b46ee32363275b917cf01960c13cee23e521823c4e3611339353fa7",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l12-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "物理应用（仅数学一、数学二）",
+      "contentHash": "sha256:b9820d0bb232f3cd6dd63f3fdc48e0ae88127471042ee3a0c0793f5e066154f5",
+      "sourceAnchor": "s1",
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l12-fbox-001",
+      "type": "fbox",
+      "parent": "l12-s1",
+      "order": 0,
+      "anchor": "l12-fbox-001",
+      "title": "变力沿直线做功公式",
+      "contentHash": "sha256:3b797bdae471054ac663e9700bc07a6d095e6bd3a70cfe6466242f440faff6aa"
+    },
+    {
+      "id": "l12-e121",
+      "type": "example",
+      "parent": "l12-s1",
+      "order": 1,
+      "anchor": "e121",
+      "title": "例 12.1",
+      "contentHash": "sha256:0969cab0ab6949a43964c3b1d965df233b8bffd1b61686a5aed2aaf0f3ba43e2",
+      "label": "例 12.1",
+      "sourceAnchor": "e121",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l12-ans-001",
+      "type": "answer",
+      "parent": "l12-e121",
+      "order": 0,
+      "anchor": "l12-ans-001",
+      "title": "解析",
+      "contentHash": "sha256:68599f4f6111c194f3c1e0b2f9b4f7b9eec32f41a8808d0f66a4b23cb4cd121c",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fbox-002",
+      "type": "fbox",
+      "parent": "l12-s1",
+      "order": 2,
+      "anchor": "l12-fbox-002",
+      "title": "抽水做功公式",
+      "contentHash": "sha256:7f9218bbf1f1dfb2ccbde05def3e449a16149a5c6d4da48d968b15c41cb0b6e9"
+    },
+    {
+      "id": "l12-fig-001",
+      "type": "figure-placeholder",
+      "parent": "l12-s1",
+      "order": 3,
+      "anchor": "l12-fig-001",
+      "title": "图12-2",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-2"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-e122",
+      "type": "example",
+      "parent": "l12-s1",
+      "order": 4,
+      "anchor": "e122",
+      "title": "例 12.2",
+      "contentHash": "sha256:a8ff8499c4582ebb88878dd3da7818d2fcbc810118411aeb3be8077dd5ed1401",
+      "label": "例 12.2",
+      "sourceAnchor": "e122",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l12-ans-002",
+      "type": "answer",
+      "parent": "l12-e122",
+      "order": 0,
+      "anchor": "l12-ans-002",
+      "title": "解析",
+      "contentHash": "sha256:03c6660817b7a29cfd225bbb7ebcbbeab88a98ceaed5c79e5af4fd91f1ea3ac0",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fig-002",
+      "type": "figure-placeholder",
+      "parent": "l12-ans-002",
+      "order": 0,
+      "anchor": "l12-fig-002",
+      "title": "图12-3",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-3"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-note-003",
+      "type": "note",
+      "parent": "l12-ans-002",
+      "order": 1,
+      "anchor": "l12-note-003",
+      "title": "注",
+      "contentHash": "sha256:fcef4fbbeb7d5005023800fba2c2f8a85f574f0b5375bbba0a5a7c6e9bc50219",
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-fbox-003",
+      "type": "fbox",
+      "parent": "l12-s1",
+      "order": 5,
+      "anchor": "l12-fbox-003",
+      "title": "静水压力公式",
+      "contentHash": "sha256:f40d88aaa16a786f232e6c5f3a04bfa4b5691250eca20bc5d7108c73918f4b79"
+    },
+    {
+      "id": "l12-fig-003",
+      "type": "figure-placeholder",
+      "parent": "l12-s1",
+      "order": 6,
+      "anchor": "l12-fig-003",
+      "title": "图12-4",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-4"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-e123",
+      "type": "example",
+      "parent": "l12-s1",
+      "order": 7,
+      "anchor": "e123",
+      "title": "例 12.3",
+      "contentHash": "sha256:056fc422459665e2b6bacbdc4c7c2579be3cb4e85eff1fd95a29a38ca3efa133",
+      "label": "例 12.3",
+      "sourceAnchor": "e123",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l12-ans-003",
+      "type": "answer",
+      "parent": "l12-e123",
+      "order": 0,
+      "anchor": "l12-ans-003",
+      "title": "解析",
+      "contentHash": "sha256:28e674cdfc52c3f9eeb08504816557669bd2db9ba4b68b6bd2f911b6e726799b",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fig-004",
+      "type": "figure-placeholder",
+      "parent": "l12-ans-003",
+      "order": 0,
+      "anchor": "l12-fig-004",
+      "title": "图12-5",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-5"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-note-004",
+      "type": "note",
+      "parent": "l12-ans-003",
+      "order": 1,
+      "anchor": "l12-note-004",
+      "title": "注",
+      "contentHash": "sha256:3f990280346c056d78f674cd3220cf701252e374e6fb447dc2f8c5b1af77eb6b",
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-fbox-004",
+      "type": "fbox",
+      "parent": "l12-s1",
+      "order": 8,
+      "anchor": "l12-fbox-004",
+      "title": "引力计算模型",
+      "contentHash": "sha256:11a4fecc6b2ca32de01cb1a408c2847720939ac37aad024a494cf33c263bafc6"
+    },
+    {
+      "id": "l12-fig-005",
+      "type": "figure-placeholder",
+      "parent": "l12-s1",
+      "order": 9,
+      "anchor": "l12-fig-005",
+      "title": "图12-6",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-6"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "古鲁金第一定理及其应用（仅数学一、数学二）",
+      "contentHash": "sha256:0b477576e9bf27f414114ba718fedb168ca3313f17e432de85374a4c4da683c4",
+      "sourceAnchor": "s2",
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l12-note-005",
+      "type": "note",
+      "parent": "l12-s2",
+      "order": 0,
+      "anchor": "l12-note-005",
+      "title": "结论",
+      "contentHash": "sha256:280e338c7b085464e4f0349fd222c0155ebb2bd43439e75b04b08c374fb6e442",
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-fig-006",
+      "type": "figure-placeholder",
+      "parent": "l12-s2",
+      "order": 1,
+      "anchor": "l12-fig-006",
+      "title": "图12-7",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-7"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-fig-007",
+      "type": "figure-placeholder",
+      "parent": "l12-s2",
+      "order": 2,
+      "anchor": "l12-fig-007",
+      "title": "图12-8",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-8"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-fbox-005",
+      "type": "fbox",
+      "parent": "l12-s2",
+      "order": 3,
+      "anchor": "l12-fbox-005",
+      "title": "古鲁金第一定理（Pappus 第一定理）",
+      "contentHash": "sha256:2b7c867c81a6a0b33c94293a3b814fb4d5651c64578424594f0ef92645d92093"
+    },
+    {
+      "id": "l12-fig-008",
+      "type": "figure-placeholder",
+      "parent": "l12-s2",
+      "order": 4,
+      "anchor": "l12-fig-008",
+      "title": "图12-9",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-9"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-e124",
+      "type": "example",
+      "parent": "l12-s2",
+      "order": 5,
+      "anchor": "e124",
+      "title": "注例",
+      "contentHash": "sha256:753a0ddabac31eb349b2003d17047e77722a960156309f40d13cbfb3ae6a2891",
+      "label": "注例",
+      "sourceAnchor": "e124",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l12-ans-004",
+      "type": "answer",
+      "parent": "l12-e124",
+      "order": 0,
+      "anchor": "l12-ans-004",
+      "title": "解析",
+      "contentHash": "sha256:56231c42f23cf13c03cd3836e9a74815ea9685109122558bf0ee175abd1e5f36",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-note-006",
+      "type": "note",
+      "parent": "l12-ans-004",
+      "order": 0,
+      "anchor": "l12-note-006",
+      "title": "注",
+      "contentHash": "sha256:91a0e832dc6366fc5dfecd2ec9f90b0ebedc6de635b5aa508d94e0870d95feb8",
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-s3",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s3",
+      "title": "经济应用（仅数学三）",
+      "contentHash": "sha256:ac62e94eeefa693636f736251f16baef65e640408c459f307efce7ce52acf96b",
+      "sourceAnchor": "s3",
+      "data": {
+        "num": "03",
+        "secLabel": "SECTION 03"
+      }
+    },
+    {
+      "id": "l12-fbox-006",
+      "type": "fbox",
+      "parent": "l12-s3",
+      "order": 0,
+      "anchor": "l12-fbox-006",
+      "title": "经济应用三大基本公式",
+      "contentHash": "sha256:50fbc279df556f2f11424731c3ee353541445496697f9632edd431ccdc353e68"
+    },
+    {
+      "id": "l12-e125",
+      "type": "example",
+      "parent": "l12-s3",
+      "order": 1,
+      "anchor": "e125",
+      "title": "例 12.4",
+      "contentHash": "sha256:f5ddf165bcb567d5d40bd850491f183592b30779792a67e21c0cbf40cb16c8f9",
+      "label": "例 12.4",
+      "sourceAnchor": "e125",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l12-ans-005",
+      "type": "answer",
+      "parent": "l12-e125",
+      "order": 0,
+      "anchor": "l12-ans-005",
+      "title": "解析",
+      "contentHash": "sha256:2bec7dd8c721d62e160013cca40de8dca3efbea77251f8c2fcdfb3e1a605cbaf",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-note-007",
+      "type": "note",
+      "parent": "l12-ans-005",
+      "order": 0,
+      "anchor": "l12-note-007",
+      "title": "经济意义",
+      "contentHash": "sha256:cd34db0faa07803d25c8984db02a6af2754c6c50ddd17a93b5fbd53c677cd879",
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-sf",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "sf",
+      "title": "核心公式速查",
+      "contentHash": "sha256:1863cb852af2ae1d1dfc55e9d5392003320213d32836547cbe28c44ab1c6a3e4",
+      "sourceAnchor": "sf",
+      "data": {
+        "num": "式",
+        "secLabel": "FORMULAS · 公式速查"
+      }
+    },
+    {
+      "id": "l12-fbox-007",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 0,
+      "anchor": "l12-fbox-007",
+      "title": "① 变力沿直线做功",
+      "contentHash": "sha256:234bd6fed2a97d9a3d33335fef70d81ed1d749b3d5d2ad43259972c26abf98f1"
+    },
+    {
+      "id": "l12-fbox-008",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 1,
+      "anchor": "l12-fbox-008",
+      "title": "② 抽水做功",
+      "contentHash": "sha256:3b68a3ca739593c46408fdd06899be30d7fdb50f0e630d49f679f93493b1153d"
+    },
+    {
+      "id": "l12-fbox-009",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 2,
+      "anchor": "l12-fbox-009",
+      "title": "③ 静水压力",
+      "contentHash": "sha256:29a395409e4151278ec47592ff93d8aa5ddfc278cce2644cda7de08dddbc82c9"
+    },
+    {
+      "id": "l12-fbox-010",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 3,
+      "anchor": "l12-fbox-010",
+      "title": "④ 引力（细棒-质点）",
+      "contentHash": "sha256:7bf1c9e46bfb7a133b58221cc894ea03c405ab4a7de9850244a787714aaa1c61"
+    },
+    {
+      "id": "l12-fbox-011",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 4,
+      "anchor": "l12-fbox-011",
+      "title": "⑤ 质心坐标公式",
+      "contentHash": "sha256:435cf9b69b4ad56e3a7eb5c06a86a48bb51c78ca530d8fda3d824a568c0834d2"
+    },
+    {
+      "id": "l12-fbox-012",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 5,
+      "anchor": "l12-fbox-012",
+      "title": "⑥ 力矩公式",
+      "contentHash": "sha256:3fcfaad98112f602dfa1f7942a579d130ce488c86695f3f6bec8fac8895fe67c"
+    },
+    {
+      "id": "l12-fbox-013",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 6,
+      "anchor": "l12-fbox-013",
+      "title": "⑦ 古鲁金第一定理（重点）",
+      "contentHash": "sha256:7b3fbd11cb1ab8719262349d27196286616c3c57d215a9281ac2c87343234b99"
+    },
+    {
+      "id": "l12-fbox-014",
+      "type": "fbox",
+      "parent": "l12-sf",
+      "order": 7,
+      "anchor": "l12-fbox-014",
+      "title": "⑧ 总成本 / 总收益 / 平均值",
+      "contentHash": "sha256:f59705efce0084f766d935e6c8fe077109741d29c2e143cf0acd8ff097c89bd6"
+    },
+    {
+      "id": "l12-hw",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "contentHash": "sha256:1b16a55de2aa4363cf3902e3662135d8918868657bed71dcc501e5ae6e839022",
+      "sourceAnchor": "hw",
+      "data": {
+        "num": "题",
+        "secLabel": "EXERCISES · 习题精练"
+      }
+    },
+    {
+      "id": "l12-h1",
+      "type": "example",
+      "parent": "l12-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 12.1",
+      "contentHash": "sha256:41555c01ad641e1ed72fc315de80c93657bc816d752597628c94235e9058a08f",
+      "label": "习题 12.1",
+      "sourceAnchor": "h1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l12-fig-009",
+      "type": "figure-placeholder",
+      "parent": "l12-h1",
+      "order": 0,
+      "anchor": "l12-fig-009",
+      "title": "图12-11",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-11"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-ans-006",
+      "type": "answer",
+      "parent": "l12-h1",
+      "order": 1,
+      "anchor": "l12-ans-006",
+      "title": "解析",
+      "contentHash": "sha256:61cae434f16be4e3f5974d72433d7252c8c0799b57e9adb604b14eecbddc0870",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fig-010",
+      "type": "figure-placeholder",
+      "parent": "l12-ans-006",
+      "order": 0,
+      "anchor": "l12-fig-010",
+      "title": "图12-12",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-12"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-h2",
+      "type": "example",
+      "parent": "l12-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 12.2",
+      "contentHash": "sha256:79f9c7c442aa7df716a30a1cec404f624c26d34affb924fa0e41587bf948a01a",
+      "label": "习题 12.2",
+      "sourceAnchor": "h2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l12-ans-007",
+      "type": "answer",
+      "parent": "l12-h2",
+      "order": 0,
+      "anchor": "l12-ans-007",
+      "title": "解析",
+      "contentHash": "sha256:b73cabb56677188595b60ff795bb7defd3ddfc852c885f6c7fed775010389378",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-note-008",
+      "type": "note",
+      "parent": "l12-ans-007",
+      "order": 0,
+      "anchor": "l12-note-008",
+      "title": "注",
+      "contentHash": "sha256:b916aaa22fe01283c39f3dc85009d6925ca2e4ea0b8d2433a32e6b5f1bc72f9a",
+      "subtype": "tip"
+    },
+    {
+      "id": "l12-h3",
+      "type": "example",
+      "parent": "l12-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 12.3",
+      "contentHash": "sha256:05ea1d741bb0da9626c52d2a539d7821f0c99064b51776297dbfa02ec5af41a3",
+      "label": "习题 12.3",
+      "sourceAnchor": "h3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l12-ans-008",
+      "type": "answer",
+      "parent": "l12-h3",
+      "order": 0,
+      "anchor": "l12-ans-008",
+      "title": "解析",
+      "contentHash": "sha256:d3f3d18e87085c5c3fe277c7404b3ec3418905d0c7b06cbd3e933c187f9d2198",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-fig-011",
+      "type": "figure-placeholder",
+      "parent": "l12-ans-008",
+      "order": 0,
+      "anchor": "l12-fig-011",
+      "title": "图12-13",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图12-13"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l12-h4",
+      "type": "example",
+      "parent": "l12-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 12.4",
+      "contentHash": "sha256:2b79f5f6536e9a4dfc6cec29836fa440d1471a9fc1cdc9cba29cf7853877af12",
+      "label": "习题 12.4",
+      "sourceAnchor": "h4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l12-ans-009",
+      "type": "answer",
+      "parent": "l12-h4",
+      "order": 0,
+      "anchor": "l12-ans-009",
+      "title": "解析",
+      "contentHash": "sha256:9409213da1803f80bb85309885c572ef62464e7d3da4eb017e4bcaa24335449f",
+      "subtype": "fold"
+    },
+    {
+      "id": "l12-snext",
+      "type": "card",
+      "parent": null,
+      "order": 7,
+      "anchor": "snext",
+      "title": "下讲预告：第 13 讲 一元函数积分学的应用（四）",
+      "contentHash": "sha256:fe4c79cb70975720777b2c89cd2051537a60c614598f0436d17ca410588a4200",
+      "sourceAnchor": "snext",
+      "data": {
+        "num": "预告",
+        "secLabel": "SECTION 08"
+      }
+    },
+    {
+      "id": "l12-tbl-002",
+      "type": "table",
+      "parent": "l12-snext",
+      "order": 0,
+      "anchor": "l12-tbl-002",
+      "title": "表格",
+      "contentHash": "sha256:f962e4965c3361f3cd587919cf9b54c5d23e69b350a6d27f3879d8c530f7c492",
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l12-note-009",
+      "type": "note",
+      "parent": "l12-snext",
+      "order": 1,
+      "anchor": "l12-note-009",
+      "title": "💡 学习建议",
+      "contentHash": "sha256:4c8a36a6d38467868ac8f284afc9b6649ae2da0330ebe07adb19e9ba9ec54a9a",
+      "subtype": "note-blue"
+    }
+  ]
+}

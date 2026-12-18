@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mlp-pack="lecture-paper" data-mlp-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风格包自检 · preview</title>
+<link id="pack-css" rel="stylesheet" href="generated/lecture-paper/style.css">
+<style>
+/* 仅用于本自检页：切换器不属于任何风格包 */
+.pv-bar {
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid #8884;
+  background: #1b1b1b; color: #eee;
+  font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+.pv-bar strong { font-weight: 600; letter-spacing: .04em; }
+.pv-bar button {
+  padding: 4px 12px; border: 1px solid #8888; border-radius: 999px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.pv-bar button[aria-pressed="true"] { background: #eee; color: #111; border-color: #eee; }
+.pv-bar .pv-sep { width: 1px; height: 18px; background: #8886; }
+.pv-bar .pv-hint { opacity: .6; margin-left: auto; }
+</style>
+</head>
+<body>
+
+<div class="pv-bar">
+  <strong>风格包自检</strong>
+  <button type="button" data-pack="lecture-paper" aria-pressed="true">讲义纸风</button>
+  <button type="button" data-pack="host" aria-pressed="false">宿主风</button>
+  <span class="pv-sep"></span>
+  <button type="button" id="pv-theme">切换明暗</button>
+  <span class="pv-hint">占位内容，覆盖全部块类型</span>
+</div>
+
+<div id="mlp-progress" role="presentation"></div>
+<button id="mlp-theme-toggle" type="button" title="切换明暗" aria-label="切换明暗主题">◑</button>
+
+<div class="mlp-wrap">
+  <header class="mlp-hero" id="top">
+    <div class="mlp-hero-watermark" aria-hidden="true">03</div>
+    <div class="mlp-hero-inner">
+      <p class="mlp-eyebrow">考研数学基础 30 讲 · 高等数学分册</p>
+      <h1>第3讲<span class="mlp-accent">一元函数微分学的概念</span></h1>
+      <p class="mlp-subtitle">理解导数与微分的概念及其关系，掌握导数的几何意义与高阶导数的计算方法。</p>
+      <div class="mlp-hero-meta">
+        <span>考题：一元函数微分学的概念</span>
+        <span>题型：选择题、填空题</span>
+        <span>重难点：高阶导数、几何意义、可导充要条件</span>
+      </div>
+    </div>
+    <div class="mlp-hero-rule" aria-hidden="true"></div>
+  </header>
+
+  <div class="mlp-row">
+    <aside class="mlp-sidebar" aria-label="目录">
+      <div class="mlp-sidebar-label">目录 · Contents</div>
+      <a class="mlp-toc-item" href="#s0"><span class="mlp-ch-no">导</span> 基础知识结构</a>
+      <a class="mlp-toc-item" href="#s1"><span class="mlp-ch-no">精</span> 基础内容精讲</a>
+      <a class="mlp-toc-item mlp-toc-l2" href="#s1-1">1. 导数</a>
+      <a class="mlp-toc-item mlp-toc-l2" href="#s1-2">2. 导数的几何意义</a>
+      <div class="mlp-toc-divider"></div>
+      <a class="mlp-toc-item" href="#s2"><span class="mlp-ch-no">例</span> 典型例题</a>
+      <a class="mlp-toc-item mlp-toc-l4" href="#e3-1">例 3.1 可导函数的性质</a>
+      <a class="mlp-toc-item mlp-toc-l4" href="#e3-5">例 3.5 绝对值可导充要条件</a>
+      <div class="mlp-toc-divider"></div>
+      <a class="mlp-toc-item" href="#sf"><span class="mlp-ch-no">公</span> 公式速查</a>
+    </aside>
+
+    <main class="mlp-main" id="mlp-main">
+
+      <section class="mlp-card" id="s0" data-num="导">
+        <div class="mlp-sec-label">知识导图</div>
+        <h2>基础知识结构</h2>
+        <p>本卡用于核对标题层级、正文行距、段落间距、行间公式与列表的贴合程度。正文一段读下来，行宽应落在三十六到四十个汉字之间，眼睛回扫的距离不至于太长。</p>
+        <h3>分段小节标题</h3>
+        <p>小节标题与正文之间要有一眼可见的层次差，同时不被装饰压过内容。下面依次放入四种注释框、重点框与知识地图。</p>
+
+        <div class="mlp-note mlp-note--tip">
+          <span class="mlp-n-icon" aria-hidden="true"></span>
+          <div class="mlp-note-body"><p><strong>技巧</strong>导数的性质，选项当结论记住，会应用即可。</p></div>
+        </div>
+
+        <div class="mlp-note mlp-note--warn">
+          <span class="mlp-n-icon" aria-hidden="true"></span>
+          <div class="mlp-note-body"><p><strong>易错</strong>增量为负时，比值的方向不要写反。</p></div>
+        </div>
+
+        <div class="mlp-note mlp-note--meth">
+          <span class="mlp-n-icon" aria-hidden="true"></span>
+          <div class="mlp-note-body"><p><strong>方法</strong>先判断可导性，再代入定义式求极限。</p></div>
+        </div>
+
+        <div class="mlp-note mlp-note--info">
+          <span class="mlp-n-icon" aria-hidden="true"></span>
+          <div class="mlp-note-body"><p><strong>注释</strong>「导数」这个名词由拉格朗日首先使用。</p></div>
+        </div>
+
+        <div class="mlp-fbox">
+          <div class="mlp-ftitle">增量式 → 广义化</div>
+          <p>增量 $x_0+\Delta x$ 中的 $\Delta x$ 在考题里会被换成任何趋于零的量。</p>
+        </div>
+
+        <div class="mlp-map">
+          <p><b>微积分体系：</b></p>
+          <ul>
+            <li><b>极限</b>—— 工具</li>
+            <li><b>导数</b>—— 变化率的研究</li>
+            <li><b>微分</b>—— 必考题</li>
+            <li><b>积分</b>—— 必考题</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="mlp-card" id="s1">
+        <div class="mlp-sec-label">核心讲解</div>
+        <h2>导数与微分的定义</h2>
+        <h3 id="s1-1">导数</h3>
+        <p>设 $y=f(x)$ 定义在区间 $I$ 上，让自变量在 $x=x_0$ 处加一个增量 $\Delta x$，则函数的增量为 $\Delta y=f(x_0+\Delta x)-f(x_0)$。若比值在 $\Delta x\to0$ 时的极限存在，则称函数在 $x_0$ 处可导。</p>
+        <div class="mlp-math">
+          <div class="katex-display" data-latex="f'(x_0)=\lim_{\Delta x\to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}">
+            <div style="font-style:italic;text-align:center;font-size:1.15em;letter-spacing:.02em">f′(x₀) = lim<sub>Δx→0</sub> [ f(x₀+Δx) − f(x₀) ] ⁄ Δx</div>
+          </div>
+        </div>
+        <p>行间公式与上下段落之间留出的空白，应比普通段距更大一些，公式居中，长公式在窄屏下可以横向滚动。</p>
+        <h3 id="s1-2">导数的几何意义</h3>
+        <p>导数是切线斜率，切线方程与法线方程由此写出。曲线在该点附近与切线相贴，贴得越紧，函数越光滑。</p>
+        <hr class="mlp-sep">
+        <h4>记号与来源</h4>
+        <p>莱布尼茨的 $\frac{dy}{dx}$ 写法把变化率写进了符号本身，拉格朗日的 $f'(x_0)$ 写法更适合逐阶求导。</p>
+      </section>
+
+      <section class="mlp-card" id="s2" data-num="例">
+        <div class="mlp-sec-label">实战演练</div>
+        <h2>典型例题精讲</h2>
+
+        <article class="mlp-example" id="e3-1">
+          <div class="mlp-example-head">
+            <span class="mlp-ex-title">例 3.1</span>
+            <span class="mlp-ex-meta">
+              <span class="mlp-ex-star" data-diff="medium">★★</span>
+              <button class="mlp-wb-add" type="button" data-target="e3-1" disabled>＋ 错题本</button>
+            </span>
+          </div>
+          <div class="mlp-example-body">
+            <div>以下命题，错误的是（　）。</div>
+            <p>(A) 若 $f(x)$ 是可导的偶函数，则 $f'(x)$ 是奇函数</p>
+            <p>(B) 若 $f(x)$ 是可导的奇函数，则 $f'(x)$ 是偶函数</p>
+            <p>(C) 若 $f(x)$ 是可导的周期函数，则 $f'(x)$ 也是周期函数</p>
+            <p>(D) 若 $f(x)$ 是可导的有界函数，则 $f'(x)$ 是有界函数</p>
+          </div>
+          <details class="mlp-answer" open>
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="mlp-answer-body">
+              <div class="mlp-answer-box">
+                <span class="mlp-ans-badge">答案</span>
+                <p>应选 (D)。</p>
+              </div>
+              <p>由导数定义可得 (A)(B) 两个结论，逐阶求导时奇偶性互换一次。</p>
+              <p>选项 (D) 的反例取 $f(x)=\sqrt{x}$，区间取 $(0,1]$，函数有界，导数无界。</p>
+              <div class="mlp-analysis"><b>分析：</b>奇数阶与偶数阶导数的奇偶性，可以按求导次数逐步判断。</div>
+            </div>
+          </details>
+        </article>
+
+        <article class="mlp-example" id="e3-5">
+          <div class="mlp-example-head">
+            <span class="mlp-ex-title">例 3.5</span>
+            <span class="mlp-ex-meta">
+              <span class="mlp-ex-star" data-diff="hard">★★★</span>
+              <button class="mlp-wb-add" type="button" data-target="e3-5" disabled>＋ 错题本</button>
+            </span>
+          </div>
+          <div class="mlp-example-body">
+            <div>绝对值函数的可导充要条件。</div>
+          </div>
+          <details class="mlp-answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="mlp-answer-body">
+              <p>折叠态用于核对按钮文案、箭头旋转与间距。</p>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <section class="mlp-card" id="sf" data-num="公">
+        <div class="mlp-sec-label">速查手册</div>
+        <h2>核心公式速查</h2>
+
+        <table class="mlp-table">
+          <thead><tr><th>项目</th><th>详情</th></tr></thead>
+          <tbody>
+            <tr><td>考题</td><td>一元函数微分学的概念</td></tr>
+            <tr><td>题型</td><td>选择题、填空题</td></tr>
+            <tr><td>目标</td><td>理解导数与微分的概念及其关系</td></tr>
+          </tbody>
+        </table>
+
+        <table class="mlp-goals">
+          <tbody>
+            <tr><th>目标</th><td>① 理解导数与微分的概念；② 理解两者关系</td></tr>
+            <tr><th>重难点</th><td>① 高阶导数的计算；② 几何意义的应用</td></tr>
+          </tbody>
+        </table>
+
+        <figure class="mlp-figure" data-fig="图3-5">
+          <div class="mlp-fig-frame">
+            <span class="mlp-fig-id">图3-5</span>
+            <span class="mlp-fig-note">缺图，待补</span>
+          </div>
+          <figcaption>图3-5（时间-位移图像）</figcaption>
+        </figure>
+
+        <section class="mlp-summary">
+          <span class="mlp-summary-title">本节小结</span>
+          <ul>
+            <li>可导必连续，连续不一定可导。</li>
+            <li>一元函数可导与可微等价。</li>
+            <li>奇偶函数的导数，每求导一次互换一次。</li>
+          </ul>
+        </section>
+
+        <div class="mlp-signature">整理自《考研数学基础 30 讲 · 高等数学分册》第 3 讲<br>王子/公主请上岸 🚀</div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<button id="mlp-back-to-top" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+
+<script src="../runtime/reading-core.js"></script>
+<script>
+/* 自检页切换器 */
+(function () {
+  var root = document.documentElement;
+  var link = document.getElementById('pack-css');
+  var buttons = document.querySelectorAll('.pv-bar button[data-pack]');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      var pack = btn.getAttribute('data-pack');
+      link.setAttribute('href', 'generated/' + pack + '/style.css');
+      root.setAttribute('data-mlp-pack', pack);
+      Array.prototype.forEach.call(buttons, function (other) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      });
+      window.scrollTo({ top: 0 });
+    });
+  });
+  document.getElementById('pv-theme').addEventListener('click', function () {
+    /* TK-60：删自绘回退，明暗写入只走阅读核心 MLP.core.applyDark（与正文共用同一份单源）。
+       本页 head 之后即 <script src="../runtime/reading-core.js">，MLP.core 恒在位。 */
+    var dark = root.getAttribute('data-mlp-theme') === 'dark';
+    window.MLP.core.applyDark(!dark);
+  });
+})();
+</script>
+</body>
+</html>

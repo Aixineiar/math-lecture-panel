@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 10,
+    "key": "l10",
+    "title": "一元函数积分学的应用（一）—— 几何应用",
+    "chapterId": "ch3",
+    "sourceFile": "第10讲_一元函数积分学的应用(一)_几何应用.html",
+    "outputFile": "第10讲_一元函数积分学的应用（一）—— 几何应用.html",
+    "description": "几何应用"
+  },
+  "blocks": [
+    {
+      "id": "l10-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l10-card-001",
+      "title": "考题、题型、目标与重难点",
+      "contentHash": "sha256:03a74a2403b68fed3c4c5da43c742d4a528091545772eb2755c4e48a31a1b304",
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考情"
+      }
+    },
+    {
+      "id": "l10-tbl-001",
+      "type": "table",
+      "parent": "l10-card-001",
+      "order": 0,
+      "anchor": "l10-tbl-001",
+      "title": "表格",
+      "contentHash": "sha256:bdd91e44c6b6da3daef16673379f7e76b645b18b8ca876cd95609a73397d1863",
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l10-note-001",
+      "type": "note",
+      "parent": "l10-card-001",
+      "order": 1,
+      "anchor": "l10-note-001",
+      "title": "一句话",
+      "contentHash": "sha256:6ee07fb76178ebd29eb2d994d6a61b5360adee2a9ddbaf489333b05b47e6d38d",
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "contentHash": "sha256:74f07069e4b0ee171f3920551330605b05d9d35bb8cdab1c5d41952d4f13c668",
+      "sourceAnchor": "s0",
+      "data": {
+        "num": "导",
+        "secLabel": "OVERVIEW · 总览"
+      }
+    },
+    {
+      "id": "l10-map-001",
+      "type": "map-box",
+      "parent": "l10-s0",
+      "order": 0,
+      "anchor": "l10-map-001",
+      "title": "知识地图",
+      "contentHash": "sha256:4d0ebb73a72be7410ec7088a3804bdd6cf6cc927398fb64e0a4c6231e5e103f3"
+    },
+    {
+      "id": "l10-tbl-002",
+      "type": "table",
+      "parent": "l10-s0",
+      "order": 1,
+      "anchor": "l10-tbl-002",
+      "title": "表格",
+      "contentHash": "sha256:5b357d9839775f80f30be527228552676edf0ecfd8528e785ead51c19836d866",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l10-note-002",
+      "type": "note",
+      "parent": "l10-s0",
+      "order": 2,
+      "anchor": "l10-note-002",
+      "title": "引言",
+      "contentHash": "sha256:70ab212aa644f61452680b68c137ed11e99c4492d81d37107f20f1c11656ccdd",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "用定积分表达和计算平面图形的面积",
+      "contentHash": "sha256:cb92066f276d7647528a2aa5c2fa247e2196d983ba07509b87ee9862a2f9c711",
+      "sourceAnchor": "s1",
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l10-fbox-001",
+      "type": "fbox",
+      "parent": "l10-s1",
+      "order": 0,
+      "anchor": "l10-fbox-001",
+      "title": "微元法推导",
+      "contentHash": "sha256:83315c1aec3aa6a23c3f96684813e711309f5d11cf5e724e3cc10ff906952c83"
+    },
+    {
+      "id": "l10-note-003",
+      "type": "note",
+      "parent": "l10-s1",
+      "order": 1,
+      "anchor": "l10-note-003",
+      "title": "小提示",
+      "contentHash": "sha256:d2661d22f646edfc1f6c69e544374e2671ac68609c9a52e9724bf64643c728f7",
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-fbox-002",
+      "type": "fbox",
+      "parent": "l10-s1",
+      "order": 2,
+      "anchor": "l10-fbox-002",
+      "title": "微元法推导",
+      "contentHash": "sha256:aa1411bc4c3342933aadaaa1eac7ef9d46c99f470649482e526691b098285ffb"
+    },
+    {
+      "id": "l10-e1",
+      "type": "example",
+      "parent": "l10-s1",
+      "order": 3,
+      "anchor": "e1",
+      "title": "例 10.1",
+      "contentHash": "sha256:4a3680ff48d5ece47d20fef21b8b29b6a7f2d3b63c435d733969309a6b3bf89c",
+      "label": "例 10.1",
+      "sourceAnchor": "e1",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l10-ans-001",
+      "type": "answer",
+      "parent": "l10-e1",
+      "order": 0,
+      "anchor": "l10-ans-001",
+      "title": "解析",
+      "contentHash": "sha256:4a30b724bc34b9e9cf536a5ad7f9e782ccaeac52bbff685a4b884ca9341f1c67",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-fig-001",
+      "type": "figure-placeholder",
+      "parent": "l10-ans-001",
+      "order": 0,
+      "anchor": "l10-fig-001",
+      "title": "图10-1",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图10-1"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l10-note-004",
+      "type": "note",
+      "parent": "l10-ans-001",
+      "order": 1,
+      "anchor": "l10-note-004",
+      "title": "注",
+      "contentHash": "sha256:1170bb1214be0d4d3c2b340e3ac3af4282fc4e218c5513f189dff9ba70e382e2",
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-e2",
+      "type": "example",
+      "parent": "l10-s1",
+      "order": 4,
+      "anchor": "e2",
+      "title": "例 10.2",
+      "contentHash": "sha256:cc9514ecbb5d091f98b7a39be82cb4e352c6ffb198f90b6121048c4ac2353e94",
+      "label": "例 10.2",
+      "sourceAnchor": "e2",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l10-fig-002",
+      "type": "figure-placeholder",
+      "parent": "l10-e2",
+      "order": 0,
+      "anchor": "l10-fig-002",
+      "title": "图10-2",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图10-2"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l10-ans-002",
+      "type": "answer",
+      "parent": "l10-e2",
+      "order": 1,
+      "anchor": "l10-ans-002",
+      "title": "解析",
+      "contentHash": "sha256:82a647e097d9f138b84609795926abe378de6b236b40b77b3cf66a282a94f7d3",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-005",
+      "type": "note",
+      "parent": "l10-ans-002",
+      "order": 0,
+      "anchor": "l10-note-005",
+      "title": "方法总结",
+      "contentHash": "sha256:f81f7cd57946ab9dbec68d76027377eb6b04842116933103d4b4425c8bad9a94",
+      "subtype": "meth"
+    },
+    {
+      "id": "l10-e3",
+      "type": "example",
+      "parent": "l10-s1",
+      "order": 5,
+      "anchor": "e3",
+      "title": "例 10.3",
+      "contentHash": "sha256:6ff7265cd81d49e1669031ab4593bc87c16d324a2e082c83e32dc9ec383a74ef",
+      "label": "例 10.3",
+      "sourceAnchor": "e3",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l10-ans-003",
+      "type": "answer",
+      "parent": "l10-e3",
+      "order": 0,
+      "anchor": "l10-ans-003",
+      "title": "解析",
+      "contentHash": "sha256:cb47f24947b8923f64284932d61ebfff8dd6c3aa6a317ef4fcab1f39f04b5bc5",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-fig-003",
+      "type": "figure-placeholder",
+      "parent": "l10-ans-003",
+      "order": 0,
+      "anchor": "l10-fig-003",
+      "title": "图10-3",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图10-3"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l10-e4",
+      "type": "example",
+      "parent": "l10-s1",
+      "order": 6,
+      "anchor": "e4",
+      "title": "例 10.4",
+      "contentHash": "sha256:c631e84e342dc5d2bf1a0059acf525cbdecebaf3aa83106f3ddf04afd5cbc4a6",
+      "label": "例 10.4",
+      "sourceAnchor": "e4",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l10-ans-004",
+      "type": "answer",
+      "parent": "l10-e4",
+      "order": 0,
+      "anchor": "l10-ans-004",
+      "title": "解析",
+      "contentHash": "sha256:6dc5f30b7e957daf77390c20a6713841a9ebd5f62b2231403bc656efe3bf4eb6",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-fig-004",
+      "type": "figure-placeholder",
+      "parent": "l10-ans-004",
+      "order": 0,
+      "anchor": "l10-fig-004",
+      "title": "图10-4",
+      "contentHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "data": {
+        "figures": [
+          "图10-4"
+        ],
+        "caption": ""
+      }
+    },
+    {
+      "id": "l10-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "用定积分表达和计算旋转体的体积",
+      "contentHash": "sha256:800beef1a5cf4ab0008efca6633e2ea4d3fc0a9a83ad6147c908bb31ea8f24be",
+      "sourceAnchor": "s2",
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l10-fbox-003",
+      "type": "fbox",
+      "parent": "l10-s2",
+      "order": 0,
+      "anchor": "l10-fbox-003",
+      "title": "微元法推导",
+      "contentHash": "sha256:ee28bdaee3d82cd820ecf7e076c00e361f75a4a11f74448d81d3663f383c072c"
+    },
+    {
+      "id": "l10-e5",
+      "type": "example",
+      "parent": "l10-s2",
+      "order": 1,
+      "anchor": "e5",
+      "title": "例 10.5",
+      "contentHash": "sha256:b6dd2dfead144ecfb9645b43174b85cf9e530b9459a9267e9148bd6381c45a08",
+      "label": "例 10.5",
+      "sourceAnchor": "e5",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l10-ans-005",
+      "type": "answer",
+      "parent": "l10-e5",
+      "order": 0,
+      "anchor": "l10-ans-005",
+      "title": "解析",
+      "contentHash": "sha256:50ac85eb7f67fea6252c504787131ca8a45f8aafdf2429f63063d4ea33153d65",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-006",
+      "type": "note",
+      "parent": "l10-ans-005",
+      "order": 0,
+      "anchor": "l10-note-006",
+      "title": "注",
+      "contentHash": "sha256:eaf74017b564cb4517e36dbf2dc9fa377b10bc232e3dba68a7d2c4e300f3e6f9",
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-fbox-004",
+      "type": "fbox",
+      "parent": "l10-s2",
+      "order": 2,
+      "anchor": "l10-fbox-004",
+      "title": "微元法推导（柱壳法）",
+      "contentHash": "sha256:e494fc8a7c8cdbb5a3f5657e6deb2b2fff3689b684b602d5525694f085fce42f"
+    },
+    {
+      "id": "l10-sum-001",
+      "type": "summary",
+      "parent": "l10-s2",
+      "order": 3,
+      "anchor": "l10-sum-001",
+      "title": "总结",
+      "contentHash": "sha256:68fcf742734875ea1aff7d85188285b0d626a08630c142ff493eba19f00bab9f"
+    },
+    {
+      "id": "l10-e6",
+      "type": "example",
+      "parent": "l10-s2",
+      "order": 4,
+      "anchor": "e6",
+      "title": "例 10.6",
+      "contentHash": "sha256:9cbd22b11461a11961b891151d533db38e9c20a8c8b62de341e7db2a73d29d64",
+      "label": "例 10.6",
+      "sourceAnchor": "e6",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l10-ans-006",
+      "type": "answer",
+      "parent": "l10-e6",
+      "order": 0,
+      "anchor": "l10-ans-006",
+      "title": "解析",
+      "contentHash": "sha256:513981133611ca15bc65d1d504ea3643085f60256f107e5c1d64df692533f19a",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-007",
+      "type": "note",
+      "parent": "l10-ans-006",
+      "order": 0,
+      "anchor": "l10-note-007",
+      "title": "方法总结",
+      "contentHash": "sha256:a2784590aeadc549de42afb71377656b6c56d5ecd612f7b6920d3affb27d92f5",
+      "subtype": "meth"
+    },
+    {
+      "id": "l10-note-008",
+      "type": "note",
+      "parent": "l10-s2",
+      "order": 5,
+      "anchor": "l10-note-008",
+      "title": "注",
+      "contentHash": "sha256:b6b86b7c390a780d29ef24fc36df128f9d5bb4b236a75f628af147fe2aa96bb8",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-note-009",
+      "type": "note",
+      "parent": "l10-s2",
+      "order": 6,
+      "anchor": "l10-note-009",
+      "title": "注",
+      "contentHash": "sha256:f3a7c88dbb6d35f5303c69ed3655c7c002def326d923aff33dc6c0a33948fd8f",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-e7",
+      "type": "example",
+      "parent": "l10-s2",
+      "order": 7,
+      "anchor": "e7",
+      "title": "例 10.7",
+      "contentHash": "sha256:2dd8e194603cfa5c72fddf0e8c5b6f9d77e9469c965925a1b9c9a979100699ec",
+      "label": "例 10.7",
+      "sourceAnchor": "e7",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l10-ans-007",
+      "type": "answer",
+      "parent": "l10-e7",
+      "order": 0,
+      "anchor": "l10-ans-007",
+      "title": "解析",
+      "contentHash": "sha256:f2aef54d7811ee496e786cde1b80083b0f8714908a694a36a3a1cb118778cbe1",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-s3",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s3",
+      "title": "用定积分表达和计算函数的平均值",
+      "contentHash": "sha256:18248d1c41759394879f00741178ade232be35c3571ce64a503518c25ba6202f",
+      "sourceAnchor": "s3",
+      "data": {
+        "num": "03",
+        "secLabel": "SECTION 03"
+      }
+    },
+    {
+      "id": "l10-e8",
+      "type": "example",
+      "parent": "l10-s3",
+      "order": 0,
+      "anchor": "e8",
+      "title": "例 10.8",
+      "contentHash": "sha256:8e122ab44f528cfa378397c8cac84653a49d280aead7ed15ee68d63d06205d0d",
+      "label": "例 10.8",
+      "sourceAnchor": "e8",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l10-ans-008",
+      "type": "answer",
+      "parent": "l10-e8",
+      "order": 0,
+      "anchor": "l10-ans-008",
+      "title": "解析",
+      "contentHash": "sha256:c26dc87ee4c7bc3df4ff314d4820a98411763f891e05500c9a18aafa93899cf9",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-010",
+      "type": "note",
+      "parent": "l10-ans-008",
+      "order": 0,
+      "anchor": "l10-note-010",
+      "title": "方法总结",
+      "contentHash": "sha256:10bc0219a44e2ea0485ac33a826a423ebb3f79b64158af46abd638ae3136b0b6",
+      "subtype": "meth"
+    },
+    {
+      "id": "l10-s4",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "s4",
+      "title": "其他几何应用（仅数学一、数学二）",
+      "contentHash": "sha256:4690a95e10dbbc7c8c81fd7174f983a87372bc800d8c6e4d5c0d635770e2ff35",
+      "sourceAnchor": "s4",
+      "data": {
+        "num": "04",
+        "secLabel": "SECTION 04"
+      }
+    },
+    {
+      "id": "l10-note-011",
+      "type": "note",
+      "parent": "l10-s4",
+      "order": 0,
+      "anchor": "l10-note-011",
+      "title": "说明",
+      "contentHash": "sha256:b21866b203ee5cebff18e2919e8645c3426fbeb334a25113c3a5f92d7c8666b3",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-e9",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 1,
+      "anchor": "e9",
+      "title": "例 10.9",
+      "contentHash": "sha256:e8ea6b026cdeee38a59ad0da3c1ff3a27ee9a0d885f29e43043a5fbe5b34bd7c",
+      "label": "例 10.9",
+      "sourceAnchor": "e9",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      }
+    },
+    {
+      "id": "l10-ans-009",
+      "type": "answer",
+      "parent": "l10-e9",
+      "order": 0,
+      "anchor": "l10-ans-009",
+      "title": "解析",
+      "contentHash": "sha256:a90b6433a675cb280b3065ca716864144dfd3549f028a6ceb95b28c5d2bfdcc5",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-012",
+      "type": "note",
+      "parent": "l10-ans-009",
+      "order": 0,
+      "anchor": "l10-note-012",
+      "title": "注",
+      "contentHash": "sha256:6abb88d7718f2037f58cf79aede9632eeed7b8f10e0e6fd0e68c5534fc07a763",
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-e10",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 2,
+      "anchor": "e10",
+      "title": "例 10.10",
+      "contentHash": "sha256:d470171d06d7e6150c33ee22d02d6ea649cf0a490b0b079193c6a75cf3a1642f",
+      "label": "例 10.10",
+      "sourceAnchor": "e10",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l10-ans-010",
+      "type": "answer",
+      "parent": "l10-e10",
+      "order": 0,
+      "anchor": "l10-ans-010",
+      "title": "解析",
+      "contentHash": "sha256:47e95f40243134d11b5185bba2d3a31c1e56bb9b2715c82107dad79422bf8505",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-e11",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 3,
+      "anchor": "e11",
+      "title": "例 10.11",
+      "contentHash": "sha256:6e225b2dfc1921c34ad2ded63368514d4d3f3c143a730ba4cdb67297b237c36b",
+      "label": "例 10.11",
+      "sourceAnchor": "e11",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l10-ans-011",
+      "type": "answer",
+      "parent": "l10-e11",
+      "order": 0,
+      "anchor": "l10-ans-011",
+      "title": "解析",
+      "contentHash": "sha256:816379a33acb0db72ce1cb5550c17bbf3ea0d7302f0f259a8535f45a82b5fd93",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-e12",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 4,
+      "anchor": "e12",
+      "title": "例 10.12",
+      "contentHash": "sha256:dc7dc57ff04e4c4f6313c7d5d4f2438a667895fdea03bff8c48fc1b62d2b8f25",
+      "label": "例 10.12",
+      "sourceAnchor": "e12",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l10-ans-012",
+      "type": "answer",
+      "parent": "l10-e12",
+      "order": 0,
+      "anchor": "l10-ans-012",
+      "title": "解析",
+      "contentHash": "sha256:23242797a7a16ed3a71aa84b2c7419926338ae574754929c57f73a69216c805c",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-013",
+      "type": "note",
+      "parent": "l10-ans-012",
+      "order": 0,
+      "anchor": "l10-note-013",
+      "title": "注",
+      "contentHash": "sha256:98e2284d204f2bf4328dc6e97cf9e01bc5b8d0e0270ec5fd0452fc3cbd770366",
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-e13",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 5,
+      "anchor": "e13",
+      "title": "例 10.13",
+      "contentHash": "sha256:273c8fd21276e0a0cce7faf090702d87bc699948f80094e3be62d47308d4c264",
+      "label": "例 10.13",
+      "sourceAnchor": "e13",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l10-ans-013",
+      "type": "answer",
+      "parent": "l10-e13",
+      "order": 0,
+      "anchor": "l10-ans-013",
+      "title": "解析",
+      "contentHash": "sha256:a468a734255c56a3ba0374a942b2b336da9594c4eedfd65a5fb622692b75ba77",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-014",
+      "type": "note",
+      "parent": "l10-s4",
+      "order": 6,
+      "anchor": "l10-note-014",
+      "title": "注",
+      "contentHash": "sha256:c831f055b4d7ab0ac4ed1c3c192d2cfccf92b44b16b945ab4024971e2c7acea2",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-e14",
+      "type": "example",
+      "parent": "l10-s4",
+      "order": 7,
+      "anchor": "e14",
+      "title": "例 10.14",
+      "contentHash": "sha256:8198676db196c054a72b065ebd81023dad5f1278b24ba225a0830fdffaef538a",
+      "label": "例 10.14",
+      "sourceAnchor": "e14",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      }
+    },
+    {
+      "id": "l10-ans-014",
+      "type": "answer",
+      "parent": "l10-e14",
+      "order": 0,
+      "anchor": "l10-ans-014",
+      "title": "解析",
+      "contentHash": "sha256:8b1e990eab728825d33252543a25754abdfa1b12544cda399ad7def3a9359614",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-015",
+      "type": "note",
+      "parent": "l10-ans-014",
+      "order": 0,
+      "anchor": "l10-note-015",
+      "title": "注",
+      "contentHash": "sha256:9f44e7b91ec427bca69b910e8975dd1c29e48e0c96450a79c93c44128bbbc637",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l10-sf",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "sf",
+      "title": "核心公式速查",
+      "contentHash": "sha256:1863cb852af2ae1d1dfc55e9d5392003320213d32836547cbe28c44ab1c6a3e4",
+      "sourceAnchor": "sf",
+      "data": {
+        "num": "式",
+        "secLabel": "FORMULAS · 公式速查"
+      }
+    },
+    {
+      "id": "l10-fbox-005",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 0,
+      "anchor": "l10-fbox-005",
+      "title": "① 平面图形的面积",
+      "contentHash": "sha256:fc23cef70eeb2beedf1cff009a7b814e9c36fd8e2283ec07a95eb2aceb9da7b7"
+    },
+    {
+      "id": "l10-fbox-006",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 1,
+      "anchor": "l10-fbox-006",
+      "title": "② 旋转体的体积",
+      "contentHash": "sha256:e725d01af74e108b9bbaaaac535a04b63e99257ac6af8117aeef64049bcc2d55"
+    },
+    {
+      "id": "l10-fbox-007",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 2,
+      "anchor": "l10-fbox-007",
+      "title": "③ 函数的平均值",
+      "contentHash": "sha256:b5852aee710e3ba51ba3c03257d4c1e51d7385713b7b22679f291dfc9a70ad7d"
+    },
+    {
+      "id": "l10-fbox-008",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 3,
+      "anchor": "l10-fbox-008",
+      "title": "④ 形心坐标公式（仅数一/二）",
+      "contentHash": "sha256:61dd01c761b426e9a91d1f3aee87adf04eca16fef82369436e00e5013d043a85"
+    },
+    {
+      "id": "l10-fbox-009",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 4,
+      "anchor": "l10-fbox-009",
+      "title": "⑤ 平面曲线的弧长（仅数一/二）",
+      "contentHash": "sha256:b848fa64efef7dc850fcdcf4f9e4e7f18016caef24f09878370e42cd95f4b0b0"
+    },
+    {
+      "id": "l10-fbox-010",
+      "type": "fbox",
+      "parent": "l10-sf",
+      "order": 5,
+      "anchor": "l10-fbox-010",
+      "title": "⑥ 旋转曲面的面积（侧面积）（仅数一/二）",
+      "contentHash": "sha256:2f4bc33fef857e04723fe476acd6127b8041a53fa9f4cb6777d1087b66fdada3"
+    },
+    {
+      "id": "l10-hw",
+      "type": "card",
+      "parent": null,
+      "order": 7,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "contentHash": "sha256:48cff8901206297eae6ce374a40f0627bfac211456603bb4dfb80f87bd161dd6",
+      "sourceAnchor": "hw",
+      "data": {
+        "num": "题",
+        "secLabel": "EXERCISES · 习题精练"
+      }
+    },
+    {
+      "id": "l10-h1",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 10.1",
+      "contentHash": "sha256:228eed02e33001c81ef10d6544a3109e8197726106da6756cbdc12275edb511d",
+      "label": "习题 10.1",
+      "sourceAnchor": "h1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-015",
+      "type": "answer",
+      "parent": "l10-h1",
+      "order": 0,
+      "anchor": "l10-ans-015",
+      "title": "解析",
+      "contentHash": "sha256:c5b9636a06b7eed25d68c7985e00333a926c68c6e7c9c07b61ffa466c8305297",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h2",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 10.2",
+      "contentHash": "sha256:e87ea6c5020fc48b3befcb55697b747958a5b7516728c685198cb1eebffc4f02",
+      "label": "习题 10.2",
+      "sourceAnchor": "h2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-016",
+      "type": "answer",
+      "parent": "l10-h2",
+      "order": 0,
+      "anchor": "l10-ans-016",
+      "title": "解析",
+      "contentHash": "sha256:92ebc35557c8e870f4008f4337860f86972381bf33f6fddf90cbae0608f6809a",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-note-016",
+      "type": "note",
+      "parent": "l10-ans-016",
+      "order": 0,
+      "anchor": "l10-note-016",
+      "title": "注",
+      "contentHash": "sha256:04a9c7deb17bc41a175ae3b30171570dd187b3a1cc33607c3c98acc2f1622c33",
+      "subtype": "tip"
+    },
+    {
+      "id": "l10-h3",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 10.3",
+      "contentHash": "sha256:af3e40303bb2e491990a6dab4d0e1ec1347b230feff39c3a91ed4bbb6188294c",
+      "label": "习题 10.3",
+      "sourceAnchor": "h3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-017",
+      "type": "answer",
+      "parent": "l10-h3",
+      "order": 0,
+      "anchor": "l10-ans-017",
+      "title": "解析",
+      "contentHash": "sha256:856a6602e331b071cefbb80165f813016a54c9902fc070104871a11f50c5d804",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h4",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 10.4",
+      "contentHash": "sha256:cb9e53b715cdb20c170edfa1a64ef3aecc7626a6b5312ecce2bfa97c144f10d7",
+      "label": "习题 10.4",
+      "sourceAnchor": "h4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-018",
+      "type": "answer",
+      "parent": "l10-h4",
+      "order": 0,
+      "anchor": "l10-ans-018",
+      "title": "解析",
+      "contentHash": "sha256:13da9998bd3f32d9c361baa37399b554898d7e35a438cbe5c66735bf92d8f897",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h5",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 4,
+      "anchor": "h5",
+      "title": "习题 10.5",
+      "contentHash": "sha256:a994a464a28782adc5e8fb9730c501e8ab068c6c031fc6fbbe554865bb353b86",
+      "label": "习题 10.5",
+      "sourceAnchor": "h5",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-019",
+      "type": "answer",
+      "parent": "l10-h5",
+      "order": 0,
+      "anchor": "l10-ans-019",
+      "title": "解析",
+      "contentHash": "sha256:0bdee11ffdb97791a29518ce1cc32442773018f8632f5faed068806676499c11",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h6",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 5,
+      "anchor": "h6",
+      "title": "习题 10.6",
+      "contentHash": "sha256:10a58fb89eda13c9f4a54f471d7938c92e16ad0333cabe17e5c85d93df849107",
+      "label": "习题 10.6",
+      "sourceAnchor": "h6",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-020",
+      "type": "answer",
+      "parent": "l10-h6",
+      "order": 0,
+      "anchor": "l10-ans-020",
+      "title": "解析",
+      "contentHash": "sha256:d56864444a5b9d5241b7a6f2c18e93d04d36730f61dfcee2ac49f8bec7be62a3",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h7",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 6,
+      "anchor": "h7",
+      "title": "习题 10.7",
+      "contentHash": "sha256:c0b2b41d22bef99ddcd7330999c3b3bbfbe75933e78626ee8a559f38756db0ea",
+      "label": "习题 10.7",
+      "sourceAnchor": "h7",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-021",
+      "type": "answer",
+      "parent": "l10-h7",
+      "order": 0,
+      "anchor": "l10-ans-021",
+      "title": "解析",
+      "contentHash": "sha256:7f43f7464038e5fba06cbe0654c279c86002283899a8032ae2fcc1a4cb19273c",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h8",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 7,
+      "anchor": "h8",
+      "title": "习题 10.8",
+      "contentHash": "sha256:f2f7be37e65bd4e89eaf725eb2602b777a44c2fa6bbf0c9bf424755d9c6e3ac7",
+      "label": "习题 10.8",
+      "sourceAnchor": "h8",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-022",
+      "type": "answer",
+      "parent": "l10-h8",
+      "order": 0,
+      "anchor": "l10-ans-022",
+      "title": "解析",
+      "contentHash": "sha256:84fb0967121d4462d8345ef3b34081123f1c958633033e53f76751067e34f625",
+      "subtype": "fold"
+    },
+    {
+      "id": "l10-h9",
+      "type": "example",
+      "parent": "l10-hw",
+      "order": 8,
+      "anchor": "h9",
+      "title": "习题 10.9",
+      "contentHash": "sha256:b19ff62afdee0ef7f75046cbe411ee13754c9d86fa7ed70e31330dfb0bd3f41b",
+      "label": "习题 10.9",
+      "sourceAnchor": "h9",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l10-ans-023",
+      "type": "answer",
+      "parent": "l10-h9",
+      "order": 0,
+      "anchor": "l10-ans-023",
+      "title": "解析",
+      "contentHash": "sha256:282f3af8f777638b8f799a164cdeb22b5b44e40284d400d407d9326c3e6de51b",
+      "subtype": "fold"
+    }
+  ]
+}

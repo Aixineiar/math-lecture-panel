@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="高数讲义">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#9f5a42" opacity="0.12"/>
+  <path d="M18 16.5a2.5 2.5 0 0 1 2.5-2.5H30v35H20.5A2.5 2.5 0 0 1 18 46.5Z" fill="none" stroke="#9f5a42" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M46 16.5A2.5 2.5 0 0 0 43.5 14H34v35h9.5a2.5 2.5 0 0 0 2.5-2.5Z" fill="none" stroke="#9f5a42" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M23 24h4M23 30h4M37 24h4M37 30h4" stroke="#9f5a42" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+</svg>

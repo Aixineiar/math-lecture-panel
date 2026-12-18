@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "figures": [
+    {
+      "lecture": "l6",
+      "figure": "图6-1",
+      "variants": [],
+      "blockId": "l6-fig-001",
+      "caption": "",
+      "context": "ases} y = \\dfrac{e^x}{x}, \\\\ y = k, \\end{cases}$ 且由例 5.13，可得图 6-1。",
+      "references": 1
+    }
+  ]
+}

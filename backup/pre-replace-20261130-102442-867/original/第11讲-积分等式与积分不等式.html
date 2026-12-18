@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<!-- ════════════════════════════════════════════════════════════════
+  ■ 讲义单页模板 · AI 适配指南（给接手的 AI / 人类看）
+
+  这是什么：自包含单文件讲义页。内置 KaTeX 公式、明暗主题、目录
+  高亮、卡片入场动画、错题本（localStorage）。无构建步骤，浏览器
+  直接打开即用（公式与字体依赖 CDN，需联网）。
+
+  适配一页新讲义只需 4 步，全部在「内容区」，CSS/JS 不用动：
+    1. 改 <title> 与 <meta description>
+    2. 改 .hero 页头（水印编号 / 系列名 / 标题 / 副标题 / meta 行）
+    3. 在 <main> 里按下方「组件清单」堆叠 .card 卡片
+    4. 每加一个带 id 的锚点，在 .sidebar 里加一条 <a href="#id">
+
+  ■ 契约（JS 依赖这些结构，破坏即功能失效，务必保持）
+    C1. 卡片：<section class="card" id="sN" data-num="01">
+        id 全页唯一；data-num 是右上角装饰大字，可省略该属性
+    C2. 例题：<div class="example" id="exN">，其收录按钮必须
+        <button class="wb-add" data-target="exN">（与例题 id 一致）
+    C3. 折叠答案固定结构：
+        <details class="answer"><summary …></summary>
+          <div class="answer-body">…</div></details>
+        .answer-body 内公式为惰性渲染（首次展开时才跑 KaTeX）
+    C4. 公式语法：行内 $...$，行间 $$...$$。直接写在 HTML 里即可，
+        不要手写 <span class="katex"> 之类的渲染结果。
+        公式内的小于号必须写 \lt 或 &lt;（裸 < 后紧跟字母会被 HTML
+        解析器当成标签起始，吞掉后续内容直到下一个 >）
+    C5. 这些 id 是 JS 挂钩，勿删勿改名：
+        progress / theme-toggle / back-to-top / wb-fab / wb-badge /
+        wb-overlay / wb-panel / wb-close / wb-total / wb-mastered /
+        wb-pending / wb-filters / wb-list / wb-clear
+    C6. <head> 最前面的内联「主题引导脚本」必须保持在首位（防闪烁）
+
+  ■ 组件清单（在 .card 内使用，复制后替换文字即可）
+    · 小节标题 <h3 id="s1-1">…</h3>        —— 可被侧栏指向
+    · 提示框   <div class="note tip|warn|meth|note-blue">
+                 <span class="n-icon"></span>
+                 <div class="n-body"><strong>标签</strong><p>…</p></div></div>
+               tip=技巧✓ warn=易错! meth=方法◆ note-blue=注释i
+    · 重点框   <div class="fbox"><div class="ftitle">标题</div><p>…</p></div>
+    · 知识地图 <div class="map-box"><p>…</p></div>
+    · 例题     见下方第一张示例卡片（ex-star 的 data-diff：
+               easy=绿 medium=黄 hard=红，星级文字自拟如 ★★）
+    · 答案盒   <div class="answer-box"><span class="ans-badge">答案</span>…</div>
+    · 解析条   <div class="analysis"><b>分析：</b>…</div>
+    · 表格     卡片内直接 <table>；目标清单用 <table class="goals">
+    · 分隔线   <hr class="sep">
+    · 签名     <div class="signature">…</div>（放最后一张卡片末尾）
+
+  ■ 侧栏目录层级：无类=一级 / .l2=二级 / .l4=例题级（斜体小字）；
+    分组用 <div class="divider"></div>；编号徽章 <span class="ch-no">01</span>
+
+  ■ 换肤 / 改字体：只改 CSS 第 1 段 :root 与 [data-theme="dark"]
+    中的设计令牌（--accent 主色、--font-display 标题字体、--sp-* 间距…）
+
+  ■ 文件内地图：
+    <style>  1/4 设计令牌 → 2/4 基础布局 → 3/4 内容组件 → 4/4 错题本
+    <body>   固定UI → ▼内容区(hero/侧栏/卡片)▲ → 固定UI(错题本面板)
+    <script> math → nav → theme → wrongbook（按依赖顺序，勿调换；
+             模块间经 window.LT = {renderMath, scrollToId} 通信）
+  ════════════════════════════════════════════════════════════════ -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第11讲 · 一元函数积分学的应用（二）—— 积分等式与积分不等式</title><!-- 【改】 -->
+<meta name="description" content="积分等式与积分不等式"><!-- 【改】 -->
+
+<!-- 主题引导：首帧渲染前确定明暗，防止闪烁（契约 C6：必须保持内联且在最前） -->
+<script>
+try {
+  var t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+} catch (e) {}
+</script>
+
+<!-- 第三方资源：Google Fonts（已裁剪字重）+ KaTeX 样式 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+<!-- 无 JS 时保证卡片可见（入场动画由 nav 模块驱动） -->
+<noscript><style>.card{opacity:1;transform:none}</style></noscript>
+
+<style>
+/* ═══════════ 1/4 DESIGN TOKENS（换肤只改这段） ═══════════ */
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════ */
+:root {
+  --ink:        #1a1816;
+  --ink-mid:    #3d3a35;
+  --paper:      #faf8f4;
+  --stone:      #e4e0d8;
+  --muted:      #9e9890;
+
+  --accent:     #b5593a;
+  --accent-lt:  #d4835e;
+  --accent-bg:  rgba(181,89,58,0.06);
+
+  --green:      #4a7c59;
+  --green-bg:   rgba(74,124,89,0.06);
+
+  --amber:      #9a7b3a;
+  --amber-bg:   rgba(154,123,58,0.06);
+
+  --indigo:     #5a6b8a;
+  --indigo-bg:  rgba(90,107,138,0.06);
+
+  --bg:         var(--paper);
+  --surface:    #fffefa;
+  --surface-dim:#f0ede7;
+  --surface-elevated: #ffffff;
+
+  --text:       var(--ink);
+  --text-sec:   var(--ink-mid);
+  --text-dim:   var(--muted);
+
+  --border:     #ddd9d0;
+  --hairline:   #e8e5de;
+
+  --shadow-xs:  0 1px 2px rgba(26,24,22,0.03);
+  --shadow-sm:  0 2px 8px rgba(26,24,22,0.05);
+  --shadow-md:  0 6px 24px rgba(26,24,22,0.07);
+  --shadow-lg:  0 16px 48px rgba(26,24,22,0.09);
+
+  --font-display: 'Fraunces', 'Noto Serif SC', 'Songti SC', serif;
+  --font-body:    'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Cascadia Code', monospace;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --sp-12:48px; --sp-16:64px; --sp-20:80px;
+
+  --r-xs: 3px; --r-sm: 5px; --r-md: 8px; --r-lg: 12px; --r-pill: 100px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* 原文件引用了但未定义，导致徽标弹跳动画失效 */
+  --dur-fast: 120ms; --dur-norm: 250ms; --dur-slow: 450ms;
+
+  --sidebar-w: 232px;
+}
+
+[data-theme="dark"] {
+  --ink:         #e8e4db;
+  --ink-mid:     #c0bbb2;
+  --paper:       #16140f;
+  --stone:       #2a2822;
+  --muted:       #706b63;
+  --accent:      #d4835e;
+  --accent-lt:   #e0a080;
+  --accent-bg:   rgba(212,131,94,0.1);
+  --green:       #6aa87a;
+  --green-bg:    rgba(106,168,122,0.08);
+  --amber:       #c4a458;
+  --amber-bg:    rgba(196,164,88,0.08);
+  --indigo:      #8a9bc0;
+  --indigo-bg:   rgba(138,155,192,0.08);
+  --bg:          var(--paper);
+  --surface:     #1d1b16;
+  --surface-dim: #222018;
+  --surface-elevated: #252318;
+  --border:      #2e2c26;
+  --hairline:    #28261f;
+  --shadow-xs:   0 1px 2px rgba(0,0,0,0.15);
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md:   0 6px 24px rgba(0,0,0,0.25);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,0.3);
+}
+
+/* ═══════════ 2/4 BASE：重置 / 布局 / 页头 / 侧栏 / 卡片 / 响应式 ═══════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  font-family:var(--font-body);
+  font-size:1rem;line-height:1.75;
+  color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+#progress{
+  position:fixed;top:0;left:0;height:2px;z-index:1000;
+  width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%; /* rAF 驱动，走合成器不触发重排 */
+  will-change:transform;
+}
+
+#theme-toggle{
+  position:fixed;top:var(--sp-5);right:var(--sp-5);z-index:999;
+  width:38px;height:38px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);cursor:pointer;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  box-shadow:var(--shadow-xs);border-radius:var(--r-sm);
+}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm)}
+
+#back-to-top{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-8);
+  width:40px;height:40px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);
+  cursor:pointer;box-shadow:var(--shadow-xs);
+  opacity:0;transform:translateY(10px);
+  transition:opacity var(--dur-norm) var(--ease-out),transform var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out);
+  z-index:99;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  border-radius:var(--r-sm);
+}
+#back-to-top.show{opacity:1;transform:translateY(0)}
+#back-to-top:hover{border-color:var(--accent);color:var(--accent)}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+.wrap{
+  position:relative;z-index:1;
+  max-width:1360px;margin:0 auto;
+  padding:0 var(--sp-8) var(--sp-12);
+}
+.row{display:flex;gap:var(--sp-10);align-items:flex-start}
+.flex-center{display:flex;align-items:center;gap:var(--sp-2)} /* 替代原正文里 20+ 处重复的内联样式 */
+
+.hero{
+  position:relative;
+  padding:var(--sp-20) var(--sp-8) var(--sp-12);
+  margin-bottom:var(--sp-10);
+  background:var(--bg);
+  isolation:isolate;overflow:hidden;
+  text-align:center;
+}
+.hero-watermark{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-55%);
+  font-family:var(--font-display);
+  font-size:clamp(12rem,28vw,22rem);
+  font-weight:800;
+  color:var(--accent);
+  opacity:0.04;
+  line-height:1;letter-spacing:-.05em;
+  pointer-events:none;user-select:none;
+  z-index:0;
+}
+.hero-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.hero .eyebrow{
+  font-family:var(--font-mono);font-size:.65rem;font-weight:500;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-5);
+  display:flex;align-items:center;justify-content:center;gap:var(--sp-3);
+}
+.hero .eyebrow::before,.hero .eyebrow::after{
+  content:'';width:24px;height:1px;background:var(--accent);opacity:.4;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.4rem,5.5vw,4rem);font-weight:700;
+  line-height:1.08;letter-spacing:-.035em;
+  color:var(--ink);margin-bottom:var(--sp-5);
+}
+.hero h1 .accent{color:var(--accent);font-style:italic;font-weight:500}
+.hero .subtitle{
+  font-family:var(--font-display);
+  font-size:clamp(.95rem,1.6vw,1.1rem);
+  font-weight:300;font-style:italic;
+  color:var(--text-sec);margin-bottom:var(--sp-5);
+  line-height:1.6;
+}
+.hero .subtitle b{color:var(--accent);font-weight:600;font-style:normal}
+.hero .desc{
+  font-size:.86rem;color:var(--text-dim);max-width:560px;
+  margin:0 auto;line-height:1.7;
+}
+.hero .desc b{color:var(--ink)}
+.hero-meta{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-6);
+  margin-top:var(--sp-6);font-size:.78rem;color:var(--text-dim);
+  font-family:var(--font-mono);letter-spacing:.04em;
+}
+.hero-meta span::before{content:"·";margin-right:var(--sp-3);opacity:.5;color:var(--accent)}
+.hero-meta span:first-child::before{display:none}
+.hero-rule{
+  position:absolute;bottom:0;left:var(--sp-12);right:var(--sp-12);height:1px;
+  background:var(--border);
+}
+
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  position:sticky;top:var(--sp-10);
+  max-height:calc(100vh - var(--sp-10));overflow-y:auto;
+  padding:var(--sp-5) 0;
+  overscroll-behavior:contain; /* 原生滚动链隔离，替代原来的 wheel 事件 hack */
+}
+.sidebar-label{
+  font-family:var(--font-mono);font-size:.58rem;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:var(--sp-4);padding:0 var(--sp-4) var(--sp-3);
+  border-bottom:1px solid var(--hairline);
+}
+.sidebar a{
+  display:flex;align-items:center;gap:var(--sp-2);
+  text-decoration:none;
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.82rem;font-weight:400;color:var(--text-sec);
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+  border-left:2px solid transparent;
+}
+.sidebar a:hover{color:var(--accent);background:var(--accent-bg)}
+.sidebar .ch-no{
+  font-family:var(--font-mono);font-size:.62rem;font-weight:600;
+  color:var(--text-dim);
+  width:20px;height:20px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--hairline);border-radius:var(--r-xs);
+  flex-shrink:0;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast);
+}
+.sidebar a:hover .ch-no{border-color:var(--accent);color:var(--accent)}
+.sidebar .l2{padding-left:var(--sp-8);font-size:.8rem;color:var(--text-dim)}
+.sidebar .l2::before{display:none}
+.sidebar .l4{padding-left:var(--sp-16);font-size:.75rem;color:var(--text-dim);font-style:italic}
+.sidebar .l4::before{display:none}
+.sidebar .divider{height:1px;background:var(--hairline);margin:var(--sp-3) var(--sp-4)}
+.sidebar .active{
+  border-left-color:var(--accent);color:var(--ink);font-weight:600;
+  background:var(--accent-bg);
+}
+.sidebar .active .ch-no{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+
+.card{
+  background:var(--surface-elevated);
+  padding:var(--sp-10) var(--sp-8);
+  margin-bottom:var(--sp-8);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-xs);
+  scroll-margin-top:var(--sp-8);
+  transition:box-shadow var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),
+             opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);
+  opacity:0;transform:translateY(20px); /* JS 用 IntersectionObserver 加 .in 触发入场 */
+  /* 注意：这里刻意不用 content-visibility:auto —— 它会让屏外卡片按
+     contain-intrinsic-size 的估算高度参与布局，破坏锚点跳转的定位精度
+     （目标越远误差越大，且撤销优化时布局会二次位移）。本文件靠锚点导航，
+     正确性优先于这点渲染开销。 */
+  position:relative;overflow:hidden;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{
+  box-shadow:var(--shadow-md);border-color:var(--stone);
+}
+.card::before{
+  content:attr(data-num);
+  position:absolute;top:-.15em;right:var(--sp-6);
+  font-family:var(--font-display);
+  font-size:clamp(6rem,14vw,10rem);
+  font-weight:800;line-height:1;
+  color:var(--accent);opacity:.04;
+  pointer-events:none;user-select:none;
+  transition:opacity var(--dur-norm);
+}
+.card:hover::before{opacity:.07}
+
+.card .sec-label{
+  font-family:var(--font-mono);font-size:.6rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-2);
+}
+.card h2{
+  font-family:var(--font-display);
+  font-size:clamp(1.45rem,2.4vw,1.85rem);font-weight:700;
+  color:var(--ink);margin-bottom:var(--sp-5);
+  letter-spacing:-.015em;
+  padding-bottom:var(--sp-4);
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.card h2::after{
+  content:'';position:absolute;bottom:-1px;left:0;
+  width:40px;height:2px;background:var(--accent);
+}
+.card h3{
+  font-family:var(--font-display);
+  font-size:1.12rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);
+  padding-bottom:var(--sp-2);position:relative;
+  scroll-margin-top:var(--sp-8);
+}
+.card h3::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:24px;height:1.5px;background:var(--accent);opacity:.4;
+}
+.card h4{
+  font-size:.98rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-5) 0 var(--sp-2);
+  scroll-margin-top:var(--sp-8);
+}
+.card p{margin-bottom:.55rem;color:var(--text);font-size:.92rem}
+.card ul,.card ol{margin:var(--sp-3) 0 var(--sp-3) var(--sp-5);color:var(--text);font-size:.92rem}
+.card li{margin:4px 0}
+.card b,.card strong{color:var(--ink);font-weight:600}
+.card hr.sep{border:0;border-top:1px dashed var(--border);margin:var(--sp-5) 0}
+
+@media(max-width:960px){
+  .row{flex-direction:column}
+  .sidebar{width:100%;position:static;max-height:none;margin-bottom:var(--sp-5)}
+  .hero{padding:var(--sp-12) var(--sp-5) var(--sp-8)}
+  .hero-watermark{font-size:10rem}
+  .card{padding:var(--sp-8) var(--sp-6)}
+  .wrap{padding:0 var(--sp-5) var(--sp-10)}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .hero{padding:var(--sp-10) var(--sp-4) var(--sp-6)}
+  .hero-watermark{font-size:7rem}
+  .card{padding:var(--sp-6) var(--sp-4)}
+  .wrap{padding:0 var(--sp-3) var(--sp-8)}
+  #theme-toggle{top:var(--sp-3);right:var(--sp-3)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .card{opacity:1;transform:none}
+}
+
+/* ═══════════ 3/4 COMPONENTS：提示框 / 例题 / 答案 / 表格等内容组件 ═══════════ */
+.goals{
+  width:100%;border-collapse:collapse;margin:var(--sp-3) 0;font-size:.86rem;
+  border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden;
+}
+.goals th,.goals td{
+  border:1px solid var(--hairline);padding:var(--sp-3) var(--sp-4);
+  vertical-align:top;text-align:left;
+}
+.goals th{
+  font-weight:600;color:var(--accent);
+  background:var(--accent-bg);width:90px;
+  font-size:.7rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+.note{
+  padding:var(--sp-4) var(--sp-5);margin:var(--sp-5) 0;
+  font-size:.86rem;line-height:1.7;
+  color:var(--text-sec);
+  border-radius:var(--r-sm);
+  display:flex;gap:var(--sp-3);align-items:flex-start;
+}
+.note .n-icon{
+  flex-shrink:0;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;
+  border-radius:var(--r-xs);margin-top:2px;
+}
+.note .n-body{flex:1}
+.note .n-body p{margin:4px 0;font-size:.86rem}
+.note strong{
+  font-weight:600;color:var(--text);
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-right:var(--sp-1);
+}
+.note.tip{background:var(--green-bg)}
+.note.tip .n-icon{background:var(--green);color:#fff}
+.note.tip .n-icon::after{content:'✓'}
+.note.warn{background:var(--amber-bg)}
+.note.warn .n-icon{background:var(--amber);color:#fff}
+.note.warn .n-icon::after{content:'!'}
+/* meth 与 note-blue 同为靛蓝系，仅图标不同，合并共用规则 */
+.note.meth,.note.note-blue{background:var(--indigo-bg)}
+.note.meth .n-icon,.note.note-blue .n-icon{background:var(--indigo);color:#fff}
+.note.meth .n-icon::after{content:'◆'}
+.note.note-blue .n-icon::after{content:'i'}
+
+.map-box{
+  background:var(--accent-bg);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-5) var(--sp-6);margin:var(--sp-5) 0;
+  color:var(--text);
+}
+.map-box p{margin:6px 0}
+.map-box p b{color:var(--accent);font-weight:600}
+
+.fbox{
+  background:linear-gradient(135deg,var(--accent-bg) 0%,var(--surface-dim) 100%);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-4) var(--sp-6);
+  margin:var(--sp-5) 0;
+}
+.fbox .ftitle{
+  font-weight:600;color:var(--ink);margin-bottom:var(--sp-2);
+  font-size:.95rem;display:flex;align-items:center;gap:var(--sp-2);
+}
+.fbox .ftitle::before{
+  content:"◈";color:var(--accent);font-size:.85rem;
+}
+.fbox p{margin:6px 0;font-size:.88rem}
+
+.example{
+  margin:var(--sp-5) 0;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:border-color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.example:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.example-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:var(--sp-3) var(--sp-5);
+  background:var(--surface-dim);
+  border-bottom:1px solid var(--hairline);
+}
+.example-head .ex-title{
+  font-family:var(--font-display);font-size:.9rem;font-weight:600;color:var(--ink);
+}
+.example-head .ex-star{
+  font-size:.7rem;letter-spacing:.06em;
+  font-family:var(--font-mono);font-weight:500;
+  color:var(--amber);
+}
+.example-head .ex-star[data-diff="easy"]{color:var(--green)}
+.example-head .ex-star[data-diff="medium"]{color:var(--amber)}
+.example-head .ex-star[data-diff="hard"]{color:var(--accent)}
+.example-body{padding:var(--sp-4) var(--sp-5) var(--sp-3)}
+.example-body p{margin:6px 0;font-size:.9rem;line-height:1.75}
+.example-body p b{color:var(--ink)}
+
+details.answer{
+  margin:0;border-top:1px solid var(--border);
+  position:relative;
+}
+details.answer>summary{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  cursor:pointer;
+  background:var(--ink);color:var(--surface);
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.74rem;font-weight:500;letter-spacing:.04em;
+  font-family:var(--font-body);
+  border:none;outline:none;
+  margin:var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-5);
+  transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  list-style:none;border-radius:var(--r-sm);
+  position:relative;z-index:1;
+}
+details.answer>summary::after{
+  content:'›';font-size:.9rem;transition:transform var(--dur-fast) var(--ease-out);
+  display:inline-block;
+}
+details.answer[open]>summary::after{transform:rotate(90deg)}
+details.answer>summary::-webkit-details-marker{display:none}
+details.answer>summary::marker{display:none;content:''}
+details.answer>summary[data-open-label]::before{content:attr(data-open-label)}
+details.answer[open]>summary[data-close-label]::before{content:attr(data-close-label)}
+details.answer>summary:hover{background:var(--ink-mid);box-shadow:var(--shadow-xs)}
+[data-theme="dark"] details.answer>summary{background:var(--accent);color:var(--ink)}
+[data-theme="dark"] details.answer>summary:hover{background:var(--accent-lt)}
+
+.answer-body{padding:var(--sp-5) var(--sp-5);position:relative;z-index:1}
+.answer-body p{margin:8px 0;font-size:.9rem;line-height:1.75}
+.answer-body p b{color:var(--ink)}
+.answer-box{
+  background:var(--surface);
+  padding:var(--sp-4) var(--sp-5);
+  margin-bottom:var(--sp-4);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  box-shadow:var(--shadow-xs);
+}
+.answer-box .ans-badge{
+  display:inline-block;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  letter-spacing:.2em;color:#fff;
+  background:var(--accent);
+  padding:1px var(--sp-2);margin-bottom:var(--sp-2);
+  text-transform:uppercase;border-radius:var(--r-xs);
+}
+[data-theme="dark"] .answer-box .ans-badge{color:var(--ink);background:var(--accent-lt)}
+.answer-box p{margin:6px 0}
+.analysis{
+  color:var(--indigo);
+  font-size:.85rem;
+  background:var(--indigo-bg);
+  padding:var(--sp-3) var(--sp-4);
+  border-radius:var(--r-sm);
+  margin:var(--sp-3) 0;
+}
+.analysis b{color:var(--indigo)}
+
+.example > details.answer{margin-top:0;border-top:none}
+
+.card table{
+  width:100%;border-collapse:collapse;
+  margin:var(--sp-5) 0;font-size:.86rem;
+  border:1px solid var(--hairline);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.card th{
+  font-weight:600;color:var(--text-sec);
+  background:var(--surface-dim);
+  padding:var(--sp-3) var(--sp-4);text-align:left;
+  font-size:.64rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+  border-bottom:2px solid var(--border);
+}
+.card td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--hairline)}
+.card tr:last-child td{border-bottom:none}
+.card tbody tr{transition:background var(--dur-fast)}
+.card tbody tr:hover{background:var(--accent-bg)}
+
+.signature{
+  text-align:center;color:var(--text-dim);font-size:.78rem;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  margin-top:var(--sp-10);
+  padding-top:var(--sp-5);
+  border-top:1px solid var(--hairline);
+}
+
+.wb-add{
+  display:inline-flex;align-items:center;gap:var(--sp-1);
+  padding:var(--sp-1) var(--sp-4);font-size:.7rem;font-weight:600;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--accent);background:var(--accent-bg);
+  border:1.5px solid var(--accent);border-radius:var(--r-pill);
+  cursor:pointer;
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  white-space:nowrap;
+}
+.wb-add:hover{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-xs)}
+.wb-add.added{
+  color:var(--green);border-color:var(--green);background:var(--green-bg);
+  pointer-events:none;
+}
+.wb-add .wb-icon{font-size:.72rem;line-height:1}
+
+/* ═══════════ 4/4 WRONGBOOK：错题本面板 ═══════════ */
+.wb-fab{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-20);z-index:998;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;box-shadow:var(--shadow-md);
+  transition:transform var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+}
+.wb-fab:hover{transform:scale(1.08);box-shadow:var(--shadow-lg)}
+.wb-fab:active{transform:scale(0.96)}
+.wb-fab .wb-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:18px;height:18px;padding:0 5px;
+  background:var(--accent);color:#fff;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  border-radius:var(--r-pill);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--bg);
+  transition:transform var(--dur-fast) var(--ease-spring);
+}
+.wb-fab .wb-badge:empty,.wb-fab .wb-badge[data-count="0"]{display:none}
+.wb-fab .wb-badge.bump{animation:badge-bump 300ms var(--ease-spring)}
+@keyframes badge-bump{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+.wb-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(26,24,22,0.25);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--dur-norm);
+}
+.wb-overlay.open{opacity:1;pointer-events:auto}
+
+.wb-panel{
+  position:fixed;top:0;right:0;bottom:0;
+  width:min(400px,90vw);z-index:1001;
+  background:var(--surface-elevated);
+  border-left:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+  transform:translateX(100%);
+  transition:transform var(--dur-norm) var(--ease-out);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.wb-panel.open{transform:translateX(0)}
+
+.wb-panel-head{
+  padding:var(--sp-5) var(--sp-6);
+  border-bottom:1px solid var(--hairline);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.wb-panel-head h3{
+  font-family:var(--font-display);font-size:1.1rem;font-weight:700;
+  color:var(--ink);margin:0;
+}
+.wb-panel-head .wb-close{
+  width:32px;height:32px;border:1px solid var(--border);
+  background:transparent;color:var(--text-sec);cursor:pointer;
+  border-radius:var(--r-sm);font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-panel-head .wb-close:hover{border-color:var(--accent);color:var(--accent)}
+
+.wb-stats{
+  display:flex;gap:var(--sp-2);padding:var(--sp-4) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-stat{
+  flex:1;text-align:center;padding:var(--sp-2) 0;
+  background:var(--surface-dim);border-radius:var(--r-sm);
+}
+.wb-stat .wb-stat-num{
+  font-family:var(--font-display);font-size:1.4rem;font-weight:700;
+  color:var(--ink);line-height:1.2;
+}
+.wb-stat .wb-stat-label{
+  font-family:var(--font-mono);font-size:.5rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);
+}
+.wb-stat.st-total .wb-stat-num{color:var(--accent)}
+.wb-stat.st-mastered .wb-stat-num{color:var(--green)}
+.wb-stat.st-pending .wb-stat-num{color:var(--amber)}
+
+.wb-filters{
+  display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-filter-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.68rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid transparent;border-radius:var(--r-pill);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-filter-btn:hover{color:var(--text-sec)}
+.wb-filter-btn.active{
+  color:var(--accent);border-color:var(--accent);background:var(--accent-bg);
+}
+
+.wb-list{
+  flex:1;overflow-y:auto;padding:var(--sp-3) var(--sp-4);
+}
+
+.wb-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:var(--sp-4);color:var(--text-dim);text-align:center;
+  padding:var(--sp-8);
+}
+.wb-empty-icon{font-size:2.5rem;opacity:.3}
+.wb-empty-text{font-size:.84rem;line-height:1.6}
+.wb-empty-hint{
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;
+  color:var(--muted);
+}
+
+.wb-item{
+  padding:var(--sp-4) var(--sp-4);margin-bottom:var(--sp-2);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  background:var(--surface);
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+  cursor:pointer;
+}
+.wb-item:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.wb-item.mastered{opacity:.45;border-style:dashed}
+.wb-item.mastered .wb-item-title{text-decoration:line-through}
+.wb-item-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:var(--sp-2);
+}
+.wb-item-title{
+  font-family:var(--font-display);font-size:.88rem;font-weight:600;color:var(--ink);
+}
+.wb-item-ch{
+  font-family:var(--font-mono);font-size:.52rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-dim);
+  padding:1px var(--sp-2);
+  background:var(--surface-dim);border-radius:var(--r-xs);
+}
+.wb-item-content{
+  font-size:.8rem;color:var(--text-sec);line-height:1.6;
+  max-height:3.2em;overflow:hidden;
+  margin-bottom:var(--sp-3);
+}
+.wb-item-foot{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.wb-item-time{
+  font-family:var(--font-mono);font-size:.52rem;color:var(--text-dim);
+}
+.wb-item-actions{display:flex;gap:var(--sp-1)}
+.wb-item-btn{
+  padding:2px var(--sp-2);font-size:.58rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  border:1px solid var(--hairline);background:transparent;
+  color:var(--text-dim);border-radius:var(--r-xs);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-item-btn:hover{border-color:var(--accent);color:var(--accent)}
+.wb-item-btn.btn-master{color:var(--green)}
+.wb-item-btn.btn-master:hover{border-color:var(--green);background:var(--green-bg)}
+.wb-item-btn.btn-delete:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+.wb-panel-foot{
+  padding:var(--sp-3) var(--sp-6);
+  border-top:1px solid var(--hairline);
+  display:flex;justify-content:flex-end;flex-shrink:0;
+}
+.wb-clear-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.62rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.06em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-clear-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ 固定 UI（契约 C5：JS 挂钩，勿删） ═══ -->
+<div id="progress"></div>
+<button id="theme-toggle" title="切换主题">◑</button>
+
+<div class="wrap">
+
+  
+<section class="hero" id="top">
+    <div class="hero-watermark">11</div>
+    <div class="hero-inner">
+      <div class="eyebrow">考研数学基础 30 讲 · 高等数学分册</div>
+      <h1>第 11 讲 <span class="accent">一元函数积分学的应用（二）</span></h1>
+      <p class="subtitle">积分等式与积分不等式</p>
+      <p class="desc">掌握定积分中值定理、夹逼准则、单调性、拉格朗日中值定理、泰勒公式、积分法与牛顿-莱布尼茨公式，攻克一类<b>积分极限</b>与<b>积分形式不等式</b>问题——本讲是"积分学综合应用"的核心。</p>
+      <div class="hero-meta"><span>考题：积分等式、积分不等式的求法</span><span>题型：解答题</span><span>重难点：求积分 · 积分后求极限</span></div>
+    </div>
+    <div class="hero-rule"></div>
+  </section>
+
+  <div class="row">
+
+<aside class="sidebar">
+      <div class="sidebar-label">目录</div>
+      <a href="#top">总目标与考情</a>
+      <a href="#s0"><span class="ch-no">导</span> 知识结构总览</a>
+      <div class="divider"></div>
+      <a href="#s1"><span class="ch-no">01</span> 积分等式</a>
+      <a href="#s1-1" class="l2">① 用中值定理</a>
+      <a href="#e111" class="l4">例 11.1</a>
+      <a href="#e112" class="l4">例 11.2</a>
+      <a href="#s1-2" class="l2">② 用夹逼准则</a>
+      <a href="#e113" class="l4">例 11.3</a>
+      <a href="#e114" class="l4">例 11.4</a>
+      <a href="#e115" class="l4">例 11.5</a>
+      <a href="#s1-3" class="l2">③ 用积分法</a>
+      <a href="#e116" class="l4">例 11.6</a>
+      <a href="#s2"><span class="ch-no">02</span> 积分不等式</a>
+      <a href="#s2-1" class="l2">① 用函数的单调性</a>
+      <a href="#e117" class="l4">例 11.7</a>
+      <a href="#s2-2" class="l2">② 用拉格朗日中值定理</a>
+      <a href="#e118" class="l4">例 11.8</a>
+      <a href="#s2-3" class="l2">③ 用泰勒公式</a>
+      <a href="#e119" class="l4">例 11.9</a>
+      <a href="#s2-4" class="l2">④ 用积分法</a>
+      <a href="#e1110" class="l4">例 11.10</a>
+      <a href="#s2-5" class="l2">⑤ 用牛顿-莱布尼茨公式</a>
+      <a href="#e1111" class="l4">例 11.11</a>
+      <a href="#sf"><span class="ch-no">式</span> 公式汇总（核心定理速查）</a>
+      <a href="#hw"><span class="ch-no">题</span> 基础习题精练</a>
+      <a href="#h1" class="l4">11.1 二阶导数符号判断</a>
+      <a href="#h2" class="l4">11.2 余弦-正弦积分比较</a>
+      <a href="#h3" class="l4">11.3 变限积分等式</a>
+      <a href="#h4" class="l4">11.4 严格单调的积分不等式</a>
+      <a href="#h5" class="l4">11.5 导数有界下的积分估计</a>
+      <a href="#h6" class="l4">11.6 二阶正的下界估计</a>
+      <a href="#snext"><span class="ch-no">03</span> 下讲预告：第 12 讲</a>
+    </aside>
+
+    <main>
+<!-- ========== Hero ========== -->
+    
+
+    <!-- ========== 考情与目标 ========== -->
+    <section class="card" data-num="考">
+      <div class="sec-label">OVERVIEW · 考情</div><h2>考题、题型、目标与重难点</h2>
+      <table class="goals">
+        <tr><th>考题</th><td>积分等式、积分不等式的求法</td></tr>
+        <tr><th>题型</th><td>解答题</td></tr>
+        <tr><th>目标</th>
+          <td>① 掌握定积分中值定理，掌握用夹逼准则求一类积分极限与证明某些特殊的积分等式；<br>
+          ② 掌握函数单调性、拉格朗日中值定理、泰勒公式、换元积分法与分部积分法、牛顿-莱布尼茨公式，并会证明积分形式的不等式。</td></tr>
+        <tr><th>重难点</th><td>① 求积分；② 积分后求极限</td></tr>
+      </table>
+      <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>一句话</strong><p>"两大考点、三大工具、五种证法"——<b>积分等式</b>（重中之重的核心）+ <b>积分不等式</b>（出大题或难度大的小题）。</p></div></div>
+    </section>
+
+    <!-- ========== 知识结构总览 ========== -->
+    <section class="card" data-num="导" id="s0">
+      <div class="sec-label">OVERVIEW · 总览</div><h2>知识结构总览</h2>
+      <p>本讲按"考点 → 方法"两条线组织：</p>
+      <div class="map-box">
+        <p><b>考点（两类）：</b></p>
+        <ul>
+          <li>① $\displaystyle\int_a^b$（直接求值）</li>
+          <li>② $\displaystyle\lim_{n\to\infty}\int_a^b$（积分后求极限）</li>
+        </ul>
+        <p><b>方法分两大类：</b></p>
+        <ul>
+          <li><b>积分等式（重中之重的核心）</b>
+            <ul>
+              <li>用中值定理（推广的积分中值定理）</li>
+              <li>用夹逼准则</li>
+              <li>用积分法（凑微分、换元、分部积分）</li>
+            </ul>
+          </li>
+          <li><b>积分不等式（出大题或难度大的小题）</b>
+            <ul>
+              <li>用函数的单调性</li>
+              <li>用拉格朗日中值定理</li>
+              <li>用泰勒公式</li>
+              <li>用积分法</li>
+              <li>用牛顿-莱布尼茨公式</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>引言</strong><p>积分等式问题主要涉及积分形式的中值定理（见例 11.1、11.2），用夹逼准则求一类积分的极限（见例 11.3～11.5）与证明某些特殊的积分等式（见例 11.6(1)）；积分不等式问题主要涉及积分形式的不等式证明，可用函数的单调性（见例 11.7）、拉格朗日中值定理（见例 11.8）、泰勒公式（见例 11.9）、积分法（见例 11.10）与牛顿-莱布尼茨公式（见例 11.11）来解决。</p></div></div>
+    </section>
+
+    <!-- ====================== 一、积分等式 ====================== -->
+    <section class="card" data-num="01" id="s1">
+      <div class="sec-label">SECTION 01</div><h2>积分等式</h2>
+      <p>积分等式是本讲的<b>"重中之重"</b>，对应三种工具：<b>中值定理、夹逼准则、积分法</b>。</p>
+
+      <h3 id="s1-1">① 用中值定理</h3>
+
+      <div class="fbox">
+        <div class="ftitle">推广的积分中值定理（考试可直接使用）</div>
+        <p>设 $f(x),g(x)$ 在 $[a,b]$ 上连续，且 $g(x)$ 在 $[a,b]$ 上不变号，则
+        $$\exists\,\xi\in(a,b),\quad \int_a^b f(x)g(x)\,\mathrm{d}x = f(\xi)\int_a^b g(x)\,\mathrm{d}x.$$
+        </p>
+        <p style="color:#0c4a6e;font-size:13.5px">▶ <b>特例：</b>当 $g(x)\equiv 1>0$ 时，即 $\displaystyle\int_a^b f(x)\mathrm{d}x=f(\xi)(b-a),\ \xi\in[a,b]$（积分中值定理）。</p>
+        <p style="color:#0c4a6e;font-size:13.5px">▶ <b>推广：</b>① 当变积分区间 $[a,b]\to[a,x]$ 时，$\xi=\xi(x)$；② 当被积函数 $f(x)\to f(x,n)$ 或函数组时，$\xi=\xi(n)$。</p>
+      </div>
+
+      <!-- 例 11.1 -->
+      <div class="example" id="e111">
+          <div class="example-head">
+            <span class="ex-title">例 11.1</span>
+            <span class="flex-center"><span class="ex-star" data-diff="hard">★★★★</span><button class="wb-add" data-target="e111"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+(1) 设 $f(x),g(x)$ 在 $[a,b]$ 上连续，且 $g(x)$ 在 $[a,b]$ 上不变号，证明：$\exists\,\xi\in(a,b)$，使得
+        $$\int_a^b f(x)g(x)\,\mathrm{d}x = f(\xi)\int_a^b g(x)\,\mathrm{d}x;$$
+        (2) 设 $f(x)$ 在 $[1,2]$ 上连续，计算 $\displaystyle\lim_{n\to\infty}\int_1^2 f(x)\mathrm{e}^{-x^n}\,\mathrm{d}x$。
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p><b>(1) 证：</b>若 $g(x)\equiv 0$，结论显然成立。</p>
+            <p>若 $g(x)\not\equiv 0$，由不变号，不妨设 $g(x)>0$。令
+            $$F(x)=\int_a^x f(t)g(t)\,\mathrm{d}t,\quad G(x)=\int_a^x g(t)\,\mathrm{d}t.$$
+            </p>
+            <p>在 $[a,b]$ 上对 $F(x),G(x)$ 应用柯西中值定理（适用于两个函数），有
+            $$\frac{F(b)-F(a)}{G(b)-G(a)}=\frac{F'(\xi)}{G'(\xi)},\quad \xi\in(a,b),$$
+            即
+            $$\frac{\int_a^b f(x)g(x)\,\mathrm{d}x-0}{\int_a^b g(x)\,\mathrm{d}x-0}=\frac{f(\xi)g(\xi)}{g(\xi)}=f(\xi),$$
+            故 $\displaystyle\int_a^b f(x)g(x)\,\mathrm{d}x=f(\xi)\int_a^b g(x)\,\mathrm{d}x,\ \xi\in(a,b)$。</p>
+            <p>其中 $\int_a^b g(x)\,\mathrm{d}x>0$（利用积分保号性）。同理可得 $g(x)<0$ 时成立。得证。</p>
+
+            <p><b>(2) 解：</b>由 (1) 知
+            $$\int_1^2 f(x)\underbrace{\mathrm{e}^{-x^n}}_{g(x)>0}\,\mathrm{d}x = f(\xi_n)\int_1^2 \mathrm{e}^{-x^n}\,\mathrm{d}x,\quad 1<\xi_n<2,$$
+            因 $f(x)$ 在 $[1,2]$ 上连续，则 $f(\xi_n)$ 有界；</p>
+            <p>又 $(1,2)$ 内 $\mathrm{e}^{x^n}>x^n+1>0$，即 $\dfrac{1}{\mathrm{e}^{x^n}}<\dfrac{1}{x^n+1}<\dfrac{1}{x^n}$（放缩法，见第 2 讲"6. 夹逼准则"的注 ②@$\mathrm{e}^{x^n}$），于是
+            $$0\lt\int_1^2 \mathrm{e}^{-x^n}\,\mathrm{d}x\lt\int_1^2 x^{-n}\,\mathrm{d}x=\left.\frac{1}{1-n}x^{1-n}\right|_1^2=\frac{1}{1-n}(2^{1-n}-1),$$
+            且 $\displaystyle\lim_{n\to\infty}\frac{1}{1-n}(2^{1-n}-1)=0$（积分保号性）。</p>
+            <p>由夹逼准则得 $\displaystyle\lim_{n\to\infty}\int_1^2 \mathrm{e}^{-x^n}\,\mathrm{d}x=0$，故
+            $$\lim_{n\to\infty}\int_1^2 f(x)\mathrm{e}^{-x^n}\,\mathrm{d}x=\lim_{n\to\infty}f(\xi_n)\cdot\lim_{n\to\infty}\int_1^2 \mathrm{e}^{-x^n}\,\mathrm{d}x=0.$$
+            （"<b>有界 × 无穷小 = 小量</b>"）</p>
+
+            <div class="note meth"><span class="n-icon"></span><div class="n-body"><strong>注</strong><p>① 由于 $\xi\in(a,b)\subset[a,b]$，故闭区间上结论亦成立，即设 $f(x),g(x)$ 在 $[a,b]$ 上连续且 $g(x)$ 不变号，则至少存在一点 $\xi\in[a,b]$，使得 $\int_a^b f(x)g(x)\,\mathrm{d}x=f(\xi)\int_a^b g(x)\,\mathrm{d}x$。<br>
+              ② 对于 $\int_1^2 f(x)\mathrm{e}^{-x^n}\,\mathrm{d}x$，虽然上下限为常数，但被积函数 $f(x)\mathrm{e}^{-x^n}$ 与 $n$ 有关，故中值 $\xi_n$ 与 $n$ 有关。<br>
+              ③ 同理，对于 $\int_1^2 \mathrm{e}^{-x^n}\,\mathrm{d}x$，若写成 $\int_1^2 \mathrm{e}^{-x^n}\,\mathrm{d}x=\mathrm{e}^{-\eta_n^n}$，$\eta_n\in(1,2)$，$\eta_n$ 亦与 $n$ 有关，考生需注意，此时不能用 $\displaystyle\lim_{n\to\infty}\mathrm{e}^{-\eta_n^n}=0$。</p></div></div>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>(1) 证明见下；(2) $\displaystyle\lim_{n\to\infty}\int_1^2 f(x)\mathrm{e}^{-x^n}\,\mathrm{d}x = 0$。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <!-- 例 11.2 -->
+      <div class="example" id="e112">
+          <div class="example-head">
+            <span class="ex-title">例 11.2</span>
+            <span class="flex-center"><span class="ex-star" data-diff="medium">★★</span><button class="wb-add" data-target="e112"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f(x)$ 在 $\left[0,\dfrac{\pi}{2}\right]$ 上有二阶导数，且 $f(0)=2,\ f\!\left(\dfrac{\pi}{2}\right)=1,\ \displaystyle\int_0^{\frac{\pi}{2}}f(x)\mathrm{e}^{\sin x}\cos x\,\mathrm{d}x=2(\mathrm{e}-1)$，证明：$\exists\,\xi\in\left(0,\dfrac{\pi}{2}\right)$，使得 $f''(\xi)<0$。
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p><b>证：</b>由推广的积分中值定理知，$\exists\,\eta\in\left(0,\dfrac{\pi}{2}\right)$，使得
+            $$f(\eta)\int_0^{\frac{\pi}{2}}\mathrm{e}^{\sin x}\cos x\,\mathrm{d}x=2(\mathrm{e}-1).$$
+            又（凑微分法）
+            $$\int_0^{\frac{\pi}{2}}\mathrm{e}^{\sin x}\cos x\,\mathrm{d}x=\mathrm{e}^{\sin x}\Big|_0^{\frac{\pi}{2}}=\mathrm{e}-1,$$
+            于是 $f(\eta)\cdot(\mathrm{e}-1)=2(\mathrm{e}-1)$，即 $\exists\,\eta\in\left(0,\dfrac{\pi}{2}\right)$，使得 $f(\eta)=2$。</p>
+
+            <p>因 $f(0)=f(\eta)=2$。由<b>罗尔</b>定理知，$\exists\,\xi_1\in(0,\eta)$，使得 $f'(\xi_1)=0$。又因为 $f\!\left(\dfrac{\pi}{2}\right)=1,\ f(\eta)=2\neq f\!\left(\dfrac{\pi}{2}\right)$，由<b>拉格朗日</b>中值定理知，$\exists\,\xi_2\in\left(\eta,\dfrac{\pi}{2}\right)$，使得
+            $$f'(\xi_2)=\frac{f(\frac{\pi}{2})-f(\eta)}{\frac{\pi}{2}-\eta}=\frac{1-2}{\frac{\pi}{2}-\eta}<0.$$
+            </p>
+            <p>再由<b>拉格朗日</b>中值定理知，$\exists\,\xi\in(\xi_1,\xi_2)\subset\left(0,\dfrac{\pi}{2}\right)$，使得
+            $$f''(\xi)=\frac{f'(\xi_2)-f'(\xi_1)}{\xi_2-\xi_1}<0.$$
+            </p>
+            <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>📒 拓展</strong><p>若 $f(a)=f(b)=f(c)$，用三次罗尔定理：</p>
+              <p>$\qquad f'(\xi_1)=f'(\xi_2)=0,\quad f''(\xi)=0.$</p>
+              <p>若 $f(a)\neq f(b)\neq f(c)$，用三次拉格朗日中值定理：</p>
+              <p>$\qquad$ 由 $f'(\xi_1)<0,\ f'(\xi_2)>0$，得 $f''(\xi)>0$；</p>
+              <p>$\qquad$ 由 $f'(\xi_1)>0,\ f'(\xi_2)<0$，得 $f''(\xi)<0$（习题 11.1）。</p></div></div>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>见下方证明。关键思路：先用积分中值定理确定 $f(\eta)$ 的值，再用罗尔、拉格朗日中值定理定位二阶导数。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <h3 id="s1-2">② 用夹逼准则</h3>
+      <p>对于 $\displaystyle\lim_{n\to\infty}\int_a^b$ 类的"积分号下求极限"问题：若被积函数中含有 $n$ 且无法直接用中值定理处理时，可尝试"<b>放缩 + 夹逼准则</b>"。常用放缩方向：</p>
+      <ul>
+        <li>利用保号性：$0\leqslant\cdot\leqslant\cdot$</li>
+        <li>利用等价无穷小：$\sin x\sim x$、$1-\cos x\sim \dfrac{x^2}{2}$</li>
+        <li>利用常见放缩：$\ln(1+x)\leqslant x$、$\mathrm{e}^x\geqslant 1+x$</li>
+      </ul>
+
+      <!-- 例 11.3 -->
+      <div class="example" id="e113">
+          <div class="example-head">
+            <span class="ex-title">例 11.3</span>
+            <span class="flex-center"><span class="ex-star" data-diff="medium">★★</span><button class="wb-add" data-target="e113"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+$\displaystyle\lim_{n\to\infty}\int_0^1 (n+1)x^n\ln(1+x)\,\mathrm{d}x=$（&emsp;）<br>
+        (A) $\ln 2$ &emsp;&emsp; (B) $1$ &emsp;&emsp; (C) $\mathrm{e}^2$ &emsp;&emsp; (D) $+\infty$
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p><b>解：</b>凑微分：
+            $$\int_0^1 (n+1)x^n\ln(1+x)\,\mathrm{d}x=\int_0^1 \ln(1+x)\,\mathrm{d}(x^{n+1})$$
+            $$=x^{n+1}\ln(1+x)\Big|_0^1-\int_0^1 \frac{x^{n+1}}{1+x}\,\mathrm{d}x$$
+            $$=\ln 2-\int_0^1 \frac{x^{n+1}}{1+x}\,\mathrm{d}x.$$
+            </p>
+            <p>对于 $\displaystyle\lim_{n\to\infty}\int_0^1 \frac{x^{n+1}}{1+x}\,\mathrm{d}x$，利用放缩法。由于 $0\leqslant \dfrac{x^{n+1}}{1+x}\leqslant x^{n+1}$，$0\leqslant x\leqslant 1$，故
+            $$0\leqslant\int_0^1 \frac{x^{n+1}}{1+x}\,\mathrm{d}x\leqslant\int_0^1 x^{n+1}\,\mathrm{d}x=\frac{1}{n+2},$$
+            当 $n\to\infty$ 时，由夹逼准则，$\displaystyle\lim_{n\to\infty}\int_0^1 \frac{x^{n+1}}{1+x}\,\mathrm{d}x=0$。于是原式 $=\ln 2$。</p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>选 (A)。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <!-- 例 11.4 -->
+      <div class="example" id="e114">
+          <div class="example-head">
+            <span class="ex-title">例 11.4</span>
+            <span class="flex-center"><span class="ex-star" data-diff="hard">★★★</span><button class="wb-add" data-target="e114"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+(1) 比较 $\displaystyle\int_0^1|\ln t|\,[\ln(1+t)]^n\,\mathrm{d}t$ 与 $\displaystyle\int_0^1 t^n|\ln t|\,\mathrm{d}t\ (n=1,2,\cdots)$ 的大小，说明理由；
+          <p>(2) 记 $u_n=\displaystyle\int_0^1|\ln t|\,[\ln(1+t)]^n\,\mathrm{d}t\ (n=1,2,\cdots)$，求 $\displaystyle\lim_{n\to\infty}u_n$。（典型考研命题形式）</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p><b>解：(1)</b> 当 $0\leqslant t\leqslant 1$ 时，$0\leqslant \ln(1+t)\leqslant t$，则 $0\leqslant[\ln(1+t)]^n\leqslant t^n$，两边同时乘以 $|\ln t|$，有
+            $$0\leqslant|\ln t|\,[\ln(1+t)]^n\leqslant t^n|\ln t|,$$
+            根据积分的保号性，得
+            $$\int_0^1|\ln t|\,[\ln(1+t)]^n\,\mathrm{d}t\leqslant\int_0^1 t^n|\ln t|\,\mathrm{d}t.$$
+            </p>
+            <p><b>(2)</b> 由 (1) 知，$\displaystyle 0\leqslant u_n=\int_0^1|\ln t|\,[\ln(1+t)]^n\,\mathrm{d}t\leqslant\int_0^1 t^n|\ln t|\,\mathrm{d}t$。</p>
+            <p>因为（基本积分法 + 凑微分）
+            $$\int_0^1 t^n|\ln t|\,\mathrm{d}t=-\int_0^1 t^n\ln t\,\mathrm{d}t=-\left.\frac{t^{n+1}}{n+1}\ln t\right|_0^1+\frac{1}{n+1}\int_0^1 t^n\,\mathrm{d}t$$
+            $$=0+\frac{1}{n+1}\lim_{t\to 0^+}t^{n+1}\ln t+\left.\frac{t^{n+1}}{(n+1)^2}\right|_0^1=\frac{1}{(n+1)^2},$$
+            其中<b>重要结论：</b>$\displaystyle\lim_{t\to 0^+}t^\alpha\ln t=0\ (\alpha>0)$。</p>
+            <p>所以 $\displaystyle\lim_{n\to\infty}\int_0^1 t^n|\ln t|\,\mathrm{d}t=0$，于是由夹逼准则得 $\displaystyle\lim_{n\to\infty}u_n=0$。</p>
+
+            <div class="note tip"><span class="n-icon"></span><div class="n-body"><strong>📒 注</strong><p>更为一般的结论：设 $f(x)$ 在 $[0,1]$ 上连续，则 $\displaystyle\lim_{n\to\infty}\int_0^1 x^n f(x)\,\mathrm{d}x=0$。</p>
+              <p><b>证：</b>由 $f(x)$ 在 $[0,1]$ 上连续，则 $f(x)$ 在 $[0,1]$ 上有最大值 $M$ 和最小值 $m$，$m\leqslant f(x)\leqslant M$，于是 $mx^n\leqslant x^n f(x)\leqslant Mx^n$。根据积分的保号性，
+              $$\frac{m}{n+1}\leqslant\int_0^1 x^n f(x)\,\mathrm{d}x\leqslant\frac{M}{n+1},$$
+              由夹逼准则立得。</p>
+              <p>如例 11.4 中所取的 $$f(x)=\begin{cases}x|\ln x|,&0\lt x\leqslant 1,\\ 0,&x=0,\end{cases}$$ 则有 $\displaystyle\lim_{n\to\infty}\int_0^1 x^{n-1}x|\ln x|\,\mathrm{d}x=\lim_{n\to\infty}\int_0^1 x^n|\ln x|\,\mathrm{d}x=0$。</p></div></div>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>(1) $\displaystyle\int_0^1|\ln t|\,[\ln(1+t)]^n\,\mathrm{d}t\leqslant\int_0^1 t^n|\ln t|\,\mathrm{d}t$；(2) $\displaystyle\lim_{n\to\infty}u_n=0$。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <!-- 例 11.5 -->
+      <div class="example" id="e115">
+          <div class="example-head">
+            <span class="ex-title">例 11.5</span>
+            <span class="flex-center"><span class="ex-star" data-diff="medium">★★</span><button class="wb-add" data-target="e115"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设函数 $f(x)=x-[x]$，其中 $[x]$ 表示不超过 $x$ 的最大整数，则 $\displaystyle\lim_{x\to+\infty}\frac{1}{x}\int_0^x f(t)\,\mathrm{d}t=$______。
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<div class="analysis"><b>分析：</b>$\displaystyle\lim_{x\to+\infty}\frac{\int_0^x f(t)\,\mathrm{d}t}{x}\ \left(\dfrac{\infty}{\infty}\right)$ 不能用洛必达法则，因为含跳跃间断点的函数 $f(x)$ 无原函数（跳跃间断点见图 11-1）。</div>
+<p><b>解：</b>应填 $\dfrac{1}{2}$。</p>
+            <p>由例 1.13 可知 $f(x)$ 是周期为 1 的周期函数，其图像如图 11-1 所示（由 $n$ 个高为 1、底为 1 的三角形面积组成）。</p>
+            <p>$\displaystyle\int_0^n f(t)\,\mathrm{d}t=n\cdot\frac{1}{2}=\frac{n}{2}$，每个三角形的面积为 $\dfrac{1}{2}$，故 $\dfrac{n}{2}$。</p>
+            <p>当 $n\leqslant x<n+1$，即 $\dfrac{1}{n+1}<\dfrac{1}{x}\leqslant\dfrac{1}{n}$ 时（分子的取值范围；分母的取值范围），
+            $$\frac{n}{2}=\int_0^n f(t)\,\mathrm{d}t\leqslant\int_0^x f(t)\,\mathrm{d}t<\int_0^{n+1} f(t)\,\mathrm{d}t=\frac{n+1}{2},$$
+            故
+            $$\frac{n}{2(n+1)}=\frac{1}{n+1}\int_0^n f(t)\,\mathrm{d}t<\frac{1}{x}\int_0^x f(t)\,\mathrm{d}t<\frac{1}{n}\int_0^{n+1} f(t)\,\mathrm{d}t=\frac{n+1}{2n}.$$
+            </p>
+            <p>当 $x\to+\infty$ 时，$n\to\infty$，由夹逼准则，有 $\displaystyle\lim_{x\to+\infty}\frac{1}{x}\int_0^x f(t)\,\mathrm{d}t=\frac{1}{2}$。</p>
+            <div class="note" style="font-size:13px">
+              <p><b>📌 小贴士</b></p>
+              <p>① 奇偶性：分子分母同为 $x$ 型大，可写 $\dfrac{\infty}{\infty}$；</p>
+              <p>② 分子的积分上下限为 $0\sim x$，分母为 $x$——当 $0&lt;a&lt;y&lt;b,\ 0&lt;c&lt;x&lt;d$ 时，有 $\dfrac{a}{d}&lt;\dfrac{y}{x}&lt;\dfrac{b}{c}$。</p>
+            </div>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>$\dfrac{1}{2}$。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <h3 id="s1-3">③ 用积分法（恒等变形、换元法、分部积分法）</h3>
+      <p>当题目中出现函数和函数的二阶导数时，往往需要<b>两次分部积分</b>。</p>
+
+      <!-- 例 11.6 -->
+      <div class="example" id="e116">
+          <div class="example-head">
+            <span class="ex-title">例 11.6</span>
+            <span class="flex-center"><span class="ex-star" data-diff="hard">★★★</span><button class="wb-add" data-target="e116"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f(x)$ 的二阶导数 $f''(x)$ 在 $[0,1]$ 上连续，且 $f(0)=f(1)=0$，证明：
+          <p>(1) $\displaystyle\int_0^1 f(x)\,\mathrm{d}x=\frac{1}{2}\int_0^1 x(x-1)f''(x)\,\mathrm{d}x$；</p>
+          <p>(2) $\displaystyle\left|\int_0^1 f(x)\,\mathrm{d}x\right|\leqslant\frac{1}{12}\max_{0\leqslant x\leqslant 1}\{|f''(x)|\}.$</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<div class="analysis"><b>分析：</b>第 (1) 问出现函数和函数的二阶导数，<b>用两次分部积分法</b>：$\displaystyle\int u\,\mathrm{d}v=uv-\int v\,\mathrm{d}u$。</div>
+<p><b>证：(1)</b>（凑微分 + 分部积分法）
+            $$\frac{1}{2}\int_0^1 \underbrace{x(x-1)}_{u}\,\mathrm{d}[\underbrace{f'(x)}_{v}]$$
+            $$=\frac{1}{2}x(x-1)f'(x)\Big|_0^1-\frac{1}{2}\int_0^1 f'(x)(2x-1)\,\mathrm{d}x$$
+            $$=-\frac{1}{2}\int_0^1 (2x-1)\,\mathrm{d}[f(x)]$$
+            $$=-\frac{1}{2}(2x-1)f(x)\Big|_0^1+\int_0^1 f(x)\,\mathrm{d}x,$$
+            由条件 $f(0)=f(1)=0$，知结论成立。</p>
+            <p><b>(2)</b> 记 $M=\max\limits_{0\leqslant x\leqslant 1}\{|f''(x)|\}$，则由 (1) 有
+            $$\left|\int_0^1 f(x)\,\mathrm{d}x\right|=\frac{1}{2}\left|\int_0^1 x(x-1)f''(x)\,\mathrm{d}x\right|\leqslant\frac{1}{2}\int_0^1 |x(x-1)|\cdot|f''(x)|\,\mathrm{d}x$$
+            $$\leqslant\frac{M}{2}\int_0^1 x(1-x)\,\mathrm{d}x=\frac{M}{2}\left(\frac{1}{2}-\frac{1}{3}\right)=\frac{M}{12}.$$
+            （利用第 8 讲"二、3"的性质 4）</p>
+            <p>得证。</p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略，详见下方（两次分部积分 + 估值）。</p></div>
+            </div>
+          </details>
+        </div>
+    </section>
+
+    <!-- ====================== 二、积分不等式 ====================== -->
+    <section class="card" data-num="02" id="s2">
+      <div class="sec-label">SECTION 02</div><h2>积分不等式</h2>
+      <p>积分不等式问题通常有<b>五大工具</b>，按适用条件分类如下：</p>
+
+      <h3 id="s2-1">① 用函数的单调性</h3>
+      <p><b>通常做法：</b>首先将某一积分限（通常取上限）变量化，然后移项构造辅助函数，由辅助函数的<b>单调性</b>来证明不等式。此方法多用于所给条件为"$f(x)$ 在 $[a,b]$ 上连续"的情形。</p>
+
+      <!-- 例 11.7 -->
+      <div class="example" id="e117">
+          <div class="example-head">
+            <span class="ex-title">例 11.7</span>
+            <span class="flex-center"><span class="ex-star" data-diff="hard">★★★</span><button class="wb-add" data-target="e117"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设函数 $f(x),g(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)$ 单调增加，$0\leqslant g(x)\leqslant 1$（$g(x)$ 有界）。证明：
+          <p>(1) $\displaystyle 0\leqslant\int_a^x g(t)\,\mathrm{d}t\leqslant x-a,\ x\in[a,b]$；</p>
+          <p>(2) $\displaystyle\int_a^{a+\int_a^b g(t)\,\mathrm{d}t}f(x)\,\mathrm{d}x\leqslant\int_a^b f(x)g(x)\,\mathrm{d}x$。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<div class="analysis"><b>分析：</b>(1) 中，因为 $a\leqslant x$，所以 $\int_a^x g(t)\,\mathrm{d}t$ 是正向的积分，可直接用积分的保号性；<br>
+            (2) 中，该题是考研以来上限较复杂的定积分，做题时要注意形式的复杂性。</div>
+<p><b>证：(1)</b> 因为 $0\leqslant g(x)\leqslant 1$，所以当 $x\in[a,b]$ 时，有 $\displaystyle\int_a^x 0\,\mathrm{d}t\leqslant\int_a^x g(t)\,\mathrm{d}t\leqslant\int_a^x 1\,\mathrm{d}t$，即
+            $$0\leqslant\int_a^x g(t)\,\mathrm{d}t\leqslant x-a.$$
+            </p>
+            <p><b>(2)</b> 令 $\displaystyle F(x)=\int_a^{a+\int_a^x g(u)\,\mathrm{d}u}f(t)\,\mathrm{d}t-\int_a^x f(t)g(t)\,\mathrm{d}t,\ x\in[a,b]$。<b>三个变量要区分开</b>。</p>
+            <p>因为 $f(x),g(x)$ 在 $[a,b]$ 上连续，所以 $F(x)$ 在 $[a,b]$ 上可导，且
+            $$F'(x)=f\!\left[a+\int_a^x g(u)\,\mathrm{d}u\right]g(x)-f(x)g(x)=\left\{f\!\left[a+\int_a^x g(u)\,\mathrm{d}u\right]-f(x)\right\}g(x).$$
+            </p>
+            <p>由 (1) 知，$\displaystyle\int_a^x g(u)\,\mathrm{d}u\leqslant x-a$，即 $\displaystyle a+\int_a^x g(u)\,\mathrm{d}u\leqslant x,\ x\in[a,b]$。又因为 $f(x)$ 单调增加，且 $g(x)\geqslant 0$，所以 $F'(x)\leqslant 0$，从而 $F(x)$ 在 $[a,b]$ 上单调减少（$F(x)$ 单调递减）。</p>
+            <p>又 $F(a)=0$，故 $F(b)\leqslant 0$，即 $\displaystyle\int_a^{a+\int_a^b g(t)\,\mathrm{d}t}f(x)\,\mathrm{d}x\leqslant\int_a^b f(x)g(x)\,\mathrm{d}x$。</p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>见下方证明（构造辅助函数 $F(x)$，证 $F(x)\leqslant 0$）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <h3 id="s2-2">② 用拉格朗日中值定理</h3>
+      <p>此方法多用于所给条件为<b>"$f(x)$ 一阶可导"且某一端点值较简单（甚至为 0）</b>的题目。</p>
+
+      <!-- 例 11.8 -->
+      <div class="example" id="e118">
+          <div class="example-head">
+            <span class="ex-title">例 11.8</span>
+            <span class="flex-center"><span class="ex-star" data-diff="easy">★</span><button class="wb-add" data-target="e118"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f(x)$ 在 $[0,1]$ 上具有一阶连续导数（即 $f'(x)$ 连续），且 $f(0)=f(1)=0$。记 $M=\max\limits_{x\in[0,1]}\{|f'(x)|\}$。证明：
+        $$\left|\int_0^1 f(x)\,\mathrm{d}x\right|\leqslant\frac{1}{4}M.$$
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p style="color:#0c4a6e;font-size:13.5px"><b>看到 $f(x),f'(x)$，想拉格朗日中值定理</b>。</p>
+            <p><b>证：</b>将大区间 $[0,1]$ 分成两个小区间 $[0,x]$ 和 $[x,1]$。</p>
+            <p>在 $[0,x]$ 上对 $f(x)$ 使用拉格朗日中值定理，得 $f(x)-f(0)=f(x)=f'(\xi_1)x$，其中 $\xi_1\in(0,x)$，于是 $|f(x)|=|f'(\xi_1)|x$。</p>
+            <p>在 $[x,1]$ 上对 $f(x)$ 使用拉格朗日中值定理，得 $f(1)-f(x)=-f(x)=f'(\xi_2)(1-x)$，其中 $\xi_2\in(x,1)$，于是 $|f(x)|=|f'(\xi_2)|(1-x)$。</p>
+            <p>当 $x\in[0,1]$ 时，因为 $M=\max\{|f'(x)|\}$，所以
+            $$|f(x)|\leqslant Mx,\quad |f(x)|\leqslant M(1-x),$$
+            于是
+            $$\left|\int_0^1 f(x)\,\mathrm{d}x\right|=\left|\int_0^x f(t)\,\mathrm{d}t+\int_x^1 f(t)\,\mathrm{d}t\right|\leqslant\left|\int_0^x f(t)\,\mathrm{d}t\right|+\left|\int_x^1 f(t)\,\mathrm{d}t\right|$$
+            $$\leqslant\int_0^x |f(t)|\,\mathrm{d}t+\int_x^1 |f(t)|\,\mathrm{d}t$$
+            $$\leqslant M\int_0^x t\,\mathrm{d}t+M\int_x^1 (1-t)\,\mathrm{d}t=M\left[\frac{x^2}{2}+\frac{(1-x)^2}{2}\right],$$
+            其中
+            $$\frac{x^2}{2}+\frac{(1-x)^2}{2}=x^2-x+\frac{1}{2}=\left(x-\frac{1}{2}\right)^2+\frac{1}{4}\geqslant\frac{1}{4},$$
+            故得证。</p>
+            <div class="note" style="font-size:13px">
+              <p><b>📌 提示</b></p>
+              <p>利用不等式 $|a+b|\leqslant|a|+|b|$（见第 2 讲"6. 夹逼准则"的注 ②①）；利用第 8 讲"二、3"的性质 4。</p>
+            </div>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（分区间 + 拉格朗日中值定理 + 绝对值不等式）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <h3 id="s2-3">③ 用泰勒公式</h3>
+      <p>此方法多用于所给条件为<b>"$f(x)$ 二阶可导"且题中有简单函数值（甚至为 0）</b>的题目。当无法用牛顿-莱布尼茨公式时，可考虑用泰勒公式将被积函数 $f(x)$ 展开成多项式再做。</p>
+
+      <!-- 例 11.9 -->
+      <div class="example" id="e119">
+          <div class="example-head">
+            <span class="ex-title">例 11.9</span>
+            <span class="flex-center"><span class="ex-star" data-diff="medium">★★</span><button class="wb-add" data-target="e119"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f(x)$ 在 $[0,2]$ 上二阶导数连续（即 $f''(x)$ 连续），且 $f(1)=0$。当 $x\in[0,2]$ 时，记 $M=\max\{|f''(x)|\}$，证明：
+        $$\left|\int_0^2 f(x)\,\mathrm{d}x\right|\leqslant\frac{1}{3}M.$$
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p><b>证：</b>根据题设，选取点 $x_0=1$ 展开成泰勒公式，则
+            $$f(x)=f(1)+f'(1)(x-1)+\frac{f''(\xi)}{2}(x-1)^2\quad(\xi\text{ 是介于 }x,1\text{ 之间的关于 }x\text{ 的函数}),$$
+            $$\int_0^2 f(x)\,\mathrm{d}x=f'(1)\underbrace{\int_0^2 (x-1)\,\mathrm{d}x}_{=0}+\int_0^2 \frac{f''(\xi)}{2}(x-1)^2\,\mathrm{d}x=\frac{1}{2}\int_0^2 f''(\xi)(x-1)^2\,\mathrm{d}x,$$
+            其中第一项利用了 $\displaystyle\int_0^{2x_0}(x-x_0)\,\mathrm{d}x=0$（即 $\displaystyle\int_0^2 (x-1)\,\mathrm{d}x=0$）。</p>
+            <p>由第 8 讲"二、3"的性质 4（积分中值/保号性），有
+            $$\left|\int_0^2 f(x)\,\mathrm{d}x\right|\leqslant\frac{1}{2}\int_0^2 |f''(\xi)|(x-1)^2\,\mathrm{d}x\leqslant\frac{1}{2}M\int_0^2 (x-1)^2\,\mathrm{d}x=\frac{1}{3}M,$$
+            故得证。</p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（$x_0=1$ 处展开泰勒公式）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <h3 id="s2-4">④ 用积分法（分部积分法）</h3>
+      <p>被积函数是两项相乘的形式时，多用<b>分部积分法</b>将一项凑微分，转化为可估值的形式。</p>
+
+      <!-- 例 11.10 -->
+      <div class="example" id="e1110">
+          <div class="example-head">
+            <span class="ex-title">例 11.10</span>
+            <span class="flex-center"><span class="ex-star" data-diff="medium">★★</span><button class="wb-add" data-target="e1110"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f(x)$ 在 $[0,2\pi]$ 上具有一阶连续导数（即 $f'(x)$ 连续），且 $f'(x)\geqslant 0$，证明：对任意正整数 $n$ 有
+        $$\left|\int_0^{2\pi} f(x)\sin nx\,\mathrm{d}x\right|\leqslant\frac{2}{n}[f(2\pi)-f(0)].$$
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<div class="analysis"><b>分析：</b>被积函数是两项相乘的形式，故用分部积分法去做。</div>
+<p><b>证：</b>
+            $$\left|\int_0^{2\pi} f(x)\sin nx\,\mathrm{d}x\right|=\left|\frac{1}{n}\int_0^{2\pi} f(x)\,\mathrm{d}(\cos nx)\right|=\left|\frac{1}{n}f(x)\cos nx\Big|_0^{2\pi}-\frac{1}{n}\int_0^{2\pi} f'(x)\cos nx\,\mathrm{d}x\right|$$
+            $$\leqslant\left|\frac{1}{n}f(x)\cos nx\Big|_0^{2\pi}\right|+\left|\frac{1}{n}\int_0^{2\pi} f'(x)\cos nx\,\mathrm{d}x\right|$$
+            $$\leqslant\frac{1}{n}[f(2\pi)-f(0)]+\frac{1}{n}\int_0^{2\pi} |f'(x)\cos nx|\,\mathrm{d}x$$
+            （由 $f'(x)\geqslant 0$，故 $f(2\pi)\geqslant f(0)$，$f(2\pi)-f(0)\geqslant 0$）
+            $$\leqslant\frac{1}{n}[f(2\pi)-f(0)]+\frac{1}{n}\int_0^{2\pi} f'(x)\,\mathrm{d}x=\frac{2}{n}[f(2\pi)-f(0)].$$
+            </p>
+            <div class="note" style="font-size:13px">
+              <p><b>📌 引用</b></p>
+              <p>利用该公式（分段放缩公式）：</p>
+              <p>$\displaystyle\left|\int_a^b u\,\mathrm{d}v\right|=|uv|_a^b-\int_a^b v\,\mathrm{d}u|\leqslant|uv|_a^b|+\left|\int_a^b v\,\mathrm{d}u\right|\leqslant|uv|_a^b|+\int_a^b |v|\,\mathrm{d}u.$</p>
+            </div>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（分部积分 + 估值公式）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <h3 id="s2-5">⑤ 用牛顿-莱布尼茨公式</h3>
+      <p>当 $f(x)=\displaystyle\int_a^x f'(t)\,\mathrm{d}t$（因 $f(a)=0$）时，可对 $f(x)$ 的绝对值进行估计。</p>
+
+      <!-- 例 11.11 -->
+      <div class="example" id="e1111">
+          <div class="example-head">
+            <span class="ex-title">例 11.11</span>
+            <span class="flex-center"><span class="ex-star" data-diff="medium">★★</span><button class="wb-add" data-target="e1111"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f'(x)$ 在 $[a,b]$ 上连续，且 $f(a)=f(b)=0$。证明：
+        $$|f(x)|\leqslant\frac{1}{2}\int_a^b |f'(x)|\,\mathrm{d}x.$$
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<div class="analysis"><b>分析：</b>证明 $f(x)$ 与 $\int_a^x f'(x)\,\mathrm{d}x$ 的关系<b>用牛顿-莱布尼茨公式</b>。</div>
+<p><b>证：</b>由 $f(x)=f(x)-f(a)=\displaystyle\int_a^x f'(t)\,\mathrm{d}t$，得
+            $$|f(x)|=\left|\int_a^x f'(t)\,\mathrm{d}t\right|\leqslant\int_a^x |f'(t)|\,\mathrm{d}t\quad\quad\quad ①$$
+            （利用第 8 讲"二、3"的性质 4）</p>
+            <p>由 $f(x)=f(x)-f(b)=\displaystyle\int_b^x f'(t)\,\mathrm{d}t$，得
+            $$|f(x)|=\left|\int_b^x f'(t)\,\mathrm{d}t\right|=\left|\int_x^b f'(t)\,\mathrm{d}t\right|\leqslant\int_x^b |f'(t)|\,\mathrm{d}t\quad\quad ②$$
+            </p>
+            <p>式 ① + 式 ②，得
+            $$2|f(x)|\leqslant\int_a^x |f'(t)|\,\mathrm{d}t+\int_x^b |f'(t)|\,\mathrm{d}t=\int_a^b |f'(t)|\,\mathrm{d}t,$$
+            即
+            $$|f(x)|\leqslant\frac{1}{2}\int_a^b |f'(x)|\,\mathrm{d}x.$$
+            </p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（用牛顿-莱布尼茨公式分别在 $f(a)=0,\ f(b)=0$ 处展开后相加）。</p></div>
+            </div>
+          </details>
+        </div>
+    </section>
+
+    <!-- ====================== 公式汇总 ====================== -->
+    <section class="card" data-num="式" id="sf">
+      <div class="sec-label">FORMULAS · 公式速查</div><h2>核心定理速查</h2>
+
+      <div class="fbox">
+        <div class="ftitle">① 推广的积分中值定理</div>
+        <p>$\displaystyle\int_a^b f(x)g(x)\,\mathrm{d}x=f(\xi)\int_a^b g(x)\,\mathrm{d}x,\quad \xi\in(a,b),\ g(x)\text{ 不变号}$</p>
+      </div>
+
+      <div class="fbox">
+        <div class="ftitle">② 积分中值定理（特例）</div>
+        <p>$\displaystyle\int_a^b f(x)\,\mathrm{d}x=f(\xi)(b-a),\quad \xi\in[a,b]$</p>
+      </div>
+
+      <div class="fbox">
+        <div class="ftitle">③ 夹逼准则</div>
+        <p>若 $0\leqslant u_n\leqslant v_n,\ \lim\limits_{n\to\infty}v_n=0$，则 $\lim\limits_{n\to\infty}u_n=0$。</p>
+        <p>常用放缩：$0\leqslant\ln(1+x)\leqslant x$，$0\leqslant 1-\cos x\leqslant \dfrac{x^2}{2}$，$0\leqslant \dfrac{x^{n+1}}{1+x}\leqslant x^{n+1}$。</p>
+      </div>
+
+      <div class="fbox">
+        <div class="ftitle">④ 分部积分</div>
+        <p>$\displaystyle\int u\,\mathrm{d}v=uv-\int v\,\mathrm{d}u.$</p>
+        <p>估值公式：$\left|\int_a^b u\,\mathrm{d}v\right|\leqslant\left|uv\right|_a^b+\int_a^b |v|\,\mathrm{d}u$</p>
+      </div>
+
+      <div class="fbox">
+        <div class="ftitle">⑤ 拉格朗日中值定理</div>
+        <p>$f(x)-f(a)=f'(\xi)(x-a),\ \xi\in(a,x)$；$f(1)-f(x)=f'(\xi)(1-x)$</p>
+      </div>
+
+      <div class="fbox">
+        <div class="ftitle">⑥ 泰勒公式（$x_0$ 处展开）</div>
+        <p>$f(x)=f(x_0)+f'(x_0)(x-x_0)+\dfrac{f''(\xi)}{2!}(x-x_0)^2$</p>
+        <p>关键：$\displaystyle\int_a^{2x_0}(x-x_0)\,\mathrm{d}x=0$</p>
+      </div>
+
+      <div class="fbox">
+        <div class="ftitle">⑦ 牛顿-莱布尼茨公式</div>
+        <p>$f(x)-f(a)=\displaystyle\int_a^x f'(t)\,\mathrm{d}t;\quad f(x)-f(b)=\int_b^x f'(t)\,\mathrm{d}t$</p>
+      </div>
+
+      <div class="fbox">
+        <div class="ftitle">⑧ 常用极限</div>
+        <p>$\displaystyle\lim_{t\to 0^+}t^\alpha\ln t=0\ (\alpha>0);\quad \lim_{n\to\infty}\int_0^1 x^n f(x)\,\mathrm{d}x=0\ (f\text{ 连续})$</p>
+      </div>
+    </section>
+
+    <!-- ====================== 习题 ====================== -->
+    <section class="card" data-num="题" id="hw">
+      <div class="sec-label">EXERCISES · 习题精练</div><h2>基础习题精练</h2>
+      <p>以下 6 道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>
+
+      <div class="example" id="h1">
+          <div class="example-head">
+            <span class="ex-title">习题 11.1</span>
+            <span class="flex-center"><button class="wb-add" data-target="h1"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+若函数 $\varphi(x)$ 具有二阶导数，且满足 $\varphi(2)>\varphi(1)$，$\varphi(2)>\displaystyle\int_2^3 \varphi(x)\,\mathrm{d}x$，证明：至少存在一点 $\xi\in(1,3)$，使得 $\varphi''(\xi)<0$。
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p><b>证：</b>由积分中值定理，可知至少存在一点 $\eta\in(2,3]$，使得
+        $$\int_2^3 \varphi(x)\,\mathrm{d}x=\varphi(\eta)(3-2)=\varphi(\eta).$$
+        对 $\varphi(x)$ 在 $[1,2]$ 和 $[2,\eta]$ 上分别应用拉格朗日中值定理，并注意到 $\varphi(1)<\varphi(2),\ \varphi(\eta)<\varphi(2)$，得
+        $$\varphi'(\xi_1)=\frac{\varphi(2)-\varphi(1)}{2-1}>0,\quad 1<\xi_1<2,$$
+        $$\varphi'(\xi_2)=\frac{\varphi(\eta)-\varphi(2)}{\eta-2}<0,\quad 2<\xi_2<\eta\leqslant 3.$$
+        在 $[\xi_1,\xi_2]$ 上对导函数 $\varphi'(x)$ 应用拉格朗日中值定理，有
+        $$\varphi''(\xi)=\frac{\varphi'(\xi_2)-\varphi'(\xi_1)}{\xi_2-\xi_1}<0,\quad \xi\in(\xi_1,\xi_2)\subset(1,3).$$
+        </p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>见下方（积分中值 + 三次拉格朗日中值）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <div class="example" id="h2">
+          <div class="example-head">
+            <span class="ex-title">习题 11.2</span>
+            <span class="flex-center"><button class="wb-add" data-target="h2"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+证明：$\displaystyle\int_0^{\frac{\pi}{2}}\frac{\cos x}{1+x^2}\,\mathrm{d}x\geqslant\int_0^{\frac{\pi}{2}}\frac{\sin x}{1+x^2}\,\mathrm{d}x$。
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p><b>证：</b>要证原不等式成立，只需证
+        $$\int_0^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x\geqslant 0.$$
+        </p>
+        <p><b>方法一：</b>
+        $$\int_0^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x=\int_0^{\frac{\pi}{4}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x+\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x.$$
+        在上式右边第二项积分中，令 $x=\dfrac{\pi}{2}-t$，得
+        $$\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x=\int_0^{\frac{\pi}{4}}\frac{\cos x-\sin x}{1+\left(\frac{\pi}{2}-x\right)^2}\,\mathrm{d}x,$$
+        故
+        $$\int_0^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x=\int_0^{\frac{\pi}{4}}(\cos x-\sin x)\left[\frac{1}{1+x^2}-\frac{1}{1+\left(\frac{\pi}{2}-x\right)^2}\right]\mathrm{d}x\geqslant 0,$$
+        （因为 $0\leqslant x\leqslant\dfrac{\pi}{4}$ 时，$\cos x\geqslant\sin x$，且 $x\leqslant\dfrac{\pi}{2}-x$）</p>
+        <p>故原式得证。</p>
+        <p><b>方法二：</b>
+        $$\int_0^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x=\int_0^{\frac{\pi}{4}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x+\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x$$
+        $$=\frac{1}{1+\xi^2}\int_0^{\frac{\pi}{4}}(\cos x-\sin x)\,\mathrm{d}x+\frac{1}{1+\eta^2}\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}(\cos x-\sin x)\,\mathrm{d}x$$
+        $$=(\sqrt{2}-1)\left(\frac{1}{1+\xi^2}-\frac{1}{1+\eta^2}\right),$$
+        其中 $0\leqslant\xi\leqslant\dfrac{\pi}{4},\ \dfrac{\pi}{4}\leqslant\eta\leqslant\dfrac{\pi}{2}$，从而有
+        $$\int_0^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\,\mathrm{d}x\geqslant 0.$$
+        </p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（两种方法：换元法或积分中值定理）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <div class="example" id="h3">
+          <div class="example-head">
+            <span class="ex-title">习题 11.3</span>
+            <span class="flex-center"><button class="wb-add" data-target="h3"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $\varphi(x)$ 是可微函数 $f(x)$ 的反函数，且 $f(1)=0$，证明：
+        $$\int_0^1\left[\int_0^{f(x)}\varphi(t)\,\mathrm{d}t\right]\mathrm{d}x=2\int_0^1 xf(x)\,\mathrm{d}x.$$
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<div class="analysis"><b>分析：</b>左端定积分的被积函数为变限积分，考虑分部积分法。</div>
+<p><b>证：</b>
+        $$\int_0^1\left[\int_0^{f(x)}\varphi(t)\,\mathrm{d}t\right]\mathrm{d}x=\left.x\int_0^{f(x)}\varphi(t)\,\mathrm{d}t\right|_0^1-\int_0^1 x\varphi[f(x)]\cdot f'(x)\,\mathrm{d}x$$
+        $$=-\int_0^1 x^2\cdot f'(x)\,\mathrm{d}x=-\int_0^1 x^2\,\mathrm{d}[f(x)]$$
+        $$=-x^2 f(x)\Big|_0^1+2\int_0^1 xf(x)\,\mathrm{d}x=2\int_0^1 xf(x)\,\mathrm{d}x.$$
+        </p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（分部积分法）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <div class="example" id="h4">
+          <div class="example-head">
+            <span class="ex-title">习题 11.4</span>
+            <span class="flex-center"><button class="wb-add" data-target="h4"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f(x)$ 在 $[a,b]$ 上连续且严格单调增加，证明：
+        $$(a+b)\int_a^b f(x)\,\mathrm{d}x<2\int_a^b xf(x)\,\mathrm{d}x.$$
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<div class="analysis"><b>分析：</b>$(a+b)\int_a^b f(x)\,\mathrm{d}x<2\int_a^b xf(x)\,\mathrm{d}x\Leftrightarrow (a+b)\int_a^b f(x)\,\mathrm{d}x-2\int_a^b xf(x)\,\mathrm{d}x<0$，可构造辅助函数，用单调性证明。</div>
+<p><b>证：</b>令 $\displaystyle F(t)=(a+t)\int_a^t f(x)\,\mathrm{d}x-2\int_a^t xf(x)\,\mathrm{d}x,\ t\in[a,b]$，则
+        $$F'(t)=\int_a^t f(x)\,\mathrm{d}x+(a+t)f(t)-2tf(t)=\int_a^t f(x)\,\mathrm{d}x-(t-a)f(t)$$
+        $$=\int_a^t f(x)\,\mathrm{d}x-\int_a^t f(t)\,\mathrm{d}x=\int_a^t [f(x)-f(t)]\,\mathrm{d}x.$$
+        因为 $f(x)$ 在 $[a,b]$ 上严格单调增加，所以 $f(x)-f(t)<0$（当 $a\leqslant x<t$），于是有
+        $$F'(t)=\int_a^t [f(x)-f(t)]\,\mathrm{d}x<0,$$
+        即 $F(t)$ 严格单调减少，又 $F(a)=0$，所以 $F(b)<0$，即
+        $$(a+b)\int_a^b f(x)\,\mathrm{d}x-2\int_a^b xf(x)\,\mathrm{d}x<0,$$
+        即
+        $$(a+b)\int_a^b f(x)\,\mathrm{d}x<2\int_a^b xf(x)\,\mathrm{d}x.$$
+        </p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（构造辅助函数 $F(t)$，证 $F(t)$ 严格单调减少）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <div class="example" id="h5">
+          <div class="example-head">
+            <span class="ex-title">习题 11.5</span>
+            <span class="flex-center"><button class="wb-add" data-target="h5"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f'(x)$ 在 $[0,a]$ 上连续，且 $f(0)=0$，证明：
+        $$\left|\int_0^a f(x)\,\mathrm{d}x\right|\leqslant\frac{Ma^2}{2},$$
+        其中 $M=\max\limits_{0\leqslant x\leqslant a}|f'(x)|$。
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p><b>证：</b><b>方法一：</b>任取 $x\in(0,a]$，由微分中值定理有
+        $$f(x)-f(0)=f'(\xi)x,\quad \xi\in(0,x).$$
+        又因 $f(0)=0$，故 $f(x)=f'(\xi)x,\ x\in(0,a]$，于是
+        $$\left|\int_0^a f(x)\,\mathrm{d}x\right|=\left|\int_0^a f'(\xi)x\,\mathrm{d}x\right|\leqslant\int_0^a |f'(\xi)|x\,\mathrm{d}x\leqslant M\int_0^a x\,\mathrm{d}x=\frac{M}{2}a^2.$$
+        </p>
+        <p><b>方法二：</b>设 $x\in[0,a]$，由 $f(0)=0$ 知
+        $$\int_0^x f'(t)\,\mathrm{d}t=f(x)-f(0)=f(x),$$
+        于是
+        $$|f(x)|=\left|\int_0^x f'(t)\,\mathrm{d}t\right|\leqslant\int_0^x |f'(t)|\,\mathrm{d}t\leqslant\int_0^x M\,\mathrm{d}t=Mx,$$
+        故
+        $$\left|\int_0^a f(x)\,\mathrm{d}x\right|\leqslant\int_0^a |f(x)|\,\mathrm{d}x\leqslant\int_0^a Mx\,\mathrm{d}x=\frac{Ma^2}{2}.$$
+        </p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（两种方法：微分中值定理或牛顿-莱布尼茨公式）。</p></div>
+            </div>
+          </details>
+        </div>
+
+      <div class="example" id="h6">
+          <div class="example-head">
+            <span class="ex-title">习题 11.6</span>
+            <span class="flex-center"><button class="wb-add" data-target="h6"><span class="wb-icon">+</span> 错题本</button></span>
+          </div>
+          <div class="example-body">
+设 $f(x)$ 在区间 $[0,1]$ 上有二阶导数，且 $f\!\left(\dfrac{1}{2}\right)=1,\ f''(x)>0$，证明：$\displaystyle\int_0^1 f(x)\,\mathrm{d}x\geqslant 1$。
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+<p style="color:#0c4a6e;font-size:13.5px"><b>注：</b>对积分 $\left|\int_0^a f(x)\,\mathrm{d}x\right|$ 作估计，只要对被积函数 $f(x)$ 作估计即可。条件中给出导数 $f'(x)$ 及 $f(0)=0$ 的信息，自然想办法把 $f(x)$ 和 $f'(x)$ 联系起来。在高等数学中，联系 $f(x)$ 和 $f'(x)$ 有两种常用的办法，一是微分学中的拉格朗日中值定理（方法一），二是积分学中的牛顿-莱布尼茨公式（方法二）。</p>
+        <p><b>证：</b>
+        $$f(x)=f\!\left(\frac{1}{2}\right)+f'\!\left(\frac{1}{2}\right)\left(x-\frac{1}{2}\right)+\frac{f''(\xi)}{2!}\left(x-\frac{1}{2}\right)^2,$$
+        其中 $\xi$ 介于 $x$ 与 $\dfrac{1}{2}$ 之间。又由 $f''(x)>0$，则 $f''(\xi)>0$，于是
+        $$f(x)\geqslant f\!\left(\frac{1}{2}\right)+f'\!\left(\frac{1}{2}\right)\left(x-\frac{1}{2}\right).$$
+        两边在区间 $[0,1]$ 上对 $x$ 积分，得
+        $$\int_0^1 f(x)\,\mathrm{d}x\geqslant\int_0^1\left[f\!\left(\frac{1}{2}\right)+f'\!\left(\frac{1}{2}\right)\left(x-\frac{1}{2}\right)\right]\mathrm{d}x$$
+        $$=f\!\left(\frac{1}{2}\right)+f'\!\left(\frac{1}{2}\right)\int_0^1\left(x-\frac{1}{2}\right)\mathrm{d}x=f\!\left(\frac{1}{2}\right)=1.$$
+        </p>
+              <div class="answer-box"><span class="ans-badge">答案</span><p>证略（$x_0=\frac{1}{2}$ 处泰勒展开 + 积分）。</p></div>
+            </div>
+          </details>
+        </div>
+    </section>
+
+    <!-- ====================== 下讲预告 ====================== -->
+    <section class="card" data-num="预告" id="snext">
+      <div class="sec-label">SECTION 07</div><h2>下讲预告：第 12 讲 一元函数积分学的应用（三）</h2>
+      <p><b>主题：</b>物理应用与经济应用</p>
+      <table class="goals">
+        <tr><th>考题</th><td>变力沿直线做功、抽水做功、静水压力、引力的求法（仅数学一、数学二），经济类题目求解（仅数学三）</td></tr>
+        <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>
+        <tr><th>目标</th><td>① 掌握求解变力沿直线做功、抽水做功、静水压力、引力（仅数学一、数学二）；② 掌握求解经济应用的题目（仅数学三）</td></tr>
+        <tr><th>重难点</th><td>静水压力的求法（仅数学一、数学二）</td></tr>
+      </table>
+
+      <h3>知识结构</h3>
+      <ul>
+        <li><b>物理应用</b>（仅数学一、数学二）：变力沿直线做功、抽水做功、静水压力、引力</li>
+        <li><b>古鲁金第一定理</b>（仅数学一、数学二）："三心"的概念、质心计算公式与力矩计算公式、古鲁金第一定理</li>
+        <li><b>经济应用</b>（仅数学三）：① 平均值；② 边际与总量关系（用牛顿-莱布尼茨公式处理问题）</li>
+      </ul>
+      <div class="note note-blue"><span class="n-icon"></span><div class="n-body"><strong>💡</strong><p>本讲在源 PDF 中仅占首页，详细内容请参考下一份讲义。</p></div></div>
+    
+        <div class="signature">整理自《考研数学基础 30 讲 · 高等数学分册》第 11 讲 · 第 282–293 页 · 第 12 讲节选（页 294）</div>
+      </section>
+    </main>
+  </div>
+
+
+</div>
+
+<!-- ═══ 固定 UI：返回顶部 + 错题本（契约 C5：整套保留，勿删勿改 id） ═══ -->
+<button id="back-to-top" title="回到顶部">↑</button>
+
+<div class="wb-overlay" id="wb-overlay"></div>
+<div class="wb-panel" id="wb-panel">
+  <div class="wb-panel-head">
+    <h3>错题本</h3>
+    <button class="wb-close" id="wb-close" title="关闭">✕</button>
+  </div>
+  <div class="wb-stats" id="wb-stats">
+    <div class="wb-stat st-total"><div class="wb-stat-num" id="wb-total">0</div><div class="wb-stat-label">收录</div></div>
+    <div class="wb-stat st-mastered"><div class="wb-stat-num" id="wb-mastered">0</div><div class="wb-stat-label">已掌握</div></div>
+    <div class="wb-stat st-pending"><div class="wb-stat-num" id="wb-pending">0</div><div class="wb-stat-label">待复习</div></div>
+  </div>
+  <div class="wb-filters" id="wb-filters">
+    <button class="wb-filter-btn active" data-filter="all">全部</button>
+    <button class="wb-filter-btn" data-filter="pending">待复习</button>
+    <button class="wb-filter-btn" data-filter="mastered">已掌握</button>
+  </div>
+  <div class="wb-list" id="wb-list"></div>
+  <div class="wb-panel-foot">
+    <button class="wb-clear-btn" id="wb-clear">清空错题本</button>
+  </div>
+</div>
+<button class="wb-fab" id="wb-fab" title="错题本">
+  <span>✦</span>
+  <span class="wb-badge" id="wb-badge"></span>
+</button>
+
+<!-- ═══ 第三方库：KaTeX（须先于 math 模块加载） ═══ -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<!-- ═══ 功能模块 1/4：math（KaTeX 渲染） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   math.js — KaTeX 公式渲染
+   正文立即渲染；折叠的答案区首次展开时才渲染（惰性渲染）。
+   依赖：katex.min.js + auto-render.min.js（须先于本文件加载）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const DELIMITERS = [
+    { left: '$$', right: '$$', display: true },
+    { left: '\\[', right: '\\]', display: true },
+    { left: '$', right: '$', display: false },
+    { left: '\\(', right: '\\)', display: false },
+  ];
+
+  const renderIn = (el) =>
+    renderMathInElement(el, { delimiters: DELIMITERS, throwOnError: false });
+
+  /* 初始渲染：用 ignoredClasses 直接跳过折叠的答案区，
+     替代原版「先备份 innerHTML → 清空 → 展开时回填」的绕行写法 */
+  renderMathInElement(document.body, {
+    delimiters: DELIMITERS,
+    throwOnError: false,
+    ignoredClasses: ['prettyprint', 'source', 'answer-body'],
+  });
+
+  /* 答案首次展开时渲染其中的公式（once: 只补渲染一次） */
+  document.querySelectorAll('details.answer').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) renderIn(d.querySelector('.answer-body'));
+    }, { once: true });
+  });
+
+  /* 暴露给 wrongbook.js（错题本面板里的题目也需要渲染公式） */
+  window.LT = Object.assign(window.LT || {}, { renderMath: renderIn });
+})();
+</script>
+<!-- ═══ 功能模块 2/4：nav（导航与滚动，依赖无） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   nav.js — 导航与滚动
+   包含：平滑锚点跳转、阅读进度条、返回顶部、目录高亮、卡片入场动画
+   无外部依赖
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* 目录锚点跳转（目录与错题本共用）。
+     布局全程使用真实高度（.card 不再用 content-visibility），所以第一次量到的坐标
+     就是真的、一次点击即可到位。这里额外守一会儿，是因为 Web 字体换字
+     与公式渲染可能迟到，会把已对准的位置再推偏一点；发现偏移就补一次对齐。
+     用户一旦自己滚动就立即收手，不跟用户抢。 */
+  let navToken = 0;
+
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const root = document.documentElement;
+    const OFFSET = 32;
+    const token = ++navToken;
+    const maxY = () => Math.max(0, root.scrollHeight - window.innerHeight);
+    /* 取「布局位置」（offsetTop 累加），而不是 getBoundingClientRect。
+       原因：卡片入场动画是 transform: translateY(20px) → 0 的过渡，rect 量到的是
+       「画在哪」而不是「排在哪」；动画没结束时量它会差整整 20px（实测落点 11.9，
+       正好是 32-20）。offsetTop 不受 transform 影响，量的是真实排版位置。 */
+    const layoutTop = (node) => {
+      let y = 0, n = node;
+      while (n) { y += n.offsetTop; n = n.offsetParent; }
+      return y;
+    };
+    const want = () => Math.max(0, Math.min(layoutTop(el) - OFFSET, maxY()));
+    /* 瞬时落位：用内联 style 压掉 html{scroll-behavior:smooth}，
+       比 behavior:'instant' 兼容性好（旧引擎不认 'instant' 会直接抛错） */
+    const jump = (top) => {
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: top, behavior: 'auto' });
+      root.style.scrollBehavior = '';
+    };
+
+    window.scrollTo({ top: want(), behavior: 'smooth' });
+
+    /* 用 setTimeout 而不是 requestAnimationFrame：rAF 在后台标签页里会被节流
+       甚至完全不触发，那样校正永远不会执行。 */
+    let last = window.scrollY, calm = 0, fixes = 0, polls = 0, userMoved = false;
+    const giveUp = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) =>
+      window.addEventListener(ev, giveUp, { once: true, passive: true }));
+
+    const t0 = Date.now();
+    (function settle() {
+      if (token !== navToken || userMoved) return;      /* 被新跳转接管／用户在操作 */
+      if (Date.now() - t0 > 6000 || ++polls > 2000) return;
+
+      const y = window.scrollY;
+      calm = Math.abs(y - last) < 0.5 ? calm + 1 : 0;
+      last = y;
+      if (calm < 6) { setTimeout(settle, 16); return; }  /* 还在滚，等它停 */
+
+      const w = want();
+      if (Math.abs(y - w) > 1 && fixes < 12) {          /* 补一次精确对齐 */
+        fixes += 1;
+        jump(w);
+        last = window.scrollY;
+        calm = 0;
+        setTimeout(settle, 16);
+        return;
+      }
+      /* 已对准：放慢节奏继续守一会儿，专等迟到的排版位移（Web 字体换字、
+         公式迟到渲染都会在上方悄悄改变高度，把已对准的位置再推偏）。 */
+      setTimeout(settle, 120);
+    })();
+  }
+  window.LT = Object.assign(window.LT || {}, { scrollToId });
+
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToId(a.getAttribute('href').slice(1));
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  /* ── 进度条 + 返回顶部：合并为单个 rAF 节流的滚动监听 ──
+     （原版是 3 个独立 scroll 监听，每次滚动都强制同步布局） */
+  const bar = document.getElementById('progress');
+  const topBtn = document.getElementById('back-to-top');
+  let ticking = false;
+
+  function onScroll() {
+    ticking = false;
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    topBtn.classList.toggle('show', h.scrollTop > 500);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── 目录高亮：IntersectionObserver ──
+     （原版每次滚动对所有目标调 getBoundingClientRect，是主要卡顿源） */
+  const links = new Map();
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    links.set(a.getAttribute('href').slice(1), a);
+  });
+  const orderedIds = [...links.keys()];
+  const visible = new Set();
+  let activeId = null;
+
+  function setActive(id) {
+    if (id === activeId) return;
+    if (activeId && links.has(activeId)) links.get(activeId).classList.remove('active');
+    activeId = id;
+    if (id && links.has(id)) links.get(id).classList.add('active');
+  }
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) visible.add(en.target.id);
+      else visible.delete(en.target.id);
+    });
+    const next = orderedIds.find((id) => visible.has(id));
+    if (next) setActive(next); /* 无可见目标时保持上次高亮，避免闪烁 */
+  }, { rootMargin: '-15% 0px -75% 0px' });
+
+  orderedIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  /* ── 卡片入场：进入视口时加 .in 触发 CSS 过渡 ──
+     （原版用 animationPlayState + setTimeout 兜底，绕弯路） */
+  const cardIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        cardIO.unobserve(en.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.card').forEach((c) => cardIO.observe(c));
+})();
+</script>
+<!-- ═══ 功能模块 3/4：theme（主题切换） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   theme.js — 明暗主题切换
+   初始主题由 <head> 里的内联引导脚本在首帧前设置（防闪烁），
+   本文件只负责点击切换与持久化。
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const toggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* 隐私模式下静默降级 */ }
+  });
+})();
+</script>
+<!-- ═══ 功能模块 4/4：wrongbook（错题本，依赖 math 与 nav） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   wrongbook.js — 错题本
+   收录例题到 localStorage，侧滑面板管理（掌握/移除/筛选/清空）。
+   依赖：js/math.js（LT.renderMath）、js/nav.js（LT.scrollToId）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const LS_KEY = 'wrong-book';
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  /* ── 存储层：加载一次驻留内存，改动即保存 ──
+     （原版每次操作都重新 JSON.parse 整个 localStorage） */
+  const DB = {
+    items: [],
+    load() {
+      try { this.items = JSON.parse(localStorage.getItem(LS_KEY)).items || []; }
+      catch (e) { this.items = []; }
+    },
+    save() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ items: this.items })); }
+      catch (e) { /* 存储不可用时静默降级 */ }
+    },
+    add(item) {
+      if (this.items.some((i) => i.id === item.id)) return false;
+      this.items.unshift(item);
+      this.save();
+      return true;
+    },
+    remove(id) {
+      this.items = this.items.filter((i) => i.id !== id);
+      this.save();
+    },
+    toggleMaster(id) {
+      const item = this.items.find((i) => i.id === id);
+      if (item) { item.mastered = !item.mastered; this.save(); }
+    },
+    clear() {
+      this.items = [];
+      this.save();
+    },
+  };
+
+  /* ── 工具函数 ── */
+  const getChapter = (exEl) => {
+    const label = exEl.closest('.card')?.querySelector('.sec-label');
+    return label ? label.textContent.trim() : '';
+  };
+  const getTitle = (exEl) =>
+    exEl.querySelector('.ex-title')?.textContent.trim() || '未知题目';
+  const getContent = (exEl) =>
+    exEl.querySelector('.example-body')?.innerHTML.trim() || '';
+
+  function timeAgo(ts) {
+    const m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return '刚刚';
+    if (m < 60) return m + ' 分钟前';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + ' 小时前';
+    return Math.floor(h / 24) + ' 天前';
+  }
+
+  function badgeBump() {
+    const b = $('#wb-badge');
+    b.classList.remove('bump');
+    void b.offsetWidth; /* 强制重排以重启动画 */
+    b.classList.add('bump');
+  }
+
+  /* ── 渲染 ── */
+  let currentFilter = 'all';
+
+  const EMPTY_TEXT = {
+    all: '还没有收录错题<br>点击例题旁的「+ 错题本」按钮添加',
+    mastered: '暂无已掌握的题目',
+    pending: '太棒了！所有错题都已掌握',
+  };
+
+  function render() {
+    const items = DB.items;
+    const mastered = items.filter((i) => i.mastered).length;
+    const pending = items.length - mastered;
+
+    $('#wb-total').textContent = items.length;
+    $('#wb-mastered').textContent = mastered;
+    $('#wb-pending').textContent = pending;
+
+    const badge = $('#wb-badge');
+    badge.textContent = pending || '';
+    badge.dataset.count = pending;
+
+    $$('.wb-add').forEach((btn) => {
+      const inBook = items.some((i) => i.id === btn.dataset.target);
+      btn.classList.toggle('added', inBook);
+      btn.innerHTML = inBook
+        ? '<span class="wb-icon">✓</span> 已收录'
+        : '<span class="wb-icon">+</span> 错题本';
+    });
+
+    const filtered = currentFilter === 'all' ? items
+      : items.filter((i) => currentFilter === 'mastered' ? i.mastered : !i.mastered);
+
+    const list = $('#wb-list');
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="wb-empty">
+          <div class="wb-empty-icon">✦</div>
+          <div class="wb-empty-text">${EMPTY_TEXT[currentFilter]}</div>
+          <div class="wb-empty-hint">点击题目可跳转到原题</div>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((item) => `
+      <div class="wb-item${item.mastered ? ' mastered' : ''}" data-id="${item.id}">
+        <div class="wb-item-head">
+          <span class="wb-item-title">${item.title}</span>
+          <span class="wb-item-ch">${item.chapter}</span>
+        </div>
+        <div class="wb-item-content">${item.content}</div>
+        <div class="wb-item-foot">
+          <span class="wb-item-time">${timeAgo(item.addedAt)}</span>
+          <div class="wb-item-actions">
+            <button class="wb-item-btn btn-master" data-action="master" data-id="${item.id}">
+              ${item.mastered ? '撤回' : '已掌握'}
+            </button>
+            <button class="wb-item-btn btn-delete" data-action="delete" data-id="${item.id}">移除</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    try { window.LT.renderMath(list); } catch (e) { /* 公式渲染失败不阻塞面板 */ }
+  }
+
+  /* ── 面板开关 ── */
+  const panel = $('#wb-panel');
+  const overlay = $('#wb-overlay');
+  const openPanel = () => { render(); panel.classList.add('open'); overlay.classList.add('open'); };
+  const closePanel = () => { panel.classList.remove('open'); overlay.classList.remove('open'); };
+
+  $('#wb-fab').addEventListener('click', () =>
+    panel.classList.contains('open') ? closePanel() : openPanel());
+  overlay.addEventListener('click', closePanel);
+  $('#wb-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+
+  /* ── 收录按钮（事件委托，一次绑定） ── */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-add');
+    if (!btn || btn.classList.contains('added')) return;
+    const exEl = document.getElementById(btn.dataset.target);
+    if (!exEl || !exEl.classList.contains('example')) return;
+    DB.add({
+      id: btn.dataset.target,
+      title: getTitle(exEl),
+      chapter: getChapter(exEl),
+      content: getContent(exEl),
+      addedAt: Date.now(),
+      mastered: false,
+    });
+    badgeBump();
+    render();
+  });
+
+  /* ── 列表操作：掌握/移除/跳转原题 ── */
+  $('#wb-list').addEventListener('click', (e) => {
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+      e.stopPropagation();
+      const id = actionBtn.dataset.id;
+      if (actionBtn.dataset.action === 'master') DB.toggleMaster(id);
+      else if (actionBtn.dataset.action === 'delete') DB.remove(id);
+      render();
+      return;
+    }
+    const item = e.target.closest('.wb-item');
+    if (item) {
+      const el = document.getElementById(item.dataset.id);
+      if (el) {
+        closePanel();
+        window.LT.scrollToId(item.dataset.id);
+        el.style.boxShadow = '0 0 0 3px var(--accent), var(--shadow-md)';
+        setTimeout(() => { el.style.boxShadow = ''; }, 1500);
+      }
+    }
+  });
+
+  /* ── 筛选 ── */
+  $('#wb-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-filter-btn');
+    if (!btn) return;
+    $$('.wb-filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+
+  $('#wb-clear').addEventListener('click', () => {
+    if (!confirm('确定清空所有错题？此操作不可撤销。')) return;
+    DB.clear();
+    render();
+  });
+
+  /* ── 初始化 ── */
+  DB.load();
+  render();
+})();
+</script>
+</body>
+</html>

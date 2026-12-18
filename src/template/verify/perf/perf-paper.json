@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-29T22:00:12.946Z",
+  "summary": {
+    "file": "第3讲_一元函数微分学的概念_讲义风.html",
+    "pack": "lecture-paper",
+    "activePack": "lecture-paper",
+    "runs": 3,
+    "domContentLoadedMs": [
+      479,
+      476,
+      473
+    ],
+    "loadMs": [
+      505,
+      505,
+      500
+    ],
+    "firstContentfulPaintMs": [
+      336,
+      340,
+      324
+    ],
+    "wallMs": [
+      771,
+      765,
+      761
+    ],
+    "domNodes": 36042,
+    "mathEls": 808,
+    "decodedBodySize": 1821547,
+    "s1Pass": true
+  },
+  "results": [
+    {
+      "wallMs": 771,
+      "domInteractive": 433,
+      "domContentLoaded": 479,
+      "load": 505.19999999552965,
+      "decodedBodySize": 1821547,
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 336
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 336
+        }
+      ],
+      "domNodes": 36042,
+      "mathEls": 808,
+      "activePack": "lecture-paper"
+    },
+    {
+      "wallMs": 765,
+      "domInteractive": 417.29999999701977,
+      "domContentLoaded": 476.19999999552965,
+      "load": 504.69999999552965,
+      "decodedBodySize": 1821547,
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 340
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 340
+        }
+      ],
+      "domNodes": 36042,
+      "mathEls": 808,
+      "activePack": "lecture-paper"
+    },
+    {
+      "wallMs": 761,
+      "domInteractive": 423,
+      "domContentLoaded": 473.40000000596046,
+      "load": 500.40000000596046,
+      "decodedBodySize": 1821547,
+      "paints": [
+        {
+          "name": "first-paint",
+          "startTime": 324
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 324
+        }
+      ],
+      "domNodes": 36042,
+      "mathEls": 808,
+      "activePack": "lecture-paper"
+    }
+  ]
+}

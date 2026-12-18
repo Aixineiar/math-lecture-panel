@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<!-- ════════════════════════════════════════════════════════════════
+  ■ 讲义单页模板 · AI 适配指南（给接手的 AI / 人类看）
+
+  这是什么：自包含单文件讲义页。内置 KaTeX 公式、明暗主题、目录
+  高亮、卡片入场动画、错题本（localStorage）。无构建步骤，浏览器
+  直接打开即用（公式与字体依赖 CDN，需联网）。
+
+  适配一页新讲义只需 4 步，全部在「内容区」，CSS/JS 不用动：
+    1. 改 <title> 与 <meta description>
+    2. 改 .hero 页头（水印编号 / 系列名 / 标题 / 副标题 / meta 行）
+    3. 在 <main> 里按下方「组件清单」堆叠 .card 卡片
+    4. 每加一个带 id 的锚点，在 .sidebar 里加一条 <a href="#id">
+
+  ■ 契约（JS 依赖这些结构，破坏即功能失效，务必保持）
+    C1. 卡片：<section class="card" id="sN" data-num="01">
+        id 全页唯一；data-num 是右上角装饰大字，可省略该属性
+    C2. 例题：<div class="example" id="exN">，其收录按钮必须
+        <button class="wb-add" data-target="exN">（与例题 id 一致）
+    C3. 折叠答案固定结构：
+        <details class="answer"><summary …></summary>
+          <div class="answer-body">…</div></details>
+        .answer-body 内公式为惰性渲染（首次展开时才跑 KaTeX）
+    C4. 公式语法：行内 $...$，行间 $$...$$。直接写在 HTML 里即可，
+        不要手写 <span class="katex"> 之类的渲染结果。
+        公式内的小于号必须写 \lt 或 &lt;（裸 < 后紧跟字母会被 HTML
+        解析器当成标签起始，吞掉后续内容直到下一个 >）
+    C5. 这些 id 是 JS 挂钩，勿删勿改名：
+        progress / theme-toggle / back-to-top / wb-fab / wb-badge /
+        wb-overlay / wb-panel / wb-close / wb-total / wb-mastered /
+        wb-pending / wb-filters / wb-list / wb-clear
+    C6. <head> 最前面的内联「主题引导脚本」必须保持在首位（防闪烁）
+
+  ■ 组件清单（在 .card 内使用，复制后替换文字即可）
+    · 小节标题 <h3 id="s1-1">…</h3>        —— 可被侧栏指向
+    · 提示框   <div class="note tip|warn|meth|note-blue">
+                 <span class="n-icon"></span>
+                 <div class="n-body"><strong>标签</strong><p>…</p></div></div>
+               tip=技巧✓ warn=易错! meth=方法◆ note-blue=注释i
+    · 重点框   <div class="fbox"><div class="ftitle">标题</div><p>…</p></div>
+    · 知识地图 <div class="map-box"><p>…</p></div>
+    · 例题     见下方第一张示例卡片（ex-star 的 data-diff：
+               easy=绿 medium=黄 hard=红，星级文字自拟如 ★★）
+    · 答案盒   <div class="answer-box"><span class="ans-badge">答案</span>…</div>
+    · 解析条   <div class="analysis"><b>分析：</b>…</div>
+    · 表格     卡片内直接 <table>；目标清单用 <table class="goals">
+    · 分隔线   <hr class="sep">
+    · 签名     <div class="signature">…</div>（放最后一张卡片末尾）
+
+  ■ 侧栏目录层级：无类=一级 / .l2=二级 / .l4=例题级（斜体小字）；
+    分组用 <div class="divider"></div>；编号徽章 <span class="ch-no">01</span>
+
+  ■ 换肤 / 改字体：只改 CSS 第 1 段 :root 与 [data-theme="dark"]
+    中的设计令牌（--accent 主色、--font-display 标题字体、--sp-* 间距…）
+
+  ■ 文件内地图：
+    <style>  1/4 设计令牌 → 2/4 基础布局 → 3/4 内容组件 → 4/4 错题本
+    <body>   固定UI → ▼内容区(hero/侧栏/卡片)▲ → 固定UI(错题本面板)
+    <script> math → nav → theme → wrongbook（按依赖顺序，勿调换；
+             模块间经 window.LT = {renderMath, scrollToId} 通信）
+  ════════════════════════════════════════════════════════════════ -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4讲 · 一元函数微分学的计算</title><!-- 【改】 -->
+<meta name="description" content="考题：一元函数导数的计算 · 题型：选择题 · 重难点：复合函数、分段函数、隐函数的导数"><!-- 【改】 -->
+
+<!-- 主题引导：首帧渲染前确定明暗，防止闪烁（契约 C6：必须保持内联且在最前） -->
+<script>
+try {
+  var t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+} catch (e) {}
+</script>
+
+<!-- 第三方资源：Google Fonts（已裁剪字重）+ KaTeX 样式 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+<!-- 无 JS 时保证卡片可见（入场动画由 nav 模块驱动） -->
+<noscript><style>.card{opacity:1;transform:none}</style></noscript>
+
+<style>
+/* ═══════════ 1/4 DESIGN TOKENS（换肤只改这段） ═══════════ */
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════ */
+:root {
+  --ink:        #1a1816;
+  --ink-mid:    #3d3a35;
+  --paper:      #faf8f4;
+  --stone:      #e4e0d8;
+  --muted:      #9e9890;
+
+  --accent:     #b5593a;
+  --accent-lt:  #d4835e;
+  --accent-bg:  rgba(181,89,58,0.06);
+
+  --green:      #4a7c59;
+  --green-bg:   rgba(74,124,89,0.06);
+
+  --amber:      #9a7b3a;
+  --amber-bg:   rgba(154,123,58,0.06);
+
+  --indigo:     #5a6b8a;
+  --indigo-bg:  rgba(90,107,138,0.06);
+
+  --bg:         var(--paper);
+  --surface:    #fffefa;
+  --surface-dim:#f0ede7;
+  --surface-elevated: #ffffff;
+
+  --text:       var(--ink);
+  --text-sec:   var(--ink-mid);
+  --text-dim:   var(--muted);
+
+  --border:     #ddd9d0;
+  --hairline:   #e8e5de;
+
+  --shadow-xs:  0 1px 2px rgba(26,24,22,0.03);
+  --shadow-sm:  0 2px 8px rgba(26,24,22,0.05);
+  --shadow-md:  0 6px 24px rgba(26,24,22,0.07);
+  --shadow-lg:  0 16px 48px rgba(26,24,22,0.09);
+
+  --font-display: 'Fraunces', 'Noto Serif SC', 'Songti SC', serif;
+  --font-body:    'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Cascadia Code', monospace;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --sp-12:48px; --sp-16:64px; --sp-20:80px;
+
+  --r-xs: 3px; --r-sm: 5px; --r-md: 8px; --r-lg: 12px; --r-pill: 100px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* 原文件引用了但未定义，导致徽标弹跳动画失效 */
+  --dur-fast: 120ms; --dur-norm: 250ms; --dur-slow: 450ms;
+
+  --sidebar-w: 232px;
+}
+
+[data-theme="dark"] {
+  --ink:         #e8e4db;
+  --ink-mid:     #c0bbb2;
+  --paper:       #16140f;
+  --stone:       #2a2822;
+  --muted:       #706b63;
+  --accent:      #d4835e;
+  --accent-lt:   #e0a080;
+  --accent-bg:   rgba(212,131,94,0.1);
+  --green:       #6aa87a;
+  --green-bg:    rgba(106,168,122,0.08);
+  --amber:       #c4a458;
+  --amber-bg:    rgba(196,164,88,0.08);
+  --indigo:      #8a9bc0;
+  --indigo-bg:   rgba(138,155,192,0.08);
+  --bg:          var(--paper);
+  --surface:     #1d1b16;
+  --surface-dim: #222018;
+  --surface-elevated: #252318;
+  --border:      #2e2c26;
+  --hairline:    #28261f;
+  --shadow-xs:   0 1px 2px rgba(0,0,0,0.15);
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md:   0 6px 24px rgba(0,0,0,0.25);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,0.3);
+}
+
+/* ═══════════ 2/4 BASE：重置 / 布局 / 页头 / 侧栏 / 卡片 / 响应式 ═══════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  font-family:var(--font-body);
+  font-size:1rem;line-height:1.75;
+  color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+#progress{
+  position:fixed;top:0;left:0;height:2px;z-index:1000;
+  width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%; /* rAF 驱动，走合成器不触发重排 */
+  will-change:transform;
+}
+
+#theme-toggle{
+  position:fixed;top:var(--sp-5);right:var(--sp-5);z-index:999;
+  width:38px;height:38px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);cursor:pointer;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  box-shadow:var(--shadow-xs);border-radius:var(--r-sm);
+}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm)}
+
+#back-to-top{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-8);
+  width:40px;height:40px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);
+  cursor:pointer;box-shadow:var(--shadow-xs);
+  opacity:0;transform:translateY(10px);
+  transition:opacity var(--dur-norm) var(--ease-out),transform var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out);
+  z-index:99;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  border-radius:var(--r-sm);
+}
+#back-to-top.show{opacity:1;transform:translateY(0)}
+#back-to-top:hover{border-color:var(--accent);color:var(--accent)}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+.wrap{
+  position:relative;z-index:1;
+  max-width:1360px;margin:0 auto;
+  padding:0 var(--sp-8) var(--sp-12);
+}
+.row{display:flex;gap:var(--sp-10);align-items:flex-start}
+.flex-center{display:flex;align-items:center;gap:var(--sp-2)} /* 替代原正文里 20+ 处重复的内联样式 */
+
+.hero{
+  position:relative;
+  padding:var(--sp-20) var(--sp-8) var(--sp-12);
+  margin-bottom:var(--sp-10);
+  background:var(--bg);
+  isolation:isolate;overflow:hidden;
+  text-align:center;
+}
+.hero-watermark{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-55%);
+  font-family:var(--font-display);
+  font-size:clamp(12rem,28vw,22rem);
+  font-weight:800;
+  color:var(--accent);
+  opacity:0.04;
+  line-height:1;letter-spacing:-.05em;
+  pointer-events:none;user-select:none;
+  z-index:0;
+}
+.hero-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.hero .eyebrow{
+  font-family:var(--font-mono);font-size:.65rem;font-weight:500;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-5);
+  display:flex;align-items:center;justify-content:center;gap:var(--sp-3);
+}
+.hero .eyebrow::before,.hero .eyebrow::after{
+  content:'';width:24px;height:1px;background:var(--accent);opacity:.4;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.4rem,5.5vw,4rem);font-weight:700;
+  line-height:1.08;letter-spacing:-.035em;
+  color:var(--ink);margin-bottom:var(--sp-5);
+}
+.hero h1 .accent{color:var(--accent);font-style:italic;font-weight:500}
+.hero .subtitle{
+  font-family:var(--font-display);
+  font-size:clamp(.95rem,1.6vw,1.1rem);
+  font-weight:300;font-style:italic;
+  color:var(--text-sec);margin-bottom:var(--sp-5);
+  line-height:1.6;
+}
+.hero .subtitle b{color:var(--accent);font-weight:600;font-style:normal}
+.hero .desc{
+  font-size:.86rem;color:var(--text-dim);max-width:560px;
+  margin:0 auto;line-height:1.7;
+}
+.hero .desc b{color:var(--ink)}
+.hero-meta{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-6);
+  margin-top:var(--sp-6);font-size:.78rem;color:var(--text-dim);
+  font-family:var(--font-mono);letter-spacing:.04em;
+}
+.hero-meta span::before{content:"·";margin-right:var(--sp-3);opacity:.5;color:var(--accent)}
+.hero-meta span:first-child::before{display:none}
+.hero-rule{
+  position:absolute;bottom:0;left:var(--sp-12);right:var(--sp-12);height:1px;
+  background:var(--border);
+}
+
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  position:sticky;top:var(--sp-10);
+  max-height:calc(100vh - var(--sp-10));overflow-y:auto;
+  padding:var(--sp-5) 0;
+  overscroll-behavior:contain; /* 原生滚动链隔离，替代原来的 wheel 事件 hack */
+}
+.sidebar-label{
+  font-family:var(--font-mono);font-size:.58rem;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:var(--sp-4);padding:0 var(--sp-4) var(--sp-3);
+  border-bottom:1px solid var(--hairline);
+}
+.sidebar a{
+  display:flex;align-items:center;gap:var(--sp-2);
+  text-decoration:none;
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.82rem;font-weight:400;color:var(--text-sec);
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+  border-left:2px solid transparent;
+}
+.sidebar a:hover{color:var(--accent);background:var(--accent-bg)}
+.sidebar .ch-no{
+  font-family:var(--font-mono);font-size:.62rem;font-weight:600;
+  color:var(--text-dim);
+  width:20px;height:20px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--hairline);border-radius:var(--r-xs);
+  flex-shrink:0;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast);
+}
+.sidebar a:hover .ch-no{border-color:var(--accent);color:var(--accent)}
+.sidebar .l2{padding-left:var(--sp-8);font-size:.8rem;color:var(--text-dim)}
+.sidebar .l2::before{display:none}
+.sidebar .l4{padding-left:var(--sp-16);font-size:.75rem;color:var(--text-dim);font-style:italic}
+.sidebar .l4::before{display:none}
+.sidebar .divider{height:1px;background:var(--hairline);margin:var(--sp-3) var(--sp-4)}
+.sidebar .active{
+  border-left-color:var(--accent);color:var(--ink);font-weight:600;
+  background:var(--accent-bg);
+}
+.sidebar .active .ch-no{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+
+.card{
+  background:var(--surface-elevated);
+  padding:var(--sp-10) var(--sp-8);
+  margin-bottom:var(--sp-8);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-xs);
+  scroll-margin-top:var(--sp-8);
+  transition:box-shadow var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),
+             opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);
+  opacity:0;transform:translateY(20px); /* JS 用 IntersectionObserver 加 .in 触发入场 */
+  /* 注意：这里刻意不用 content-visibility:auto —— 它会让屏外卡片按
+     contain-intrinsic-size 的估算高度参与布局，破坏锚点跳转的定位精度
+     （目标越远误差越大，且撤销优化时布局会二次位移）。本文件靠锚点导航，
+     正确性优先于这点渲染开销。 */
+  position:relative;overflow:hidden;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{
+  box-shadow:var(--shadow-md);border-color:var(--stone);
+}
+.card::before{
+  content:attr(data-num);
+  position:absolute;top:-.15em;right:var(--sp-6);
+  font-family:var(--font-display);
+  font-size:clamp(6rem,14vw,10rem);
+  font-weight:800;line-height:1;
+  color:var(--accent);opacity:.04;
+  pointer-events:none;user-select:none;
+  transition:opacity var(--dur-norm);
+}
+.card:hover::before{opacity:.07}
+
+.card .sec-label{
+  font-family:var(--font-mono);font-size:.6rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-2);
+}
+.card h2{
+  font-family:var(--font-display);
+  font-size:clamp(1.45rem,2.4vw,1.85rem);font-weight:700;
+  color:var(--ink);margin-bottom:var(--sp-5);
+  letter-spacing:-.015em;
+  padding-bottom:var(--sp-4);
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.card h2::after{
+  content:'';position:absolute;bottom:-1px;left:0;
+  width:40px;height:2px;background:var(--accent);
+}
+.card h3{
+  font-family:var(--font-display);
+  font-size:1.12rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);
+  padding-bottom:var(--sp-2);position:relative;
+  scroll-margin-top:var(--sp-8);
+}
+.card h3::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:24px;height:1.5px;background:var(--accent);opacity:.4;
+}
+.card h4{
+  font-size:.98rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-5) 0 var(--sp-2);
+  scroll-margin-top:var(--sp-8);
+}
+.card p{margin-bottom:.55rem;color:var(--text);font-size:.92rem}
+.card ul,.card ol{margin:var(--sp-3) 0 var(--sp-3) var(--sp-5);color:var(--text);font-size:.92rem}
+.card li{margin:4px 0}
+.card b,.card strong{color:var(--ink);font-weight:600}
+.card hr.sep{border:0;border-top:1px dashed var(--border);margin:var(--sp-5) 0}
+
+@media(max-width:960px){
+  .row{flex-direction:column}
+  .sidebar{width:100%;position:static;max-height:none;margin-bottom:var(--sp-5)}
+  .hero{padding:var(--sp-12) var(--sp-5) var(--sp-8)}
+  .hero-watermark{font-size:10rem}
+  .card{padding:var(--sp-8) var(--sp-6)}
+  .wrap{padding:0 var(--sp-5) var(--sp-10)}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .hero{padding:var(--sp-10) var(--sp-4) var(--sp-6)}
+  .hero-watermark{font-size:7rem}
+  .card{padding:var(--sp-6) var(--sp-4)}
+  .wrap{padding:0 var(--sp-3) var(--sp-8)}
+  #theme-toggle{top:var(--sp-3);right:var(--sp-3)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .card{opacity:1;transform:none}
+}
+
+/* ═══════════ 3/4 COMPONENTS：提示框 / 例题 / 答案 / 表格等内容组件 ═══════════ */
+.goals{
+  width:100%;border-collapse:collapse;margin:var(--sp-3) 0;font-size:.86rem;
+  border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden;
+}
+.goals th,.goals td{
+  border:1px solid var(--hairline);padding:var(--sp-3) var(--sp-4);
+  vertical-align:top;text-align:left;
+}
+.goals th{
+  font-weight:600;color:var(--accent);
+  background:var(--accent-bg);width:90px;
+  font-size:.7rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+.note{
+  padding:var(--sp-4) var(--sp-5);margin:var(--sp-5) 0;
+  font-size:.86rem;line-height:1.7;
+  color:var(--text-sec);
+  border-radius:var(--r-sm);
+  display:flex;gap:var(--sp-3);align-items:flex-start;
+}
+.note .n-icon{
+  flex-shrink:0;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;
+  border-radius:var(--r-xs);margin-top:2px;
+}
+.note .n-body{flex:1}
+.note .n-body p{margin:4px 0;font-size:.86rem}
+.note strong{
+  font-weight:600;color:var(--text);
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-right:var(--sp-1);
+}
+.note.tip{background:var(--green-bg)}
+.note.tip .n-icon{background:var(--green);color:#fff}
+.note.tip .n-icon::after{content:'✓'}
+.note.warn{background:var(--amber-bg)}
+.note.warn .n-icon{background:var(--amber);color:#fff}
+.note.warn .n-icon::after{content:'!'}
+/* meth 与 note-blue 同为靛蓝系，仅图标不同，合并共用规则 */
+.note.meth,.note.note-blue{background:var(--indigo-bg)}
+.note.meth .n-icon,.note.note-blue .n-icon{background:var(--indigo);color:#fff}
+.note.meth .n-icon::after{content:'◆'}
+.note.note-blue .n-icon::after{content:'i'}
+
+.map-box{
+  background:var(--accent-bg);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-5) var(--sp-6);margin:var(--sp-5) 0;
+  color:var(--text);
+}
+.map-box p{margin:6px 0}
+.map-box p b{color:var(--accent);font-weight:600}
+
+.fbox{
+  background:linear-gradient(135deg,var(--accent-bg) 0%,var(--surface-dim) 100%);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-4) var(--sp-6);
+  margin:var(--sp-5) 0;
+}
+.fbox .ftitle{
+  font-weight:600;color:var(--ink);margin-bottom:var(--sp-2);
+  font-size:.95rem;display:flex;align-items:center;gap:var(--sp-2);
+}
+.fbox .ftitle::before{
+  content:"◈";color:var(--accent);font-size:.85rem;
+}
+.fbox p{margin:6px 0;font-size:.88rem}
+
+.example{
+  margin:var(--sp-5) 0;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:border-color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.example:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.example-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:var(--sp-3) var(--sp-5);
+  background:var(--surface-dim);
+  border-bottom:1px solid var(--hairline);
+}
+.example-head .ex-title{
+  font-family:var(--font-display);font-size:.9rem;font-weight:600;color:var(--ink);
+}
+.example-head .ex-star{
+  font-size:.7rem;letter-spacing:.06em;
+  font-family:var(--font-mono);font-weight:500;
+  color:var(--amber);
+}
+.example-head .ex-star[data-diff="easy"]{color:var(--green)}
+.example-head .ex-star[data-diff="medium"]{color:var(--amber)}
+.example-head .ex-star[data-diff="hard"]{color:var(--accent)}
+.example-body{padding:var(--sp-4) var(--sp-5) var(--sp-3)}
+.example-body p{margin:6px 0;font-size:.9rem;line-height:1.75}
+.example-body p b{color:var(--ink)}
+
+details.answer{
+  margin:0;border-top:1px solid var(--border);
+  position:relative;
+}
+details.answer>summary{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  cursor:pointer;
+  background:var(--ink);color:var(--surface);
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.74rem;font-weight:500;letter-spacing:.04em;
+  font-family:var(--font-body);
+  border:none;outline:none;
+  margin:var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-5);
+  transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  list-style:none;border-radius:var(--r-sm);
+  position:relative;z-index:1;
+}
+details.answer>summary::after{
+  content:'›';font-size:.9rem;transition:transform var(--dur-fast) var(--ease-out);
+  display:inline-block;
+}
+details.answer[open]>summary::after{transform:rotate(90deg)}
+details.answer>summary::-webkit-details-marker{display:none}
+details.answer>summary::marker{display:none;content:''}
+details.answer>summary[data-open-label]::before{content:attr(data-open-label)}
+details.answer[open]>summary[data-close-label]::before{content:attr(data-close-label)}
+details.answer>summary:hover{background:var(--ink-mid);box-shadow:var(--shadow-xs)}
+[data-theme="dark"] details.answer>summary{background:var(--accent);color:var(--ink)}
+[data-theme="dark"] details.answer>summary:hover{background:var(--accent-lt)}
+
+.answer-body{padding:var(--sp-5) var(--sp-5);position:relative;z-index:1}
+.answer-body p{margin:8px 0;font-size:.9rem;line-height:1.75}
+.answer-body p b{color:var(--ink)}
+.answer-box{
+  background:var(--surface);
+  padding:var(--sp-4) var(--sp-5);
+  margin-bottom:var(--sp-4);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  box-shadow:var(--shadow-xs);
+}
+.answer-box .ans-badge{
+  display:inline-block;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  letter-spacing:.2em;color:#fff;
+  background:var(--accent);
+  padding:1px var(--sp-2);margin-bottom:var(--sp-2);
+  text-transform:uppercase;border-radius:var(--r-xs);
+}
+[data-theme="dark"] .answer-box .ans-badge{color:var(--ink);background:var(--accent-lt)}
+.answer-box p{margin:6px 0}
+.analysis{
+  color:var(--indigo);
+  font-size:.85rem;
+  background:var(--indigo-bg);
+  padding:var(--sp-3) var(--sp-4);
+  border-radius:var(--r-sm);
+  margin:var(--sp-3) 0;
+}
+.analysis b{color:var(--indigo)}
+
+.example > details.answer{margin-top:0;border-top:none}
+
+.card table{
+  width:100%;border-collapse:collapse;
+  margin:var(--sp-5) 0;font-size:.86rem;
+  border:1px solid var(--hairline);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.card th{
+  font-weight:600;color:var(--text-sec);
+  background:var(--surface-dim);
+  padding:var(--sp-3) var(--sp-4);text-align:left;
+  font-size:.64rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+  border-bottom:2px solid var(--border);
+}
+.card td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--hairline)}
+.card tr:last-child td{border-bottom:none}
+.card tbody tr{transition:background var(--dur-fast)}
+.card tbody tr:hover{background:var(--accent-bg)}
+
+.signature{
+  text-align:center;color:var(--text-dim);font-size:.78rem;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  margin-top:var(--sp-10);
+  padding-top:var(--sp-5);
+  border-top:1px solid var(--hairline);
+}
+
+.wb-add{
+  display:inline-flex;align-items:center;gap:var(--sp-1);
+  padding:var(--sp-1) var(--sp-4);font-size:.7rem;font-weight:600;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--accent);background:var(--accent-bg);
+  border:1.5px solid var(--accent);border-radius:var(--r-pill);
+  cursor:pointer;
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  white-space:nowrap;
+}
+.wb-add:hover{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-xs)}
+.wb-add.added{
+  color:var(--green);border-color:var(--green);background:var(--green-bg);
+  pointer-events:none;
+}
+.wb-add .wb-icon{font-size:.72rem;line-height:1}
+
+/* ═══════════ 4/4 WRONGBOOK：错题本面板 ═══════════ */
+.wb-fab{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-20);z-index:998;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;box-shadow:var(--shadow-md);
+  transition:transform var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+}
+.wb-fab:hover{transform:scale(1.08);box-shadow:var(--shadow-lg)}
+.wb-fab:active{transform:scale(0.96)}
+.wb-fab .wb-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:18px;height:18px;padding:0 5px;
+  background:var(--accent);color:#fff;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  border-radius:var(--r-pill);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--bg);
+  transition:transform var(--dur-fast) var(--ease-spring);
+}
+.wb-fab .wb-badge:empty,.wb-fab .wb-badge[data-count="0"]{display:none}
+.wb-fab .wb-badge.bump{animation:badge-bump 300ms var(--ease-spring)}
+@keyframes badge-bump{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+.wb-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(26,24,22,0.25);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--dur-norm);
+}
+.wb-overlay.open{opacity:1;pointer-events:auto}
+
+.wb-panel{
+  position:fixed;top:0;right:0;bottom:0;
+  width:min(400px,90vw);z-index:1001;
+  background:var(--surface-elevated);
+  border-left:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+  transform:translateX(100%);
+  transition:transform var(--dur-norm) var(--ease-out);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.wb-panel.open{transform:translateX(0)}
+
+.wb-panel-head{
+  padding:var(--sp-5) var(--sp-6);
+  border-bottom:1px solid var(--hairline);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.wb-panel-head h3{
+  font-family:var(--font-display);font-size:1.1rem;font-weight:700;
+  color:var(--ink);margin:0;
+}
+.wb-panel-head .wb-close{
+  width:32px;height:32px;border:1px solid var(--border);
+  background:transparent;color:var(--text-sec);cursor:pointer;
+  border-radius:var(--r-sm);font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-panel-head .wb-close:hover{border-color:var(--accent);color:var(--accent)}
+
+.wb-stats{
+  display:flex;gap:var(--sp-2);padding:var(--sp-4) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-stat{
+  flex:1;text-align:center;padding:var(--sp-2) 0;
+  background:var(--surface-dim);border-radius:var(--r-sm);
+}
+.wb-stat .wb-stat-num{
+  font-family:var(--font-display);font-size:1.4rem;font-weight:700;
+  color:var(--ink);line-height:1.2;
+}
+.wb-stat .wb-stat-label{
+  font-family:var(--font-mono);font-size:.5rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);
+}
+.wb-stat.st-total .wb-stat-num{color:var(--accent)}
+.wb-stat.st-mastered .wb-stat-num{color:var(--green)}
+.wb-stat.st-pending .wb-stat-num{color:var(--amber)}
+
+.wb-filters{
+  display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-filter-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.68rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid transparent;border-radius:var(--r-pill);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-filter-btn:hover{color:var(--text-sec)}
+.wb-filter-btn.active{
+  color:var(--accent);border-color:var(--accent);background:var(--accent-bg);
+}
+
+.wb-list{
+  flex:1;overflow-y:auto;padding:var(--sp-3) var(--sp-4);
+}
+
+.wb-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:var(--sp-4);color:var(--text-dim);text-align:center;
+  padding:var(--sp-8);
+}
+.wb-empty-icon{font-size:2.5rem;opacity:.3}
+.wb-empty-text{font-size:.84rem;line-height:1.6}
+.wb-empty-hint{
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;
+  color:var(--muted);
+}
+
+.wb-item{
+  padding:var(--sp-4) var(--sp-4);margin-bottom:var(--sp-2);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  background:var(--surface);
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+  cursor:pointer;
+}
+.wb-item:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.wb-item.mastered{opacity:.45;border-style:dashed}
+.wb-item.mastered .wb-item-title{text-decoration:line-through}
+.wb-item-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:var(--sp-2);
+}
+.wb-item-title{
+  font-family:var(--font-display);font-size:.88rem;font-weight:600;color:var(--ink);
+}
+.wb-item-ch{
+  font-family:var(--font-mono);font-size:.52rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-dim);
+  padding:1px var(--sp-2);
+  background:var(--surface-dim);border-radius:var(--r-xs);
+}
+.wb-item-content{
+  font-size:.8rem;color:var(--text-sec);line-height:1.6;
+  max-height:3.2em;overflow:hidden;
+  margin-bottom:var(--sp-3);
+}
+.wb-item-foot{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.wb-item-time{
+  font-family:var(--font-mono);font-size:.52rem;color:var(--text-dim);
+}
+.wb-item-actions{display:flex;gap:var(--sp-1)}
+.wb-item-btn{
+  padding:2px var(--sp-2);font-size:.58rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  border:1px solid var(--hairline);background:transparent;
+  color:var(--text-dim);border-radius:var(--r-xs);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-item-btn:hover{border-color:var(--accent);color:var(--accent)}
+.wb-item-btn.btn-master{color:var(--green)}
+.wb-item-btn.btn-master:hover{border-color:var(--green);background:var(--green-bg)}
+.wb-item-btn.btn-delete:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+.wb-panel-foot{
+  padding:var(--sp-3) var(--sp-6);
+  border-top:1px solid var(--hairline);
+  display:flex;justify-content:flex-end;flex-shrink:0;
+}
+.wb-clear-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.62rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.06em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-clear-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ 固定 UI（契约 C5：JS 挂钩，勿删） ═══ -->
+<div id="progress"></div>
+<button id="theme-toggle" title="切换主题">◑</button>
+
+<div class="wrap">
+
+  
+<section class="hero" id="top">
+    <div class="hero-watermark">04</div>
+    <div class="hero-inner">
+      <div class="eyebrow">考研数学基础 30 讲 · 高等数学分册</div>
+      <h1>第 4 讲<span class="accent">一元函数微分学的计算</span></h1>
+      <p class="subtitle">考题：一元函数导数的计算 · 题型：选择题 · 重难点：复合函数、分段函数、隐函数的导数</p>
+      <p class="desc">上一讲讲概念，这一讲讲计算——系统掌握<b>基本求导公式</b>、<b>四则运算</b>、<b>复合函数求导</b>、<b>分段函数求导</b>、<b>反函数求导</b>、<b>隐函数求导</b>、<b>参数方程求导</b>、<b>对数求导法</b>、<b>幂指函数求导法</b>以及<b>高阶导数</b>的三种方法（归纳法、莱布尼茨公式、泰勒展开式）。</p>
+    </div>
+    <div class="hero-rule"></div>
+  </section>
+
+  <!-- ═══════════ CONTENT ═══════════ -->
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-label">目录</div>
+      <a href="#top"><span class="ch-no">考情</span> 考情与目标</a>
+      <a href="#s0"><span class="ch-no">导图</span> 知识结构总览</a>
+      <div class="divider"></div>
+      <a href="#s1"><span class="ch-no">01</span> 基本求导公式</a>
+      <a href="#s2"><span class="ch-no">02</span> 四则运算</a>
+      <a href="#e1" class="l4">例 4.1</a>
+      <a href="#s3"><span class="ch-no">03</span> 复合函数的导数与微分形式不变性</a>
+      <a href="#e2" class="l4">例 4.2</a>
+      <a href="#e3" class="l4">例 4.3</a>
+      <a href="#e4" class="l4">例 4.4</a>
+      <a href="#s4"><span class="ch-no">04</span> 分段函数的导数</a>
+      <a href="#e5" class="l4">例 4.5</a>
+      <a href="#e6" class="l4">例 4.6</a>
+      <a href="#s5"><span class="ch-no">05</span> 反函数的导数</a>
+      <a href="#e7" class="l4">例 4.7</a>
+      <a href="#s6"><span class="ch-no">06</span> 隐函数求导法</a>
+      <a href="#e8" class="l4">例 4.8</a>
+      <a href="#s7"><span class="ch-no">07</span> 参数方程所确定的函数的导数</a>
+      <a href="#e9" class="l4">例 4.9</a>
+      <a href="#e10" class="l4">例 4.10</a>
+      <a href="#s8"><span class="ch-no">08</span> 对数求导法</a>
+      <a href="#e11" class="l4">例 4.11</a>
+      <a href="#s9"><span class="ch-no">09</span> 幂指函数求导法</a>
+      <a href="#e12" class="l4">例 4.12</a>
+      <a href="#e13" class="l4">例 4.13</a>
+      <a href="#s10"><span class="ch-no">10</span> 高阶导数</a>
+      <a href="#s10-1" class="l2">归纳法</a>
+      <a href="#s10-2" class="l2">莱布尼茨公式</a>
+      <a href="#s10-3" class="l2">泰勒展开式</a>
+      <a href="#e14" class="l4">例 4.14</a>
+      <a href="#e15" class="l4">例 4.15</a>
+      <a href="#e16" class="l4">例 4.16</a>
+      <a href="#e17" class="l4">例 4.17</a>
+      <a href="#e18" class="l4">例 4.18</a>
+      <a href="#e19" class="l4">例 4.19</a>
+      <div class="divider"></div>
+      <a href="#sf"><span class="ch-no">公式</span> 核心公式速查</a>
+      <div class="divider"></div>
+      <a href="#hw"><span class="ch-no">题</span> 基础习题精练</a>
+      <a href="#h1" class="l4">4.1 复合函数求导</a>
+      <a href="#h2" class="l4">4.2 重要极限+求导</a>
+      <a href="#h3" class="l4">4.3 反函数二阶导</a>
+      <a href="#h4" class="l4">4.4 参数方程二阶导</a>
+      <a href="#h5" class="l4">4.5 抽象函数高阶导</a>
+      <a href="#h6" class="l4">4.6 隐函数求导</a>
+      <a href="#h7" class="l4">4.7 分段函数导数连续性</a>
+      <a href="#h8" class="l4">4.8 高阶导数</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- ═══════════ 考情与目标 ═══════════ -->
+      <section class="card" id="top-info" data-num="考情">
+        <div class="sec-label">考情概览</div>
+        <h2>考题、题型、目标与重难点</h2>
+        <table class="goals">
+          <tr><th>考题</th><td>一元函数导数的计算</td></tr>
+          <tr><th>题型</th><td>选择题</td></tr>
+          <tr><th>目标</th>
+            <td>① 掌握导数的四则运算法则和复合函数的求导法则，掌握基本初等函数的导数公式．了解微分的四则运算法则和一阶微分形式的不变性，会求函数的微分．<br>
+            ② 了解高阶导数的概念，会求简单函数的高阶导数．<br>
+            ③ 会求分段函数的导数，会求隐函数和由参数方程所确定的函数（仅数学一、数学二）以及反函数的导数．</td></tr>
+          <tr><th>重难点</th><td>求复合函数的导数，分段函数的导数，隐函数的导数</td></tr>
+        </table>
+      </section>
+
+      <!-- ═══════════ 知识结构总览 ═══════════ -->
+      <section class="card" id="s0" data-num="导">
+        <div class="sec-label">Structure</div>
+        <h2>知识结构总览</h2>
+        <div class="fbox"><div class="ftitle">本讲知识框架</div>
+          <ul>
+            <li><b>基本求导公式</b> — 熟记全部基本初等函数的导数公式</li>
+            <li><b>四则运算</b> — 和差积商的求导法则</li>
+            <li><b>复合函数的导数与微分形式不变性</b> — 链式求导法则</li>
+            <li><b>分段函数的导数</b> — 分段点用定义，非分段点用公式</li>
+            <li><b>反函数的导数</b> — $\varphi'(y) = \frac{1}{f'(x)}$</li>
+            <li><b>隐函数求导法</b> — 方程两边对 $x$ 求导</li>
+            <li><b>参数方程所确定的函数的导数</b> — $\frac{dy}{dx}=\frac{dy/dt}{dx/dt}$（仅数一、数二）</li>
+            <li><b>对数求导法</b> — 多项相乘相除先取对数</li>
+            <li><b>幂指函数求导法</b> — 化为 $e^{v(x)\ln u(x)}$</li>
+            <li><b>高阶导数</b> — 三种方法：归纳法、莱布尼茨公式、泰勒展开式</li>
+          </ul></div>
+        <div class="note note-blue">
+          <div class="n-icon"></div>
+          <div class="n-body"><strong>引言</strong>&ensp;参数方程所确定的函数的导数在实际问题中很常见，是考研的必考题！</div>
+        </div>
+      </section>
+
+      <!-- ═══════════ 一、基本求导公式 ═══════════ -->
+      <section class="card" id="s1" data-num="01">
+        <div class="sec-label">Section One</div>
+        <h2>基本求导公式</h2>
+        <p>以下公式要熟记。</p>
+        <ul>
+          <li>$(x^\alpha)' = \alpha x^{\alpha-1}$（$\alpha$ 为常数），$\alpha$ 拿下来</li>
+          <li>$(a^x)' = a^x \ln a$（$a>0$，$a\neq 1$），$(e^x)' = e^x$</li>
+          <li>$(\log_a x)' = \dfrac{1}{x\ln a}$（$a>0$，$a\neq 1$）</li>
+        </ul>
+        <p>根据规律得：$(a^x)^{(n)} = a^x (\ln a)^n$，$(e^x)^{(n)} = e^x$（类似地，后面的高阶导数也可以用归纳法去推导）</p>
+
+        
+$$(\ln|x|)' = \frac{1}{x}\ (x\neq 0)，\text{视绝对值符号而不见！}$$
+
+
+        <p>复合函数：$[\ln|u(x)|]' = \dfrac{u'(x)}{u(x)}$</p>
+
+        <div class="fbox"><div class="ftitle">三角函数求导公式</div>
+          <p>$(\sin x)' = \cos x$，$(\cos x)' = -\sin x$</p>
+          <p>$(\tan x)' = \sec^2 x$，$(\cot x)' = -\csc^2 x$</p>
+          <p>$(\sec x)' = \sec x\tan x$，$(\csc x)' = -\csc x\cot x$</p></div>
+
+        <div class="fbox"><div class="ftitle">反三角函数求导公式</div>
+          <p>$(\arcsin x)' = \dfrac{1}{\sqrt{1-x^2}}$，$(\arccos x)' = -\dfrac{1}{\sqrt{1-x^2}}$</p>
+          <p>$(\arctan x)' = \dfrac{1}{1+x^2}$，$(\operatorname{arccot} x)' = -\dfrac{1}{1+x^2}$</p></div>
+
+        <div class="fbox"><div class="ftitle">特殊求导公式</div>
+          <p>$[\ln(x+\sqrt{x^2+1})]' = \dfrac{1}{\sqrt{x^2+1}}$</p>
+          <p>$[\ln(x+\sqrt{x^2-1})]' = \dfrac{1}{\sqrt{x^2-1}}$</p></div>
+      </section>
+
+      <!-- ═══════════ 二、四则运算 ═══════════ -->
+      <section class="card" id="s2" data-num="02">
+        <div class="sec-label">Section Two</div>
+        <h2>四则运算</h2>
+        <p>若以下函数均可导，则加减的导数 = 导数的加减。</p>
+
+        <h3>和、差的导数（微分）</h3>
+        <p>$[u(x)\pm v(x)]' = u'(x)\pm v'(x)$，$\mathrm{d}[u(x)\pm v(x)] = \mathrm{d}[u(x)]\pm\mathrm{d}[v(x)]$</p>
+
+        <h3>积的导数（微分）</h3>
+        <p>$[u(x)v(x)]' = u'(x)v(x) + u(x)v'(x)$</p>
+        <p>$\to$ 乘积的导数 = 前导 × 后不动 + 前不动 × 后导</p>
+        <p>$\mathrm{d}[u(x)v(x)] = u(x)\mathrm{d}[v(x)] + v(x)\mathrm{d}[u(x)]$</p>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <strong>注</strong>
+            <p>(1) 函数乘积求导公式的证明，设 $f(x)=u(x)v(x)$（2015年考研考过）：</p>
+            $$f'(x) = [u(x)v(x)]' = \lim_{\Delta x\to 0}\frac{u(x+\Delta x)v(x+\Delta x)-u(x)v(x)}{\Delta x}$$
+            $$= \lim_{\Delta x\to 0}\frac{u(x+\Delta x)-u(x)}{\Delta x}\cdot v(x+\Delta x) + \lim_{\Delta x\to 0}\frac{v(x+\Delta x)-v(x)}{\Delta x}\cdot u(x) = u'(x)v(x) + u(x)v'(x)$$
+            <p>(2) $[u(x)v(x)w(x)]' = u'(x)v(x)w(x) + u(x)v'(x)w(x) + u(x)v(x)w'(x)$，如果遇到因式超过三个的式子一般不要直接求导，而要另谋他法。公式巧记：3个人排一排，第一个人一巴掌加中间人一巴掌再加最后一人一巴掌。</p>
+          </div>
+        </div>
+
+        <h3>商的导数（微分）</h3>
+        <p>$\left[\dfrac{u(x)}{v(x)}\right]' = \dfrac{u'(x)v(x)-u(x)v'(x)}{[v(x)]^2}$，$v(x)\neq 0$</p>
+        <p>$\mathrm{d}\!\left[\dfrac{u(x)}{v(x)}\right] = \dfrac{v(x)\mathrm{d}[u(x)]-u(x)\mathrm{d}[v(x)]}{[v(x)]^2}$</p>
+
+        <h3>巩固</h3>
+        <p>$(u\pm v)' = u'\pm v'$，$(uv)' = u'v + uv'$</p>
+
+        <!-- 例 4.1 -->
+        <div class="example" id="e1">
+          <div class="example-head">
+            <span class="ex-title">例 4.1</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e1"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $f(x)=\displaystyle\prod_{n=1}^{100}\left(\tan\frac{\pi x^n}{4}-n\right)$，则 $f'(1)=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$-\dfrac{\pi\cdot 99!}{2}$。</div>
+              </div>
+              <p><b>分析：</b>此题是100项相乘！若用乘法求导公式计算，计算量十分大。如果因式超过3项，不要直接求导，另寻他法。把它转化为两项相乘，往"经典形式"转化。</p>
+              <p><b>解：</b>本题的研究对象 $f(x)$ 是多因式相乘，如果直接对其使用导数定义或者先求导再代值，都比较麻烦。本题希望考生发现，当把 $x=1$ 代入每个因式后，只有第一项 $\tan\frac{\pi}{4}-1=0$，而其余所有项都不等于0，抓住第一项这个"特立独行"的主要条件，记 $g(x)=\prod_{n=2}^{100}\left(\tan\frac{\pi x^n}{4}-n\right)$，于是</p>
+              $$f(x) = \underbrace{\left(\tan\frac{\pi x}{4}-1\right)}_{u}\cdot \underbrace{g(x)}_{v}$$
+              <p>故</p>
+              $$f'(x) = \sec^2\frac{\pi x}{4}\cdot\frac{\pi}{4}\cdot g(x) + \left(\tan\frac{\pi x}{4}-1\right)\cdot g'(x)$$
+              $$f'(1) = \frac{\pi}{4}\sec^2\frac{\pi}{4}\cdot g(1) = -\frac{\pi\cdot 99!}{2}$$
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;多因式相乘的题目不要直接用乘法求导公式计算，而是巧妙地变化为"经典形式"再去算。</div>
+              </div>
+              <p>∅公式 $(\tan x)' = \sec^2 x$。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 三、复合函数的导数与微分形式不变性 ═══════════ -->
+      <section class="card" id="s3" data-num="03">
+        <div class="sec-label">Section Three</div>
+        <h2>复合函数的导数与微分形式不变性</h2>
+        <p>微分不变性是微分学中最重要的计算方法，要认识规则，严守规则。</p>
+        <p>设 $u=g(x)$ 在点 $x$ 处可导，$y=f(u)$ 在点 $u=g(x)$ 处可导，则</p>
+        $$\{f[g(x)]\}' = f'[g(x)]g'(x)$$
+        $$\{f[g(x)]\}' = \frac{\mathrm{d}\{f[g(x)]\}}{\mathrm{d}x} = \frac{\mathrm{d}\{f[g(x)]\}}{\mathrm{d}[g(x)]}\cdot\frac{\mathrm{d}[g(x)]}{\mathrm{d}x} = f'[g(x)]\cdot g'(x)$$
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><strong>注</strong>&ensp;$\{f[g(x)]\}'$ 代表对 $x$ 求导，而 $f'[g(x)]$ 代表对中间变量求导，要看清楚求导符号的位置，不要弄错了。</div>
+        </div>
+
+        <p><b>一元复合函数求导规则（链式求导法则）：</b></p>
+        <p>$f \to u \to x$：$\{f[g(x)]\}' = f'(u)\cdot u' = f'[g(x)]\cdot g'(x)$</p>
+        <p>再来一层：$f\to u\to v\to x$：$f'_x\{u[v(x)]\} = f'_u\cdot u'_v\cdot v'_x$</p>
+        <p>考试最多3层，对于多元函数的链式求导法则后面会讲！</p>
+
+        <p><b>微分形式的不变性：</b></p>
+        $$\mathrm{d}\{f[g(x)]\} = f'[g(x)]g'(x)\mathrm{d}x = f'[g(x)]\mathrm{d}[g(x)]$$
+        <p>无论 $u$ 是中间变量还是自变量，$\mathrm{d}y = f'(u)\mathrm{d}u$ 都成立。</p>
+
+        <!-- 例 4.2 -->
+        <div class="example" id="e2">
+          <div class="example-head">
+            <span class="ex-title">例 4.2</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e2"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $y = \ln(x + \sqrt{x^2 + a^2})$（$a\neq 0$），求 $y'\big|_{x=0}$。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$\dfrac{1}{|a|}\ (a\neq 0)$。</div>
+              </div>
+              <p><b>分析：</b>当 $a=1$ 时，就是反双曲正弦函数。本题是复合函数，外层 $y=\ln u$，内层 $u=x+\sqrt{x^2+a^2}$。所求的导数等于外层导数乘以内层导数。</p>
+              <p><b>解：</b>因为</p>
+              $$\begin{aligned}y' &= \frac{1}{x+\sqrt{x^2+a^2}}\cdot(x+\sqrt{x^2+a^2})'\\&= \frac{1}{x+\sqrt{x^2+a^2}}\left[1+\frac{1}{2\sqrt{x^2+a^2}}\cdot(x^2+a^2)'\right]\\&= \frac{1}{x+\sqrt{x^2+a^2}}\left(1+\frac{x}{\sqrt{x^2+a^2}}\right) = \frac{1}{\sqrt{x^2+a^2}}\end{aligned}$$
+              <p>所以 $y'\big|_{x=0} = \dfrac{1}{|a|}\ (a\neq 0)$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;对于复合函数的求导，直接使用链式求导法则。</div>
+              </div>
+              <p>∅公式 $(\ln x)' = \frac{1}{x}$，$(\sqrt{x^2+a^2})' = \frac{1}{2}\frac{1}{\sqrt{x^2+a^2}}\cdot 2x$。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 例 4.3 -->
+        <div class="example" id="e3">
+          <div class="example-head">
+            <span class="ex-title">例 4.3</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $f(x)=\begin{cases}\ln\sqrt{x},&x\geq 1,\\2x-1,&x<1,\end{cases}$ 且 $y=f[f(x)]$，则 $\left.\dfrac{dy}{dx}\right|_{x=e}=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$\dfrac{1}{e}$。</div>
+              </div>
+              <p><b>分析：</b>本题是分段函数和复合函数的综合，不要盲目地先求出 $f[f(x)]$ 的表达式，应先看看对应的求导表达式是什么。</p>
+              <p><b>解：</b>因为</p>
+              $$\left.\frac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=e} = f'[f(x)]f'(x)\big|_{x=e} = f'[f(e)]f'(e)$$
+              <p>其中 $f(e) = \ln\sqrt{x}\big|_{x=e} = \frac{1}{2}$，$f'[f(e)] = f'\left(\frac{1}{2}\right) = (2x-1)'\big|_{x=\frac{1}{2}} = 2$，$f'(e) = (\ln\sqrt{x})'\big|_{x=e} = \frac{1}{2e}$，</p>
+              <p>所以 $\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=e} = 2\cdot\dfrac{1}{2e} = \dfrac{1}{e}$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;本题求的是某一点的导数值，不是求导函数，所以无须先求 $f[f(x)]$ 的表达式。</div>
+              </div>
+              <p>∅公式 $\{f[f(x)]\}' = f'[f(x)]\cdot f'(x)$。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 例 4.4 -->
+        <div class="example" id="e4">
+          <div class="example-head">
+            <span class="ex-title">例 4.4</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e4"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $y = e^{\sin(\ln x)}$，求 $\mathrm{d}y$ 及 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$\mathrm{d}y = e^{\sin(\ln x)}\cos(\ln x)\dfrac{1}{x}\mathrm{d}x$，$\dfrac{\mathrm{d}y}{\mathrm{d}x} = e^{\sin(\ln x)}\cos(\ln x)\dfrac{1}{x}$。</div>
+              </div>
+              <p><b>分析：</b>本题是函数求导的题目，可以直接用复合函数的链式求导法则，先求导数，后求微分。也可以用微分形式不变性先求微分，再求导。</p>
+              <p><b>解：</b>由一阶微分形式的不变性，得</p>
+              $$\begin{aligned}\mathrm{d}[e^{\sin(\ln x)}] &= e^{\sin(\ln x)}\mathrm{d}[\sin(\ln x)]\\&= e^{\sin(\ln x)}\cos(\ln x)\mathrm{d}(\ln x)\\&= e^{\sin(\ln x)}\cos(\ln x)\frac{1}{x}\mathrm{d}x\end{aligned}$$
+              <p>所以 $\mathrm{d}y = e^{\sin(\ln x)}\cos(\ln x)\dfrac{1}{x}\mathrm{d}x$，$\dfrac{\mathrm{d}y}{\mathrm{d}x} = e^{\sin(\ln x)}\cos(\ln x)\dfrac{1}{x}$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;求微分的题目可以选择用链式求导法则，也可以选择用一阶微分形式不变性处理。</div>
+              </div>
+              <p>∅公式 $(e^x)'=e^x$，$(\sin x)'=\cos x$，$(\ln x)'=\frac{1}{x}$。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 四、分段函数的导数 ═══════════ -->
+      <section class="card" id="s4" data-num="04">
+        <div class="sec-label">Section Four</div>
+        <h2>分段函数的导数</h2>
+        <p>设 $f(x)=\begin{cases}f_1(x),&x\geq x_0\\f_2(x),&x<x_0\end{cases}$，其中 $f_1(x)$，$f_2(x)$ 分别在 $x>x_0$，$x<x_0$ 时可导，则：</p>
+        <ol>
+          <li>在分段点 $x_0$ 处用导数定义求导：$f'_+(x_0)=\lim\limits_{x\to x_0^+}\dfrac{f_1(x)-f(x_0)}{x-x_0}$，$f'_-(x_0)=\lim\limits_{x\to x_0^-}\dfrac{f_2(x)-f(x_0)}{x-x_0}$。根据 $f'_+(x_0)$ 是否等于 $f'_-(x_0)$ 来判定 $f'(x_0)$；</li>
+          <li>在非分段点用导数公式求导，即 $x>x_0$ 时，$f'(x)=f_1'(x)$；$x<x_0$ 时，$f'(x)=f_2'(x)$。</li>
+        </ol>
+
+        <!-- 例 4.5 -->
+        <div class="example" id="e5">
+          <div class="example-head">
+            <span class="ex-title">例 4.5</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e5"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $y = \ln|x|$，$x\neq 0$，求 $y'$。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$y' = \dfrac{1}{x}\ (x\neq 0)$。</div>
+              </div>
+              <p><b>分析：</b>$x=0$ 是无定义点，无定义自然不连续，不连续一定不可导，所以只需要讨论 $x\neq 0$ 时的导数即可。加绝对值的函数无法直接求导，需要先去绝对值将其写成分段函数。</p>
+              <p><b>解：</b>$y=\ln|x|=\begin{cases}\ln x,&x>0,\\\ln(-x),&x<0.\end{cases}$</p>
+              <p>当 $x>0$ 时，$y'=(\ln x)'=\frac{1}{x}$；</p>
+              <p>当 $x<0$ 时，$y'=[\ln(-x)]'=\frac{1}{-x}\cdot(-x)'=\frac{1}{-x}\cdot(-1)=\frac{1}{x}$。</p>
+              <p>因此 $y'=(\ln|x|)'=\frac{1}{x}\ (x\neq 0)$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;对含绝对值的函数求导，先将其写成分段函数，然后在分段点处有定义用导数定义求导，无定义不用求，非分段点用导数公式求导。</div>
+              </div>
+              <div class="note warn">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>注</strong>&ensp;$\ln|x|$ 求导时，可视"绝对值符号"而不见。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 例 4.6 -->
+        <div class="example" id="e6">
+          <div class="example-head">
+            <span class="ex-title">例 4.6</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e6"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $y = |xe^{-x}|$，求 $y''$。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$y'' = \begin{cases}e^{-x}(2-x),&x<0,\\e^{-x}(x-2),&x>0.\end{cases}$（$x=0$ 处不可导）</div>
+              </div>
+              <p><b>分析：</b>带绝对值的题目是考研的热点，需要去绝对值写成分段函数的形式。$e^{-x}>0$，所以去绝对值只看 $x$ 的正负。本题是求二阶导，所以应该先去分析一阶导的情形。</p>
+              <p><b>解：</b>$y$ 的表达式含有绝对值符号，可知其为分段函数，$x=0$ 为其分段点，则</p>
+              $$y = |xe^{-x}| = \begin{cases}-xe^{-x},&x<0,\\xe^{-x},&x\geq 0,\end{cases}$$
+              <p>所以 $y' = \begin{cases}e^{-x}(x-1),&x<0,\\e^{-x}(1-x),&x>0.\end{cases}$</p>
+              <p>而 $y'_-(0) = \lim\limits_{x\to 0^-}\dfrac{-xe^{-x}}{x} = -1$，$y'_+(0) = \lim\limits_{x\to 0^+}\dfrac{xe^{-x}}{x} = 1$，</p>
+              <p>可知 $y$ 在 $x=0$ 处不可导。所以</p>
+              $$y'' = \begin{cases}e^{-x}(2-x),&x<0,\\e^{-x}(x-2),&x>0.\end{cases}$$
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 五、反函数的导数 ═══════════ -->
+      <section class="card" id="s5" data-num="05">
+        <div class="sec-label">Section Five</div>
+        <h2>反函数的导数</h2>
+        <p>设 $y=f(x)$ 为单调、可导函数，且 $f'(x)\neq 0$，则存在反函数 $x=\varphi(y)$，且 $\dfrac{\mathrm{d}x}{\mathrm{d}y} = \dfrac{1}{\frac{\mathrm{d}y}{\mathrm{d}x}}$，即 $\varphi'(y) = \dfrac{1}{f'(x)}$。</p>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <strong>注</strong>&ensp;(1) 设 $y=\arcsin x$，$-1<x<1$。由 $y=\arcsin x$，得反函数 $x=\sin y$，$y\in(-\frac{\pi}{2},\frac{\pi}{2})$。根据反函数求导公式，得
+            $$(\arcsin x)' = \frac{1}{(\sin y)'} = \frac{1}{\cos y} = \frac{1}{\sqrt{1-\sin^2 y}} = \frac{1}{\sqrt{1-x^2}}\ (-1<x<1)$$
+          </div>
+        </div>
+
+        <h3>反函数的二阶导数（重要）</h3>
+        <p>在 $y=f(x)$ 单调，且二阶可导的情况下，若 $f'(x)\neq 0$，则存在反函数 $x=\varphi(y)$，记 $f'(x)=y'_x$，$\varphi'(y)=x'_y$，则有：</p>
+        $$x'_y = \frac{1}{y'_x}$$
+        $$x''_{yy} = -\frac{y''_{xx}}{(y'_x)^3}$$
+        <p>反过来，$y''_{xx} = -\dfrac{x''_{yy}}{(x'_y)^3}$。</p>
+
+        <!-- 例 4.7 -->
+        <div class="example" id="e7">
+          <div class="example-head">
+            <span class="ex-title">例 4.7</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e7"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>当 $x>0$ 时，设 $y=f(x)=3x^2+e^x$ 有反函数 $x=\varphi(y)$，则 $\varphi''(3+e)=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$-\dfrac{1}{(6+e)^2}$。</div>
+              </div>
+              <p><b>分析：</b>本题若想得式子 $x=\varphi(y)$ 比较困难，它考查的是反函数求二阶导数知识，可以直接用公式 $\varphi''(y)=-\frac{f''(x)}{[f'(x)]^3}$。注意当 $y=3+e$ 时，$x=1$。</p>
+              <p><b>解：</b>当 $f(x)=3x^2+e^x=3+e$ 时，有 $x=1$，于是</p>
+              $$\left.\varphi''(y)\right|_{y=3+e} = -\left.\frac{f''(x)}{[f'(x)]^3}\right|_{x=1} = -\left.\frac{6+e^x}{(6x+e^x)^3}\right|_{x=1} = -\frac{1}{(6+e)^2}$$
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;求反函数的二阶导数，可熟记公式，直接套公式即可。</div>
+              </div>
+              <p>∅公式 $y=f(x)$，$x=\varphi(y)$，$\varphi''(y)=-\dfrac{f''(x)}{[f'(x)]^3}$。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 六、隐函数求导法 ═══════════ -->
+      <section class="card" id="s6" data-num="06">
+        <div class="sec-label">Section Six</div>
+        <h2>隐函数求导法（实际问题中常见，要掌握好方法）</h2>
+        <p>设函数 $y=y(x)$ 是由方程 $F(x,y)=0$ 确定的可导函数，则：</p>
+        <ol>
+          <li>方程 $F(x,y)=0$ 两边对自变量 $x$ 求导，注意 $y=y(x)$，即将 $y$ 看作中间变量，得到一个关于 $y'$ 的方程；（$F[x,y(x)]=0$ 涉及复合求导！）</li>
+          <li>解该方程便可求出 $y'$。</li>
+        </ol>
+
+        <!-- 例 4.8 -->
+        <div class="example" id="e8">
+          <div class="example-head">
+            <span class="ex-title">例 4.8</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e8"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $y=y(x)$ 由方程 $y^3+xy^2+x^2y+6=0$ 确定，且 $y'(1)=0$，求 $y''(1)$ 的值。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$\dfrac{4}{9}$。</div>
+              </div>
+              <p><b>分析：</b>该方程不容易得到显式 $y=y(x)$，但仍可以求导。只要方程两边对 $x$ 求导即可！</p>
+              <p><b>解：</b>在 $y^3+xy^2+x^2y+6=0$ 两边关于 $x$ 求导，得</p>
+              $$3y^2y'+y^2+2xyy'+2xy+x^2y'=0$$
+              <p>由 $y'(1)=0$，得 $y^2(1)+2\cdot 1\cdot y(1)=0$，解得 $y(1)=-2$ 或 $y(1)=0$（不满足题目所给方程，舍去）。</p>
+              <p>在 $3y^2y'+y^2+2xyy'+2xy+x^2y'=0$ 两边关于 $x$ 求导，得</p>
+              $$(3y^2+2xy+x^2)y''+2(3y+x)(y')^2+4(y+x)y'+2y=0$$
+              <p>代入 $x=1$，$y(1)=-2$ 与 $y'(1)=0$，解得 $y''(1)=\dfrac{4}{9}$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;隐函数求导，直接两边对 $x$ 求导，注意复合结构。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 七、参数方程所确定的函数的导数 ═══════════ -->
+      <section class="card" id="s7" data-num="07">
+        <div class="sec-label">Section Seven</div>
+        <h2>参数方程所确定的函数的导数（在实际问题中用得最多）</h2>
+        <p>设函数 $y=y(x)$ 由参数方程 $\begin{cases}x=\varphi(t),\\y=\psi(t)\end{cases}$ 确定，其中 $t$ 是参数，且 $\varphi(t),\psi(t)$ 均可导，$\varphi'(t)\neq 0$，则</p>
+        $$\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t} = \frac{\psi'(t)}{\varphi'(t)}$$
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <strong>注</strong>&ensp;由参数方程确定的函数的二阶导数（不要背）：
+            $$\frac{\mathrm{d}^2y}{\mathrm{d}x^2} = \frac{\mathrm{d}(\mathrm{d}y/\mathrm{d}x)}{\mathrm{d}x} = \frac{\mathrm{d}[w(t)]/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t} = \frac{w'(t)}{\varphi'(t)}$$
+            $$\frac{\mathrm{d}^2y}{\mathrm{d}x^2} = \frac{\psi''(t)\varphi'(t) - \psi'(t)\varphi''(t)}{[\varphi'(t)]^3}$$
+          </div>
+        </div>
+
+        <!-- 例 4.9 -->
+        <div class="example" id="e9">
+          <div class="example-head">
+            <span class="ex-title">例 4.9</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e9"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $y=y(x)$ 由参数方程 $\begin{cases}x=\sin t,\\y=t\sin t+\cos t\end{cases}$ 确定，则 $\left.\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}\right|_{t=\frac{\pi}{4}}=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$\sqrt{2}$。</div>
+              </div>
+              <p><b>分析：</b>本题是参数方程求导，将 $\frac{\mathrm{d}y}{\mathrm{d}x}$ 转化为 $\frac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}=t$，二阶导 $\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)\cdot\frac{\mathrm{d}t}{\mathrm{d}x}$。</p>
+              <p><b>解：</b>因为</p>
+              $$\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t} = t$$
+              $$\frac{\mathrm{d}^2y}{\mathrm{d}x^2} = \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)\cdot\frac{\mathrm{d}t}{\mathrm{d}x} = \frac{1}{\cos t}$$
+              <p>所以 $\left.\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}\right|_{t=\frac{\pi}{4}} = \dfrac{1}{\cos\frac{\pi}{4}} = \sqrt{2}$。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><strong>注</strong>&ensp;参数方程求导的题目与其他知识综合考查，提升难度。</div>
+        </div>
+
+        <!-- 例 4.10 -->
+        <div class="example" id="e10">
+          <div class="example-head">
+            <span class="ex-title">例 4.10</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e10"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $y=y(x)$ 由 $\begin{cases}x=\arctan t,\\2y-ty^2+e^t=5\end{cases}$ 所确定，则 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$\dfrac{(y^2-e^t)(1+t^2)}{2(1-ty)}$。</div>
+              </div>
+              <p><b>分析：</b>本题是参数方程的求导，第二个方程 $2y-ty^2+e^t=5$ 是 $y$ 关于 $t$ 的隐函数，直接两端对 $t$ 求导得 $\mathrm{d}y/\mathrm{d}t$，然后利用参数方程的求导公式。</p>
+              <p><b>解：</b>$\dfrac{\mathrm{d}x}{\mathrm{d}t} = \dfrac{1}{1+t^2}$，</p>
+              <p>由 $2\dfrac{\mathrm{d}y}{\mathrm{d}t} - y^2 - 2ty\dfrac{\mathrm{d}y}{\mathrm{d}t} + e^t = 0$，得 $\dfrac{\mathrm{d}y}{\mathrm{d}t} = \dfrac{y^2-e^t}{2(1-ty)}$，</p>
+              <p>因而 $\dfrac{\mathrm{d}y}{\mathrm{d}x} = \dfrac{(y^2-e^t)(1+t^2)}{2(1-ty)}$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;本题是一个综合型求导题目，根据它的类型套用相应公式！</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 八、对数求导法 ═══════════ -->
+      <section class="card" id="s8" data-num="08">
+        <div class="sec-label">Section Eight</div>
+        <h2>对数求导法</h2>
+        <p>对于多项相乘、相除、开方、乘方的式子，一般先取对数再求导。实际问题中出现多项相乘、相除等问题利用对数，将乘除变成加减。</p>
+        <p>设 $y=f(x)\ (f(x)>0)$，则：</p>
+        <ol>
+          <li>等式两边取对数，得 $\ln y = \ln f(x)$；</li>
+          <li>两边对自变量 $x$ 求导（同样注意 $y=f(x)$，即将 $y$ 看作中间变量），得 $\dfrac{1}{y}y' = [\ln f(x)]'$，则 $y' = \dfrac{y f'(x)}{f(x)}$。复杂的表达式转化为简单的表达式运算。</li>
+        </ol>
+
+        <!-- 例 4.11 -->
+        <div class="example" id="e11">
+          <div class="example-head">
+            <span class="ex-title">例 4.11</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e11"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $y=y(x)$ 由方程 $xe^{f(y)} = e^y\ln 2$ 确定，其中 $f$ 具有二阶导数，且 $f'\neq 1$，则 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$-\dfrac{[1-f'(y)]^2-f''(y)}{x^2[1-f'(y)]^3}$。</div>
+              </div>
+              <p><b>分析：</b>本题中有"$e^{f(y)}$""$e^y$"这种复杂的形式，可以考虑两边取对数。经分析可知 $e^y\ln 2>0$，所以 $x>0$，满足取对数条件。</p>
+              <p><b>解：</b>方程 $xe^{f(y)} = e^y\ln 2$ 两端取对数，得 $\ln x + f(y) = y + \ln(\ln 2)$。两端关于 $x$ 求导，得 $\dfrac{1}{x} + f'(y)\cdot y' = y'$，两端继续关于 $x$ 求导，得 $-\dfrac{1}{x^2} + f''(y)\cdot(y')^2 + f'(y)\cdot y'' = y''$，由此可得</p>
+              $$y'' = -\frac{[1-f'(y)]^2 - f''(y)}{x^2[1-f'(y)]^3}$$
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;对于多项式相乘、相除、开方、乘方的式子，先取对数将形式复杂的表达式化为形式简单的表达式，再去求导。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 九、幂指函数求导法 ═══════════ -->
+      <section class="card" id="s9" data-num="09">
+        <div class="sec-label">Section Nine</div>
+        <h2>幂指函数求导法</h2>
+        <p>对于 $u(x)^{v(x)}\ (u(x)>0$，且 $u(x)\neq 1)$，除了用上面的对数求导法外，还可以先化成指数函数</p>
+        $$u(x)^{v(x)} = e^{v(x)\ln u(x)}$$
+        <p>然后求导，得</p>
+        $$[u(x)^{v(x)}]' = [e^{v(x)\ln u(x)}]' = u(x)^{v(x)}\left[v'(x)\ln u(x) + v(x)\cdot\frac{u'(x)}{u(x)}\right]$$
+        <p>（公式不要记，直接求导。）</p>
+
+        <!-- 例 4.12 -->
+        <div class="example" id="e12">
+          <div class="example-head">
+            <span class="ex-title">例 4.12</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e12"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求函数 $y=x^x\ (x>0)$ 的导数。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$y' = x^x(1+\ln x)\ (x>0)$。</div>
+              </div>
+              <p><b>分析：</b>$x^x$ 是典型的幂指函数，将 $x^x$ 化为 $e^{x\ln x}$，再去求导。</p>
+              <p><b>解：</b></p>
+              $$\begin{aligned}y' &= (x^x)' = (e^{x\ln x})'\\&= e^{x\ln x}(x\ln x)'\\&= x^x(1+\ln x)\ (x>0)\end{aligned}$$
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;遇到幂指函数，先化成指数函数，转化为简单的复合函数再去求导。</div>
+              </div>
+              <p>∅公式 $(x\ln x)' = \ln x + 1$。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 例 4.13 -->
+        <div class="example" id="e13">
+          <div class="example-head">
+            <span class="ex-title">例 4.13</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e13"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求函数 $y=x^{\frac{1}{x}}\ (x>0)$ 的导数。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$y' = x^{\frac{1}{x}-2}(1-\ln x)\ (x>0)$。</div>
+              </div>
+              <p><b>分析：</b>$x^{\frac{1}{x}}$ 是幂指函数，将 $x^{\frac{1}{x}}$ 化为 $e^{\frac{1}{x}\ln x}$，再去求导。</p>
+              <p><b>解：</b></p>
+              $$\begin{aligned}y' &= (x^{\frac{1}{x}})' = (e^{\frac{1}{x}\ln x})'\\&= e^{\frac{1}{x}\ln x}\left(-\frac{1}{x^2}\cdot\ln x + \frac{1}{x}\cdot\frac{1}{x}\right)\\&= x^{\frac{1}{x}-2}(1-\ln x)\ (x>0)\end{aligned}$$
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;遇到幂指函数，先化成指数函数，转化为简单的复合函数再去求导。</div>
+              </div>
+              <p>∅公式 $(\frac{1}{x}\ln x)' = -\frac{1}{x^2}\ln x + \frac{1}{x^2}$。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 十、高阶导数 ═══════════ -->
+      <section class="card" id="s10" data-num="10">
+        <div class="sec-label">Section Ten</div>
+        <h2>高阶导数</h2>
+        <p>求高阶导数主要有<b>三种方法</b>——不同问题选择不同的方法，题型具有灵活性！是考研数学中一个区分度较高的题型。</p>
+
+        <h3 id="s10-1">(1) 归纳法</h3>
+        <p>逐次求导，探索规律，得出通式。</p>
+
+        <!-- 例 4.14 -->
+        <div class="example" id="e14">
+          <div class="example-head">
+            <span class="ex-title">例 4.14</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e14"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求 $y=\sin x$ 的 $n$ 阶导数。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$(\sin x)^{(n)} = \sin\!\left(x + n\cdot\dfrac{\pi}{2}\right),\ n=1,2,\cdots$</div>
+              </div>
+              <p><b>分析：</b>当不知道高阶求导公式时，只能逐阶求导，本题还需要借助于三角函数的诱导公式，写成同名下的三角函数形式，再去探索规律。</p>
+              <p><b>解：</b>想到 $\cos x = \sin\!\left(x+\frac{\pi}{2}\right)$，则有</p>
+              $$y' = (\sin x)' = \cos x = \sin\!\left(x+\frac{\pi}{2}\right)$$
+              $$y'' = \left[\sin\!\left(x+\frac{\pi}{2}\right)\right]' = \cos\!\left(x+\frac{\pi}{2}\right) = \sin\!\left(x+2\cdot\frac{\pi}{2}\right)$$
+              $$y''' = \sin\!\left(x+3\cdot\frac{\pi}{2}\right)$$
+              <p>于是 $y^{(n)} = \sin\!\left(x+n\cdot\frac{\pi}{2}\right)$，即 $(\sin x)^{(n)} = \sin\!\left(x+n\cdot\frac{\pi}{2}\right)$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;在没有相应的高阶公式情况下，可以逐阶求导，探索规律，写出通项的表达式。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <h4>常用高阶导数（$n$ 为正整数）</h4>
+        <div class="fbox"><div class="ftitle">常用高阶导数公式</div>
+          <p>$(e^{ax+b})^{(n)} = a^n e^{ax+b}$</p>
+          <p>$[\sin(ax+b)]^{(n)} = a^n\sin\!\left(ax+b+\dfrac{n\pi}{2}\right)$</p>
+          <p>$[\cos(ax+b)]^{(n)} = a^n\cos\!\left(ax+b+\dfrac{n\pi}{2}\right)$</p>
+          <p>$[\ln(ax+b)]^{(n)} = (-1)^{n-1}a^n\dfrac{(n-1)!}{(ax+b)^n}$</p>
+          <p>$\left(\dfrac{1}{ax+b}\right)^{(n)} = (-1)^n a^n\dfrac{n!}{(ax+b)^{n+1}}$</p></div>
+        <p style="color:var(--text-dim);font-size:.82rem">考生若能记住这些式子，那是最好的。若记不住，学会推导的方式，在考试中快速计算出来，也是可以的。</p>
+
+        <!-- 例 4.15 -->
+        <div class="example" id="e15">
+          <div class="example-head">
+            <span class="ex-title">例 4.15</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e15"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $y=\dfrac{1-x}{1+x}$，则 $y^{(n)}(0)=$（ ）。
+            (A) $(-1)^n 2\cdot n!$ &emsp; (B) $-2^n\cdot n!$ &emsp; (C) $2^n\cdot (n-1)!$ &emsp; (D) $-2^n\cdot (n-1)!$</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>选 (A)。</div>
+              </div>
+              <p><b>分析：</b>本题不能直接用常用高阶导数公式，可考虑先转化为有常用高阶导数公式的式子。因 $y=\frac{1-x}{1+x} = -1+\frac{2}{1+x}$。</p>
+              <p><b>解：</b>由于 $y=\dfrac{1-x}{1+x} = -1+\dfrac{2}{1+x} = 2(1+x)^{-1}-1$，套公式得</p>
+              $$y^{(n)} = (-1)^n 2\cdot n!(1+x)^{-(n+1)}$$
+              <p>因此 $y^{(n)}(0) = (-1)^n 2\cdot n!$。故选 (A)。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;不能直接套用常用高阶导数公式的题目，可考虑先转化为有常用高阶导数公式的函数。</div>
+              </div>
+              <p>∅公式 $\left(\frac{1}{1+x}\right)^{(n)} = (-1)^n\frac{n!}{(x+1)^{n+1}}$。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 例 4.16 -->
+        <div class="example" id="e16">
+          <div class="example-head">
+            <span class="ex-title">例 4.16</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e16"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>已知函数 $f(x)$ 具有任意阶导数，且 $f'(x)=[f(x)]^2$，其中 $n$ 为正整数，则 $f^{(n)}(x)=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$n![f(x)]^{n+1}$。</div>
+              </div>
+              <p><b>分析：</b>本题为抽象函数求导，给出关系式，可考虑用好该关系式，逐次求导，探索规律。若是解答题，探索规律后应给出相应数学归纳法的证明，若是客观题，不必给出证明。</p>
+              <p><b>解：</b>$f'(x)=[f(x)]^2$ 两边同时对 $x$ 求导，得</p>
+              $$f''(x) = 2f(x)f'(x) = 2[f(x)]^3$$
+              $$f'''(x) = 2\cdot 3[f(x)]^2\cdot f'(x) = 2\cdot 3[f(x)]^4$$
+              $$f^{(4)}(x) = 2\cdot 3\cdot 4[f(x)]^3\cdot f'(x) = 2\cdot 3\cdot 4[f(x)]^5$$
+              <p>于是得到 $f^{(n)}(x) = n![f(x)]^{n+1}$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;若题目中给出的是抽象形式的相关等式可考虑用好关系式，逐次求导，探索规律。</div>
+              </div>
+              <div class="note warn">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>注</strong>&ensp;可用数学归纳法严格证明，但考试中不必给出。设 $n=k$ 时，有 $f^{(k)}(x)=k![f(x)]^{k+1}$，则 $n=k+1$ 时，将上式两边再对 $x$ 求导，有 $f^{(k+1)}(x) = (k+1)\cdot k![f(x)]^k f'(x) = (k+1)![f(x)]^{k+2}$，故对正整数 $n$，有 $f^{(n)}(x) = n![f(x)]^{n+1}$。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <hr class="sep">
+
+        <h3 id="s10-2">(2) 莱布尼茨公式</h3>
+        <p>设 $u=u(x)$，$v=v(x)$ 均 $n$ 阶可导，则</p>
+        $$(u\pm v)^{(n)} = u^{(n)}\pm v^{(n)}$$
+        $$(uv)^{(n)} = u^{(n)}v + C_n^1 u^{(n-1)}v' + C_n^2 u^{(n-2)}v'' + \cdots + C_n^k u^{(n-k)}v^{(k)} + \cdots + C_n^{n-1}u'v^{(n-1)} + uv^{(n)}$$
+        $$= \sum_{k=0}^{n}C_n^k u^{(n-k)}v^{(k)}$$
+        <p>共 $n+1$ 项，此消彼长，阶数相加等于 $n$。</p>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <strong>注</strong>
+            <p>考研中往往给出的是低次幂的幂函数作为 $u(x)$ 或 $v(x)$。例如，给出的 $u(x)$ 或 $v(x)$ 为 $x^2$，其三阶导数为 0，则 $u(x)\cdot v(x)$ 的 $n$ 阶导数只有 3 项。</p>
+            <p>(1) 见到求两个函数乘积的高阶导数，一般用莱布尼茨公式即可，有时要结合"归纳法"中的通式；当一个函数求高阶导数较困难时，若能转化成两个函数的乘积形式，亦可用莱布尼茨公式。</p>
+          </div>
+        </div>
+
+        <!-- 例 4.17 -->
+        <div class="example" id="e17">
+          <div class="example-head">
+            <span class="ex-title">例 4.17</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e17"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $f(x)=xe^x$，则 $f^{(n)}(x)=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$(n+x)e^x$。</div>
+              </div>
+              <p><b>分析：</b>本题是两类不同函数乘积的 $n$ 阶导数，且其中 $u(x)=x$ 是低次幂函数，可以考虑莱布尼茨公式，最后只有 2 项！</p>
+              <p><b>解：</b></p>
+              $$f^{(n)}(x) = (xe^x)^{(n)} = (e^x)^{(n)}x + C_n^1(e^x)^{(n-1)}\cdot 1 = xe^x + ne^x = (n+x)e^x$$
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;求两类不同函数乘积的 $n$ 阶导数，用莱布尼茨公式。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <hr class="sep">
+
+        <h3 id="s10-3">(3) 泰勒展开式</h3>
+        <p>① 任何一个无穷阶可导的函数都可写成：</p>
+        <p><b>抽象展开：</b>$y=f(x)=\displaystyle\sum_{n=0}^{\infty}\dfrac{f^{(n)}(x_0)}{n!}(x-x_0)^n$</p>
+        <p>或者 <b>具体展开：</b>$y=f(x)=\displaystyle\sum_{n=0}^{\infty}\dfrac{f^{(n)}(0)}{n!}x^n$</p>
+
+        <p>② 题目给出一个具体的无穷阶可导函数 $y=f(x)$，可以通过已知公式展开成幂级数。这些已知公式为：</p>
+
+        <div class="fbox"><div class="ftitle">常用泰勒展开公式</div>
+          $$e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!} = 1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}+\cdots,\ -\infty<x<+\infty$$
+
+          $$\frac{1}{1+x} = \sum_{n=0}^{\infty}(-1)^n x^n = 1-x+x^2-x^3+\cdots+(-1)^n x^n+\cdots,\ -1<x<1$$
+
+          $$\frac{1}{1-x} = \sum_{n=0}^{\infty}x^n = 1+x+x^2+\cdots+x^n+\cdots,\ -1<x<1$$
+
+          $$\ln(1+x) = \sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^n}{n} = x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots+(-1)^{n-1}\frac{x^n}{n}+\cdots,\ -1<x\leq 1$$
+
+          $$\sin x = \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{(2n+1)!} = x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,\ -\infty<x<+\infty$$
+
+          $$\cos x = \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n}}{(2n)!} = 1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,\ -\infty<x<+\infty$$
+
+          $$(1+x)^{\alpha} = 1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+\cdots$$
+
+          $$\tan x = x+\frac{1}{3}x^3+\cdots,\quad \arcsin x = x+\frac{1}{6}x^3+\cdots,\quad \arctan x = x-\frac{1}{3}x^3+\cdots$$</div>
+
+        <p>③ <b>函数泰勒展开式的唯一性：</b>无论 $f(x)$ 由何种方法展开，其泰勒展开式具有唯一性。于是我们可以通过比较①、②中公式的系数，获得 $f^{(n)}(x_0)$ 或者 $f^{(n)}(0)$。</p>
+
+        <!-- 例 4.18 -->
+        <div class="example" id="e18">
+          <div class="example-head">
+            <span class="ex-title">例 4.18</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e18"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $f(x)=x^2\ln(1-x)$，则当 $n\geq 3$ 时，$f^{(n)}(0)=$（ ）。
+            (A) $-\dfrac{n!}{n-2}$ &emsp; (B) $\dfrac{n!}{n-2}$ &emsp; (C) $-\dfrac{(n-2)!}{n}$ &emsp; (D) $\dfrac{(n-2)!}{n}$</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>选 (A)。</div>
+              </div>
+              <p><b>分析：</b>本题可以用莱布尼茨求导公式，也可以用泰勒公式。若用泰勒公式，先抽象展开，$f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n$，然后具体展开，最后令 $x^n$ 的系数相等。</p>
+              <p><b>解：</b>利用泰勒公式展开，有</p>
+              $$f(x) = x^2\ln(1-x) = x^2\cdot\sum_{m=1}^{\infty}(-1)^{m-1}\cdot\frac{(-1)^m x^m}{m} = -\sum_{m=1}^{\infty}\frac{x^{m+2}}{m} = -\sum_{m=0}^{\infty}\frac{x^{m+3}}{m+1}$$
+              <p>由于 $f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n$，根据函数展开式的唯一性，比较系数，有 $n=m+3$，所以</p>
+              $$\frac{f^{(n)}(0)}{n!} = -\frac{1}{m+1}$$
+              <p>即 $f^{(n)}(0) = -\dfrac{n!}{n-2}$。故选 (A)。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;对于 $g(x)=x^k f(x)$ 型，可以考虑用泰勒公式求 $g^{(n)}(0)$。</div>
+              </div>
+              <div class="note warn">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>注</strong>&ensp;$f(x)=x^2\ln(1-x)=x^2\left(-x-\frac{x^2}{2}-\cdots-\frac{x^{n-2}}{n-2}-\cdots\right)$，又 $f(x)=f(0)+f'(0)x+\frac{f''(0)}{2!}x^2+\cdots+\frac{f^{(n)}(0)}{n!}x^n+\cdots$，对比 $x^n$ 的系数，得 $-\frac{1}{n-2}=\frac{f^{(n)}(0)}{n!}$，故 $f^{(n)}(0)=-\frac{n!}{n-2}$。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 例 4.19 -->
+        <div class="example" id="e19">
+          <div class="example-head">
+            <span class="ex-title">例 4.19</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e19"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $f(x)=x^2 2^x$，则当 $n\geq 1$ 时，$f^{(n)}(0)=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$n(n-1)(\ln 2)^{n-2}\ (n=1,2,3,\cdots)$。</div>
+              </div>
+              <p><b>分析：</b>本题可以用莱布尼茨求导公式，也可以用泰勒公式。莱布尼茨法：$x^2$ 幂次较低，$f^{(n)}(x)$ 只有 3 项。泰勒公式：$2^x$ 没有泰勒展开式，需要对其变形后再展开。</p>
+              <p><b>方法一</b> 利用泰勒公式展开，有</p>
+              $$f(x) = x^2 2^x = x^2 e^{x\ln 2} = x^2\sum_{n=0}^{\infty}\frac{(x\ln 2)^n}{n!} = \sum_{n=0}^{\infty}\frac{(\ln 2)^n}{n!}x^{n+2} = \sum_{n=2}^{\infty}\frac{(\ln 2)^{n-2}}{(n-2)!}x^n$$
+              <p>又 $f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n$，由泰勒展开式的唯一性，得 $\frac{(\ln 2)^{n-2}}{(n-2)!} = \frac{f^{(n)}(0)}{n!}$，故</p>
+              $$f^{(n)}(0) = \frac{(\ln 2)^{n-2}}{(n-2)!}n! = n(n-1)(\ln 2)^{n-2}\ (n=1,2,3,\cdots)$$
+              <p><b>方法二</b> 利用莱布尼茨高阶求导公式，有</p>
+              $$\begin{aligned}f^{(n)}(x) &= C_n^0 x^2(2^x)^{(n)} + C_n^1\cdot 2x\cdot(2^x)^{(n-1)} + C_n^2\cdot 2\cdot(2^x)^{(n-2)}\\&= x^2\cdot 2^x\cdot(\ln 2)^n + n\cdot 2x\cdot 2^x\cdot(\ln 2)^{n-1} + \frac{n(n-1)}{2}\cdot 2\cdot 2^x\cdot(\ln 2)^{n-2}\end{aligned}$$
+              <p>当 $x=0$ 时，$f^{(n)}(0) = n(n-1)(\ln 2)^{n-2}\ (n=1,2,3,\cdots)$。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><strong>方法总结</strong>&ensp;对于 $g(x)=x^k f(x)$ 型，$k$ 取值较小，本题可以用莱布尼茨求导公式，也可以用泰勒公式。</div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══════════ 公式汇总 ═══════════ -->
+      <section class="card" id="sf" data-num="公式">
+        <div class="sec-label">Formula Reference</div>
+        <h2>核心公式速查</h2>
+
+        <div class="fbox"><div class="ftitle">① 基本求导公式</div>
+          <p>$(x^\alpha)'=\alpha x^{\alpha-1}$；$(a^x)'=a^x\ln a$；$(e^x)'=e^x$；$(\log_a x)'=\frac{1}{x\ln a}$；$(\ln|x|)'=\frac{1}{x}$</p>
+          <p>$(\sin x)'=\cos x$；$(\cos x)'=-\sin x$；$(\tan x)'=\sec^2 x$；$(\cot x)'=-\csc^2 x$</p>
+          <p>$(\arcsin x)'=\frac{1}{\sqrt{1-x^2}}$；$(\arccos x)'=-\frac{1}{\sqrt{1-x^2}}$；$(\arctan x)'=\frac{1}{1+x^2}$</p></div>
+
+        <div class="fbox"><div class="ftitle">② 四则运算求导</div>
+          <p>$(u\pm v)'=u'\pm v'$；$(uv)'=u'v+uv'$；$\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}$</p></div>
+
+        <div class="fbox"><div class="ftitle">③ 复合函数求导（链式法则）</div>
+          <p>$\{f[g(x)]\}' = f'[g(x)]g'(x)$；$\mathrm{d}\{f[g(x)]\} = f'[g(x)]\mathrm{d}[g(x)]$</p></div>
+
+        <div class="fbox"><div class="ftitle">④ 反函数求导</div>
+          <p>一阶：$\varphi'(y)=\frac{1}{f'(x)}$；二阶：$\varphi''(y)=-\frac{f''(x)}{[f'(x)]^3}$</p></div>
+
+        <div class="fbox"><div class="ftitle">⑤ 隐函数求导</div>
+          <p>$F(x,y)=0$ 两边对 $x$ 求导（注意 $y=y(x)$），解出 $y'$</p></div>
+
+        <div class="fbox"><div class="ftitle">⑥ 参数方程求导（仅数一、数二）</div>
+          <p>$\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}$；$\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{\psi''(t)\varphi'(t)-\psi'(t)\varphi''(t)}{[\varphi'(t)]^3}$</p></div>
+
+        <div class="fbox"><div class="ftitle">⑦ 对数求导法 &amp; 幂指函数求导法</div>
+          <p>对数求导：两边取对数再求导；幂指函数：$u(x)^{v(x)}=e^{v(x)\ln u(x)}$</p></div>
+
+        <div class="fbox"><div class="ftitle">⑧ 高阶导数常用公式</div>
+          <p>$(e^{ax+b})^{(n)}=a^n e^{ax+b}$；$[\sin(ax+b)]^{(n)}=a^n\sin(ax+b+\frac{n\pi}{2})$</p>
+          <p>$[\ln(ax+b)]^{(n)}=(-1)^{n-1}a^n\frac{(n-1)!}{(ax+b)^n}$；$(\frac{1}{ax+b})^{(n)}=(-1)^n a^n\frac{n!}{(ax+b)^{n+1}}$</p></div>
+
+        <div class="fbox"><div class="ftitle">⑨ 莱布尼茨公式</div>
+          <p>$(uv)^{(n)}=\sum_{k=0}^{n}C_n^k u^{(n-k)}v^{(k)}$</p></div>
+
+        <div class="fbox"><div class="ftitle">⑩ 泰勒展开式求高阶导</div>
+          <p>抽象展开 $f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n$ 与具体展开对比系数</p></div>
+      </section>
+
+      <!-- ═══════════ 基础习题精练 ═══════════ -->
+      <section class="card" id="hw" data-num="题">
+        <div class="sec-label">Exercises</div>
+        <h2>基础习题精练</h2>
+        <p>以下 8 道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>
+
+        <!-- 4.1 -->
+        <div class="example" id="h1">
+          <div class="example-head">
+            <span class="ex-title">4.1</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h1"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $g(x)$ 可微，$h(x)=e^{1+g(x)}$，$h'(1)=1$，$g'(1)=2$，则 $g(1)=$（ ）。<br>
+            (A) $\ln 3-1$ &emsp; (B) $-\ln 3-1$ &emsp; (C) $-\ln 2-1$</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>选 (C)。</div>
+              </div>
+              <p><b>解：</b>$h'(x)=e^{1+g(x)}\cdot g'(x)$。因 $h'(1)=1$，$g'(1)=2$，故</p>
+              $$g(1) = \ln\frac{h'(1)}{g'(1)} - 1 = \ln\frac{1}{2} - 1 = -\ln 2 - 1$$
+            </div>
+          </details>
+        </div>
+
+        <!-- 4.2 -->
+        <div class="example" id="h2">
+          <div class="example-head">
+            <span class="ex-title">4.2</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h2"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $f(x)=\lim\limits_{t\to 0}x(1-2t)^{-\frac{x}{t}}$，则 $f'(x)=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$(1+2x)e^{2x}$。</div>
+              </div>
+              <p><b>解：</b>$f(x)=\lim\limits_{t\to 0}x(1-2t)^{-\frac{x}{t}} = x\lim\limits_{t\to 0}\left[(1-2t)^{-\frac{1}{2t}}\right]^{2x} = xe^{2x}$，因此</p>
+              $$f'(x) = (xe^{2x})' = e^{2x} + xe^{2x}\cdot 2 = (1+2x)e^{2x}$$
+            </div>
+          </details>
+        </div>
+
+        <!-- 4.3 -->
+        <div class="example" id="h3">
+          <div class="example-head">
+            <span class="ex-title">4.3</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h3"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>已知 $f'(x)=Ae^x$（$A$ 为正常数），则 $f(x)$ 的反函数的二阶导数为 ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$-\dfrac{1}{A^2 e^{2x}}$。</div>
+              </div>
+              <p><b>解：</b>设 $y=f(x)$，则 $\frac{\mathrm{d}x}{\mathrm{d}y} = \frac{1}{\frac{\mathrm{d}y}{\mathrm{d}x}} = \frac{1}{f'(x)}$，</p>
+              $$\frac{\mathrm{d}^2 x}{\mathrm{d}y^2} = \frac{\mathrm{d}\!\left(\frac{\mathrm{d}x}{\mathrm{d}y}\right)}{\mathrm{d}y} = \frac{\mathrm{d}\!\left[\frac{1}{f'(x)}\right]}{\mathrm{d}x}\cdot\frac{\mathrm{d}x}{\mathrm{d}y} = -\frac{f''(x)}{[f'(x)]^2}\cdot\frac{1}{f'(x)} = -\frac{f''(x)}{[f'(x)]^3} = -\frac{Ae^x}{(Ae^x)^3} = -\frac{1}{A^2 e^{2x}}$$
+            </div>
+          </details>
+        </div>
+
+        <!-- 4.4 -->
+        <div class="example" id="h4">
+          <div class="example-head">
+            <span class="ex-title">4.4</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="h4"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $y=y(x)$ 由 $\begin{cases}x=\ln(1+t^2)+1,\\y=2\arctan t-(t+1)^2\end{cases}$ 确定，则 $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$-\dfrac{(1+2t)(1+t^2)}{2t}$。</div>
+              </div>
+              <p><b>解：</b></p>
+              $$\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\frac{\mathrm{d}y}{\mathrm{d}t}}{\frac{\mathrm{d}x}{\mathrm{d}t}} = \frac{\frac{2}{1+t^2}-2(t+1)}{\frac{2t}{1+t^2}} = -(t^2+t+1)$$
+              $$\frac{\mathrm{d}^2y}{\mathrm{d}x^2} = \frac{\mathrm{d}}{\mathrm{d}t}\!\left[-(t^2+t+1)\right]\cdot\frac{\mathrm{d}t}{\mathrm{d}x} = \frac{\frac{\mathrm{d}}{\mathrm{d}t}[-(t^2+t+1)]}{\frac{\mathrm{d}x}{\mathrm{d}t}} = -\frac{(1+2t)(1+t^2)}{2t}$$
+            </div>
+          </details>
+        </div>
+
+        <!-- 4.5 -->
+        <div class="example" id="h5">
+          <div class="example-head">
+            <span class="ex-title">4.5</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="h5"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $f(x)$ 在 $x=2$ 的某邻域内具有任意阶导数，且 $f'(x)=e^{f(x)}$，$f(2)=1$，则当 $n\geq 1$ 时，$f^{(n)}(2)=$ ______。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$(n-1)!\,e^n$。</div>
+              </div>
+              <p><b>解：</b>对 $f'(x)=e^{f(x)}$ 两边关于 $x$ 求导，得</p>
+              $$f''(x) = e^{f(x)}\cdot f'(x) = e^{2f(x)}$$
+              $$f'''(x) = e^{2f(x)}\cdot 2f'(x) = 2!\,e^{3f(x)}$$
+              $$f^{(4)}(x) = 2e^{3f(x)}\cdot 3f'(x) = 3!\,e^{4f(x)}$$
+              <p>由以上导数规律可得 $f^{(n)}(x) = (n-1)!\,e^{nf(x)}$，所以 $f^{(n)}(2) = (n-1)!\,e^n$。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 4.6 -->
+        <div class="example" id="h6">
+          <div class="example-head">
+            <span class="ex-title">4.6</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="h6"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $y=y(x)$ 是由方程 $\sin(xy)=\ln\dfrac{x+e}{y}+1$ 确定的隐函数，求 $y'(0)$ 的值。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$y'(0) = e - e^4$。</div>
+              </div>
+              <p><b>解：</b>在方程中令 $x=0$ 可得 $0=\ln\frac{e}{y(0)}+1$，故 $y(0)=e^2$。将方程两边对 $x$ 求导，得</p>
+              $$\cos(xy)(y+xy') = \frac{1}{x+e} - \frac{y'}{y}$$
+              <p>将 $x=0$，$y(0)=e^2$ 代入，有 $e^2 = \frac{1}{e} - \frac{y'(0)}{e^2}$，即 $y'(0) = e - e^4$。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 4.7 -->
+        <div class="example" id="h7">
+          <div class="example-head">
+            <span class="ex-title">4.7</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="h7"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>已知 $g(x)$ 在 $x=0$ 处二阶可导，且 $g(0)=g'(0)=0$，设
+            $$f(x)=\begin{cases}\dfrac{g(x)}{x},&x\neq 0,\\0,&x=0,\end{cases}$$
+            证明：$f(x)$ 的导函数在 $x=0$ 处连续。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">证明</div>
+              </div>
+              <p>根据导数定义，有</p>
+              $$f'(0) = \lim_{x\to 0}\frac{\frac{g(x)}{x}-0}{x-0} = \lim_{x\to 0}\frac{g(x)}{x^2} = \lim_{x\to 0}\frac{g'(x)}{2x} = \frac{1}{2}\lim_{x\to 0}\frac{g'(x)-g'(0)}{x-0} = \frac{1}{2}g''(0)$$
+              <p>当 $x\neq 0$ 时，$f'(x) = \dfrac{xg'(x)-g(x)}{x^2}$，则</p>
+              $$\begin{aligned}\lim_{x\to 0}f'(x) &= \lim_{x\to 0}\frac{xg'(x)-g(x)}{x^2} = \lim_{x\to 0}\frac{g'(x)}{x} - \lim_{x\to 0}\frac{g(x)}{x^2}\\&= g''(0) - \frac{1}{2}g''(0) = \frac{1}{2}g''(0) = f'(0)\end{aligned}$$
+              <p>所以 $f(x)$ 的导函数在 $x=0$ 处连续。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 4.8 -->
+        <div class="example" id="h8">
+          <div class="example-head">
+            <span class="ex-title">4.8</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="h8"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求函数 $f(x)=x^2\ln(1+x)$ 在 $x=0$ 处的 $n$ 阶导数 $f^{(n)}(0)\ (n\geq 3)$。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <div class="ans-badge">答案</div>
+                <div>$f^{(n)}(0) = \dfrac{(-1)^{n-1}n!}{n-2}\ (n\geq 3)$。</div>
+              </div>
+              <p><b>方法一</b> 由莱布尼茨公式 $(uv)^{(n)} = u^{(n)}v + C_n^1 u^{(n-1)}v' + C_n^2 u^{(n-2)}v'' + \cdots + uv^{(n)}$，及 $[\ln(1+x)]^{(k)} = \frac{(-1)^{k-1}(k-1)!}{(1+x)^k}$（$k$ 为正整数），得当 $n\geq 3$ 时，</p>
+              $$f^{(n)}(x) = x^2\frac{(-1)^{n-1}(n-1)!}{(1+x)^n} + 2nx\frac{(-1)^{n-2}(n-2)!}{(1+x)^{n-1}} + n(n-1)\cdot\frac{(-1)^{n-3}(n-3)!}{(1+x)^{n-2}}$$
+              <p>所以 $f^{(n)}(0) = (-1)^{n-3}n(n-1)(n-3)! = \dfrac{(-1)^{n-1}n!}{n-2}\ (n\geq 3)$。</p>
+              <p><b>方法二</b> 利用泰勒展开，</p>
+              $$f(x) = x^2\ln(1+x) = x^2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}x^n = \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}x^{n+2} = \sum_{n=3}^{\infty}\frac{(-1)^{n-3}}{n-2}x^n$$
+              <p>由泰勒展开系数的唯一性，得 $\frac{(-1)^{n-3}}{n-2} = \frac{f^{(n)}(0)}{n!}$，故 $f^{(n)}(0) = \frac{(-1)^{n-3}}{n-2}n! = \frac{(-1)^{n-1}}{n-2}n!\ (n\geq 3)$。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <p style="text-align:center;color:var(--text-dim);font-size:.82rem;margin-top:var(--sp-8)">
+        整理自《考研数学基础 30 讲 · 高等数学分册》第 4 讲（第 124–143 页）
+      </p>
+
+    </main>
+  </div>
+
+
+</div>
+
+<!-- ═══ 固定 UI：返回顶部 + 错题本（契约 C5：整套保留，勿删勿改 id） ═══ -->
+<button id="back-to-top" title="回到顶部">↑</button>
+
+<div class="wb-overlay" id="wb-overlay"></div>
+<div class="wb-panel" id="wb-panel">
+  <div class="wb-panel-head">
+    <h3>错题本</h3>
+    <button class="wb-close" id="wb-close" title="关闭">✕</button>
+  </div>
+  <div class="wb-stats" id="wb-stats">
+    <div class="wb-stat st-total"><div class="wb-stat-num" id="wb-total">0</div><div class="wb-stat-label">收录</div></div>
+    <div class="wb-stat st-mastered"><div class="wb-stat-num" id="wb-mastered">0</div><div class="wb-stat-label">已掌握</div></div>
+    <div class="wb-stat st-pending"><div class="wb-stat-num" id="wb-pending">0</div><div class="wb-stat-label">待复习</div></div>
+  </div>
+  <div class="wb-filters" id="wb-filters">
+    <button class="wb-filter-btn active" data-filter="all">全部</button>
+    <button class="wb-filter-btn" data-filter="pending">待复习</button>
+    <button class="wb-filter-btn" data-filter="mastered">已掌握</button>
+  </div>
+  <div class="wb-list" id="wb-list"></div>
+  <div class="wb-panel-foot">
+    <button class="wb-clear-btn" id="wb-clear">清空错题本</button>
+  </div>
+</div>
+<button class="wb-fab" id="wb-fab" title="错题本">
+  <span>✦</span>
+  <span class="wb-badge" id="wb-badge"></span>
+</button>
+
+<!-- ═══ 第三方库：KaTeX（须先于 math 模块加载） ═══ -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<!-- ═══ 功能模块 1/4：math（KaTeX 渲染） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   math.js — KaTeX 公式渲染
+   正文立即渲染；折叠的答案区首次展开时才渲染（惰性渲染）。
+   依赖：katex.min.js + auto-render.min.js（须先于本文件加载）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const DELIMITERS = [
+    { left: '$$', right: '$$', display: true },
+    { left: '\\[', right: '\\]', display: true },
+    { left: '$', right: '$', display: false },
+    { left: '\\(', right: '\\)', display: false },
+  ];
+
+  const renderIn = (el) =>
+    renderMathInElement(el, { delimiters: DELIMITERS, throwOnError: false });
+
+  /* 初始渲染：用 ignoredClasses 直接跳过折叠的答案区，
+     替代原版「先备份 innerHTML → 清空 → 展开时回填」的绕行写法 */
+  renderMathInElement(document.body, {
+    delimiters: DELIMITERS,
+    throwOnError: false,
+    ignoredClasses: ['prettyprint', 'source', 'answer-body'],
+  });
+
+  /* 答案首次展开时渲染其中的公式（once: 只补渲染一次） */
+  document.querySelectorAll('details.answer').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) renderIn(d.querySelector('.answer-body'));
+    }, { once: true });
+  });
+
+  /* 暴露给 wrongbook.js（错题本面板里的题目也需要渲染公式） */
+  window.LT = Object.assign(window.LT || {}, { renderMath: renderIn });
+})();
+</script>
+<!-- ═══ 功能模块 2/4：nav（导航与滚动，依赖无） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   nav.js — 导航与滚动
+   包含：平滑锚点跳转、阅读进度条、返回顶部、目录高亮、卡片入场动画
+   无外部依赖
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* 目录锚点跳转（目录与错题本共用）。
+     布局全程使用真实高度（.card 不再用 content-visibility），所以第一次量到的坐标
+     就是真的、一次点击即可到位。这里额外守一会儿，是因为 Web 字体换字
+     与公式渲染可能迟到，会把已对准的位置再推偏一点；发现偏移就补一次对齐。
+     用户一旦自己滚动就立即收手，不跟用户抢。 */
+  let navToken = 0;
+
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const root = document.documentElement;
+    const OFFSET = 32;
+    const token = ++navToken;
+    const maxY = () => Math.max(0, root.scrollHeight - window.innerHeight);
+    /* 取「布局位置」（offsetTop 累加），而不是 getBoundingClientRect。
+       原因：卡片入场动画是 transform: translateY(20px) → 0 的过渡，rect 量到的是
+       「画在哪」而不是「排在哪」；动画没结束时量它会差整整 20px（实测落点 11.9，
+       正好是 32-20）。offsetTop 不受 transform 影响，量的是真实排版位置。 */
+    const layoutTop = (node) => {
+      let y = 0, n = node;
+      while (n) { y += n.offsetTop; n = n.offsetParent; }
+      return y;
+    };
+    const want = () => Math.max(0, Math.min(layoutTop(el) - OFFSET, maxY()));
+    /* 瞬时落位：用内联 style 压掉 html{scroll-behavior:smooth}，
+       比 behavior:'instant' 兼容性好（旧引擎不认 'instant' 会直接抛错） */
+    const jump = (top) => {
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: top, behavior: 'auto' });
+      root.style.scrollBehavior = '';
+    };
+
+    window.scrollTo({ top: want(), behavior: 'smooth' });
+
+    /* 用 setTimeout 而不是 requestAnimationFrame：rAF 在后台标签页里会被节流
+       甚至完全不触发，那样校正永远不会执行。 */
+    let last = window.scrollY, calm = 0, fixes = 0, polls = 0, userMoved = false;
+    const giveUp = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) =>
+      window.addEventListener(ev, giveUp, { once: true, passive: true }));
+
+    const t0 = Date.now();
+    (function settle() {
+      if (token !== navToken || userMoved) return;      /* 被新跳转接管／用户在操作 */
+      if (Date.now() - t0 > 6000 || ++polls > 2000) return;
+
+      const y = window.scrollY;
+      calm = Math.abs(y - last) < 0.5 ? calm + 1 : 0;
+      last = y;
+      if (calm < 6) { setTimeout(settle, 16); return; }  /* 还在滚，等它停 */
+
+      const w = want();
+      if (Math.abs(y - w) > 1 && fixes < 12) {          /* 补一次精确对齐 */
+        fixes += 1;
+        jump(w);
+        last = window.scrollY;
+        calm = 0;
+        setTimeout(settle, 16);
+        return;
+      }
+      /* 已对准：放慢节奏继续守一会儿，专等迟到的排版位移（Web 字体换字、
+         公式迟到渲染都会在上方悄悄改变高度，把已对准的位置再推偏）。 */
+      setTimeout(settle, 120);
+    })();
+  }
+  window.LT = Object.assign(window.LT || {}, { scrollToId });
+
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToId(a.getAttribute('href').slice(1));
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  /* ── 进度条 + 返回顶部：合并为单个 rAF 节流的滚动监听 ──
+     （原版是 3 个独立 scroll 监听，每次滚动都强制同步布局） */
+  const bar = document.getElementById('progress');
+  const topBtn = document.getElementById('back-to-top');
+  let ticking = false;
+
+  function onScroll() {
+    ticking = false;
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    topBtn.classList.toggle('show', h.scrollTop > 500);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── 目录高亮：IntersectionObserver ──
+     （原版每次滚动对所有目标调 getBoundingClientRect，是主要卡顿源） */
+  const links = new Map();
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    links.set(a.getAttribute('href').slice(1), a);
+  });
+  const orderedIds = [...links.keys()];
+  const visible = new Set();
+  let activeId = null;
+
+  function setActive(id) {
+    if (id === activeId) return;
+    if (activeId && links.has(activeId)) links.get(activeId).classList.remove('active');
+    activeId = id;
+    if (id && links.has(id)) links.get(id).classList.add('active');
+  }
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) visible.add(en.target.id);
+      else visible.delete(en.target.id);
+    });
+    const next = orderedIds.find((id) => visible.has(id));
+    if (next) setActive(next); /* 无可见目标时保持上次高亮，避免闪烁 */
+  }, { rootMargin: '-15% 0px -75% 0px' });
+
+  orderedIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  /* ── 卡片入场：进入视口时加 .in 触发 CSS 过渡 ──
+     （原版用 animationPlayState + setTimeout 兜底，绕弯路） */
+  const cardIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        cardIO.unobserve(en.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.card').forEach((c) => cardIO.observe(c));
+})();
+</script>
+<!-- ═══ 功能模块 3/4：theme（主题切换） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   theme.js — 明暗主题切换
+   初始主题由 <head> 里的内联引导脚本在首帧前设置（防闪烁），
+   本文件只负责点击切换与持久化。
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const toggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* 隐私模式下静默降级 */ }
+  });
+})();
+</script>
+<!-- ═══ 功能模块 4/4：wrongbook（错题本，依赖 math 与 nav） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   wrongbook.js — 错题本
+   收录例题到 localStorage，侧滑面板管理（掌握/移除/筛选/清空）。
+   依赖：js/math.js（LT.renderMath）、js/nav.js（LT.scrollToId）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const LS_KEY = 'wrong-book';
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  /* ── 存储层：加载一次驻留内存，改动即保存 ──
+     （原版每次操作都重新 JSON.parse 整个 localStorage） */
+  const DB = {
+    items: [],
+    load() {
+      try { this.items = JSON.parse(localStorage.getItem(LS_KEY)).items || []; }
+      catch (e) { this.items = []; }
+    },
+    save() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ items: this.items })); }
+      catch (e) { /* 存储不可用时静默降级 */ }
+    },
+    add(item) {
+      if (this.items.some((i) => i.id === item.id)) return false;
+      this.items.unshift(item);
+      this.save();
+      return true;
+    },
+    remove(id) {
+      this.items = this.items.filter((i) => i.id !== id);
+      this.save();
+    },
+    toggleMaster(id) {
+      const item = this.items.find((i) => i.id === id);
+      if (item) { item.mastered = !item.mastered; this.save(); }
+    },
+    clear() {
+      this.items = [];
+      this.save();
+    },
+  };
+
+  /* ── 工具函数 ── */
+  const getChapter = (exEl) => {
+    const label = exEl.closest('.card')?.querySelector('.sec-label');
+    return label ? label.textContent.trim() : '';
+  };
+  const getTitle = (exEl) =>
+    exEl.querySelector('.ex-title')?.textContent.trim() || '未知题目';
+  const getContent = (exEl) =>
+    exEl.querySelector('.example-body')?.innerHTML.trim() || '';
+
+  function timeAgo(ts) {
+    const m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return '刚刚';
+    if (m < 60) return m + ' 分钟前';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + ' 小时前';
+    return Math.floor(h / 24) + ' 天前';
+  }
+
+  function badgeBump() {
+    const b = $('#wb-badge');
+    b.classList.remove('bump');
+    void b.offsetWidth; /* 强制重排以重启动画 */
+    b.classList.add('bump');
+  }
+
+  /* ── 渲染 ── */
+  let currentFilter = 'all';
+
+  const EMPTY_TEXT = {
+    all: '还没有收录错题<br>点击例题旁的「+ 错题本」按钮添加',
+    mastered: '暂无已掌握的题目',
+    pending: '太棒了！所有错题都已掌握',
+  };
+
+  function render() {
+    const items = DB.items;
+    const mastered = items.filter((i) => i.mastered).length;
+    const pending = items.length - mastered;
+
+    $('#wb-total').textContent = items.length;
+    $('#wb-mastered').textContent = mastered;
+    $('#wb-pending').textContent = pending;
+
+    const badge = $('#wb-badge');
+    badge.textContent = pending || '';
+    badge.dataset.count = pending;
+
+    $$('.wb-add').forEach((btn) => {
+      const inBook = items.some((i) => i.id === btn.dataset.target);
+      btn.classList.toggle('added', inBook);
+      btn.innerHTML = inBook
+        ? '<span class="wb-icon">✓</span> 已收录'
+        : '<span class="wb-icon">+</span> 错题本';
+    });
+
+    const filtered = currentFilter === 'all' ? items
+      : items.filter((i) => currentFilter === 'mastered' ? i.mastered : !i.mastered);
+
+    const list = $('#wb-list');
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="wb-empty">
+          <div class="wb-empty-icon">✦</div>
+          <div class="wb-empty-text">${EMPTY_TEXT[currentFilter]}</div>
+          <div class="wb-empty-hint">点击题目可跳转到原题</div>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((item) => `
+      <div class="wb-item${item.mastered ? ' mastered' : ''}" data-id="${item.id}">
+        <div class="wb-item-head">
+          <span class="wb-item-title">${item.title}</span>
+          <span class="wb-item-ch">${item.chapter}</span>
+        </div>
+        <div class="wb-item-content">${item.content}</div>
+        <div class="wb-item-foot">
+          <span class="wb-item-time">${timeAgo(item.addedAt)}</span>
+          <div class="wb-item-actions">
+            <button class="wb-item-btn btn-master" data-action="master" data-id="${item.id}">
+              ${item.mastered ? '撤回' : '已掌握'}
+            </button>
+            <button class="wb-item-btn btn-delete" data-action="delete" data-id="${item.id}">移除</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    try { window.LT.renderMath(list); } catch (e) { /* 公式渲染失败不阻塞面板 */ }
+  }
+
+  /* ── 面板开关 ── */
+  const panel = $('#wb-panel');
+  const overlay = $('#wb-overlay');
+  const openPanel = () => { render(); panel.classList.add('open'); overlay.classList.add('open'); };
+  const closePanel = () => { panel.classList.remove('open'); overlay.classList.remove('open'); };
+
+  $('#wb-fab').addEventListener('click', () =>
+    panel.classList.contains('open') ? closePanel() : openPanel());
+  overlay.addEventListener('click', closePanel);
+  $('#wb-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+
+  /* ── 收录按钮（事件委托，一次绑定） ── */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-add');
+    if (!btn || btn.classList.contains('added')) return;
+    const exEl = document.getElementById(btn.dataset.target);
+    if (!exEl || !exEl.classList.contains('example')) return;
+    DB.add({
+      id: btn.dataset.target,
+      title: getTitle(exEl),
+      chapter: getChapter(exEl),
+      content: getContent(exEl),
+      addedAt: Date.now(),
+      mastered: false,
+    });
+    badgeBump();
+    render();
+  });
+
+  /* ── 列表操作：掌握/移除/跳转原题 ── */
+  $('#wb-list').addEventListener('click', (e) => {
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+      e.stopPropagation();
+      const id = actionBtn.dataset.id;
+      if (actionBtn.dataset.action === 'master') DB.toggleMaster(id);
+      else if (actionBtn.dataset.action === 'delete') DB.remove(id);
+      render();
+      return;
+    }
+    const item = e.target.closest('.wb-item');
+    if (item) {
+      const el = document.getElementById(item.dataset.id);
+      if (el) {
+        closePanel();
+        window.LT.scrollToId(item.dataset.id);
+        el.style.boxShadow = '0 0 0 3px var(--accent), var(--shadow-md)';
+        setTimeout(() => { el.style.boxShadow = ''; }, 1500);
+      }
+    }
+  });
+
+  /* ── 筛选 ── */
+  $('#wb-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-filter-btn');
+    if (!btn) return;
+    $$('.wb-filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+
+  $('#wb-clear').addEventListener('click', () => {
+    if (!confirm('确定清空所有错题？此操作不可撤销。')) return;
+    DB.clear();
+    render();
+  });
+
+  /* ── 初始化 ── */
+  DB.load();
+  render();
+})();
+</script>
+</body>
+</html>

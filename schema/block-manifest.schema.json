@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "math-lecture-panel/block-manifest/1.0.0",
+  "title": "每讲块清单（manifest.json）",
+  "description": "一讲一份，构建期输出到 out/data/manifest-l{N}.json，汇总清单为 out/data/manifest.json。块清单建模为树：parent 指向父块 id，order 为同级规范序号。id 在抽取期一次性分配并持久化，拖拽与编辑只写 sidecar 覆盖层，不改 id。",
+  "type": "object",
+  "required": ["schemaVersion", "lecture", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "lecture": {
+      "type": "object",
+      "required": ["number", "key", "title", "chapterId", "sourceFile", "outputFile"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "integer", "minimum": 1, "description": "讲次序号 N，来自文件名「第N讲」" },
+        "key": { "type": "string", "pattern": "^l[0-9]+$", "description": "讲次键，如 l3" },
+        "title": { "type": "string", "minLength": 1, "description": "讲次标题，取自原件 <title> 去掉「第N讲 · 」前缀" },
+        "chapterId": {
+          "type": ["string", "null"],
+          "pattern": "^ch[1-5]$",
+          "description": "章 id，见 chapters.json；讲次不在任何章区间时为 null（未分章），与 host normalizeChapterId 同口径"
+        },
+        "sourceFile": { "type": "string", "description": "原件文件名（数据文件夹内）" },
+        "outputFile": { "type": "string", "description": "重构单文件文件名（out/ 内）" },
+        "description": {
+          "type": "string",
+          "description": "讲次简介，取自原件 <meta name=\"description\" content>（抽取期 extract.mjs 读取，build.mjs 整对象透传进 manifest）；原件无该 meta 时为空串，本字段可省略"
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/block" }
+    }
+  },
+  "definitions": {
+    "block": {
+      "type": "object",
+      "required": ["id", "type", "parent", "order", "anchor", "title", "contentHash"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^l[0-9]+-[a-z0-9][a-z0-9-]*$",
+          "description": "稳定块 id，全讲唯一。格式 l{N}-{key}：源元素带 id 时 key 取源 id（如 l3-s1、l3-e3-5）；否则取抽取期分配的键（如 l3-note-001），登记在 src/content/l{N}/content.json 的 blocks 数组，重建不重新分配。id 是不透明键，任何代码不得从 id 解析显示顺序。"
+        },
+        "type": {
+          "enum": [
+            "card",
+            "example",
+            "answer",
+            "note",
+            "fbox",
+            "map-box",
+            "summary",
+            "table",
+            "figure-placeholder",
+            "signature"
+          ],
+          "description": "块类型，注册表见 block-types.json"
+        },
+        "subtype": {
+          "type": "string",
+          "description": "类型子型：note 取 tip|warn|meth|note-blue；answer 取 fold；其余类型省略"
+        },
+        "parent": {
+          "type": ["string", "null"],
+          "description": "父块 id；顶层块（card）为 null。树须无环，每个非根块的 parent 必须存在于本清单"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "同级内的规范序号，从 0 连续。显示顺序由拖拽覆盖层改写，本字段保持构建期规范顺序"
+        },
+        "anchor": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "description": "输出 HTML 中该块元素的 id 属性值，全文件唯一，供目录与桥 jump 使用。源元素带 id 的块沿用源 id（s1、e3-5 等），其余块 anchor 等于块 id"
+        },
+        "title": {
+          "type": "string",
+          "description": "块标题：card 取 h2 文本，example 取显示标签，fbox/summary 取 ftitle，其余取首个标题性文本或空串"
+        },
+        "label": {
+          "type": "string",
+          "description": "显示标签。例题保留原编号（如「例3.5」「习题3.1」），与内部 id 解耦；拖拽改顺序时标签不变"
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "块规范化教学内容序列的 SHA-256，算法见 content-normalization.md。重算一致即内容未变（验收 B4）"
+        },
+        "sourceAnchor": {
+          "type": ["string", "null"],
+          "description": "原件中该元素的 id 属性值；无则为 null"
+        },
+        "data": {
+          "type": "object",
+          "description": "类型专属数据。example: {difficulty: easy|medium|hard, stars: 原文星级文本}；figure-placeholder: {figures: [图号...], caption: 原图注文本}；table: {goals: true|false}"
+        }
+      }
+    }
+  }
+}

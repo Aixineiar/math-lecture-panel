@@ -1,0 +1,27 @@
+{
+  "parts": [
+    "runtime/00-bootstrap.js",
+    "contract/10-panel-contract.js",
+    "core/20-reading-core.js",
+    "style/30-panel-css.js",
+    "transport/40-bridge-rpc.js",
+    "reader/50-injection.js",
+    "state/60-shared-hooks.js",
+    "views/70-digest.js",
+    "views/90-learning.js",
+    "views/95-search-reader.js",
+    "panel/100-reader-state.js",
+    "panel/110-digest-state.js",
+    "panel/120-learning-state.js",
+    "panel/130-navigation-state.js",
+    "panel/140-composition.js",
+    "panel/141-panel-shell-shared.js",
+    "panel/142-panel-shell-sidebar.js",
+    "panel/143-panel-shell-toolbar.js",
+    "panel/144-panel-shell-content.js",
+    "panel/145-panel-shell-status-bar.js",
+    "panel/146-panel-shell-modals.js",
+    "panel/147-workspace-host.js",
+    "150-apply-test-seam.js"
+  ]
+}

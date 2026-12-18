@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<!-- ════════════════════════════════════════════════════════════════
+  ■ 讲义单页模板 · AI 适配指南（给接手的 AI / 人类看）
+
+  这是什么：自包含单文件讲义页。内置 KaTeX 公式、明暗主题、目录
+  高亮、卡片入场动画、错题本（localStorage）。无构建步骤，浏览器
+  直接打开即用（公式与字体依赖 CDN，需联网）。
+
+  适配一页新讲义只需 4 步，全部在「内容区」，CSS/JS 不用动：
+    1. 改 <title> 与 <meta description>
+    2. 改 .hero 页头（水印编号 / 系列名 / 标题 / 副标题 / meta 行）
+    3. 在 <main> 里按下方「组件清单」堆叠 .card 卡片
+    4. 每加一个带 id 的锚点，在 .sidebar 里加一条 <a href="#id">
+
+  ■ 契约（JS 依赖这些结构，破坏即功能失效，务必保持）
+    C1. 卡片：<section class="card" id="sN" data-num="01">
+        id 全页唯一；data-num 是右上角装饰大字，可省略该属性
+    C2. 例题：<div class="example" id="exN">，其收录按钮必须
+        <button class="wb-add" data-target="exN">（与例题 id 一致）
+    C3. 折叠答案固定结构：
+        <details class="answer"><summary …></summary>
+          <div class="answer-body">…</div></details>
+        .answer-body 内公式为惰性渲染（首次展开时才跑 KaTeX）
+    C4. 公式语法：行内 $...$，行间 $$...$$。直接写在 HTML 里即可，
+        不要手写 <span class="katex"> 之类的渲染结果。
+        公式内的小于号必须写 \lt 或 &lt;（裸 < 后紧跟字母会被 HTML
+        解析器当成标签起始，吞掉后续内容直到下一个 >）
+    C5. 这些 id 是 JS 挂钩，勿删勿改名：
+        progress / theme-toggle / back-to-top / wb-fab / wb-badge /
+        wb-overlay / wb-panel / wb-close / wb-total / wb-mastered /
+        wb-pending / wb-filters / wb-list / wb-clear
+    C6. <head> 最前面的内联「主题引导脚本」必须保持在首位（防闪烁）
+
+  ■ 组件清单（在 .card 内使用，复制后替换文字即可）
+    · 小节标题 <h3 id="s1-1">…</h3>        —— 可被侧栏指向
+    · 提示框   <div class="note tip|warn|meth|note-blue">
+                 <span class="n-icon"></span>
+                 <div class="n-body"><strong>标签</strong><p>…</p></div></div>
+               tip=技巧✓ warn=易错! meth=方法◆ note-blue=注释i
+    · 重点框   <div class="fbox"><div class="ftitle">标题</div><p>…</p></div>
+    · 知识地图 <div class="map-box"><p>…</p></div>
+    · 例题     见下方第一张示例卡片（ex-star 的 data-diff：
+               easy=绿 medium=黄 hard=红，星级文字自拟如 ★★）
+    · 答案盒   <div class="answer-box"><span class="ans-badge">答案</span>…</div>
+    · 解析条   <div class="analysis"><b>分析：</b>…</div>
+    · 表格     卡片内直接 <table>；目标清单用 <table class="goals">
+    · 分隔线   <hr class="sep">
+    · 签名     <div class="signature">…</div>（放最后一张卡片末尾）
+
+  ■ 侧栏目录层级：无类=一级 / .l2=二级 / .l4=例题级（斜体小字）；
+    分组用 <div class="divider"></div>；编号徽章 <span class="ch-no">01</span>
+
+  ■ 换肤 / 改字体：只改 CSS 第 1 段 :root 与 [data-theme="dark"]
+    中的设计令牌（--accent 主色、--font-display 标题字体、--sp-* 间距…）
+
+  ■ 文件内地图：
+    <style>  1/4 设计令牌 → 2/4 基础布局 → 3/4 内容组件 → 4/4 错题本
+    <body>   固定UI → ▼内容区(hero/侧栏/卡片)▲ → 固定UI(错题本面板)
+    <script> math → nav → theme → wrongbook（按依赖顺序，勿调换；
+             模块间经 window.LT = {renderMath, scrollToId} 通信）
+  ════════════════════════════════════════════════════════════════ -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 2 讲 · 数列极限</title><!-- 【改】 -->
+<meta name="description" content="掌握数列极限的概念与性质，熟练运用夹逼准则与单调有界准则两大核心工具，理解海涅定理（归结原则）作为数列极限与函数极限的桥梁。"><!-- 【改】 -->
+
+<!-- 主题引导：首帧渲染前确定明暗，防止闪烁（契约 C6：必须保持内联且在最前） -->
+<script>
+try {
+  var t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+} catch (e) {}
+</script>
+
+<!-- 第三方资源：Google Fonts（已裁剪字重）+ KaTeX 样式 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+<!-- 无 JS 时保证卡片可见（入场动画由 nav 模块驱动） -->
+<noscript><style>.card{opacity:1;transform:none}</style></noscript>
+
+<style>
+/* ═══════════ 1/4 DESIGN TOKENS（换肤只改这段） ═══════════ */
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════ */
+:root {
+  --ink:        #1a1816;
+  --ink-mid:    #3d3a35;
+  --paper:      #faf8f4;
+  --stone:      #e4e0d8;
+  --muted:      #9e9890;
+
+  --accent:     #b5593a;
+  --accent-lt:  #d4835e;
+  --accent-bg:  rgba(181,89,58,0.06);
+
+  --green:      #4a7c59;
+  --green-bg:   rgba(74,124,89,0.06);
+
+  --amber:      #9a7b3a;
+  --amber-bg:   rgba(154,123,58,0.06);
+
+  --indigo:     #5a6b8a;
+  --indigo-bg:  rgba(90,107,138,0.06);
+
+  --bg:         var(--paper);
+  --surface:    #fffefa;
+  --surface-dim:#f0ede7;
+  --surface-elevated: #ffffff;
+
+  --text:       var(--ink);
+  --text-sec:   var(--ink-mid);
+  --text-dim:   var(--muted);
+
+  --border:     #ddd9d0;
+  --hairline:   #e8e5de;
+
+  --shadow-xs:  0 1px 2px rgba(26,24,22,0.03);
+  --shadow-sm:  0 2px 8px rgba(26,24,22,0.05);
+  --shadow-md:  0 6px 24px rgba(26,24,22,0.07);
+  --shadow-lg:  0 16px 48px rgba(26,24,22,0.09);
+
+  --font-display: 'Fraunces', 'Noto Serif SC', 'Songti SC', serif;
+  --font-body:    'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Cascadia Code', monospace;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --sp-12:48px; --sp-16:64px; --sp-20:80px;
+
+  --r-xs: 3px; --r-sm: 5px; --r-md: 8px; --r-lg: 12px; --r-pill: 100px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* 原文件引用了但未定义，导致徽标弹跳动画失效 */
+  --dur-fast: 120ms; --dur-norm: 250ms; --dur-slow: 450ms;
+
+  --sidebar-w: 232px;
+}
+
+[data-theme="dark"] {
+  --ink:         #e8e4db;
+  --ink-mid:     #c0bbb2;
+  --paper:       #16140f;
+  --stone:       #2a2822;
+  --muted:       #706b63;
+  --accent:      #d4835e;
+  --accent-lt:   #e0a080;
+  --accent-bg:   rgba(212,131,94,0.1);
+  --green:       #6aa87a;
+  --green-bg:    rgba(106,168,122,0.08);
+  --amber:       #c4a458;
+  --amber-bg:    rgba(196,164,88,0.08);
+  --indigo:      #8a9bc0;
+  --indigo-bg:   rgba(138,155,192,0.08);
+  --bg:          var(--paper);
+  --surface:     #1d1b16;
+  --surface-dim: #222018;
+  --surface-elevated: #252318;
+  --border:      #2e2c26;
+  --hairline:    #28261f;
+  --shadow-xs:   0 1px 2px rgba(0,0,0,0.15);
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md:   0 6px 24px rgba(0,0,0,0.25);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,0.3);
+}
+
+/* ═══════════ 2/4 BASE：重置 / 布局 / 页头 / 侧栏 / 卡片 / 响应式 ═══════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  font-family:var(--font-body);
+  font-size:1rem;line-height:1.75;
+  color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+#progress{
+  position:fixed;top:0;left:0;height:2px;z-index:1000;
+  width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%; /* rAF 驱动，走合成器不触发重排 */
+  will-change:transform;
+}
+
+#theme-toggle{
+  position:fixed;top:var(--sp-5);right:var(--sp-5);z-index:999;
+  width:38px;height:38px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);cursor:pointer;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  box-shadow:var(--shadow-xs);border-radius:var(--r-sm);
+}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm)}
+
+#back-to-top{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-8);
+  width:40px;height:40px;border:1px solid var(--border);
+  background:var(--surface-elevated);color:var(--text-sec);
+  cursor:pointer;box-shadow:var(--shadow-xs);
+  opacity:0;transform:translateY(10px);
+  transition:opacity var(--dur-norm) var(--ease-out),transform var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),color var(--dur-norm) var(--ease-out);
+  z-index:99;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  border-radius:var(--r-sm);
+}
+#back-to-top.show{opacity:1;transform:translateY(0)}
+#back-to-top:hover{border-color:var(--accent);color:var(--accent)}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+.wrap{
+  position:relative;z-index:1;
+  max-width:1360px;margin:0 auto;
+  padding:0 var(--sp-8) var(--sp-12);
+}
+.row{display:flex;gap:var(--sp-10);align-items:flex-start}
+.flex-center{display:flex;align-items:center;gap:var(--sp-2)} /* 替代原正文里 20+ 处重复的内联样式 */
+
+.hero{
+  position:relative;
+  padding:var(--sp-20) var(--sp-8) var(--sp-12);
+  margin-bottom:var(--sp-10);
+  background:var(--bg);
+  isolation:isolate;overflow:hidden;
+  text-align:center;
+}
+.hero-watermark{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-55%);
+  font-family:var(--font-display);
+  font-size:clamp(12rem,28vw,22rem);
+  font-weight:800;
+  color:var(--accent);
+  opacity:0.04;
+  line-height:1;letter-spacing:-.05em;
+  pointer-events:none;user-select:none;
+  z-index:0;
+}
+.hero-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.hero .eyebrow{
+  font-family:var(--font-mono);font-size:.65rem;font-weight:500;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-5);
+  display:flex;align-items:center;justify-content:center;gap:var(--sp-3);
+}
+.hero .eyebrow::before,.hero .eyebrow::after{
+  content:'';width:24px;height:1px;background:var(--accent);opacity:.4;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.4rem,5.5vw,4rem);font-weight:700;
+  line-height:1.08;letter-spacing:-.035em;
+  color:var(--ink);margin-bottom:var(--sp-5);
+}
+.hero h1 .accent{color:var(--accent);font-style:italic;font-weight:500}
+.hero .subtitle{
+  font-family:var(--font-display);
+  font-size:clamp(.95rem,1.6vw,1.1rem);
+  font-weight:300;font-style:italic;
+  color:var(--text-sec);margin-bottom:var(--sp-5);
+  line-height:1.6;
+}
+.hero .subtitle b{color:var(--accent);font-weight:600;font-style:normal}
+.hero .desc{
+  font-size:.86rem;color:var(--text-dim);max-width:560px;
+  margin:0 auto;line-height:1.7;
+}
+.hero .desc b{color:var(--ink)}
+.hero-meta{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-6);
+  margin-top:var(--sp-6);font-size:.78rem;color:var(--text-dim);
+  font-family:var(--font-mono);letter-spacing:.04em;
+}
+.hero-meta span::before{content:"·";margin-right:var(--sp-3);opacity:.5;color:var(--accent)}
+.hero-meta span:first-child::before{display:none}
+.hero-rule{
+  position:absolute;bottom:0;left:var(--sp-12);right:var(--sp-12);height:1px;
+  background:var(--border);
+}
+
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  position:sticky;top:var(--sp-10);
+  max-height:calc(100vh - var(--sp-10));overflow-y:auto;
+  padding:var(--sp-5) 0;
+  overscroll-behavior:contain; /* 原生滚动链隔离，替代原来的 wheel 事件 hack */
+}
+.sidebar-label{
+  font-family:var(--font-mono);font-size:.58rem;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:var(--sp-4);padding:0 var(--sp-4) var(--sp-3);
+  border-bottom:1px solid var(--hairline);
+}
+.sidebar a{
+  display:flex;align-items:center;gap:var(--sp-2);
+  text-decoration:none;
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.82rem;font-weight:400;color:var(--text-sec);
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+  border-left:2px solid transparent;
+}
+.sidebar a:hover{color:var(--accent);background:var(--accent-bg)}
+.sidebar .ch-no{
+  font-family:var(--font-mono);font-size:.62rem;font-weight:600;
+  color:var(--text-dim);
+  width:20px;height:20px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--hairline);border-radius:var(--r-xs);
+  flex-shrink:0;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast);
+}
+.sidebar a:hover .ch-no{border-color:var(--accent);color:var(--accent)}
+.sidebar .l2{padding-left:var(--sp-8);font-size:.8rem;color:var(--text-dim)}
+.sidebar .l2::before{display:none}
+.sidebar .l4{padding-left:var(--sp-16);font-size:.75rem;color:var(--text-dim);font-style:italic}
+.sidebar .l4::before{display:none}
+.sidebar .divider{height:1px;background:var(--hairline);margin:var(--sp-3) var(--sp-4)}
+.sidebar .active{
+  border-left-color:var(--accent);color:var(--ink);font-weight:600;
+  background:var(--accent-bg);
+}
+.sidebar .active .ch-no{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+
+.card{
+  background:var(--surface-elevated);
+  padding:var(--sp-10) var(--sp-8);
+  margin-bottom:var(--sp-8);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-xs);
+  scroll-margin-top:var(--sp-8);
+  transition:box-shadow var(--dur-norm) var(--ease-out),border-color var(--dur-norm) var(--ease-out),
+             opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);
+  opacity:0;transform:translateY(20px); /* JS 用 IntersectionObserver 加 .in 触发入场 */
+  /* 注意：这里刻意不用 content-visibility:auto —— 它会让屏外卡片按
+     contain-intrinsic-size 的估算高度参与布局，破坏锚点跳转的定位精度
+     （目标越远误差越大，且撤销优化时布局会二次位移）。本文件靠锚点导航，
+     正确性优先于这点渲染开销。 */
+  position:relative;overflow:hidden;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{
+  box-shadow:var(--shadow-md);border-color:var(--stone);
+}
+.card::before{
+  content:attr(data-num);
+  position:absolute;top:-.15em;right:var(--sp-6);
+  font-family:var(--font-display);
+  font-size:clamp(6rem,14vw,10rem);
+  font-weight:800;line-height:1;
+  color:var(--accent);opacity:.04;
+  pointer-events:none;user-select:none;
+  transition:opacity var(--dur-norm);
+}
+.card:hover::before{opacity:.07}
+
+.card .sec-label{
+  font-family:var(--font-mono);font-size:.6rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--sp-2);
+}
+.card h2{
+  font-family:var(--font-display);
+  font-size:clamp(1.45rem,2.4vw,1.85rem);font-weight:700;
+  color:var(--ink);margin-bottom:var(--sp-5);
+  letter-spacing:-.015em;
+  padding-bottom:var(--sp-4);
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.card h2::after{
+  content:'';position:absolute;bottom:-1px;left:0;
+  width:40px;height:2px;background:var(--accent);
+}
+.card h3{
+  font-family:var(--font-display);
+  font-size:1.12rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);
+  padding-bottom:var(--sp-2);position:relative;
+  scroll-margin-top:var(--sp-8);
+}
+.card h3::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:24px;height:1.5px;background:var(--accent);opacity:.4;
+}
+.card h4{
+  font-size:.98rem;font-weight:600;
+  color:var(--ink);margin:var(--sp-5) 0 var(--sp-2);
+  scroll-margin-top:var(--sp-8);
+}
+.card p{margin-bottom:.55rem;color:var(--text);font-size:.92rem}
+.card ul,.card ol{margin:var(--sp-3) 0 var(--sp-3) var(--sp-5);color:var(--text);font-size:.92rem}
+.card li{margin:4px 0}
+.card b,.card strong{color:var(--ink);font-weight:600}
+.card hr.sep{border:0;border-top:1px dashed var(--border);margin:var(--sp-5) 0}
+
+@media(max-width:960px){
+  .row{flex-direction:column}
+  .sidebar{width:100%;position:static;max-height:none;margin-bottom:var(--sp-5)}
+  .hero{padding:var(--sp-12) var(--sp-5) var(--sp-8)}
+  .hero-watermark{font-size:10rem}
+  .card{padding:var(--sp-8) var(--sp-6)}
+  .wrap{padding:0 var(--sp-5) var(--sp-10)}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .hero{padding:var(--sp-10) var(--sp-4) var(--sp-6)}
+  .hero-watermark{font-size:7rem}
+  .card{padding:var(--sp-6) var(--sp-4)}
+  .wrap{padding:0 var(--sp-3) var(--sp-8)}
+  #theme-toggle{top:var(--sp-3);right:var(--sp-3)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .card{opacity:1;transform:none}
+}
+
+/* ═══════════ 3/4 COMPONENTS：提示框 / 例题 / 答案 / 表格等内容组件 ═══════════ */
+.goals{
+  width:100%;border-collapse:collapse;margin:var(--sp-3) 0;font-size:.86rem;
+  border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden;
+}
+.goals th,.goals td{
+  border:1px solid var(--hairline);padding:var(--sp-3) var(--sp-4);
+  vertical-align:top;text-align:left;
+}
+.goals th{
+  font-weight:600;color:var(--accent);
+  background:var(--accent-bg);width:90px;
+  font-size:.7rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+.note{
+  padding:var(--sp-4) var(--sp-5);margin:var(--sp-5) 0;
+  font-size:.86rem;line-height:1.7;
+  color:var(--text-sec);
+  border-radius:var(--r-sm);
+  display:flex;gap:var(--sp-3);align-items:flex-start;
+}
+.note .n-icon{
+  flex-shrink:0;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;
+  border-radius:var(--r-xs);margin-top:2px;
+}
+.note .n-body{flex:1}
+.note .n-body p{margin:4px 0;font-size:.86rem}
+.note strong{
+  font-weight:600;color:var(--text);
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-right:var(--sp-1);
+}
+.note.tip{background:var(--green-bg)}
+.note.tip .n-icon{background:var(--green);color:#fff}
+.note.tip .n-icon::after{content:'✓'}
+.note.warn{background:var(--amber-bg)}
+.note.warn .n-icon{background:var(--amber);color:#fff}
+.note.warn .n-icon::after{content:'!'}
+/* meth 与 note-blue 同为靛蓝系，仅图标不同，合并共用规则 */
+.note.meth,.note.note-blue{background:var(--indigo-bg)}
+.note.meth .n-icon,.note.note-blue .n-icon{background:var(--indigo);color:#fff}
+.note.meth .n-icon::after{content:'◆'}
+.note.note-blue .n-icon::after{content:'i'}
+
+.map-box{
+  background:var(--accent-bg);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-5) var(--sp-6);margin:var(--sp-5) 0;
+  color:var(--text);
+}
+.map-box p{margin:6px 0}
+.map-box p b{color:var(--accent);font-weight:600}
+
+.fbox{
+  background:linear-gradient(135deg,var(--accent-bg) 0%,var(--surface-dim) 100%);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:var(--sp-4) var(--sp-6);
+  margin:var(--sp-5) 0;
+}
+.fbox .ftitle{
+  font-weight:600;color:var(--ink);margin-bottom:var(--sp-2);
+  font-size:.95rem;display:flex;align-items:center;gap:var(--sp-2);
+}
+.fbox .ftitle::before{
+  content:"◈";color:var(--accent);font-size:.85rem;
+}
+.fbox p{margin:6px 0;font-size:.88rem}
+
+.example{
+  margin:var(--sp-5) 0;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:border-color var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.example:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.example-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:var(--sp-3) var(--sp-5);
+  background:var(--surface-dim);
+  border-bottom:1px solid var(--hairline);
+}
+.example-head .ex-title{
+  font-family:var(--font-display);font-size:.9rem;font-weight:600;color:var(--ink);
+}
+.example-head .ex-star{
+  font-size:.7rem;letter-spacing:.06em;
+  font-family:var(--font-mono);font-weight:500;
+  color:var(--amber);
+}
+.example-head .ex-star[data-diff="easy"]{color:var(--green)}
+.example-head .ex-star[data-diff="medium"]{color:var(--amber)}
+.example-head .ex-star[data-diff="hard"]{color:var(--accent)}
+.example-body{padding:var(--sp-4) var(--sp-5) var(--sp-3)}
+.example-body p{margin:6px 0;font-size:.9rem;line-height:1.75}
+.example-body p b{color:var(--ink)}
+
+details.answer{
+  margin:0;border-top:1px solid var(--border);
+  position:relative;
+}
+details.answer>summary{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  cursor:pointer;
+  background:var(--ink);color:var(--surface);
+  padding:var(--sp-2) var(--sp-4);
+  font-size:.74rem;font-weight:500;letter-spacing:.04em;
+  font-family:var(--font-body);
+  border:none;outline:none;
+  margin:var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-5);
+  transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  list-style:none;border-radius:var(--r-sm);
+  position:relative;z-index:1;
+}
+details.answer>summary::after{
+  content:'›';font-size:.9rem;transition:transform var(--dur-fast) var(--ease-out);
+  display:inline-block;
+}
+details.answer[open]>summary::after{transform:rotate(90deg)}
+details.answer>summary::-webkit-details-marker{display:none}
+details.answer>summary::marker{display:none;content:''}
+details.answer>summary[data-open-label]::before{content:attr(data-open-label)}
+details.answer[open]>summary[data-close-label]::before{content:attr(data-close-label)}
+details.answer>summary:hover{background:var(--ink-mid);box-shadow:var(--shadow-xs)}
+[data-theme="dark"] details.answer>summary{background:var(--accent);color:var(--ink)}
+[data-theme="dark"] details.answer>summary:hover{background:var(--accent-lt)}
+
+.answer-body{padding:var(--sp-5) var(--sp-5);position:relative;z-index:1}
+.answer-body p{margin:8px 0;font-size:.9rem;line-height:1.75}
+.answer-body p b{color:var(--ink)}
+.answer-box{
+  background:var(--surface);
+  padding:var(--sp-4) var(--sp-5);
+  margin-bottom:var(--sp-4);
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  box-shadow:var(--shadow-xs);
+}
+.answer-box .ans-badge{
+  display:inline-block;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  letter-spacing:.2em;color:#fff;
+  background:var(--accent);
+  padding:1px var(--sp-2);margin-bottom:var(--sp-2);
+  text-transform:uppercase;border-radius:var(--r-xs);
+}
+[data-theme="dark"] .answer-box .ans-badge{color:var(--ink);background:var(--accent-lt)}
+.answer-box p{margin:6px 0}
+.analysis{
+  color:var(--indigo);
+  font-size:.85rem;
+  background:var(--indigo-bg);
+  padding:var(--sp-3) var(--sp-4);
+  border-radius:var(--r-sm);
+  margin:var(--sp-3) 0;
+}
+.analysis b{color:var(--indigo)}
+
+.example > details.answer{margin-top:0;border-top:none}
+
+.card table{
+  width:100%;border-collapse:collapse;
+  margin:var(--sp-5) 0;font-size:.86rem;
+  border:1px solid var(--hairline);
+  border-radius:var(--r-md);overflow:hidden;
+}
+.card th{
+  font-weight:600;color:var(--text-sec);
+  background:var(--surface-dim);
+  padding:var(--sp-3) var(--sp-4);text-align:left;
+  font-size:.64rem;font-family:var(--font-mono);
+  letter-spacing:.1em;text-transform:uppercase;
+  border-bottom:2px solid var(--border);
+}
+.card td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--hairline)}
+.card tr:last-child td{border-bottom:none}
+.card tbody tr{transition:background var(--dur-fast)}
+.card tbody tr:hover{background:var(--accent-bg)}
+
+.signature{
+  text-align:center;color:var(--text-dim);font-size:.78rem;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  margin-top:var(--sp-10);
+  padding-top:var(--sp-5);
+  border-top:1px solid var(--hairline);
+}
+
+.wb-add{
+  display:inline-flex;align-items:center;gap:var(--sp-1);
+  padding:var(--sp-1) var(--sp-4);font-size:.7rem;font-weight:600;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--accent);background:var(--accent-bg);
+  border:1.5px solid var(--accent);border-radius:var(--r-pill);
+  cursor:pointer;
+  transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  white-space:nowrap;
+}
+.wb-add:hover{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-xs)}
+.wb-add.added{
+  color:var(--green);border-color:var(--green);background:var(--green-bg);
+  pointer-events:none;
+}
+.wb-add .wb-icon{font-size:.72rem;line-height:1}
+
+/* ═══════════ 4/4 WRONGBOOK：错题本面板 ═══════════ */
+.wb-fab{
+  position:fixed;right:var(--sp-6);bottom:var(--sp-20);z-index:998;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;box-shadow:var(--shadow-md);
+  transition:transform var(--dur-norm) var(--ease-out),box-shadow var(--dur-norm) var(--ease-out);
+}
+.wb-fab:hover{transform:scale(1.08);box-shadow:var(--shadow-lg)}
+.wb-fab:active{transform:scale(0.96)}
+.wb-fab .wb-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:18px;height:18px;padding:0 5px;
+  background:var(--accent);color:#fff;
+  font-family:var(--font-mono);font-size:.55rem;font-weight:600;
+  border-radius:var(--r-pill);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--bg);
+  transition:transform var(--dur-fast) var(--ease-spring);
+}
+.wb-fab .wb-badge:empty,.wb-fab .wb-badge[data-count="0"]{display:none}
+.wb-fab .wb-badge.bump{animation:badge-bump 300ms var(--ease-spring)}
+@keyframes badge-bump{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+.wb-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(26,24,22,0.25);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--dur-norm);
+}
+.wb-overlay.open{opacity:1;pointer-events:auto}
+
+.wb-panel{
+  position:fixed;top:0;right:0;bottom:0;
+  width:min(400px,90vw);z-index:1001;
+  background:var(--surface-elevated);
+  border-left:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+  transform:translateX(100%);
+  transition:transform var(--dur-norm) var(--ease-out);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.wb-panel.open{transform:translateX(0)}
+
+.wb-panel-head{
+  padding:var(--sp-5) var(--sp-6);
+  border-bottom:1px solid var(--hairline);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.wb-panel-head h3{
+  font-family:var(--font-display);font-size:1.1rem;font-weight:700;
+  color:var(--ink);margin:0;
+}
+.wb-panel-head .wb-close{
+  width:32px;height:32px;border:1px solid var(--border);
+  background:transparent;color:var(--text-sec);cursor:pointer;
+  border-radius:var(--r-sm);font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-panel-head .wb-close:hover{border-color:var(--accent);color:var(--accent)}
+
+.wb-stats{
+  display:flex;gap:var(--sp-2);padding:var(--sp-4) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-stat{
+  flex:1;text-align:center;padding:var(--sp-2) 0;
+  background:var(--surface-dim);border-radius:var(--r-sm);
+}
+.wb-stat .wb-stat-num{
+  font-family:var(--font-display);font-size:1.4rem;font-weight:700;
+  color:var(--ink);line-height:1.2;
+}
+.wb-stat .wb-stat-label{
+  font-family:var(--font-mono);font-size:.5rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);
+}
+.wb-stat.st-total .wb-stat-num{color:var(--accent)}
+.wb-stat.st-mastered .wb-stat-num{color:var(--green)}
+.wb-stat.st-pending .wb-stat-num{color:var(--amber)}
+
+.wb-filters{
+  display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-6);
+  border-bottom:1px solid var(--hairline);flex-shrink:0;
+}
+.wb-filter-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.68rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid transparent;border-radius:var(--r-pill);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-filter-btn:hover{color:var(--text-sec)}
+.wb-filter-btn.active{
+  color:var(--accent);border-color:var(--accent);background:var(--accent-bg);
+}
+
+.wb-list{
+  flex:1;overflow-y:auto;padding:var(--sp-3) var(--sp-4);
+}
+
+.wb-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:var(--sp-4);color:var(--text-dim);text-align:center;
+  padding:var(--sp-8);
+}
+.wb-empty-icon{font-size:2.5rem;opacity:.3}
+.wb-empty-text{font-size:.84rem;line-height:1.6}
+.wb-empty-hint{
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;
+  color:var(--muted);
+}
+
+.wb-item{
+  padding:var(--sp-4) var(--sp-4);margin-bottom:var(--sp-2);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  background:var(--surface);
+  transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+  cursor:pointer;
+}
+.wb-item:hover{border-color:var(--stone);box-shadow:var(--shadow-xs)}
+.wb-item.mastered{opacity:.45;border-style:dashed}
+.wb-item.mastered .wb-item-title{text-decoration:line-through}
+.wb-item-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:var(--sp-2);
+}
+.wb-item-title{
+  font-family:var(--font-display);font-size:.88rem;font-weight:600;color:var(--ink);
+}
+.wb-item-ch{
+  font-family:var(--font-mono);font-size:.52rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-dim);
+  padding:1px var(--sp-2);
+  background:var(--surface-dim);border-radius:var(--r-xs);
+}
+.wb-item-content{
+  font-size:.8rem;color:var(--text-sec);line-height:1.6;
+  max-height:3.2em;overflow:hidden;
+  margin-bottom:var(--sp-3);
+}
+.wb-item-foot{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.wb-item-time{
+  font-family:var(--font-mono);font-size:.52rem;color:var(--text-dim);
+}
+.wb-item-actions{display:flex;gap:var(--sp-1)}
+.wb-item-btn{
+  padding:2px var(--sp-2);font-size:.58rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.04em;
+  border:1px solid var(--hairline);background:transparent;
+  color:var(--text-dim);border-radius:var(--r-xs);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-item-btn:hover{border-color:var(--accent);color:var(--accent)}
+.wb-item-btn.btn-master{color:var(--green)}
+.wb-item-btn.btn-master:hover{border-color:var(--green);background:var(--green-bg)}
+.wb-item-btn.btn-delete:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+.wb-panel-foot{
+  padding:var(--sp-3) var(--sp-6);
+  border-top:1px solid var(--hairline);
+  display:flex;justify-content:flex-end;flex-shrink:0;
+}
+.wb-clear-btn{
+  padding:var(--sp-1) var(--sp-3);font-size:.62rem;font-weight:500;
+  font-family:var(--font-mono);letter-spacing:.06em;
+  color:var(--text-dim);background:transparent;
+  border:1px solid var(--hairline);border-radius:var(--r-sm);
+  cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast),background-color var(--dur-fast),box-shadow var(--dur-fast);
+}
+.wb-clear-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ 固定 UI（契约 C5：JS 挂钩，勿删） ═══ -->
+<div id="progress"></div>
+<button id="theme-toggle" title="切换主题">◑</button>
+
+<div class="wrap">
+
+  
+<section class="hero" id="top">
+    <div class="hero-watermark">02</div>
+    <div class="hero-inner">
+      <div class="eyebrow">考研数学基础 30 讲 · 高等数学分册</div>
+      <h1>第 2 讲 <span class="accent">数列极限</span></h1>
+      <p class="subtitle">掌握<b>数列极限</b>的概念与性质，熟练运用<b>夹逼准则</b>与<b>单调有界准则</b>两大核心工具，理解<b>海涅定理</b>（归结原则）作为数列极限与函数极限的桥梁。</p>
+      <div class="hero-meta">
+        <span>考题：证明数列极限的存在性</span>
+        <span>题型：选择题、填空题、解答题</span>
+        <span>重难点：海涅定理 · 夹逼准则 · 单调有界准则</span>
+      </div>
+    </div>
+    <div class="hero-rule"></div>
+  </section>
+
+  <div class="row">
+
+    <aside class="sidebar">
+      <div class="sidebar-label">目录</div>
+      <a href="#top">总目标与考情</a>
+      <a href="#s0"><span class="ch-no">导</span> 知识结构总览</a>
+      <div class="divider"></div>
+      <a href="#s1"><span class="ch-no">01</span> 数列的概念</a>
+      <a href="#s1-1" class="l2">子列</a>
+      <a href="#s1-2" class="l2">等差与等比</a>
+      <a href="#s1-3" class="l2">单调与有界</a>
+      <a href="#s1-4" class="l2">常见前 n 项和</a>
+      <a href="#s1-5" class="l2">(1+1/n)ⁿ</a>
+      <a href="#e1" class="l4">例 2.1</a>
+      <div class="divider"></div>
+      <a href="#s2"><span class="ch-no">02</span> 数列极限的定义</a>
+      <a href="#s2-1" class="l2">ε-N 定义</a>
+      <a href="#s2-2" class="l2">子列收敛</a>
+      <a href="#e2" class="l4">例 2.2</a>
+      <a href="#e3" class="l4">例 2.3</a>
+      <a href="#e4" class="l4">例 2.4</a>
+      <div class="divider"></div>
+      <a href="#s3"><span class="ch-no">03</span> 收敛数列的性质</a>
+      <a href="#e5" class="l4">例 2.5</a>
+      <div class="divider"></div>
+      <a href="#s4"><span class="ch-no">04</span> 极限四则运算</a>
+      <a href="#e6" class="l4">例 2.6</a>
+      <div class="divider"></div>
+      <a href="#s5"><span class="ch-no">05</span> 海涅定理</a>
+      <a href="#e7" class="l4">例 2.7</a>
+      <a href="#e8" class="l4">例 2.8</a>
+      <div class="divider"></div>
+      <a href="#s6"><span class="ch-no">06</span> 夹逼准则</a>
+      <a href="#s6-1" class="l2">放缩方法</a>
+      <a href="#s6-2" class="l2">重要不等式</a>
+      <a href="#s6-3" class="l2">压缩映射</a>
+      <a href="#e9" class="l4">例 2.9</a>
+      <a href="#e10" class="l4">例 2.10</a>
+      <a href="#e11" class="l4">例 2.11</a>
+      <div class="divider"></div>
+      <a href="#s7"><span class="ch-no">07</span> 单调有界准则</a>
+      <a href="#s7-1" class="l2">单调性证明</a>
+      <a href="#e12" class="l4">例 2.12</a>
+      <a href="#e13" class="l4">例 2.13</a>
+      <a href="#e14" class="l4">例 2.14</a>
+      <a href="#e15" class="l4">例 2.15</a>
+      <div class="divider"></div>
+      <a href="#s8"><span class="ch-no">08</span> 收敛速度</a>
+      <a href="#e16" class="l4">例 2.16</a>
+      <a href="#e17" class="l4">例 2.17</a>
+      <a href="#e18" class="l4">例 2.18</a>
+      <div class="divider"></div>
+      <a href="#sf"><span class="ch-no">速</span> 公式与方法汇总</a>
+      <a href="#hw"><span class="ch-no">题</span> 基础习题精练</a>
+      <a href="#h1" class="l4">2.1</a>
+      <a href="#h2" class="l4">2.2</a>
+      <a href="#h3" class="l4">2.3</a>
+      <a href="#h4" class="l4">2.4</a>
+      <a href="#h5" class="l4">2.5</a>
+      <a href="#h6" class="l4">2.6</a>
+      <a href="#h7" class="l4">2.7</a>
+      <a href="#h8" class="l4">2.8</a>
+    </aside>
+
+    <main>
+
+      <section class="card" data-num="考">
+        <div class="sec-label">总目标与考情</div>
+        <h2>考题、题型、目标与重难点</h2>
+        <table class="goals">
+          <tr><th>考题</th><td>证明数列极限的存在性</td></tr>
+          <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>
+          <tr><th>目标</th>
+            <td>① 理解数列极限的概念；<br>
+            ② 掌握数列极限的性质及四则运算规则；<br>
+            ③ 掌握数列极限存在的两个准则，并会利用它们求极限</td></tr>
+          <tr><th>重难点</th><td>① 海涅定理的应用；② 通过放缩利用夹逼准则求极限；③ 单调有界准则证明极限存在</td></tr>
+        </table>
+      </section>
+
+      <section class="card" id="s0" data-num="导">
+        <div class="sec-label">知识结构</div>
+        <h2>知识结构总览</h2>
+        <p>本讲围绕数列极限两大核心准则展开：</p>
+        <div class="map-box">
+          <p><b>基础知识：</b></p>
+          <ul>
+            <li>数列的概念（子列、等差/等比数列、单调数列、有界数列、常见前n项和）</li>
+            <li>数列极限的 ε-N 定义</li>
+            <li>收敛数列的性质（唯一性、有界性、保号性）</li>
+            <li>极限四则运算规则</li>
+          </ul>
+          <p><b>重要定理与工具：</b></p>
+          <ul>
+            <li>海涅定理（归结原则）—— 数列极限与函数极限的桥梁</li>
+            <li>夹逼准则 —— 常用放缩法、重要不等式、压缩映射原理</li>
+            <li>单调有界准则 —— 单调增加有上界 / 单调减少有下界</li>
+          </ul>
+          <p><b>深入理解：</b></p>
+          <ul>
+            <li>数列极限定义不体现收敛速度</li>
+            <li>收敛速度问题的三种情况（高阶、同阶、低阶）</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" id="s1" data-num="01">
+        <div class="sec-label">第一章</div>
+        <h2>数列的概念</h2>
+        <p>对每个 $ n \in \mathbb{N}_+ $，如果按照某一法则，对应着一个确定的实数 $ x_n $，这些实数 $ x_n $ 按照下标 $ n $ 从小到大排列得到的一个序列</p>
+        $$ x_{1},x_{2},x_{3},\cdots,x_{n},\cdots $$
+        <p>就叫作数列，简记为数列 $ \{x_{n}\} $。数列中的每一个数叫作数列的项，第n项 $ x_{n} $ 叫作数列的一般项（或通项）。</p>
+        <p>在几何上，数列 $ \{x_{n}\} $ 可看作数轴上的一个动点，它依次取数轴上的点 $ x_{1}, x_{2}, x_{3}, \cdots, x_{n}, \cdots $。</p>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><strong>注</strong> 数列一定有无穷多项。</div>
+        </div>
+
+        <div class="note note-blue">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <p><b>数列的本质是"整标函数"：</b>数列 $ \{x_{n}\} $ 可看作自变量为正整数n的函数</p>
+            $$ x_{n}=f(n),n\in\mathbf{N}_{+}. $$
+            <p>当自变量 n 依次取 1, 2, 3, … 一切正整数时，对应的函数值就排列成数列 $ \{x_{n}\} $。</p>
+          </div>
+        </div>
+
+        <h3 id="s1-1">(1) 子列</h3>
+        <p>从数列 $ \{a_{n}\} $: $ a_{1}, a_{2}, \cdots, a_{n}, \cdots $ 中选取无穷多项，并按原来的先后顺序组成新的数列，称新数列为原数列的子列，记为</p>
+        $$ \{a_{n_{k}}\}\colon a_{n_{1}},a_{n_{2}},\cdots,a_{n_{k}},\cdots, $$
+        <p>其中下标 $ n_{1} $, $ n_{2} $, $ \cdots $, $ n_{k} $, $ \cdots $ 为正整数。</p>
+        <p>例如，若 $ n_{k}(k=1,2,\cdots) $ 分别取 2k 和 2k-1，则得到数列 $ \{a_{n}\} $ 的两个子列</p>
+        $$ \{a_{2k}\}\colon a_{2},a_{4},\cdots,a_{2k},\cdots;\quad\{a_{2k-1}\}\colon a_{1},a_{3},\cdots,a_{2k-1},\cdots, $$
+        <p>这两个子列的项在原数列中交错出现。</p>
+
+        <h3 id="s1-2">(2) 等差数列</h3>
+        <p>首项为 $ a_{1} $，公差为 $ d(d \neq 0) $ 的数列 $ a_{1}, a_{1} + d, a_{1} + 2d, \cdots, a_{1} + (n-1)d, \cdots $。</p>
+        <ul>
+          <li>① 通项公式 $ a_{n}=a_{1}+(n-1)d $</li>
+          <li>② 前 n 项的和 $ S_{n}=\frac{n}{2}[2a_{1}+(n-1)d]=\frac{n}{2}(a_{1}+a_{n}) $</li>
+        </ul>
+
+        <h4>(3) 等比数列</h4>
+        <p>首项为 $ a_{1} $，公比为 $ r(r \neq 0) $ 的数列 $ a_{1}, a_{1}r, a_{1}r^{2}, \cdots, a_{1}r^{n-1}, \cdots $。</p>
+        <ul>
+          <li>① 通项公式 $ a_{n}=a_{1}r^{n-1} $</li>
+          <li>② 前 n 项的和 $ S_{n}=\begin{cases}na_{1},&r=1,\\\dfrac{a_{1}(1-r^{n})}{1-r},&r\neq1.\end{cases} $</li>
+          <li>③ 常用 $ 1 + r + r^{2} + \cdots + r^{n-1} = \frac{1 - r^{n}}{1 - r} (r \neq 1) $</li>
+        </ul>
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>注</b> 这两个求和公式针对的是前n项和，即有限项和。有限项和不会发散，收敛和发散的概念，只在无穷项时会涉及。当讨论无限项和时，需要使用无穷级数理论。</p></div>
+        </div>
+
+        <h3 id="s1-3">(4) 单调数列</h3>
+        <p>若对所有正整数 $ n $，有 $ a_{n+1} \geq a_n (a_{n+1} \leq a_n) $，则称数列 $ \{a_n\} $ 为单调不减（不增）数列。将 $ \geq (\leq) $ 换成 $ >(<) $，则称为单调递增（递减）数列。单调递增数列与单调递减数列统称为<b>单调数列</b>。</p>
+
+        <h4>(5) 有界数列</h4>
+        <p>若对所有正整数 $ n $，存在正实数 $ M $，有 $ |a_n| \leq M $，则称数列 $ \{a_n\} $ 为<b>有界数列</b>。</p>
+        <p><b>证明数列有界的几种方法：</b></p>
+        <ul>
+          <li>① 找 M，使得 $ |a_n| \leq M $；</li>
+          <li>② 放缩法；</li>
+          <li>③ 找最值；</li>
+          <li>④ 基本不等式法。</li>
+        </ul>
+
+        <h3 id="s1-4">(6) 一些常见数列前 n 项的和</h3>
+        <p>① $ \sum_{k=1}^{n}k=1+2+3+\cdots+n=\dfrac{n(n+1)}{2} $</p>
+        <p>② $ \sum_{k=1}^{n}k^{2}=1^{2}+2^{2}+3^{2}+\cdots+n^{2}=\dfrac{n(n+1)(2n+1)}{6} $</p>
+        <p>③ $ \sum_{k=1}^{n}\frac{1}{k(k+1)}=\frac{1}{1\times2}+\frac{1}{2\times3}+\frac{1}{3\times4}+\cdots+\frac{1}{n(n+1)}=\frac{n}{n+1} $</p>
+        $$ \lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{k(k+1)}=\lim_{n\to\infty}\frac{n}{n+1}=1 $$
+
+        <h3 id="s1-5">(7) 一个重要数列 $ \left\{\left(1+\dfrac{1}{n}\right)^{n}\right\} $ 的结论</h3>
+        <ul>
+          <li>① 单调递增有上界。</li>
+          <li>② $ \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e $。</li>
+        </ul>
+
+        <p>当 $ n $ 无限增大时 (即 $ n \to \infty $ 时)，对应的 $ x_n = f(n) $ 是否能无限接近于某个确定的数值，这就是我们接下来要研究的<b>数列极限</b>。</p>
+
+        <div class="example" id="e1">
+          <div class="example-head">
+            <span class="ex-title">例 2.1</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e1"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ 0 \lt x_1 \lt 3 $, $ x_{n+1} = \sqrt{x_n(3 - x_n)} $ ( $ n=1, 2, \cdots $), 证明数列 $ \{x_n\} $ 有界。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="analysis"><b>分析：</b>针对 $ \sqrt{A(B-A)} $ 形的式子，可以使用基本不等式。</div>
+              <p><b>证：</b>因为 $ 0 \lt x_{1} \lt 3 $，所以 $ x_{1}, 3 - x_{1} $ 均为正数，从而</p>
+              $$ 0\lt x_{2}=\sqrt{x_{1}(3-x_{1})}\leq\frac{x_{1}+3-x_{1}}{2}=\frac{3}{2}. $$
+              <p>设 $ 0 \lt x_k \leq \frac{3}{2}(k \gt 1) $，则 $ 0 \lt x_{k+1} = \sqrt{x_k(3 - x_k)} \leq \frac{1}{2}(x_k + 3 - x_k) = \frac{3}{2} $，由数学归纳法知，对任意正整数 $ n \gt 1 $，都有 $ 0 \lt x_n \leq \frac{3}{2} $，即数列 $ \{x_n\} $ 有界。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="s2" data-num="02">
+        <div class="sec-label">第二章</div>
+        <h2>数列极限的定义</h2>
+
+        <h3 id="s2-1">ε-N 定义</h3>
+        <p>设 $ \{x_n\} $ 为一数列，若存在常数 $ a $，对于任意的 $ \varepsilon>0 $（不论它多么小），总存在正整数 $ N $，使得当 $ n>N $ 时，$ |x_n-a|<\varepsilon $ 恒成立，则称常数 $ a $ 是数列 $ \{x_n\} $ 的极限，或者称数列 $ \{x_n\} $ 收敛于 $ a $，记为</p>
+        $$ \lim_{n\to\infty}x_{n}=a \quad \text{或} \quad x_{n}\to a\ (n\to\infty). $$
+        <p>（指 $ n\to+\infty $，且是"离散"着趋于正无穷的）</p>
+        <p>如果不存在这样的常数 a，就说数列 $ \{x_{n}\} $ 是发散的。</p>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <p><b>注</b></p>
+            <p>(1) 数列极限的定义是比较难的一个考点，但是卷面上不会考证明的解答题，基本只在选择题和填空题里面考对它的理解。</p>
+            <p>(2) 数列极限与函数极限是极限的两个基本类型，二者虽然有联系，但是也有着很大的区别。比如对于唯一性而言，数列极限与函数极限是相同的，二者的极限都具有唯一性。对于有界性而言，二者是有区别的，函数极限的有界性强调的是局部有界性，也就是在某个邻域上有界，而数列极限的有界性指的是全局有界性，即对数列中的任意一项都有 $ |a_n| \leq M $。对于保号性而言，函数极限强调的也是局部保号性，即在某个邻域上是保号的，而数列极限虽然没有强调局部保号性，但是也要强调存在正整数 $ N $，当 $ n > N $ 时才有 $ a_n > 0 $（或  $ <0 $）。</p>
+            <p>(3) 常用的语言：</p>
+            <p>① $ \lim_{n \to \infty} x_n = a \Leftrightarrow $ 任意 $ \varepsilon > 0 $，存在 $ N \in \mathbb{N}_+ $，当 $ n > N $ 时，恒有 $ |x_n - a| < \varepsilon $，且当 $ a = 0 $ 时，称 $ x_n $ 为 $ n \to \infty $ 时的无穷小量。</p>
+            <p>a. 与函数极限的定义作对比：$ \lim_{x \to +\infty} f(x) = a \Leftrightarrow $ 任意 $ \varepsilon > 0 $，存在 $ X > 0 $，当 $ x > X $ 时，恒有 $ |f(x) - a| < \varepsilon $。</p>
+            <p>b. 定义中的 $ n > N $，N 未必只能取整数，因为 n > 10000 和 n > 10000.1 表达的意思是一样的。</p>
+            <p>② $ \lim_{n \to \infty} x_n = \infty \Leftrightarrow $ 任意 $ x > 0 $，存在 $ N \in \mathbb{N}_+ $，当 $ n > N $ 时，恒有 $ |x_n| > x $。此时称 $ x_n $ 为 $ n \to \infty $ 时的无穷大量。</p>
+          </div>
+        </div>
+
+        <h3 id="s2-2">(4) 数列收敛与其子列收敛的关系</h3>
+        <p><b>定理 1</b> 若数列 $ \{a_{n}\} $ 收敛，则其任何子列 $ \{a_{n_{k}}\} $ 也收敛，且 $ \lim_{k\to\infty}a_{n_{k}}=\lim_{n\to\infty}a_{n} $。</p>
+        <p><b>推论：</b>$ \lim_{n\to\infty}a_n=a\Leftrightarrow\lim_{k\to\infty}a_{2k}=a $ 且 $ \lim_{k\to\infty}a_{2k-1}=a $。</p>
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <p><b>注</b> $ \lim_{k\to+\infty}a_{3k}=\lim_{k\to+\infty}a_{3k+1}=a $，推不出 $ \lim_{n\to\infty}a_n=a $。因为 $ a_{3k+2} $ 缺失。</p>
+            <p>此定理为我们提供了一个判断数列发散的方法：对于一个数列 $ \{a_n\} $，如果能找到一个发散的子列，则原数列一定发散；如果能找到至少两个收敛的子列，但它们收敛到不同极限，则原数列也一定发散。</p>
+            <p>如 $ \left\{n^{(-1)^n}\right\} $，详见例 2.3。</p>
+            <p>再例如，对于数列 $ \left\{(-1)^{n}\right\}: -1,1,-1,1,\cdots,(-1)^{n},\cdots $，我们找到其收敛的子列 $ \left\{(-1)^{2k}\right\}:1,1,\cdots,1,\cdots $；$ \left\{(-1)^{2k-1}\right\}:-1,-1,\cdots,-1,\cdots $，它们的极限分别为1和-1，所以原数列发散。</p>
+          </div>
+        </div>
+
+        <div class="example" id="e2">
+          <div class="example-head">
+            <span class="ex-title">例 2.2</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e2"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>证明：若 $ \lim_{n\to\infty}a_n=A $，则 $ \lim_{n\to\infty}|a_n|=|A| $。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="analysis"><b>分析：</b>证明 $ \lim_{n \to \infty} |a_n| = |A| $，关键是要找到 $ ||a_n| - |A|| $ 与 $ |a_n - A| $ 的关系，这时就要联想到三角不等式。</div>
+              <p><b>证：</b>因为 $ \lim_{n \to \infty} a_n = A $，所以对任意正数 $ \varepsilon $，存在正整数 N，当 n > N 时，有 $ \left|a_{n}-A\right|<\varepsilon $。</p>
+              <p>又由不等式 $ ||a|-|b|| \leq |a-b| $，有 $ \left||a_{n}|-|A|\right|\leq\left|a_{n}-A\right|<\varepsilon $。</p>
+              <p>故 $ \lim_{n\to\infty}\left|a_{n}\right|=\left|A\right| $。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body">
+                  <p><b>注</b></p>
+                  <p>(1) 此命题反过来不对，如取 $ a_n = (-1)^n $，则 $ \lim_{n \to \infty} |(-1)^n| = 1 $。但 $ \lim_{n \to \infty} (-1)^n $ 不存在。</p>
+                  <p>(2) 在本题中若 $ A=0 $，则 $ ||a_n|-|A||=||a_n|-0|=|a_n-0| $，即有 $ \lim_{n\to\infty}a_n=0\Leftrightarrow\lim_{n\to\infty}|a_n|=0 $，这个结论常用。由 $ 0 \leq \left| \frac{\sin n}{n^2} \right| \leq \frac{1}{n^2} $，得 $ \lim_{n \to \infty} \left| \frac{\sin n}{n^2} \right| = 0 $，故 $ \lim_{n \to \infty} \frac{\sin n}{n^2} = 0 $。</p>
+                  <p>一般地，若要证 $ \lim_{n \to \infty} a_n = 0 $，可转化为证 $ \lim_{n \to \infty} |a_n| = 0 $，由于 $ |a_n| \geq 0 $，若使用夹逼准则，便省了一半的力气，只需找到一个数列 $ \{b_n\} $ 满足 $ |a_n| \leq b_n $，且 $ \lim_{n \to \infty} b_n = 0 $ 即可。</p>
+                  <p>(3) 此结论对函数亦成立，即若 $ \lim_{x \to x_0} f(x) = A $，则 $ \lim_{x \to x_0} |f(x)| = |A| $，而反之不成立。但 $ \lim_{x \to x_0} f(x) = 0 \Leftrightarrow \lim_{x \to x_0} |f(x)| = 0 $。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e3">
+          <div class="example-head">
+            <span class="ex-title">例 2.3</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e3"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>证明数列 $ \left\{n^{(-1)^{n}}\right\} $ 极限不存在。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <p><b>证：</b>从数列</p>
+              $$ \left\{n^{(-1)^{n}}\right\}:\frac{1}{1},2,\frac{1}{3},4,\frac{1}{5},6,\cdots,\frac{1}{2n-1},2n,\cdots $$
+              <p>中选取一个子列 $ \{2n\} $: 2, 4, $ \cdots $, 2n, $ \cdots $，该数列不是有界数列，由收敛数列的性质（有界性）的逆否命题知该子列发散，因此，由"收敛数列的任何子列也收敛"的逆否命题知，原数列极限不存在。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><p><b>注</b> 该数列存在收敛的子列 $ \left\{\frac{1}{2n-1}\right\} $:1, $ \frac{1}{3} $, $ \frac{1}{5} $, $ \cdots $, $ \frac{1}{2n-1} $, $ \cdots $，但原数列发散。这说明一个数列的某个子列收敛并不能保证原数列收敛。</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e4">
+          <div class="example-head">
+            <span class="ex-title">例 2.4</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e4"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ x_n = \begin{cases} \dfrac{n^2 + \sqrt{n}}{n}, & n \text{为正奇数}, \\ \dfrac{1}{n}, & n \text{为正偶数}, \end{cases} $ 则当 $ n \to \infty $ 时，变量 $ x_n $ 为（ ）。<br>
+            (A) 无穷大量　(B) 无穷小量　(C) 有界变量但不是无穷小量　(D) 无界变量但不是无穷大量</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>选 (D)。</div>
+              </div>
+              <p><b>解：</b></p>
+              $$ \lim_{n\to\infty}x_{2n}=\lim_{n\to\infty}\frac{1}{2n}=0, $$
+              $$ \lim_{n\to\infty}x_{2n-1}=\lim_{n\to\infty}\frac{(2n-1)^2+\sqrt{2n-1}}{2n-1}=+\infty, $$
+              <p>可知 $ \lim_{n \to \infty} x_{2n} \neq \lim_{n \to \infty} x_{2n-1} $，因此 $ \lim_{n \to \infty} x_n $ 不存在，且当 $ n \to \infty $ 时，$ \{x_n\} $ 既不是无穷大量，也不是无穷小量，它是无界变量，故选 (D)。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="s3" data-num="03">
+        <div class="sec-label">第三章</div>
+        <h2>收敛数列的性质</h2>
+
+        <p><b>定理 2（唯一性）</b> 给出数列 $ \left\{x_{n}\right\} $，若 $ \lim_{n\to\infty}x_{n}=a $（存在），则 a 是唯一的。</p>
+        <p><b>定理 3（有界性）</b> 若数列 $ \{x_{n}\} $ 极限存在，则数列 $ \{x_{n}\} $ 有界。</p>
+        <p><b>定理 4（保号性）</b> 设 $ \lim_{n\to\infty}x_n=a>b $，则存在 N>0，当 n>N 时，有 $ x_n>b $。（<）若数列 $ \{x_n\} $ 从某项起有 $ x_n\geq b $，且 $ \lim_{n\to\infty}x_n=a $，则 $ a\geq b $，其中 b 为任意实数。常考 b=0 的情形。</p>
+
+        <div class="fbox">
+          <div class="ftitle">脱帽与戴帽解法</div>
+          <p><b>脱帽解法：</b>$ \lim_{n\to\infty}x_n>a\Rightarrow x_n>a $（严格不等）。如 $ \lim_{n\to\infty}x_{n}>1\Rightarrow x_{n}>1 $。</p>
+          <p><b>戴帽解法：</b>$ x_{n} \geqslant a \Rightarrow \lim_{n \to \infty} x_{n} \geqslant a $（非严格不等）。如 $ x_{n}>-1\Longrightarrow\lim_{n\to\infty}x_{n}\geq-1 $（若极限存在）。</p>
+        </div>
+
+        <div class="example" id="e5">
+          <div class="example-head">
+            <span class="ex-title">例 2.5</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e5"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>已知 $ a_n = 1 - \frac{(-1)^n}{n} $ ( $ n = 1, 2, \cdots $)，则 $ \{a_n\} $（ ）。<br>
+            (A) 有最大值，有最小值　(B) 有最大值，没有最小值<br>
+            (C) 没有最大值，有最小值　(D) 没有最大值，没有最小值</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>选 (A)。</div>
+              </div>
+              <div class="analysis"><b>分析：</b>写出开头几项：$ 1+\frac{1}{1} $，$ 1-\frac{1}{2} $，$ 1+\frac{1}{3} $，…，观察规律，发现在"1"的附近摆动。</div>
+              <p><b>解：</b>$ \lim_{n \to \infty} a_n = 1 $, $ a_1 = 2 > 1 $, $ a_2 = 1 - \frac{1}{2} < 1 $。由于 $ \lim_{n \to \infty} (a_n - a_1) < 0 $，则存在 $ N_1 > 0 $，当 $ n > N_1 $ 时，$ a_n < a_1 $。又由于 $ \lim_{n \to \infty} (a_n - a_2) > 0 $，则存在 $ N_2 > 0 $，当 $ n > N_2 $ 时，$ a_n > a_2 $。取 $ N = \max\{N_1, N_2\} $，当 $ n > N $ 时，$ a_n $ 不可能是最大、最小值，故前有限项必存在最大、最小值。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><p><b>注</b> (1) 最值是比较出来的。(2) 此题用保号性说明了 n > N 后的项没有资格参与比较，故前有限项必有最大、最小值。</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="s4" data-num="04">
+        <div class="sec-label">第四章</div>
+        <h2>极限四则运算规则</h2>
+        <p>设 $ \lim_{n\to\infty}x_n=a,\ \lim_{n\to\infty}y_n=b $，则</p>
+        <ul>
+          <li>(1) $ \lim_{n \to \infty} (x_n \pm y_n) = a \pm b $；</li>
+          <li>(2) $ \lim_{n \to \infty} x_n y_n = ab $；</li>
+          <li>(3) 若 $ b \neq 0 $，则 $ \lim_{n \to \infty} \frac{x_n}{y_n} = \frac{a}{b} $。</li>
+        </ul>
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>注</b> 四则运算规则可以推广至有限个数列情形。</p></div>
+        </div>
+
+        <div class="example" id="e6">
+          <div class="example-head">
+            <span class="ex-title">例 2.6</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e6"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ \lim_{n\to\infty}(a_n+b_n)=1 $，$ \lim_{n\to\infty}(a_n-b_n)=3 $，则（ ）。<br>
+            (A) $ \left\{a_{n}\right\} $ 极限存在，$ \left\{b_{n}\right\} $ 极限不存在<br>
+            (B) $ \left\{a_{n}\right\} $ 极限存在，$ \left\{b_{n}\right\} $ 极限存在<br>
+            (C) $ \left\{a_{n}\right\} $ 极限不存在，$ \left\{b_{n}\right\} $ 极限不存在<br>
+            (D) $ \left\{a_{n}\right\} $ 极限不存在，$ \left\{b_{n}\right\} $ 极限存在</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>选 (B)。</div>
+              </div>
+              <div class="analysis"><b>分析：</b>对于数列极限的计算，可简记如下：存在 ± 存在 = 存在；存在 ± 不存在 = 不存在；不存在 ± 不存在 = 不确定。</div>
+              <p><b>解：</b>令 $ u_n = a_n + b_n $, $ v_n = a_n - b_n $, 则 $ \lim_{n \to \infty} u_n = 1 $, $ \lim_{n \to \infty} v_n = 3 $。由极限四则运算规则知, $ \{u_n + v_n\} $ 和 $ \{u_n - v_n\} $ 均存在极限, 且有</p>
+              $$ \lim_{n\to\infty}(u_{n}+v_{n})=1+3=4,\quad \lim_{n\to\infty}(u_{n}-v_{n})=1-3=-2. $$
+              <p>又 $ a_{n}=\frac{1}{2}(u_{n}+v_{n}) $，$ b_{n}=\frac{1}{2}(u_{n}-v_{n}) $，所以 $ \{a_{n}\} $ 和 $ \{b_{n}\} $ 的极限均存在，且有</p>
+              $$ \lim_{n\to\infty}a_{n}=2,\quad\lim_{n\to\infty}b_{n}=-1. $$
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><p><b>注</b> $ \lim_{n \to \infty} (a_n + b_n) $ 存在，并不意味着 $ \lim_{n \to \infty} a_n $ 和 $ \lim_{n \to \infty} b_n $ 均存在。例如 $ \lim_{n \to \infty} [\sin n + (-\sin n)] = 0 $，但 $ \lim_{n \to \infty} \sin n $ 与 $ \lim_{n \to \infty} (-\sin n) $ 均不存在。</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="s5" data-num="05">
+        <div class="sec-label">第五章</div>
+        <h2>海涅定理（归结原则）</h2>
+        <p>在有的题目中，计算数列极限是极其困难的，这个时候我们就可以使用海涅定理，将原来的数列极限转化成函数极限，转换成函数极限后，有很多工具可以使用，比如洛必达法则、泰勒公式、等价无穷小代换等，计算出函数极限后，根据海涅定理，就可以得出数列极限的值，这是极限计算中一个非常重要的考点。比如</p>
+        $$ \lim_{n\to\infty}\frac{\ln n}{n}=\lim_{x\to+\infty}\frac{\ln x}{x}=\lim_{x\to+\infty}\frac{\frac{1}{x}}{1}=0. $$
+        <p>这道题是一个非常典型的利用海涅定理将数列极限转化为函数极限的例子，之所以要这样操作，是因为题目中用到了洛必达法则，但是<b>数列极限是不能用洛必达法则的</b>，因为我们把数列理解成一个下标为整数的函数，所以它是一个一个离散的点，不能求导，但是通过海涅定理将它转化成函数极限之后，便可以求导，于是可以使用洛必达法则，进而由函数极限的值得到数列极限的值。</p>
+
+        <div class="fbox">
+          <div class="ftitle">海涅定理（归结原则）</div>
+          <p>设 $ f(x) $ 在 $ \mathring{U}(x_0,\delta) $ 内有定义，则 $ \lim_{x\to x_0}f(x)=A $ 存在 $ \Leftrightarrow $ 对任何 $ \mathring{U}(x_0,\delta) $ 内以 $ x_0 $ 为极限的数列 $ \left\{x_n\right\}(x_n\neq x_0) $，极限 $ \lim_{n\to\infty}f(x_n)=A $ 存在。</p>
+        </div>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <p><b>注</b> 众所周知，虽然数列极限与函数极限是分别独立定义的，但是<b>海涅定理是联系数列极限与函数极限的桥梁</b>。它指出：在极限存在的条件下，函数极限和数列极限可以相互转化。有些考生可能没有听说过这个定理，但是在不知不觉中我们已经使用它了。</p>
+            <p>常考：</p>
+            <p>① 当 $ x \to 0 $ 时，取 $ x_n = \frac{1}{n} $，即若 $ \lim_{x \to 0} f(x) = A $，则 $ \lim_{n \to \infty} f\left(\frac{1}{n}\right) = A $。</p>
+            <p>② 当 $ x \to +\infty $ 时，取 $ x_n = n $，即若 $ \lim_{x \to +\infty} f(x) = A $，则 $ \lim_{n \to \infty} f(n) = A $。</p>
+            <p>③ 当 $ x_n \to a $，且 $ x_n \ne a $ 时，若 $ \lim_{x \to a} f(x) = A $，则 $ \lim_{n \to \infty} f(x_n) = A $。</p>
+          </div>
+        </div>
+
+        <div class="example" id="e7">
+          <div class="example-head">
+            <span class="ex-title">例 2.7</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e7"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>当 $ x\to0 $ 时，$ \frac{1}{x}\sin\frac{1}{x} $ 是（ ）。<br>
+            (A) 无穷大量　(B) 无界量，但不是无穷大量<br>
+            (C) 有界量，但不是无穷小量　(D) 无穷小量</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>选 (B)。</div>
+              </div>
+              <div class="analysis"><b>分析：</b>$ \infty \cdot \sin \infty $ 型，使用归结原则。</div>
+              <p><b>解：</b>设 $ f(x)=\frac{1}{x}\sin\frac{1}{x} $，若取 $ x_n=\frac{1}{n\pi}\to0,n\to\infty $，则 $ f(x_n)=n\pi\cdot\sin(n\pi)=0 $，于是 $ \lim_{n\to\infty}f(x_n)=0 $；若取 $ x_n'=\frac{1}{\left(2n+\frac{1}{2}\right)\pi}\to0,n\to\infty $，则 $ f(x_n')=\left(2n+\frac{1}{2}\right)\pi\to+\infty,n\to\infty $。根据归结原则，极限 $ \lim_{x\to0}\frac{1}{x}\sin\frac{1}{x} $ 不存在，且当 $ x\to0 $ 时，$ \frac{1}{x}\sin\frac{1}{x} $ 是无界量，但不是无穷大量。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body">
+                  <p><b>注</b> 令 $ f(x)=\begin{cases}x^{2}, & x \text{ 是有理数}, \\ 0, & x \text{ 是无理数},\end{cases} $ 事实上，$ f(x)=x^{2}D(x) $，其中 $ D(x)=\begin{cases}1, & x \text{ 是有理数}, \\ 0, & x \text{ 是无理数},\end{cases} $ 为狄利克雷函数。有如下结论：</p>
+                  <p>(1) $ f(x) $ 在 x=0 处连续（无穷小量×有界量=无穷小量）。</p>
+                  <p>(2) 当 $ x_{0} \neq 0 $ 时，$ f(x) $ 一定不连续（使用归结原则：当 x 分别取有理数列和无理数列时，极限不同，故极限不存在）。</p>
+                  <p>以上例子说明 $ f(x) $ 在一点处连续，并不意味着 $ f(x) $ 在这点的附近连续。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e8">
+          <div class="example-head">
+            <span class="ex-title">例 2.8</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e8"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求 $ \lim_{n\to\infty}\sqrt[n]{\left(\cos\frac{1}{\sqrt{n}}\right)^{n^2}} $。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>$ e^{-\frac{1}{2}} $。</div>
+              </div>
+              <div class="analysis"><b>分析：</b>"$ 1^\infty $" 型极限，使用等价代换 $ u^v \sim e^{v(u-1)} $。</div>
+              <p><b>解：</b>$ \lim_{n \to \infty} \sqrt[n]{\left(\cos \frac{1}{\sqrt{n}}\right)^{n^2}} = \lim_{n \to \infty} \left(\cos \frac{1}{\sqrt{n}}\right)^n = e^{\lim_{n \to \infty} n \ln\left(\cos \frac{1}{\sqrt{n}}\right)} $。</p>
+              <p>因</p>
+              $$ \begin{aligned}\lim_{x\to+\infty}x\ln\left(\cos\frac{1}{\sqrt{x}}\right)&=\lim_{x\to+\infty}x\ln\left(1+\cos\frac{1}{\sqrt{x}}-1\right)\\&=\lim_{x\to+\infty}x\left(\cos\frac{1}{\sqrt{x}}-1\right)\\&=\lim_{x\to+\infty}x\bullet\left[-\frac{1}{2}\left(\frac{1}{\sqrt{x}}\right)^{2}\right]=-\frac{1}{2},\end{aligned} $$
+              <p>故由归结原则知，$ \lim_{n\to\infty}n\ln\left(\cos\frac{1}{\sqrt{n}}\right)=-\frac{1}{2} $，即原式 $ = e^{-\frac{1}{2}} $。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body">
+                  <p><b>注</b> 当 $ n \to \infty $ 时，若 $ \left(1 + \frac{1}{n}\right)^n - e $ 与 $ \frac{a}{n} $ 是等价无穷小，则 $ a = -\frac{e}{2} $。</p>
+                  <p>解：由例 1.24 知，$ (1+x)^{\frac{1}{x}}-\mathrm{e}\sim-\frac{\mathrm{e}}{2}x(x\rightarrow0^{+}) $。$ \rightarrow \left(1+\frac{1}{n}\right)^{n}-\mathrm{e}\sim-\frac{\mathrm{e}}{2}\cdot\frac{1}{n}(n\rightarrow\infty) $。这里 $ x=\frac{1}{n} $，当 $ n \to \infty $ 时，$ x \to 0^{+} $。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="s6" data-num="06">
+        <div class="sec-label">第六章</div>
+        <h2>夹逼准则</h2>
+        <p>如果数列 $ \{x_{n}\} $，$ \{y_{n}\} $ 及 $ \{z_{n}\} $ 满足下列条件：</p>
+        <ul>
+          <li>① 从某项起，即存在 $ n_0 \in \mathbb{N}_+ $，当 $ n > n_0 $ 时，$ y_n \leq x_n \leq z_n $；</li>
+          <li>② $ \lim_{n \to \infty} y_n = a $, $ \lim_{n \to \infty} z_n = a $。</li>
+        </ul>
+        <p>则数列 $ \{x_{n}\} $ 的极限存在，且 $ \lim_{n\to\infty}x_{n}=a $。</p>
+
+        <h3 id="s6-1">放缩的常用方法</h3>
+        <div class="note note-blue">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>已知方法：</b>未知方法（题设给出）。</p></div>
+        </div>
+
+        <h4>(1) 利用简单的放大与缩小</h4>
+        <p>针对<b>无穷项相加</b>：</p>
+        $$ n\bullet u_{\min}\leq u_{1}+u_{2}+\cdots+u_{n}\leq n\bullet u_{\max}, $$
+        <p>当 $ u_{i}\geq0 $ 时，针对<b>有限项相加</b>：</p>
+        $$ 1\cdot u_{\max}\leq u_{1}+u_{2}+\cdots+u_{n}\leq n\cdot u_{\max}. $$
+
+        <h3 id="s6-2">(2) 利用重要不等式</h3>
+        <p>① 设 $ a, b $ 为实数，则 $ |a \pm b| \leq |a| + |b| $；$ ||a| - |b|| \leq |a - b| $。推广为 n 个实数的情形：$ |a_{1}\pm a_{2}\pm\cdots\pm a_{n}|\leq|a_{1}|+|a_{2}|+\cdots+|a_{n}| $。</p>
+
+        <p>② a. $ \sqrt{ab}\leq\dfrac{a+b}{2}\leq\sqrt{\dfrac{a^{2}+b^{2}}{2}}(a,b\geq0) $；还有 $ |ab| \leq \dfrac{a^2 + b^2}{2} $，例如，若 $ u_n > 0 $，则 $ \dfrac{u_n}{n} = u_n \cdot \dfrac{1}{n} \leq \dfrac{u_n^2 + \frac{1}{n^2}}{2} $。</p>
+        <p>　 b. $ \sqrt[3]{abc} \leq \dfrac{a+b+c}{3} \leq \sqrt{\dfrac{a^2+b^2+c^2}{3}} (a, b, c \geq 0) $。</p>
+
+        <p>③ 设 $ a\geqslant b\geqslant0 $，则 $ \left\{\begin{array}{l} \text{当 } m>0 \text{ 时，} a^{m}\geqslant b^{m} \\ \text{当 } m<0 \text{ 时，} a^{m}\leqslant b^{m}. \end{array}\right. $</p>
+
+        <p>④ 若 $ 0 < a < x < b, 0 < c < y < d $，则 $ \dfrac{c}{b} < \dfrac{y}{x} < \dfrac{d}{a} $。考研中考过：当 $ n\pi < x < (n+1)\pi $, $ 2n < S(x) < 2(n+1) $ 时，$ \dfrac{2n}{(n+1)\pi} < \dfrac{S(x)}{x} < \dfrac{2(n+1)}{n\pi} $。</p>
+        <div class="note tip">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <p><b>注例</b> 当 $ n \leq x < n+1 $ 时，$ 2n \leq f(x) < 2(n+1) $，则 $ \lim_{x \to +\infty} \frac{f(x)}{x} = 2 $。</p>
+            <p><b>解：</b>由于 $ \frac{2n}{n+1} < \frac{f(x)}{x} < \frac{2(n+1)}{n} $，当 $ x \to +\infty $ 时，$ n \to \infty $，根据夹逼准则，得 $ \lim_{x \to +\infty} \frac{f(x)}{x} = 2 $。</p>
+          </div>
+        </div>
+
+        <p>⑤ $ \sin x < x < \tan x \left(0 < x < \dfrac{\pi}{2}\right) $。</p>
+        <p>⑥ $ \sin x < x (x > 0) $。考研中考过：当 $ x_{n}>0 $ 时，$ x_{n+1}=\sin x_{n}<x_{n} $，故 $ \{x_{n}\} $ 单调减少。</p>
+        <p>⑦ 当 $ 0 < x < \dfrac{\pi}{4} $ 时，$ x < \tan x < \dfrac{4}{\pi}x $。证明见习题 6.9。</p>
+        <p>⑧ 当 $ 0 < x < \dfrac{\pi}{2} $ 时，$ \sin x > \dfrac{2}{\pi}x $。证明见例 6.19。</p>
+        <p>⑨ $ \arctan x \leq x \leq \arcsin x (0 \leq x \leq 1) $。可考：当 $ x_{n}>0 $ 时，$ x_{n+1}=\arctan x_{n}<x_{n} $，故 $ \{x_{n}\} $ 单调减少。</p>
+        <p>⑩ $ \mathrm{e}^{x}\geqslant x+1 $。可考：当 $ x_{n+1} = e^{x_n} - 1 $ 时，由 $ e^{x_n} - 1 \geq x_n $，得 $ x_{n+1} \geq x_n $，即 $ \{x_n\} $ 单调不减。</p>
+        <p>⑪ $ x - 1 \geq \ln x (x > 0) $。可考：当 $ x_n > 0 $ 时，若 $ x_{n+1} = \ln x_n + 1 $，由 $ \ln x_n + 1 \leq x_n $，得 $ x_{n+1} \leq x_n $，即 $ \{x_n\} $ 单调不增。</p>
+        <p>⑫ $ \dfrac{1}{1+x} < \ln\left(1 + \dfrac{1}{x}\right) < \dfrac{1}{x} (x > 0) $ 或 $ \dfrac{x}{1+x} < \ln(1+x) < x (x > 0) $。</p>
+
+        <h4>(3) 利用闭区间上连续函数必有最大值与最小值。</h4>
+
+        <h3 id="s6-3">(4) 利用压缩映射原理（简化版）</h3>
+        <p><b>原理一：</b>对数列 $ \{x_n\} $，若存在常数 $ k (0 < k < 1) $，使得 $ |x_{n+1} - a| \leq k|x_n - a| $，$ n=1, 2, \cdots $，则 $ \{x_n\} $ 收敛于 $ a $。</p>
+        <p><b>证：</b>$ 0 \leqslant |x_{n+1} - a| \leqslant k |x_n - a| \leqslant k^2 |x_{n-1} - a| \leqslant \cdots \leqslant k^n |x_1 - a| $，由于 $ \lim_{n \to \infty} k^n = 0 $，根据夹逼准则，有 $ \lim_{n \to \infty} |x_{n+1} - a| = 0 $，即 $ \{x_n\} $ 收敛于 $ a $。</p>
+
+        <p><b>原理二：</b>对数列 $ \{x_n\} $，若 $ x_{n+1} = f(x_n) $，$ n=1,2,\cdots $，$ f(x) $ 可导，$ a $ 是 $ f(x) = x $ 的唯一解，且对任意 $ x \in \mathbb{R} $，有 $ |f'(x)| \leq k < 1 $，则 $ \{x_n\} $ 收敛于 $ a $。</p>
+        <p><b>证：</b>$ \left|x_{n+1}-a\right|=\left|f(x_n)-f(a)\right| $ 拉格朗日中值定理 $ \left|f'(\xi)\right|\left|x_n-a\right|\leq k\left|x_n-a\right| $，其中 $ \xi $ 介于 $ a $ 与 $ x_n $ 之间，由原理一，有 $ \{x_n\} $ 收敛于 $ a $。</p>
+
+        <h4>(5) 利用题设条件来推证（这往往是解答题的第1问）$ \longrightarrow $ 例2.11</h4>
+
+        <div class="example" id="e9">
+          <div class="example-head">
+            <span class="ex-title">例 2.9</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e9"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>$ \lim_{n \to \infty} \left( \frac{1}{n^2 + n + 1} + \frac{2}{n^2 + n + 2} + \cdots + \frac{n}{n^2 + n + n} \right) = \underline{\qquad} $。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>$ \dfrac{1}{2} $。</div>
+              </div>
+              <div class="analysis"><b>分析：</b>分母不一样不能相加减，通分又太复杂，故可以利用放缩将分母化成相同的。需要注意：分母越大，分数越小。把分母写成一样的：小 $ \leq \sum_{i=1}^{n}\frac{i}{n^{2}+n+i}\leq  $大。</div>
+              <p><b>解：</b>分子不变，将分母放缩成相同的，则</p>
+              $$ \frac{n(n+1)}{2(n^{2}+n+n)}\leq\frac{1}{n^{2}+n+1}+\frac{2}{n^{2}+n+2}+\cdots+\frac{n}{n^{2}+n+n}\leq\frac{n(n+1)}{2(n^{2}+n+1)} $$
+              <p>又 $ \lim_{n \to \infty} \frac{n(n+1)}{2(n^2 + n+1)} = \lim_{n \to \infty} \frac{n(n+1)}{2(n^2 + n + n)} = \frac{1}{2} $，所以根据夹逼准则，原式 $ = \frac{1}{2} $。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e10">
+          <div class="example-head">
+            <span class="ex-title">例 2.10</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e10"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>求极限 $ \lim_{n \to \infty} \sqrt[n]{a_1^n + a_2^n + \cdots + a_m^n} $，其中 $ a_i (i=1,2,\cdots,m) $ 都是非负数。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>$ \max\{a_{1},a_{2},\cdots,a_{m}\} $。</div>
+              </div>
+              <p><b>解：</b>设 $ a = \max\{a_1, a_2, \cdots, a_m\} $，则</p>
+              $$ a^{n}\leqslant a_{1}^{n}+a_{2}^{n}+\cdots+a_{m}^{n}\leqslant m\bullet a^{n}, $$
+              <p>即 $ a \leqslant \sqrt[n]{a_1^n + a_2^n + \cdots + a_m^n} \leqslant a \cdot m^{\frac{1}{n}} $，且 $ \lim_{n \to \infty} m^{\frac{1}{n}} = 1 $。故 <b>"找带头大哥"</b></p>
+              $$ \lim_{n\to\infty}\sqrt[n]{a_{1}^{n}+a_{2}^{n}+\cdots+a_{m}^{n}}=\max\{a_{1},a_{2},\cdots,a_{m}\}. $$
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body">
+                  <p><b>注</b> 这是一个结论，应当记住。</p>
+                  <p>如当 $ 0 < a < b $ 时，$ \lim_{n \to \infty} (a^{-n} + b^{-n})^{\frac{1}{n}} = \frac{1}{a} $。</p>
+                  <p>又如当 $ 0 \leq x \leq \frac{\pi}{2} $ 时，</p>
+                  $$ \lim_{n\to\infty}\sqrt[n]{\sin^{n}x+\cos^{n}x}=\left\{\begin{array}{ll}\cos x,&0\leq x\leq\frac{\pi}{4},\\ \sin x,&\frac{\pi}{4}\lt x\leq\frac{\pi}{2}.\end{array}\right. $$
+                  <p>再如 $ \lim_{n \to \infty} \sqrt[n]{1 + |x|^3 n} = \begin{cases} 1, & |x| \leq 1, \\ |x|^3, & |x| > 1. \end{cases} $</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e11">
+          <div class="example-head">
+            <span class="ex-title">例 2.11</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e11"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ 0 < a_{n} < \frac{\pi}{2} $, $ 0 < b_{n} < \frac{\pi}{2} $, $ \cos a_{n} - a_{n} = \cos b_{n} $，且 $ \lim_{n \to \infty} b_{n} = 0 $，求 $ \lim_{n \to \infty} a_{n} $, $ \lim_{n \to \infty} \frac{a_{n}}{b_{n}^{2}} $。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>$ \lim_{n\to\infty}a_{n}=0 $；$ \lim_{n\to\infty}\frac{a_{n}}{b_{n}^{2}} = \frac{1}{2} $。</div>
+              </div>
+              <div class="analysis"><b>分析：</b>(1) 分清约束式、关系式和定义式；(2) 做一至两步的逆运算；(3) 联想一些经典形式。</div>
+              <p><b>解：</b></p>
+              $$ \cos a_{n}-\cos b_{n}=a_{n}\gt 0 $$
+              <p>（由于 $ \cos x $ 在 $ \left(0,\frac{\pi}{2}\right) $ 内是减函数）</p>
+              $$ 0\lt a_{n}\lt b_{n} $$
+              $$ \lim_{n\to\infty}a_{n}=0, $$
+              $$ \lim_{n\to\infty}\frac{a_{n}}{b_{n}^{2}}=\lim_{n\to\infty}\frac{\sqrt{1-\cos b_{n}}}{b_{n}^{2}}\cdot\frac{a_{n}}{1-\cos b_{n}}=\frac{1}{2}\lim_{n\to\infty}\frac{a_{n}}{1-\cos a_{n}+a_{n}}=\frac{1}{2}\lim_{n\to\infty}\frac{1}{\frac{1-\cos a_{n}}{a_{n}}+1}=\frac{1}{2}. $$
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="s7" data-num="07">
+        <div class="sec-label">第七章</div>
+        <h2>单调有界准则</h2>
+        <p>单调有界准则是讨论数列极限存在的两个最重要的准则之一，另一个是夹逼准则。</p>
+
+        <div class="fbox">
+          <div class="ftitle">单调有界准则</div>
+          <p>单调有界数列必有极限，即若数列 $ \{x_n\} $ 单调增加(减少)且有上界(下界)，则 $ \lim_{n \to \infty} x_n $ 存在。</p>
+        </div>
+
+        <p>单调有界准则其实包含两种情况（涉及不等关系，是数学中的难点）：</p>
+        <ul>
+          <li>第1种情况：数列单调增加并且有上界；</li>
+          <li>第2种情况：数列单调减少并且有下界。</li>
+        </ul>
+        <p>在这两种情况下数列极限都是存在的。使用的时候需要注意，当证明出来数列单调增加时，只需要再去证明数列有上界即可，无须再去证明有下界；同样如果证明出来数列有上界，则只需要再去证明数列单调增加即可，第二种情况同理。</p>
+
+        <p>记：$ x_{n} \leqslant x_{n+1} \leqslant a $，则 $ \lim_{n \to \infty} x_{n} $ 存在。<br>
+        $ a \leq x_{n+1} \leq x_n $，则 $ \lim_{n \to \infty} x_n $ 存在。</p>
+        <div class="note tip">
+          <div class="n-icon"></div>
+          <div class="n-body"><p>学会用结论即可。不必去证明准则本身。</p></div>
+        </div>
+
+        <h3 id="s7-1">证明数列 $ \left\{x_{n}\right\} $ 单调性的常用方法</h3>
+        <ul>
+          <li><b>★ a.</b> 作差法（用得较多）：$ x_{n+1}-x_n > 0 $ 或 $ \frac{x_{n+1}}{x_n} > 1 $（同号）。</li>
+          <li><b>b.</b> 利用数学归纳法：① 验 $ n=1 $ 成立；② 设 n=k 成立；③ 证 $ n=k+1 $ 成立。</li>
+        </ul>
+        <div class="note tip">
+          <div class="n-icon"></div>
+          <div class="n-body">
+            <p><b>一题一练</b> 设 $ c = 2\ln(1+b) $, $ b > a > 0 $，且 $ a $ 是方程 $ x-2\ln(1+x) = 0 $ 的唯一非零解，证明 $ c > a $。</p>
+            <p><b>分析：</b>由题知，$ c=2\ln(1+b) $，$ a=2\ln(1+a) $。令 $ f(x)=2\ln(1+x) $，$ f'(x)=\frac{2}{1+x} $，则当 x>0 时，$ f(x) $ 单调递增。由 b>a>0，得 $ 2\ln(1+b)>2\ln(1+a) $，故 c>a。</p>
+            <p><b>一题一练</b> 设单调递减数列 $ \{x_n\} $ 满足 $ x_{n+1} = 2\ln(1+x_n) $, $ n=1,2,\cdots $, $ x_1 > a > 0 $, 且 $ a $ 是 $ x-2\ln(1+x)=0 $ 的唯一非零解。证明 $ \{x_{n}\} $ 收敛。</p>
+            <p><b>分析：</b>① 验：$ x_{1}>a>0 $；② 设：$ x_{k}>a>0 $；③ 证：$ x_{k+1}>a>0 $。$ x_{k+1}=2\ln(1+x_{k}),\quad2\ln(1+a)=a. $ 由于 $ f(x)=2\ln(1+x) $ 在 x>0 时单调递增，因此 $ 2\ln(1+x_k)>2\ln(1+a) $，故 $ x_{k+1}>a $，于是 $ \{x_n\} $ 有下界。再由 $ \{x_n\} $ 单调递减，知 $ \{x_n\} $ 收敛。</p>
+          </div>
+        </div>
+        <ul>
+          <li><b>c.</b> 利用重要不等式（见夹逼准则的注(2)）。→用得不多。</li>
+          <li><b>d.</b> $ x_{n}-x_{n-1} $ 与 $ x_{n-1}-x_{n-2} $ 同号，则 $ \{x_{n}\} $ 单调。</li>
+          <li><b>★ e.</b> 利用结论：$ x_{n+1} = f(x_n) (n=1,2,\cdots) $，$ x_n \in $ 区间 $ I $。</li>
+        </ul>
+        <p><b>若 $ f'(x)>0 $</b>，$ x\in $ 区间 $ I $，则数列 $ \left\{x_{n}\right\} $ 单调，且</p>
+        $$ \left\{\begin{array}{l} \text{当 } x_{2}\gt x_{1} \text{ 时，数列}\left\{x_{n}\right\}\text{单调增加}, \\ \text{当 } x_{2}\lt x_{1} \text{ 时，数列}\left\{x_{n}\right\}\text{单调减少}.\end{array}\right. $$
+        <p><b>若 $ f'(x)<0 $</b>，$ x\in $ 区间 $ I $，则数列 $ \left\{x_{n}\right\} $ <b>不单调</b>（$ f(x) $ 单调减少 → 数列不单调）。可以通过例题帮助理解结论。</p>
+
+        <div class="example" id="e12">
+          <div class="example-head">
+            <span class="ex-title">例 2.12</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e12"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ 0 \lt x_{1} \lt 3 $, $ x_{n+1} = \sqrt{x_{n}(3 - x_{n})} $ ( $ n = 1, 2, \cdots $), 证明数列 $ \{x_{n}\} $ 的极限存在, 并求此极限。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>$ \lim_{n\to\infty}x_n = \dfrac{3}{2} $。</div>
+              </div>
+              <div class="analysis"><b>分析：</b>证明这种由递推形式给出的数列的收敛性，一般都是根据"单调有界数列必收敛"这一准则进行证明；在证明了极限存在的前提下再求极限。</div>
+              <p><b>证：</b>由例 2.1 知数列 $ \{x_n\} $ 是有界的，对任意正整数 $ n>1 $，都有 $ 0<x_n\leq\frac{3}{2} $（重要不等式 $ \sqrt{ab}\leq\frac{a+b}{2}(a,b>0) $）。</p>
+              <p>再证明 $ \{x_{n}\} $ 单调：当 n>1 时，</p>
+              $$ \begin{aligned}x_{n+1}-x_{n}&=\sqrt{x_{n}(3-x_{n})}-x_{n}=\sqrt{x_{n}}(\sqrt{3-x_{n}}-\sqrt{x_{n}})\\&=\frac{2\sqrt{x_{n}}\left(\frac{3}{2}-x_{n}\right)}{\sqrt{3-x_{n}}+\sqrt{x_{n}}}=\frac{3-2x_{n}}{\sqrt{3-x_{n}}+\sqrt{x_{n}}}\geq0,\end{aligned} $$
+              <p>（分子有理化，再由 $ x_{n}\leq\frac{3}{2} $ 得 $ 3-2x_{n}\geq0 $）</p>
+              <p>即 $ x_{n+1} \geqslant x_n (n > 1) $，所以数列 $ \left\{x_n\right\} (n > 1) $ 是单调增加的。</p>
+              <p>根据单调有界数列必有极限的准则知 $ \lim_{n\to\infty}x_n $ 存在，设其为 a，则（对题干等式两边取极限）</p>
+              $$ a=\lim_{n\to\infty}x_{n}=\lim_{n\to\infty}\sqrt{x_{n-1}(3-x_{n-1})}=\sqrt{a(3-a)} $$
+              <p>解得 $ a=\frac{3}{2} $ 或 $ a=0 $（舍去）。由于 $ \{x_{n}\} $ 单调增加，且 $ x_{n}>0 $，故 $ a>0 $。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e13">
+          <div class="example-head">
+            <span class="ex-title">例 2.13</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e13"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ x_{n+1} = f(x_n) $，则以下命题正确的是（ ）。</p>
+            <p>① 若 $ f(x) $ 单调增加，且 $ x_{1}<x_{2} $，则数列 $ \{x_{n}\} $ 单调增加</p>
+            <p>② 若 $ f(x) $ 单调增加，且 $ x_{1}>x_{2} $，则数列 $ \{x_{n}\} $ 单调减少</p>
+            <p>③ 若 $ f(x) $ 单调减少，且 $ x_{1}<x_{2} $，则数列 $ \{x_{n}\} $ 单调增加</p>
+            <p>④ 若 $ f(x) $ 单调减少，且 $ x_{1}>x_{2} $，则数列 $ \{x_{n}\} $ 单调减少</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>应选 (A)（即①和②都正确；但该题为多选题？原文中只标注了(A)，理解见例 2.15 的注）。</div>
+              </div>
+              <p>对上述命题逐个分析：</p>
+              <p>对于①，若 $ f(x) $ 单调增加，且 $ x_1 < x_2 $，$ x_2 = f(x_1) $，$ x_3 = f(x_2) $，则 $ f(x_1) < f(x_2) $，即 $ x_2 < x_3 $，又 $ x_3 = f(x_2) $，$ x_4 = f(x_3) $，此时 $ f(x_2) < f(x_3) $，即 $ x_3 < x_4 $，$ \cdots $，依次类推，便知数列 $ \{x_n\} $ 越来越大，即单调增加。</p>
+              <p>对于②，若 $ f(x) $ 单调增加，且 $ x_1 > x_2 $，同上推理知 $ x_2 > x_3 > x_4 > \cdots $，即单调减少。</p>
+              <p>对于③，若 $ f(x) $ 单调减少，且 $ x_1 < x_2 $，则 $ x_2 > x_3 < x_4 > \cdots $，是<b>摆动</b>的，不单调。</p>
+              <p>对于④，若 $ f(x) $ 单调减少，且 $ x_1 > x_2 $，则 $ x_2 < x_3 > x_4 < \cdots $，是<b>摆动</b>的，不单调。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e14">
+          <div class="example-head">
+            <span class="ex-title">例 2.14</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e14"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>(1) 证明方程 $ x = 2\ln(1+x) $ 在 $ (0, +\infty) $ 内有唯一实根 $ \xi $；<br>
+            (2) 对于 (1) 中的 $ \xi $，任取 $ x_1 > \xi $，定义 $ x_{n+1} = 2\ln(1 + x_n) $，$ n = 1, 2, \cdots $，证明 $ \lim_{n \to \infty} x_n $ 存在，并求其值。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>$ \lim_{n\to\infty}x_n = \xi $。</div>
+              </div>
+              <p><b>证 (1)：</b>令 $ F(x) = x - 2\ln(1 + x) $, x > 0，则</p>
+              $$ F^{\prime}(x)=1-\frac{2}{1+x}=\frac{x-1}{1+x}\xlongequal{\text{令}}0, $$
+              <p>得 x=1 是 $ (0, +\infty) $ 内的唯一驻点，且当 0 < x < 1 时，$ F'(x) < 0 $，$ F(x) $ 单调递减；当 x > 1 时，$ F'(x) > 0 $，$ F(x) $ 单调递增。</p>
+              <p>又 $ F(0)=0 $，$ F(1)=1-2\ln2<0 $，$ F(+\infty)=\lim_{x\to+\infty}[x-2\ln(1+x)]=+\infty>0 $，故 $ F(x) $ 在 $ (0,1) $ 内无零点，在 $ (1,+\infty) $ 上有唯一零点，因此原方程在 $ (0,+\infty) $ 内有唯一实根 $ \xi $。</p>
+              <p><b>证 (2)：</b>由 (1) 得 $ \xi = 2 \ln(1 + \xi) $，$ \xi > 0 $。令 $ x_{n+1} = f(x_n) $，$ f(x) = 2 \ln(1 + x) $。</p>
+              <p>① 验：$ x_{1}>x_{2}>\xi $。$ x_{2}=2\ln(1+x_{1}),\ 2\ln(1+\xi)=\xi $。因为 $ x_1-2\ln(1+x_1)>0 $，故 $ x_1>2\ln(1+x_1)=x_2>2\ln(1+\xi)=\xi $。</p>
+              <p>② 设：$ x_{k-1}>x_k>\xi $。</p>
+              <p>③ 证：$ x_{k}>x_{k+1}>\xi $。由 ② 知，</p>
+              $$ x_{k+1}=2\ln(1+x_{k})\gt 2\ln(1+\xi)=\xi, $$
+              $$ x_{k}=2\ln(1+x_{k-1})\gt 2\ln(1+x_{k})=x_{k+1}. \quad(\ln(1+x)\ \text{为增函数}) $$
+              <p>故得证 $ x_{k}>x_{k+1}>\xi $。</p>
+              <p>综上，$ \{x_{n}\} $ 单调递减有下界，于是 $ \lim_{n\to\infty}x_{n} $ 存在，记为 a。在 $ x_{n+1}=2\ln(1+x_n) $ 两边取极限，有 $ a=2\ln(1+a) $。又由(1)知，$ \xi $ 是 $ x=2\ln(1+x) $ 在 $ (0,+\infty) $ 内的唯一实根，故 $ a=\xi $。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body">
+                  <p><b>注</b> 题目解答过程需要背诵。</p>
+                  <p><b>引申：</b>若题目改为 $ x_{1}<\xi $，则数列单调增加有上界。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e15">
+          <div class="example-head">
+            <span class="ex-title">例 2.15</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="hard">★★★</span>
+              <button class="wb-add" data-target="e15"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>(1) 证明方程 $ x = \cos x $ 在 $ \left(0, \frac{\pi}{3}\right) $ 内有唯一实根 a；<br>
+            (2) 设 $ -1 \leq x_1 \leq 1 $，定义 $ x_{n+1} = \cos x_n $，$ n=1,2,\cdots $，证明 $ \lim_{n \to \infty} x_n $ 存在，且极限值就是 (1) 中的 $ a $。</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>$ \lim_{n\to\infty}x_n = a $（其中 $ a=\cos a $）。</div>
+              </div>
+              <p><b>证 (1)：</b>令 $ F(x) = \cos x - x $，$ x \in \left(0, \frac{\pi}{3}\right) $，则</p>
+              $$ F(0)=1\gt 0,\quad F\left(\frac{\pi}{3}\right)=\frac{1}{2}-\frac{\pi}{3}\lt 0, $$
+              <p>且 $ F'(x) = -\sin x - 1 \lt 0 $，故 $ F(x) $ 单调递减，于是存在唯一的 $ a \in \left(0, \frac{\pi}{3}\right) $，使得 $ F(a) = 0 $，即 $ a = \cos a $，方程在 $ \left(0, \frac{\pi}{3}\right) $ 内有唯一实根 a。</p>
+              <p><b>证 (2)：</b>由题知，$ x_{n+1} = \cos x_n $，由于 $ -1 \leq x_1 \leq 1 $，则 $ x_{n+1} = \cos x_n \leq 1 $，且 $ x_{n+1} = \cos x_n \gt 0 $，故 $ 0 \lt x_n \leq 1 \lt \frac{\pi}{3} $，$ n \gt 1 $。</p>
+              <p>令 $ f(x)=\cos x $，显然 $ f(x) $ 在 $ \left(0,\frac{\pi}{3}\right) $ 内单调减少，于是 $ \{x_{n}\} $ 不单调，下面直接考虑 $ \left|x_{n+1}-a\right| $。</p>
+              $$ \begin{aligned}|x_{n+1}-a|&=\left|\cos x_{n}-\cos a\right|\\&=\left|-\sin\xi\right|\bullet\left|x_{n}-a\right|\quad\text{（拉格朗日中值定理）}\\&\leq\frac{\sqrt{3}}{2}\bullet\left|x_{n}-a\right|\quad(\sin\frac{\pi}{3})\\&\leq\left(\frac{\sqrt{3}}{2}\right)^{2}\left|x_{n-1}-a\right|\\&\quad\vdots\quad\text{（压缩映射）}\\&\leq\left(\frac{\sqrt{3}}{2}\right)^{n}\left|x_{1}-a\right|,\end{aligned} $$
+              <p>其中 $ \xi $ 介于 a 与 $ x_n $ 之间，当 $ n \to \infty $ 时，$ \left(\frac{\sqrt{3}}{2}\right)^n |x_1 - a| \to 0 $，故由夹逼准则，有 $ x_{n+1} \to a $，即 $ \lim_{n \to \infty} x_n = a $。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><p><b>注</b> 当 $ f'(x)<0 $ 时数列不单调，此时可考虑压缩映射方法。</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="s8" data-num="08">
+        <div class="sec-label">第八章</div>
+        <h2>$ \{x_n\} $ 收敛于 $ a $ 的速度问题</h2>
+        <p>设数列 $ \{x_n\} $，$ \{y_n\} $ 在 $ n \to \infty $ 的过程中同时趋于 a，记 $ u_n = |x_n - a| $，$ v_n = |y_n - a| $，$ I = \lim_{n \to \infty} \frac{u_n}{v_n} $，且当 $ n \to \infty $ 时，$ u_n $ 和 $ v_n $ 都是无穷小量，则有</p>
+        <ul>
+          <li>若 $ I=0 $，则说明 $ x_{n} $ 的收敛速度比 $ y_{n} $ 的收敛速度快；（高阶）</li>
+          <li>若 $ I=b $ (b 为大于零的常数)，则说明 $ x_{n} $ 的收敛速度是 $ y_{n} $ 的 $ \frac{1}{b} $ 倍；（同阶）</li>
+          <li>若 $ I=\infty $，则说明 $ x_{n} $ 的收敛速度比 $ y_{n} $ 的收敛速度慢。（低阶）</li>
+        </ul>
+        <p>如：$ x_{n}=\frac{1}{n},y_{n}=\frac{1}{\sqrt{n}},\lim_{n\to\infty}x_{n}=\lim_{n\to\infty}y_{n}=0 $，故 $ I=\lim_{n\to\infty}\frac{\left|\frac{1}{n}-0\right|}{\left|\frac{1}{\sqrt{n}}-0\right|}=0 $，于是 $ x_{n} $ 比 $ y_{n} $ 收敛于 0 的速度快。</p>
+
+        <div class="note warn">
+          <div class="n-icon"></div>
+          <div class="n-body"><p><b>核心要点</b> 数列极限定义为 $ \lim_{n \to \infty} x_n = a \Leftrightarrow $ 任意 $ \varepsilon > 0 $，存在 $ N > 0 $，当 $ n > N $ 时，恒有 $ |x_n - a| < \varepsilon $。此定义中<b>不体现收敛速度</b>，这是命制选择题的理论依据。</p></div>
+        </div>
+
+        <div class="example" id="e16">
+          <div class="example-head">
+            <span class="ex-title">例 2.16</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e16"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>"对任意给定的 $ k \in \mathbb{N}_+ $，总存在正整数 $ N $，当 $ n > N $ 时，恒有 $ |x_n - a| \leq \frac{1}{2^k} $" 是数列 $ \{x_n\} $ 收敛于 $ a $ 的（ ）。<br>
+            (A) 充分不必要条件　(B) 必要不充分条件　(C) 充分必要条件　(D) 既不充分也不必要条件</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>选 (C)。</div>
+              </div>
+              <p><b>解：</b>对于任意给定的 $ k \in \mathbb{N}_+ $，$ \frac{1}{2^k} $ 可为任意小的正数，记 $ \frac{1}{2^k} = \varepsilon > 0 $，则该题干说法是 $ \{x_n\} $ 收敛于 $ a $ 的充分必要条件。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e17">
+          <div class="example-head">
+            <span class="ex-title">例 2.17</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e17"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>"存在正整数 N，当 $ n \geq N $ 时，恒有 $ |x_n - a| \leq \frac{1}{n} $" 是数列 $ \{x_n\} $ 收敛于 $ a $ 的（ ）。<br>
+            (A) 充分不必要条件　(B) 必要不充分条件　(C) 充分必要条件　(D) 既不充分也不必要条件</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>选 (A)。</div>
+              </div>
+              <p><b>解：</b>如果存在正整数 $ N $，当 $ n \geq N $ 时，恒有 $ |x_n - a| \leq \frac{1}{n} $，那么任意的 $ \varepsilon > 0 $，取 $ n = \max\left\{N, \left[\frac{1}{\varepsilon}\right] + 1\right\} $，则 $ |x_n - a| \leq \frac{1}{n} < \varepsilon $，所以数列 $ \{x_n\} $ 收敛于 $ a $。</p>
+              <p>反之，取 $ x_n = a + \frac{1}{\sqrt{n}} $，则数列 $ \{x_n\} $ 收敛于 $ a $，但"存在正整数 $ N $，当 $ n \geq N $ 时，恒有 $ |x_n - a| \leq \frac{1}{n} $" 并不成立。</p>
+              <p>综上，是充分不必要条件。</p>
+              <div class="note meth">
+                <div class="n-icon"></div>
+                <div class="n-body"><p><b>注</b> 对比本题与上一题，数列极限定义中的 $ \varepsilon $ 可以被替换为<b>不依赖于 $ n $ 的任意小的正数</b>，即不能与 $ n $ 有关，否则相当于对收敛速度提出了要求。比如此题中，若 $ x_n=a+\frac{1}{\sqrt{n}} $，其收敛于 $ a $ 的速度是慢于 $ y_n=a+\frac{1}{n} $ 的，于是存在正整数 $ N $，当 $ n\geq N $ 时，$ |x_n-a|>\frac{1}{n} $，但不影响 $ \lim_{n\to\infty}x_n=a $。总之，可作为 $ \lim_{n\to\infty}x_n=a $ 的充分必要条件的命题中，<b>不能对收敛速度提要求</b>，因为数列极限定义中只体现收敛目标，不体现收敛速度。</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="example" id="e18">
+          <div class="example-head">
+            <span class="ex-title">例 2.18</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="medium">★★</span>
+              <button class="wb-add" data-target="e18"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ \lim_{n \to \infty} a_n = a $，且 $ a \neq 0 $，则当 $ n $ 充分大时，有（ ）。<br>
+            (A) $ |a_n| > \frac{|a|}{2} $　(B) $ |a_n| < \frac{|a|}{2} $　(C) $ a_n > a - \frac{1}{n} $　(D) $ a_n < a + \frac{1}{n} $</p>
+          </div>
+          <details class="answer">
+            <summary data-open-label="展开解析" data-close-label="收起解析"></summary>
+            <div class="answer-body">
+              <div class="answer-box">
+                <span class="ans-badge">答案</span>
+                <div>选 (A)。</div>
+              </div>
+              <p><b>解：</b>对于选项 (A), (B)，由极限保号性，当 $ n \to \infty $ 时，显然有 $ |a_n| $ 与 $ |a| $ 无限靠近，故 $ |a_n| > \frac{|a|}{2} $，因此选项 (A) 正确，(B) 不正确。</p>
+              <p>对于选项 (C)，(D)，无论是 $ b_n = a - \frac{1}{n} $，还是 $ c_n = a + \frac{1}{n} $，当 $ n \to \infty $ 时，$ b_n $，$ c_n $ 均收敛于 $ a $，但它们都提出了收敛的速度，而 $ \lim_{n \to \infty} a_n = a $ 并不知其收敛速度，所以 $ a_n $ 与 $ b_n $，$ c_n $ 的大小关系显然都不能确定，故选项 (C)，(D) 都不正确。</p>
+              <div class="note warn">
+                <div class="n-icon"></div>
+                <div class="n-body"><p><b>注</b> 此题亦可举反例，但回顾过往，若一道选择题是通过别人给的反例，用排除法获得答案的，那么你要问问自己，为什么是这样的反例？我举得出这样的反例吗？若这两个问题均无法回答，此题要考什么就根本无从说起，做与不做，几乎无异。</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" id="sf" data-num="速">
+        <div class="sec-label">速查手册</div>
+        <h2>核心公式与方法速查</h2>
+
+        <div class="fbox">
+          <div class="ftitle">① 常用数列前n项和</div>
+          <p>$ \sum_{k=1}^{n}k=\dfrac{n(n+1)}{2} $；$ \sum_{k=1}^{n}k^{2}=\dfrac{n(n+1)(2n+1)}{6} $；</p>
+          <p>$ \sum_{k=1}^{n}\frac{1}{k(k+1)}=\dfrac{n}{n+1} $</p>
+        </div>
+
+        <div class="fbox">
+          <div class="ftitle">② 数列极限 ε-N 定义</div>
+          <p>$ \lim_{n\to\infty}x_{n}=a\Leftrightarrow\forall\varepsilon>0,\exists N\in\mathbb{N}_+,\ n>N\Rightarrow|x_n-a|<\varepsilon $</p>
+        </div>
+
+        <div class="fbox">
+          <div class="ftitle">③ 子列收敛关系</div>
+          <p>$ \lim a_n=a\Leftrightarrow\lim a_{2k}=\lim a_{2k-1}=a $</p>
+          <p>$ \lim a_n=a\Rightarrow\lim |a_n|=|a| $（反之不成立）；$ \lim a_n=0\Leftrightarrow\lim|a_n|=0 $</p>
+        </div>
+
+        <div class="fbox">
+          <div class="ftitle">④ 海涅定理（归结原则）</div>
+          <p>$ \lim_{x\to x_0}f(x)=A\Leftrightarrow $ 对任何 $ x_n\to x_0(x_n\neq x_0) $，有 $ \lim_{n\to\infty}f(x_n)=A $</p>
+          <p>常用于将数列极限转化为函数极限，使用洛必达法则等工具</p>
+        </div>
+
+        <div class="fbox">
+          <div class="ftitle">⑤ 夹逼准则 + 重要放缩</div>
+          <p>无穷项相加：$ n\cdot u_{\min}\leq\sum u_i\leq n\cdot u_{\max} $</p>
+          <p>"带头大哥"结论：$ \lim_{n\to\infty}\sqrt[n]{a_1^n+\cdots+a_m^n}=\max\{a_i\} $</p>
+        </div>
+
+        <div class="fbox">
+          <div class="ftitle">⑥ 单调有界准则</div>
+          <p>单调增加 + 有上界 → 极限存在；单调减少 + 有下界 → 极限存在</p>
+          <p>证明单调性：作差法、数学归纳法、递推函数 $ f'(x)>0 $ 时 $ x_2 $ 与 $ x_1 $ 大小定单调方向</p>
+        </div>
+
+        <div class="fbox">
+          <div class="ftitle">⑦ 压缩映射原理</div>
+          <p>存在 $ 0<k<1 $ 使 $ |x_{n+1}-a|\leq k|x_n-a| $，则 $ x_n\to a $</p>
+        </div>
+
+        <div class="fbox">
+          <div class="ftitle">⑧ 收敛速度</div>
+          <p>数列极限定义不体现收敛速度。$ \varepsilon $ 必须不依赖于 $ n $ 才能作为等价条件。</p>
+        </div>
+      </section>
+
+      <section class="card" id="hw" data-num="题">
+        <div class="sec-label">基础习题</div>
+        <h2>基础习题精练</h2>
+        <p>以下 8 道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>
+
+        <div class="example" id="h1">
+          <div class="example-head">
+            <span class="ex-title">习题 2.1</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h1"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ \lim_{n \to \infty} a_n = 0 $, $ \lim_{n \to \infty} b_n = 1 $，则（ ）。<br>
+          (A) 对任意 n, $ a_{n} < b_{n} $ 成立<br>
+          (B) 存在正整数 N，当 n > N 时，总有 $ a_n < b_n $<br>
+          (C) $ \lim_{n\to\infty}\frac{b_n}{a_n} $ 必定存在<br>
+          (D) $ \lim_{n\to\infty}a_nb_n $ 可能不存在</p>
+          </div>
+        <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+          <div class="answer-body">
+            <div class="answer-box">
+              <span class="ans-badge">答案</span>
+              <div>选 (B)。</div>
+            </div>
+            <p><b>解：</b>数列极限的概念是描述变量在给定过程中的变化趋势，数列极限存在与否与前有限项的值无关，因此可以排除 (A)。</p>
+            <p>由于 $ \lim_{n\to\infty}a_n=0,\ \lim_{n\to\infty}b_n=1 $，由极限四则运算规则可知 $ \lim_{n\to\infty}a_n b_n $ 必定存在，$ \lim_{n\to\infty}\frac{b_n}{a_n} $ 不符合极限四则运算规则，由无穷小量的性质可知其肯定不存在。因此可以排除 (C)，(D)。故由排除法，应选 (B)。</p>
+          </div>
+        </details>
+
+        </div>
+        <div class="example" id="h2">
+          <div class="example-head">
+            <span class="ex-title">习题 2.2</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h2"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设数列 $ \{x_{n}\} $ 满足 $ x_{n}>0 $，且 $ \lim_{n\to\infty}\frac{x_{n+1}}{x_n}=\frac{1}{2} $，则（ ）。<br>
+          (A) $ \lim_{n \to \infty} x_n = 0 $<br>
+          (B) $ \lim_{n\to\infty}x_n $ 存在，但不为零<br>
+          (C) $ \lim_{n\to\infty}x_n $ 不存在<br>
+          (D) $ \lim_{n\to\infty}x_n $ 可能存在，也可能不存在</p>
+          </div>
+        <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+          <div class="answer-body">
+            <div class="answer-box">
+              <span class="ans-badge">答案</span>
+              <div>选 (A)。</div>
+            </div>
+            <p><b>解：</b>$ \lim_{n \to \infty} \frac{x_{n+1}}{x_n} = \frac{1}{2} < 1 $，由数列极限的保号性可知，存在正整数 N，当 n > N 时，$ \frac{x_{n+1}}{x_n} < 1 $。又 $ x_n > 0 $，于是 $ x_{n+1} < x_n $。所以 $ \{x_n\} $ 单调递减且有下界，于是 $ \lim_{n \to \infty} x_n $ 存在。</p>
+            <p>设 $ \lim_{n\to\infty}x_n=A\geq0 $。若 A>0，此时 $ \lim_{n\to\infty}\frac{x_{n+1}}{x_n}=\frac{\lim_{n\to\infty}x_{n+1}}{\lim_{n\to\infty}x_n}=\frac{A}{A}=1 $，矛盾。于是 A=0，即 $ \lim_{n\to\infty}x_n=0 $。</p>
+          </div>
+        </details>
+
+        </div>
+        <div class="example" id="h3">
+          <div class="example-head">
+            <span class="ex-title">习题 2.3</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h3"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>$ \lim_{n \to \infty} (\sqrt{n + \sqrt{n}} - \sqrt{n - \sqrt{n}}) = \underline{\qquad} $。</p>
+          </div>
+        <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+          <div class="answer-body">
+            <div class="answer-box">
+              <span class="ans-badge">答案</span>
+              <div>$ 1 $。</div>
+            </div>
+            <p><b>解：</b>所给极限为 "$ \infty - \infty $" 型未定式，表达式中含有根式，可先将其变形，即</p>
+            $$ \begin{aligned}&\lim_{n\to\infty}(\sqrt{n+\sqrt{n}}-\sqrt{n-\sqrt{n}})\\=&\lim_{n\to\infty}\frac{(\sqrt{n+\sqrt{n}}-\sqrt{n-\sqrt{n}})(\sqrt{n+\sqrt{n}}+\sqrt{n-\sqrt{n}})}{\sqrt{n+\sqrt{n}}+\sqrt{n-\sqrt{n}}}\\=&\lim_{n\to\infty}\frac{2\sqrt{n}}{\sqrt{n+\sqrt{n}}+\sqrt{n-\sqrt{n}}}=\lim_{n\to\infty}\frac{2}{\sqrt{1+\frac{1}{\sqrt{n}}}+\sqrt{1-\frac{1}{\sqrt{n}}}}=1.\end{aligned} $$
+          </div>
+        </details>
+
+        </div>
+        <div class="example" id="h4">
+          <div class="example-head">
+            <span class="ex-title">习题 2.4</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h4"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ \lim_{n \to \infty} \frac{n^{99}}{n^k - (n-1)^k} $ 存在且不为零，则常数 $ k = \underline{\qquad} $。</p>
+          </div>
+        <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+          <div class="answer-body">
+            <div class="answer-box">
+              <span class="ans-badge">答案</span>
+              <div>$ k = 100 $。</div>
+            </div>
+            <p><b>解：</b></p>
+            $$ \begin{aligned}\lim_{n\to\infty}\frac{n^{99}}{n^{k}-(n-1)^{k}}&=\lim_{n\to\infty}\frac{n^{99}}{n^{k}\left[1-\left(1-\frac{1}{n}\right)^{k}\right]}\\&=-\lim_{n\to\infty}\frac{n^{99-k}}{\left(1-\frac{1}{n}\right)^{k}-1}=-\lim_{n\to\infty}\frac{n^{99-k}}{k\left(-\frac{1}{n}\right)}=\frac{1}{k}\lim_{n\to\infty}n^{99-k+1}.\end{aligned} $$
+            <p>由此可知，极限存在且不为零的充要条件是 99-k+1=0，即 k=100。</p>
+          </div>
+        </details>
+
+        </div>
+        <div class="example" id="h5">
+          <div class="example-head">
+            <span class="ex-title">习题 2.5</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h5"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>$ \lim_{n \to \infty} \left( \frac{1}{\sqrt{n^2 + 1}} + \frac{1}{\sqrt{n^2 + 2}} + \cdots + \frac{1}{\sqrt{n^2 + n}} \right) = \underline{\qquad} $。</p>
+          </div>
+        <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+          <div class="answer-body">
+            <div class="answer-box">
+              <span class="ans-badge">答案</span>
+              <div>$ 1 $。</div>
+            </div>
+            <p><b>解：</b>因为</p>
+            $$ \frac{n}{\sqrt{n^{2}+n}}\leq\sum_{i=1}^{n}\frac{1}{\sqrt{n^{2}+i}}\leq\frac{n}{\sqrt{n^{2}+1}}, $$
+            <p>又 $ \lim_{n\to\infty}\frac{n}{\sqrt{n^2+n}}=\lim_{n\to\infty}\frac{n}{\sqrt{n^2+1}}=1 $，根据夹逼准则，所以原式 = 1。</p>
+          </div>
+        </details>
+
+        </div>
+        <div class="example" id="h6">
+          <div class="example-head">
+            <span class="ex-title">习题 2.6</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h6"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>$ \lim_{n \to \infty} \sqrt[n]{1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n}} = \underline{\qquad} $。</p>
+          </div>
+        <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+          <div class="answer-body">
+            <div class="answer-box">
+              <span class="ans-badge">答案</span>
+              <div>$ 1 $。</div>
+            </div>
+            <p><b>解：</b>因为</p>
+            $$ 1\leq\sqrt[n]{1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}}\leq\sqrt[n]{n}, $$
+            <p>而 $ \lim_{n \to \infty} \sqrt[n]{n} = 1 $，所以 $ \lim_{n\to\infty}\sqrt[n]{1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}}=1 $。</p>
+          </div>
+        </details>
+
+        </div>
+        <div class="example" id="h7">
+          <div class="example-head">
+            <span class="ex-title">习题 2.7</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h7"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设函数 $ f(x) $ 在 $ [a,b] $ 上连续，$ x_1, x_2, \cdots, x_n $ 是 $ [a,b] $ 上的一个点列，求 $ \lim_{n \to \infty} \sqrt[n]{\frac{1}{n} \sum_{k=1}^{n} e^{f(x_k)}} $。</p>
+          </div>
+        <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+          <div class="answer-body">
+            <div class="answer-box">
+              <span class="ans-badge">答案</span>
+              <div>$ 1 $。</div>
+            </div>
+            <p><b>解：</b>本题考虑夹逼准则。由 $ f(x) $ 在 $ [a, b] $ 上连续，知 $ \mathrm{e}^{f(x)} $ 在 $ [a, b] $ 上非负连续，且 $ 0 < m \leq \mathrm{e}^{f(x)} \leq M $，其中 M, m 分别为 $ \mathrm{e}^{f(x)} $ 在 $ [a, b] $ 上的最大值和最小值，于是 $ 0 < m \leq \frac{1}{n} \sum_{k=1}^{n} \mathrm{e}^{f(x_k)} \leq M $，故</p>
+            $$ \sqrt[n]{m}\leqslant\sqrt[n]{\frac{1}{n}\sum_{k=1}^{n}\mathrm{e}^{f(x_{k})}}\leqslant\sqrt[n]{M}. $$
+            <p>又 $ \lim_{n \to \infty} \sqrt[n]{m} = \lim_{n \to \infty} \sqrt[n]{M} = 1 $，根据夹逼准则，得 $ \lim_{n \to \infty} \sqrt[n]{\frac{1}{n} \sum_{k=1}^{n} e^{f(x_k)}} = 1 $。</p>
+          </div>
+        </details>
+
+        </div>
+        <div class="example" id="h8">
+          <div class="example-head">
+            <span class="ex-title">习题 2.8</span>
+            <span class="flex-center">
+              <span class="ex-star" data-diff="easy">★</span>
+              <button class="wb-add" data-target="h8"><span class="wb-icon">+</span> 错题本</button>
+            </span>
+          </div>
+          <div class="example-body">
+            <p>设 $ x_{1}=2 $, $ x_{n}+(x_{n}-4)x_{n-1}=3(n=2,3,\cdots) $，证明 $ \lim_{n\to\infty}x_n $ 存在，并求其值。</p>
+          </div>
+        <details class="answer">
+            <summary data-open-label="展开答案" data-close-label="收起答案"></summary>
+          <div class="answer-body">
+            <div class="answer-box">
+              <span class="ans-badge">答案</span>
+              <div>$ \lim_{n \to \infty} x_n = \dfrac{3 + \sqrt{21}}{2} $。</div>
+            </div>
+            <p><b>证明：</b>先证单调性。由 $ x_{n}+(x_{n}-4)x_{n-1}=3 $，得 $ x_{n}=\frac{3+4x_{n-1}}{1+x_{n-1}} $，又 $ x_{1}=2 $，所以 $ x_{2}=\frac{3+4\times2}{1+2}=\frac{11}{3} > x_{1}>0 $，假设 $ x_{k}>x_{k-1}>0 $ 成立，则</p>
+            $$ x_{k+1}-x_{k}=\frac{3+4x_{k}}{1+x_{k}}-\frac{3+4x_{k-1}}{1+x_{k-1}}=\frac{x_{k}-x_{k-1}}{(1+x_{k})(1+x_{k-1})}\gt 0, $$
+            <p>故 $ x_{k+1}>x_{k} $，即数列 $ \left\{x_{n}\right\} $ 单调增加。</p>
+            <p>再证明其有界。因 $ x_{n}=\frac{3+4x_{n-1}}{1+x_{n-1}}=3+\frac{x_{n-1}}{1+x_{n-1}}<3+1=4 $，所以数列 $ \left\{x_{n}\right\} $ 有上界。</p>
+            <p>由单调有界准则知 $ \lim_{n \to \infty} x_n $ 存在。设 $ \lim_{n \to \infty} x_n = A $，当 $ n \to \infty $ 时，由 $ x_n = \frac{3 + 4x_{n-1}}{1 + x_{n-1}} $，得 $ A = \frac{3 + 4A}{1 + A} $，解得 $ A = \frac{3 \pm \sqrt{21}}{2} $，由题设，$ x_n > x_1 > 0 $，根据极限保号性可知 $ A > 0 $，故 $ \lim_{n \to \infty} x_n = \frac{3 + \sqrt{21}}{2} $。</p>
+          </div>
+        </details>
+        </div>
+      
+        <div class="signature">整理自《考研数学基础 30 讲 · 高等数学分册》第 2 讲（第 81-103 页）</div>
+      </section>
+
+      
+
+    </main>
+  </div>
+
+
+</div>
+
+<!-- ═══ 固定 UI：返回顶部 + 错题本（契约 C5：整套保留，勿删勿改 id） ═══ -->
+<button id="back-to-top" title="回到顶部">↑</button>
+
+<div class="wb-overlay" id="wb-overlay"></div>
+<div class="wb-panel" id="wb-panel">
+  <div class="wb-panel-head">
+    <h3>错题本</h3>
+    <button class="wb-close" id="wb-close" title="关闭">✕</button>
+  </div>
+  <div class="wb-stats" id="wb-stats">
+    <div class="wb-stat st-total"><div class="wb-stat-num" id="wb-total">0</div><div class="wb-stat-label">收录</div></div>
+    <div class="wb-stat st-mastered"><div class="wb-stat-num" id="wb-mastered">0</div><div class="wb-stat-label">已掌握</div></div>
+    <div class="wb-stat st-pending"><div class="wb-stat-num" id="wb-pending">0</div><div class="wb-stat-label">待复习</div></div>
+  </div>
+  <div class="wb-filters" id="wb-filters">
+    <button class="wb-filter-btn active" data-filter="all">全部</button>
+    <button class="wb-filter-btn" data-filter="pending">待复习</button>
+    <button class="wb-filter-btn" data-filter="mastered">已掌握</button>
+  </div>
+  <div class="wb-list" id="wb-list"></div>
+  <div class="wb-panel-foot">
+    <button class="wb-clear-btn" id="wb-clear">清空错题本</button>
+  </div>
+</div>
+<button class="wb-fab" id="wb-fab" title="错题本">
+  <span>✦</span>
+  <span class="wb-badge" id="wb-badge"></span>
+</button>
+
+<!-- ═══ 第三方库：KaTeX（须先于 math 模块加载） ═══ -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<!-- ═══ 功能模块 1/4：math（KaTeX 渲染） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   math.js — KaTeX 公式渲染
+   正文立即渲染；折叠的答案区首次展开时才渲染（惰性渲染）。
+   依赖：katex.min.js + auto-render.min.js（须先于本文件加载）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const DELIMITERS = [
+    { left: '$$', right: '$$', display: true },
+    { left: '\\[', right: '\\]', display: true },
+    { left: '$', right: '$', display: false },
+    { left: '\\(', right: '\\)', display: false },
+  ];
+
+  const renderIn = (el) =>
+    renderMathInElement(el, { delimiters: DELIMITERS, throwOnError: false });
+
+  /* 初始渲染：用 ignoredClasses 直接跳过折叠的答案区，
+     替代原版「先备份 innerHTML → 清空 → 展开时回填」的绕行写法 */
+  renderMathInElement(document.body, {
+    delimiters: DELIMITERS,
+    throwOnError: false,
+    ignoredClasses: ['prettyprint', 'source', 'answer-body'],
+  });
+
+  /* 答案首次展开时渲染其中的公式（once: 只补渲染一次） */
+  document.querySelectorAll('details.answer').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) renderIn(d.querySelector('.answer-body'));
+    }, { once: true });
+  });
+
+  /* 暴露给 wrongbook.js（错题本面板里的题目也需要渲染公式） */
+  window.LT = Object.assign(window.LT || {}, { renderMath: renderIn });
+})();
+</script>
+<!-- ═══ 功能模块 2/4：nav（导航与滚动，依赖无） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   nav.js — 导航与滚动
+   包含：平滑锚点跳转、阅读进度条、返回顶部、目录高亮、卡片入场动画
+   无外部依赖
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* 目录锚点跳转（目录与错题本共用）。
+     布局全程使用真实高度（.card 不再用 content-visibility），所以第一次量到的坐标
+     就是真的、一次点击即可到位。这里额外守一会儿，是因为 Web 字体换字
+     与公式渲染可能迟到，会把已对准的位置再推偏一点；发现偏移就补一次对齐。
+     用户一旦自己滚动就立即收手，不跟用户抢。 */
+  let navToken = 0;
+
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const root = document.documentElement;
+    const OFFSET = 32;
+    const token = ++navToken;
+    const maxY = () => Math.max(0, root.scrollHeight - window.innerHeight);
+    /* 取「布局位置」（offsetTop 累加），而不是 getBoundingClientRect。
+       原因：卡片入场动画是 transform: translateY(20px) → 0 的过渡，rect 量到的是
+       「画在哪」而不是「排在哪」；动画没结束时量它会差整整 20px（实测落点 11.9，
+       正好是 32-20）。offsetTop 不受 transform 影响，量的是真实排版位置。 */
+    const layoutTop = (node) => {
+      let y = 0, n = node;
+      while (n) { y += n.offsetTop; n = n.offsetParent; }
+      return y;
+    };
+    const want = () => Math.max(0, Math.min(layoutTop(el) - OFFSET, maxY()));
+    /* 瞬时落位：用内联 style 压掉 html{scroll-behavior:smooth}，
+       比 behavior:'instant' 兼容性好（旧引擎不认 'instant' 会直接抛错） */
+    const jump = (top) => {
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: top, behavior: 'auto' });
+      root.style.scrollBehavior = '';
+    };
+
+    window.scrollTo({ top: want(), behavior: 'smooth' });
+
+    /* 用 setTimeout 而不是 requestAnimationFrame：rAF 在后台标签页里会被节流
+       甚至完全不触发，那样校正永远不会执行。 */
+    let last = window.scrollY, calm = 0, fixes = 0, polls = 0, userMoved = false;
+    const giveUp = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) =>
+      window.addEventListener(ev, giveUp, { once: true, passive: true }));
+
+    const t0 = Date.now();
+    (function settle() {
+      if (token !== navToken || userMoved) return;      /* 被新跳转接管／用户在操作 */
+      if (Date.now() - t0 > 6000 || ++polls > 2000) return;
+
+      const y = window.scrollY;
+      calm = Math.abs(y - last) < 0.5 ? calm + 1 : 0;
+      last = y;
+      if (calm < 6) { setTimeout(settle, 16); return; }  /* 还在滚，等它停 */
+
+      const w = want();
+      if (Math.abs(y - w) > 1 && fixes < 12) {          /* 补一次精确对齐 */
+        fixes += 1;
+        jump(w);
+        last = window.scrollY;
+        calm = 0;
+        setTimeout(settle, 16);
+        return;
+      }
+      /* 已对准：放慢节奏继续守一会儿，专等迟到的排版位移（Web 字体换字、
+         公式迟到渲染都会在上方悄悄改变高度，把已对准的位置再推偏）。 */
+      setTimeout(settle, 120);
+    })();
+  }
+  window.LT = Object.assign(window.LT || {}, { scrollToId });
+
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToId(a.getAttribute('href').slice(1));
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  /* ── 进度条 + 返回顶部：合并为单个 rAF 节流的滚动监听 ──
+     （原版是 3 个独立 scroll 监听，每次滚动都强制同步布局） */
+  const bar = document.getElementById('progress');
+  const topBtn = document.getElementById('back-to-top');
+  let ticking = false;
+
+  function onScroll() {
+    ticking = false;
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    topBtn.classList.toggle('show', h.scrollTop > 500);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── 目录高亮：IntersectionObserver ──
+     （原版每次滚动对所有目标调 getBoundingClientRect，是主要卡顿源） */
+  const links = new Map();
+  document.querySelectorAll('.sidebar a[href^="#"]').forEach((a) => {
+    links.set(a.getAttribute('href').slice(1), a);
+  });
+  const orderedIds = [...links.keys()];
+  const visible = new Set();
+  let activeId = null;
+
+  function setActive(id) {
+    if (id === activeId) return;
+    if (activeId && links.has(activeId)) links.get(activeId).classList.remove('active');
+    activeId = id;
+    if (id && links.has(id)) links.get(id).classList.add('active');
+  }
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) visible.add(en.target.id);
+      else visible.delete(en.target.id);
+    });
+    const next = orderedIds.find((id) => visible.has(id));
+    if (next) setActive(next); /* 无可见目标时保持上次高亮，避免闪烁 */
+  }, { rootMargin: '-15% 0px -75% 0px' });
+
+  orderedIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  /* ── 卡片入场：进入视口时加 .in 触发 CSS 过渡 ──
+     （原版用 animationPlayState + setTimeout 兜底，绕弯路） */
+  const cardIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        cardIO.unobserve(en.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.card').forEach((c) => cardIO.observe(c));
+})();
+</script>
+<!-- ═══ 功能模块 3/4：theme（主题切换） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   theme.js — 明暗主题切换
+   初始主题由 <head> 里的内联引导脚本在首帧前设置（防闪烁），
+   本文件只负责点击切换与持久化。
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const toggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* 隐私模式下静默降级 */ }
+  });
+})();
+</script>
+<!-- ═══ 功能模块 4/4：wrongbook（错题本，依赖 math 与 nav） ═══ -->
+<script>
+/* ═══════════════════════════════════════════════
+   wrongbook.js — 错题本
+   收录例题到 localStorage，侧滑面板管理（掌握/移除/筛选/清空）。
+   依赖：js/math.js（LT.renderMath）、js/nav.js（LT.scrollToId）
+   ═══════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const LS_KEY = 'wrong-book';
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  /* ── 存储层：加载一次驻留内存，改动即保存 ──
+     （原版每次操作都重新 JSON.parse 整个 localStorage） */
+  const DB = {
+    items: [],
+    load() {
+      try { this.items = JSON.parse(localStorage.getItem(LS_KEY)).items || []; }
+      catch (e) { this.items = []; }
+    },
+    save() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ items: this.items })); }
+      catch (e) { /* 存储不可用时静默降级 */ }
+    },
+    add(item) {
+      if (this.items.some((i) => i.id === item.id)) return false;
+      this.items.unshift(item);
+      this.save();
+      return true;
+    },
+    remove(id) {
+      this.items = this.items.filter((i) => i.id !== id);
+      this.save();
+    },
+    toggleMaster(id) {
+      const item = this.items.find((i) => i.id === id);
+      if (item) { item.mastered = !item.mastered; this.save(); }
+    },
+    clear() {
+      this.items = [];
+      this.save();
+    },
+  };
+
+  /* ── 工具函数 ── */
+  const getChapter = (exEl) => {
+    const label = exEl.closest('.card')?.querySelector('.sec-label');
+    return label ? label.textContent.trim() : '';
+  };
+  const getTitle = (exEl) =>
+    exEl.querySelector('.ex-title')?.textContent.trim() || '未知题目';
+  const getContent = (exEl) =>
+    exEl.querySelector('.example-body')?.innerHTML.trim() || '';
+
+  function timeAgo(ts) {
+    const m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return '刚刚';
+    if (m < 60) return m + ' 分钟前';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + ' 小时前';
+    return Math.floor(h / 24) + ' 天前';
+  }
+
+  function badgeBump() {
+    const b = $('#wb-badge');
+    b.classList.remove('bump');
+    void b.offsetWidth; /* 强制重排以重启动画 */
+    b.classList.add('bump');
+  }
+
+  /* ── 渲染 ── */
+  let currentFilter = 'all';
+
+  const EMPTY_TEXT = {
+    all: '还没有收录错题<br>点击例题旁的「+ 错题本」按钮添加',
+    mastered: '暂无已掌握的题目',
+    pending: '太棒了！所有错题都已掌握',
+  };
+
+  function render() {
+    const items = DB.items;
+    const mastered = items.filter((i) => i.mastered).length;
+    const pending = items.length - mastered;
+
+    $('#wb-total').textContent = items.length;
+    $('#wb-mastered').textContent = mastered;
+    $('#wb-pending').textContent = pending;
+
+    const badge = $('#wb-badge');
+    badge.textContent = pending || '';
+    badge.dataset.count = pending;
+
+    $$('.wb-add').forEach((btn) => {
+      const inBook = items.some((i) => i.id === btn.dataset.target);
+      btn.classList.toggle('added', inBook);
+      btn.innerHTML = inBook
+        ? '<span class="wb-icon">✓</span> 已收录'
+        : '<span class="wb-icon">+</span> 错题本';
+    });
+
+    const filtered = currentFilter === 'all' ? items
+      : items.filter((i) => currentFilter === 'mastered' ? i.mastered : !i.mastered);
+
+    const list = $('#wb-list');
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="wb-empty">
+          <div class="wb-empty-icon">✦</div>
+          <div class="wb-empty-text">${EMPTY_TEXT[currentFilter]}</div>
+          <div class="wb-empty-hint">点击题目可跳转到原题</div>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((item) => `
+      <div class="wb-item${item.mastered ? ' mastered' : ''}" data-id="${item.id}">
+        <div class="wb-item-head">
+          <span class="wb-item-title">${item.title}</span>
+          <span class="wb-item-ch">${item.chapter}</span>
+        </div>
+        <div class="wb-item-content">${item.content}</div>
+        <div class="wb-item-foot">
+          <span class="wb-item-time">${timeAgo(item.addedAt)}</span>
+          <div class="wb-item-actions">
+            <button class="wb-item-btn btn-master" data-action="master" data-id="${item.id}">
+              ${item.mastered ? '撤回' : '已掌握'}
+            </button>
+            <button class="wb-item-btn btn-delete" data-action="delete" data-id="${item.id}">移除</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    try { window.LT.renderMath(list); } catch (e) { /* 公式渲染失败不阻塞面板 */ }
+  }
+
+  /* ── 面板开关 ── */
+  const panel = $('#wb-panel');
+  const overlay = $('#wb-overlay');
+  const openPanel = () => { render(); panel.classList.add('open'); overlay.classList.add('open'); };
+  const closePanel = () => { panel.classList.remove('open'); overlay.classList.remove('open'); };
+
+  $('#wb-fab').addEventListener('click', () =>
+    panel.classList.contains('open') ? closePanel() : openPanel());
+  overlay.addEventListener('click', closePanel);
+  $('#wb-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+
+  /* ── 收录按钮（事件委托，一次绑定） ── */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-add');
+    if (!btn || btn.classList.contains('added')) return;
+    const exEl = document.getElementById(btn.dataset.target);
+    if (!exEl || !exEl.classList.contains('example')) return;
+    DB.add({
+      id: btn.dataset.target,
+      title: getTitle(exEl),
+      chapter: getChapter(exEl),
+      content: getContent(exEl),
+      addedAt: Date.now(),
+      mastered: false,
+    });
+    badgeBump();
+    render();
+  });
+
+  /* ── 列表操作：掌握/移除/跳转原题 ── */
+  $('#wb-list').addEventListener('click', (e) => {
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+      e.stopPropagation();
+      const id = actionBtn.dataset.id;
+      if (actionBtn.dataset.action === 'master') DB.toggleMaster(id);
+      else if (actionBtn.dataset.action === 'delete') DB.remove(id);
+      render();
+      return;
+    }
+    const item = e.target.closest('.wb-item');
+    if (item) {
+      const el = document.getElementById(item.dataset.id);
+      if (el) {
+        closePanel();
+        window.LT.scrollToId(item.dataset.id);
+        el.style.boxShadow = '0 0 0 3px var(--accent), var(--shadow-md)';
+        setTimeout(() => { el.style.boxShadow = ''; }, 1500);
+      }
+    }
+  });
+
+  /* ── 筛选 ── */
+  $('#wb-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.wb-filter-btn');
+    if (!btn) return;
+    $$('.wb-filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+
+  $('#wb-clear').addEventListener('click', () => {
+    if (!confirm('确定清空所有错题？此操作不可撤销。')) return;
+    DB.clear();
+    render();
+  });
+
+  /* ── 初始化 ── */
+  DB.load();
+  render();
+})();
+</script>
+</body>
+</html>

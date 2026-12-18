@@ -1,0 +1,1995 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 9,
+    "key": "l9",
+    "title": "一元函数积分学的计算",
+    "chapterId": "ch3",
+    "sourceFile": "第9讲 一元函数积分学的计算.html",
+    "outputFile": "第9讲_一元函数积分学的计算.html",
+    "description": "第9讲 一元函数积分学的计算"
+  },
+  "blocks": [
+    {
+      "id": "l9-k0",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "k0",
+      "title": "考纲要求与目标",
+      "contentHash": "sha256:3c150dc6d802ccdfdae0c156191a3d61c989ee69abfbe45f72c3f56963b73752",
+      "sourceAnchor": "k0",
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考纲"
+      }
+    },
+    {
+      "id": "l9-tbl-001",
+      "type": "table",
+      "parent": "l9-k0",
+      "order": 0,
+      "anchor": "l9-tbl-001",
+      "title": "表格",
+      "contentHash": "sha256:9d3d59ce8075bdbc2e141495fd8680e7c0efd183470c868f2fa990bfb5268bbe",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l9-map-001",
+      "type": "map-box",
+      "parent": "l9-k0",
+      "order": 1,
+      "anchor": "l9-map-001",
+      "title": "知识地图",
+      "contentHash": "sha256:0382b1f9255c1f52595b959ed8a5f49716509e92426b5d47319ccbe31cc53e80"
+    },
+    {
+      "id": "l9-note-001",
+      "type": "note",
+      "parent": "l9-k0",
+      "order": 2,
+      "anchor": "l9-note-001",
+      "title": "易错点",
+      "contentHash": "sha256:f9cf4af405ed818ea832e9c33b916c62d897436667f77e24b5ee68e45b0df618",
+      "subtype": "warn"
+    },
+    {
+      "id": "l9-k1",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "k1",
+      "title": "一、基本积分公式（10组）",
+      "contentHash": "sha256:17a0882a954d8a41a452ccdcb43e714a83212531801a9ba20b472912b8b28a4d",
+      "sourceAnchor": "k1",
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l9-map-002",
+      "type": "map-box",
+      "parent": "l9-k1",
+      "order": 0,
+      "anchor": "l9-map-002",
+      "title": "知识地图",
+      "contentHash": "sha256:fcf7811f9356eb56adf7b6a5bd68ff80bc657e37d168f8e5c5c74f5197213a1a"
+    },
+    {
+      "id": "l9-fbox-001",
+      "type": "fbox",
+      "parent": "l9-k1",
+      "order": 1,
+      "anchor": "l9-fbox-001",
+      "title": "",
+      "contentHash": "sha256:d38856ebe7e3d277bd5fff53682a26883feffd52cba67ffd5aa505f0253efd37"
+    },
+    {
+      "id": "l9-note-002",
+      "type": "note",
+      "parent": "l9-k1",
+      "order": 2,
+      "anchor": "l9-note-002",
+      "title": "note-blue",
+      "contentHash": "sha256:45004dadb97c3346f55a60eaa6c33e256e43c931a1896120d6c1762b5baec280",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-002",
+      "type": "fbox",
+      "parent": "l9-k1",
+      "order": 3,
+      "anchor": "l9-fbox-002",
+      "title": "",
+      "contentHash": "sha256:d6a007e6bfa294ab7e3fcfabfe7d122611bf760acaa2fcb4068e67aba8317e59"
+    },
+    {
+      "id": "l9-note-003",
+      "type": "note",
+      "parent": "l9-k1",
+      "order": 4,
+      "anchor": "l9-note-003",
+      "title": "note-blue",
+      "contentHash": "sha256:c424ce3c3a2442725eb69a2cdd8ae667853ec29019bcb1a5e5aa4877679ed1de",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-003",
+      "type": "fbox",
+      "parent": "l9-k1",
+      "order": 5,
+      "anchor": "l9-fbox-003",
+      "title": "",
+      "contentHash": "sha256:90e2b6794121b2643e169ce7731388babd91bf5b3f62a5960fbc303e00201f63"
+    },
+    {
+      "id": "l9-note-004",
+      "type": "note",
+      "parent": "l9-k1",
+      "order": 6,
+      "anchor": "l9-note-004",
+      "title": "note-blue",
+      "contentHash": "sha256:52b32e57cd8fd688f1ec2356c22a53bc0efa6c3867ea149fc36e8f75e991d6f1",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-tbl-002",
+      "type": "table",
+      "parent": "l9-k1",
+      "order": 7,
+      "anchor": "l9-tbl-002",
+      "title": "表格",
+      "contentHash": "sha256:8378d648db03a43d219ff46ada1eee1a1d838ff6d55acbf4c7e3ce65d45edec0",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l9-note-005",
+      "type": "note",
+      "parent": "l9-k1",
+      "order": 8,
+      "anchor": "l9-note-005",
+      "title": "$\\int \\tan x\\,dx$ 的两个理解角度：",
+      "contentHash": "sha256:65d12409107d539802c7ed0bfd6ac1af224dc65d83868d38997124e35d646d00",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-004",
+      "type": "fbox",
+      "parent": "l9-k1",
+      "order": 9,
+      "anchor": "l9-fbox-004",
+      "title": "",
+      "contentHash": "sha256:285867e9b3ab8fb88da0f7f46d03c0f0a8d91173975e190d91f66cd71457c1da"
+    },
+    {
+      "id": "l9-note-006",
+      "type": "note",
+      "parent": "l9-k1",
+      "order": 10,
+      "anchor": "l9-note-006",
+      "title": "note-blue",
+      "contentHash": "sha256:4894fb7d280c36063f1967f095da3181cc90b0779e82ef6f40dd82aa5c284ca9",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-005",
+      "type": "fbox",
+      "parent": "l9-k1",
+      "order": 11,
+      "anchor": "l9-fbox-005",
+      "title": "",
+      "contentHash": "sha256:400e5956f6cc361f72bfbc2a2be22b9ed1841c3954c03eda3843f2878a8f4a54"
+    },
+    {
+      "id": "l9-fbox-006",
+      "type": "fbox",
+      "parent": "l9-k1",
+      "order": 12,
+      "anchor": "l9-fbox-006",
+      "title": "",
+      "contentHash": "sha256:4cf4ebd8b2640fe419c2106f045d230b8999f1afa3626a7692922e7d4966dfa7"
+    },
+    {
+      "id": "l9-fbox-007",
+      "type": "fbox",
+      "parent": "l9-k1",
+      "order": 13,
+      "anchor": "l9-fbox-007",
+      "title": "",
+      "contentHash": "sha256:573f516c3bc1bd04873e6d84070d36ec9339e071cb6bcab3cb4fa077d124a92a"
+    },
+    {
+      "id": "l9-note-007",
+      "type": "note",
+      "parent": "l9-k1",
+      "order": 14,
+      "anchor": "l9-note-007",
+      "title": "note-blue",
+      "contentHash": "sha256:2c21444600d8096d714e8f0e2be996a699504cd178ca3a1d48d7005cebf736ce",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-008",
+      "type": "fbox",
+      "parent": "l9-k1",
+      "order": 15,
+      "anchor": "l9-fbox-008",
+      "title": "",
+      "contentHash": "sha256:55391a9f6762522980a308094988f1e6fe26edf73b3c49a5730bbf667e2a9532"
+    },
+    {
+      "id": "l9-tbl-003",
+      "type": "table",
+      "parent": "l9-k1",
+      "order": 16,
+      "anchor": "l9-tbl-003",
+      "title": "表格",
+      "contentHash": "sha256:44131a54e98f607f259bd6e6b425596875ab4817de2640a649f39e4a9bede569",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l9-note-008",
+      "type": "note",
+      "parent": "l9-k1",
+      "order": 17,
+      "anchor": "l9-note-008",
+      "title": "note-blue",
+      "contentHash": "sha256:8041a62da4635b3e0998b1ea1054e2e56b9fdd82d1641334b61e560150587341",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k2",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "k2",
+      "title": "二、凑微分法",
+      "contentHash": "sha256:0b52549f412810de45ab4f3eea4e017e9e92d71852ebe8c6e1f6fe585946f3af",
+      "sourceAnchor": "k2",
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l9-fbox-009",
+      "type": "fbox",
+      "parent": "l9-k2",
+      "order": 0,
+      "anchor": "l9-fbox-009",
+      "title": "",
+      "contentHash": "sha256:8e6b29b76f8f07d737be550a90e7e1a7f3e7046eccfdedcbe3a8a052de8913fc"
+    },
+    {
+      "id": "l9-note-009",
+      "type": "note",
+      "parent": "l9-k2",
+      "order": 1,
+      "anchor": "l9-note-009",
+      "title": "注",
+      "contentHash": "sha256:ce2c46ced6990393ab215f54aece8d64abc76611b593d37cf476790fb3a2aa69",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-010",
+      "type": "note",
+      "parent": "l9-k2",
+      "order": 2,
+      "anchor": "l9-note-010",
+      "title": "注2：将 $g(x)g'(x)$ 放入 $d$ 后面要熟练！",
+      "contentHash": "sha256:f8f9e53cbe3037d6c38a34834686c14660061b821fa67c325edd3b392234f9ea",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-tbl-004",
+      "type": "table",
+      "parent": "l9-k2",
+      "order": 3,
+      "anchor": "l9-tbl-004",
+      "title": "表格",
+      "contentHash": "sha256:2cdaff2808a2f39a23b14c4ce6a98e6e3efcf402bb560946dbb13da1e42a5810",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l9-fbox-010",
+      "type": "fbox",
+      "parent": "l9-k2",
+      "order": 4,
+      "anchor": "l9-fbox-010",
+      "title": "",
+      "contentHash": "sha256:7e4e5287aa7a490247c9cd3b9a57fcc34ace5ad78602f55815f6cdd6a40f469e"
+    },
+    {
+      "id": "l9-note-011",
+      "type": "note",
+      "parent": "l9-k2",
+      "order": 5,
+      "anchor": "l9-note-011",
+      "title": "选择复杂部分求导的技巧：",
+      "contentHash": "sha256:cf09bd1512131b1dc055f44a160305bac640d0e34813408eaa0eba76d3f78c92",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k3",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "k3",
+      "title": "三、换元法",
+      "contentHash": "sha256:34d8acf5ed9fd7e020a0f81be275911ed2f9bcd47588279e2bff5553ccdc747c",
+      "sourceAnchor": "k3",
+      "data": {
+        "num": "03",
+        "secLabel": "SECTION 03"
+      }
+    },
+    {
+      "id": "l9-fbox-011",
+      "type": "fbox",
+      "parent": "l9-k3",
+      "order": 0,
+      "anchor": "l9-fbox-011",
+      "title": "",
+      "contentHash": "sha256:a83895235a072434ae0d159ce344e9f7441152091ddd82488bd1e8702421d3fb"
+    },
+    {
+      "id": "l9-note-012",
+      "type": "note",
+      "parent": "l9-k3",
+      "order": 1,
+      "anchor": "l9-note-012",
+      "title": "注",
+      "contentHash": "sha256:4ae637cb97693d0ae9c5715d60edc1dee5c339bfa40c164182fff725ec54d573",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-013",
+      "type": "note",
+      "parent": "l9-k3",
+      "order": 2,
+      "anchor": "l9-note-013",
+      "title": "易错点",
+      "contentHash": "sha256:daf661e1b9e82c58f49780626726edbe6dbd4591f92e2fd5189ed5bc114d2143",
+      "subtype": "warn"
+    },
+    {
+      "id": "l9-tbl-005",
+      "type": "table",
+      "parent": "l9-k3",
+      "order": 3,
+      "anchor": "l9-tbl-005",
+      "title": "表格",
+      "contentHash": "sha256:1edc4c961b74f4c439c504b88620108f6f17528ce5868ea795ed3b8e346bb3f1",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l9-note-014",
+      "type": "note",
+      "parent": "l9-k3",
+      "order": 4,
+      "anchor": "l9-note-014",
+      "title": "note-blue",
+      "contentHash": "sha256:fdaff3495d8df8527eea76c43514e77876f4dc79683809a5a2ac2f8aaa48858c",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-map-003",
+      "type": "map-box",
+      "parent": "l9-k3",
+      "order": 5,
+      "anchor": "l9-map-003",
+      "title": "知识地图",
+      "contentHash": "sha256:50865991d557c7d4ec95212d5cb633e95d0629bacd75209f711eac6361dba77b"
+    },
+    {
+      "id": "l9-note-015",
+      "type": "note",
+      "parent": "l9-k3",
+      "order": 6,
+      "anchor": "l9-note-015",
+      "title": "最小公倍数",
+      "contentHash": "sha256:909c11f53196e9d45e444f706a24c3bde583f2915e79e779d2a130f2fdb2b3c2",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-016",
+      "type": "note",
+      "parent": "l9-k3",
+      "order": 7,
+      "anchor": "l9-note-016",
+      "title": "分母的幂次比分子高两次及两次以上",
+      "contentHash": "sha256:31c2673cece618a61b4349dd3c17913ea6b585373a32aef016e048597cb3f895",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-017",
+      "type": "note",
+      "parent": "l9-k3",
+      "order": 8,
+      "anchor": "l9-note-017",
+      "title": "值得指出的是：",
+      "contentHash": "sha256:e460855907be026c57d3310b3e47bfa998b8b7390c7496ba8ead1fb0765bae8e",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k4",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "k4",
+      "title": "四、分部积分法",
+      "contentHash": "sha256:9f92197cd06ddec1b9c98b57dade9b7c0d8a450565001503b39ade4681e3bcb1",
+      "sourceAnchor": "k4",
+      "data": {
+        "num": "04",
+        "secLabel": "SECTION 04"
+      }
+    },
+    {
+      "id": "l9-fbox-012",
+      "type": "fbox",
+      "parent": "l9-k4",
+      "order": 0,
+      "anchor": "l9-fbox-012",
+      "title": "",
+      "contentHash": "sha256:6d021f4e79b9d2ebd2d729f7d20bac86e1af8d6620c99e37ec5a51d94ea6d3c5"
+    },
+    {
+      "id": "l9-note-018",
+      "type": "note",
+      "parent": "l9-k4",
+      "order": 1,
+      "anchor": "l9-note-018",
+      "title": "注",
+      "contentHash": "sha256:9f962c053ce789df1e2f8a11f9f0085bc17837ea7b16789cc42093f2085a2b83",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-019",
+      "type": "note",
+      "parent": "l9-k4",
+      "order": 2,
+      "anchor": "l9-note-019",
+      "title": "注",
+      "contentHash": "sha256:a6422c9e3ddb4840f3e709aab3c638a4d449fbec3b2978bd9fb0626f85b6f872",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-013",
+      "type": "fbox",
+      "parent": "l9-k4",
+      "order": 3,
+      "anchor": "l9-fbox-013",
+      "title": "",
+      "contentHash": "sha256:40cdaefbc3bd31f7404560c5b6132b5368fd64fe007ba0f2296974b6295152ca"
+    },
+    {
+      "id": "l9-note-020",
+      "type": "note",
+      "parent": "l9-k4",
+      "order": 4,
+      "anchor": "l9-note-020",
+      "title": "具体选取规则：",
+      "contentHash": "sha256:c16365e5bb80586a883e59a775e8806874b5fc2b0a6ff1f9bfe7d269eac08839",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-021",
+      "type": "note",
+      "parent": "l9-k4",
+      "order": 5,
+      "anchor": "l9-note-021",
+      "title": "note-blue",
+      "contentHash": "sha256:3bbfe42061e3c8c127b092c51204ff82d18fdc2fb78c05d164353ea1e75cefe6",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-tbl-006",
+      "type": "table",
+      "parent": "l9-k4",
+      "order": 6,
+      "anchor": "l9-tbl-006",
+      "title": "表格",
+      "contentHash": "sha256:0a5188bcc9e1aef3a1c3c1a07ab9308d1def29aac32568c29af6024112a41529",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l9-map-004",
+      "type": "map-box",
+      "parent": "l9-k4",
+      "order": 7,
+      "anchor": "l9-map-004",
+      "title": "知识地图",
+      "contentHash": "sha256:82c1f164ef69ae41034f2ee972c056f48ad4e2193fca067fc6c551963d5c80bf"
+    },
+    {
+      "id": "l9-k5",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "k5",
+      "title": "五、有理函数的积分",
+      "contentHash": "sha256:f3e5a2c5d40ee5dd93e1bb4a8961dd156d1ccf122091cae69d74e8d15d8da45f",
+      "sourceAnchor": "k5",
+      "data": {
+        "num": "05",
+        "secLabel": "SECTION 05"
+      }
+    },
+    {
+      "id": "l9-note-022",
+      "type": "note",
+      "parent": "l9-k5",
+      "order": 0,
+      "anchor": "l9-note-022",
+      "title": "真分式",
+      "contentHash": "sha256:6aede442949a70178ed11c49f9e28a4257dff0501da278df393853b02fe30f98",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-tbl-007",
+      "type": "table",
+      "parent": "l9-k5",
+      "order": 1,
+      "anchor": "l9-tbl-007",
+      "title": "表格",
+      "contentHash": "sha256:e4557a53f50664be808c37d5f2212c3b5001ce88ebab6bbc362bcfac2c686eb5",
+      "data": {
+        "goals": false
+      }
+    },
+    {
+      "id": "l9-note-023",
+      "type": "note",
+      "parent": "l9-k5",
+      "order": 2,
+      "anchor": "l9-note-023",
+      "title": "①",
+      "contentHash": "sha256:fb1bcc902f41d3667ccfba3c58160e9c4a3e1c7017c6d76da38a4fc69feb4640",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-024",
+      "type": "note",
+      "parent": "l9-k5",
+      "order": 3,
+      "anchor": "l9-note-024",
+      "title": "求待定系数的两种方法：",
+      "contentHash": "sha256:e4291438581676cb26825609abf39c1daeffc7989f3b2b337d9c778eab3136c3",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k6",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "k6",
+      "title": "六、三角函数有理式 $R(\\sin x, \\cos x)$",
+      "contentHash": "sha256:f08d4245a0cad7393201a24f87910a43c5524af6ee9ff9573cab99277efd7099",
+      "sourceAnchor": "k6",
+      "data": {
+        "num": "06",
+        "secLabel": "SECTION 06"
+      }
+    },
+    {
+      "id": "l9-note-025",
+      "type": "note",
+      "parent": "l9-k6",
+      "order": 0,
+      "anchor": "l9-note-025",
+      "title": "note-blue",
+      "contentHash": "sha256:3866e306ea53d6eed67656b146de914f8d33f97d18b93faaa20f6d33ceaf4369",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-014",
+      "type": "fbox",
+      "parent": "l9-k6",
+      "order": 1,
+      "anchor": "l9-fbox-014",
+      "title": "",
+      "contentHash": "sha256:eda2d9e418f05922f6c2f469e8e16db55a47eeeb5618056d90122ded442aed42"
+    },
+    {
+      "id": "l9-note-026",
+      "type": "note",
+      "parent": "l9-k6",
+      "order": 2,
+      "anchor": "l9-note-026",
+      "title": "a.",
+      "contentHash": "sha256:f95f171c1367f8cf9f9c926aa9c4fe6b50435b2754b8dc895e71a62ef11d4260",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-027",
+      "type": "note",
+      "parent": "l9-k6",
+      "order": 3,
+      "anchor": "l9-note-027",
+      "title": "note-blue",
+      "contentHash": "sha256:2de72591fcd2e430d2bccbd163a07423211f68474afe28fed50468cebe9b4653",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k7",
+      "type": "card",
+      "parent": null,
+      "order": 7,
+      "anchor": "k7",
+      "title": "七、牛顿-莱布尼茨公式及其推广",
+      "contentHash": "sha256:b0c4a81d5ed152f9ab7393723a61296a428f53162fb9e753c83e33f480023c21",
+      "sourceAnchor": "k7",
+      "data": {
+        "num": "07",
+        "secLabel": "SECTION 07"
+      }
+    },
+    {
+      "id": "l9-fbox-015",
+      "type": "fbox",
+      "parent": "l9-k7",
+      "order": 0,
+      "anchor": "l9-fbox-015",
+      "title": "",
+      "contentHash": "sha256:6a565ac401e9c27601e91c7de998ecda6b63adc553c9dcb6a881adf86e98bb33"
+    },
+    {
+      "id": "l9-note-028",
+      "type": "note",
+      "parent": "l9-k7",
+      "order": 1,
+      "anchor": "l9-note-028",
+      "title": "证明：",
+      "contentHash": "sha256:d0a3c4c2ef49ff53fc98b6799f1d9fde096d35bcca6c50c133e9d6dfa2887cd0",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-map-005",
+      "type": "map-box",
+      "parent": "l9-k7",
+      "order": 2,
+      "anchor": "l9-map-005",
+      "title": "知识地图",
+      "contentHash": "sha256:0cc58fb0dab81047996fb96fa788e9000282e6b669d749de5bd46731f04452d2"
+    },
+    {
+      "id": "l9-note-029",
+      "type": "note",
+      "parent": "l9-k7",
+      "order": 3,
+      "anchor": "l9-note-029",
+      "title": "易错点",
+      "contentHash": "sha256:fc86300dcc0d4744c797adee6efb1c711bbb5151d91794a305fc57eed36284e8",
+      "subtype": "warn"
+    },
+    {
+      "id": "l9-k8",
+      "type": "card",
+      "parent": null,
+      "order": 8,
+      "anchor": "k8",
+      "title": "八、定积分的换元积分法与分部积分法",
+      "contentHash": "sha256:c3b26011ee76bc1d3318646ffd31c49507c8ae293b8fdc0f82e0c41d4b368c73",
+      "sourceAnchor": "k8",
+      "data": {
+        "num": "08",
+        "secLabel": "SECTION 08"
+      }
+    },
+    {
+      "id": "l9-map-006",
+      "type": "map-box",
+      "parent": "l9-k8",
+      "order": 0,
+      "anchor": "l9-map-006",
+      "title": "知识地图",
+      "contentHash": "sha256:6dd7df4b3e51712820a25cf8398a6fa8fc031a258240f94da737da19f39d77d2"
+    },
+    {
+      "id": "l9-fbox-016",
+      "type": "fbox",
+      "parent": "l9-k8",
+      "order": 1,
+      "anchor": "l9-fbox-016",
+      "title": "",
+      "contentHash": "sha256:99f7c17f881e82e16b5b32a8cd01fd700b7395c12326b9d33d9a03b27b0cf840"
+    },
+    {
+      "id": "l9-note-030",
+      "type": "note",
+      "parent": "l9-k8",
+      "order": 2,
+      "anchor": "l9-note-030",
+      "title": "注：",
+      "contentHash": "sha256:e9f6d4c6c7a6933447fd175d5469b718d77794732c78adf363ece680a35b6acb",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-031",
+      "type": "note",
+      "parent": "l9-k8",
+      "order": 3,
+      "anchor": "l9-note-031",
+      "title": "常考三角换元上下限对应：",
+      "contentHash": "sha256:bccaeafe9f80dd4802989ae3413e9332acac18f9d08653f9ba24a03fdb66cb3f",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-017",
+      "type": "fbox",
+      "parent": "l9-k8",
+      "order": 4,
+      "anchor": "l9-fbox-017",
+      "title": "",
+      "contentHash": "sha256:e29429d2b12ecae1d01280919f7b9cc934f2bb22b14b9103b4fce5468d2dd835"
+    },
+    {
+      "id": "l9-k9",
+      "type": "card",
+      "parent": null,
+      "order": 9,
+      "anchor": "k9",
+      "title": "九、定积分的重要结论",
+      "contentHash": "sha256:80fdce6d371440e3880565d263f13267218cd687b95575cf9fb40bd847e34d41",
+      "sourceAnchor": "k9",
+      "data": {
+        "num": "09",
+        "secLabel": "SECTION 09"
+      }
+    },
+    {
+      "id": "l9-fbox-018",
+      "type": "fbox",
+      "parent": "l9-k9",
+      "order": 0,
+      "anchor": "l9-fbox-018",
+      "title": "",
+      "contentHash": "sha256:bdd8993d2b964992b2196a374d54d68937edeba60ee09c335f0970ff9245a61d"
+    },
+    {
+      "id": "l9-fbox-019",
+      "type": "fbox",
+      "parent": "l9-k9",
+      "order": 1,
+      "anchor": "l9-fbox-019",
+      "title": "",
+      "contentHash": "sha256:1705d55443b6376403d8d426cf8d4136508061d2cb1cedb6ca0f46acefefceaf"
+    },
+    {
+      "id": "l9-fbox-020",
+      "type": "fbox",
+      "parent": "l9-k9",
+      "order": 2,
+      "anchor": "l9-fbox-020",
+      "title": "",
+      "contentHash": "sha256:628b5a2b7e9cdbcddcf93ab3ba7f4075d9b735ce02a9aa767f1296e316c07dc0"
+    },
+    {
+      "id": "l9-note-032",
+      "type": "note",
+      "parent": "l9-k9",
+      "order": 3,
+      "anchor": "l9-note-032",
+      "title": "note-blue",
+      "contentHash": "sha256:7de0c89771857622895253610cf869c921714be4b7f1376d1478a9002512e2e5",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-021",
+      "type": "fbox",
+      "parent": "l9-k9",
+      "order": 4,
+      "anchor": "l9-fbox-021",
+      "title": "",
+      "contentHash": "sha256:42c1e5fd00831f21a8851a79fc0c4b68842d7f01aa75aefc38b2676da211fd79"
+    },
+    {
+      "id": "l9-fbox-022",
+      "type": "fbox",
+      "parent": "l9-k9",
+      "order": 5,
+      "anchor": "l9-fbox-022",
+      "title": "",
+      "contentHash": "sha256:d644cd31b6f6114f822166463ed340ca4ff9b02a33034ca11240f9e8a140cdb5"
+    },
+    {
+      "id": "l9-fbox-023",
+      "type": "fbox",
+      "parent": "l9-k9",
+      "order": 6,
+      "anchor": "l9-fbox-023",
+      "title": "",
+      "contentHash": "sha256:02fb460fdb4bb59cd890f4ef7514c945245745056611d6e7105747a30a01c1fd"
+    },
+    {
+      "id": "l9-note-033",
+      "type": "note",
+      "parent": "l9-k9",
+      "order": 7,
+      "anchor": "l9-note-033",
+      "title": "应用技巧：",
+      "contentHash": "sha256:3f065c817aa0ea8eef833dae8bd893866284b017c2554aabc4ebe9777d0452cb",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-map-007",
+      "type": "map-box",
+      "parent": "l9-k9",
+      "order": 8,
+      "anchor": "l9-map-007",
+      "title": "知识地图",
+      "contentHash": "sha256:268cb6e2b97d09ceb83ef829f3ef8032500bd39085715c63259670766e3ceb06"
+    },
+    {
+      "id": "l9-k10",
+      "type": "card",
+      "parent": null,
+      "order": 10,
+      "anchor": "k10",
+      "title": "十、华里士公式（点火公式）",
+      "contentHash": "sha256:91ea7e30bba309eaf9b7035d9560cc4b94c2805025a9a59ddfc60c07386b0025",
+      "sourceAnchor": "k10",
+      "data": {
+        "num": "10",
+        "secLabel": "SECTION 10"
+      }
+    },
+    {
+      "id": "l9-fbox-024",
+      "type": "fbox",
+      "parent": "l9-k10",
+      "order": 0,
+      "anchor": "l9-fbox-024",
+      "title": "",
+      "contentHash": "sha256:454c26550569762659dacb9773023c38696b7ab3b1f0b5ad0dcc35b9b936ca2f"
+    },
+    {
+      "id": "l9-fbox-025",
+      "type": "fbox",
+      "parent": "l9-k10",
+      "order": 1,
+      "anchor": "l9-fbox-025",
+      "title": "",
+      "contentHash": "sha256:95f05515cce3ab7555e97c09278067a387160822d594d5d2853db6357c4b7834"
+    },
+    {
+      "id": "l9-fbox-026",
+      "type": "fbox",
+      "parent": "l9-k10",
+      "order": 2,
+      "anchor": "l9-fbox-026",
+      "title": "",
+      "contentHash": "sha256:626bfacc2e55452ccd016385e1370f9589e8c6540af0db5672b6cf0385feb841"
+    },
+    {
+      "id": "l9-fbox-027",
+      "type": "fbox",
+      "parent": "l9-k10",
+      "order": 3,
+      "anchor": "l9-fbox-027",
+      "title": "",
+      "contentHash": "sha256:4a421e695d7a081c3a8937292dff88e875a60a78609755deb13d7fcfbac6b1b5"
+    },
+    {
+      "id": "l9-note-034",
+      "type": "note",
+      "parent": "l9-k10",
+      "order": 4,
+      "anchor": "l9-note-034",
+      "title": "(5)(6)(7)叫华里士公式",
+      "contentHash": "sha256:1676e6a05c0f4bfe78b290d6d8855c715af11170ec61d3d5dd919a1ad8a88298",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k11",
+      "type": "card",
+      "parent": null,
+      "order": 11,
+      "anchor": "k11",
+      "title": "十一、变限积分的计算",
+      "contentHash": "sha256:844eb8124cbcbb40de6dac8fb801117db1b44f9a08ed0923389b5e269250c86c",
+      "sourceAnchor": "k11",
+      "data": {
+        "num": "11",
+        "secLabel": "SECTION 11"
+      }
+    },
+    {
+      "id": "l9-fbox-028",
+      "type": "fbox",
+      "parent": "l9-k11",
+      "order": 0,
+      "anchor": "l9-fbox-028",
+      "title": "",
+      "contentHash": "sha256:831cf124dad4c3fdc6da1caadae01c42b8dc31fc4c5ab9752500146fd7eb968e"
+    },
+    {
+      "id": "l9-note-035",
+      "type": "note",
+      "parent": "l9-k11",
+      "order": 1,
+      "anchor": "l9-note-035",
+      "title": "易错点",
+      "contentHash": "sha256:4d5212fddb5612a284f62ae90b109d893b07b7cbde05734444baf0e615990e12",
+      "subtype": "warn"
+    },
+    {
+      "id": "l9-note-036",
+      "type": "note",
+      "parent": "l9-k11",
+      "order": 2,
+      "anchor": "l9-note-036",
+      "title": "note-blue",
+      "contentHash": "sha256:b0ef2fa86b8113e147b963481156826e1a8fa3edcfe03c1cbf85f181d5ba9999",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-037",
+      "type": "note",
+      "parent": "l9-k11",
+      "order": 3,
+      "anchor": "l9-note-037",
+      "title": "示例：",
+      "contentHash": "sha256:d73e8d0a868db0af32ccd2eac7673138f8c3517726c5c3cf705b4b132107dc7b",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k12",
+      "type": "card",
+      "parent": null,
+      "order": 12,
+      "anchor": "k12",
+      "title": "十二、变限积分的重要结论",
+      "contentHash": "sha256:2a02153d36e50cb720990d3d942d9f3c740316a67f7111fc5d34974193d9aebb",
+      "sourceAnchor": "k12",
+      "data": {
+        "num": "12",
+        "secLabel": "SECTION 12"
+      }
+    },
+    {
+      "id": "l9-fbox-029",
+      "type": "fbox",
+      "parent": "l9-k12",
+      "order": 0,
+      "anchor": "l9-fbox-029",
+      "title": "",
+      "contentHash": "sha256:b30d2001ceab370837d27a383a1a79febc47c3d07a8df23d527c9b436e45ef35"
+    },
+    {
+      "id": "l9-note-038",
+      "type": "note",
+      "parent": "l9-k12",
+      "order": 1,
+      "anchor": "l9-note-038",
+      "title": "注：",
+      "contentHash": "sha256:205e0d4a2fb61f258cef14fedca63ea43d6e8de504f588f88c9b6ce717092aa1",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-map-008",
+      "type": "map-box",
+      "parent": "l9-k12",
+      "order": 2,
+      "anchor": "l9-map-008",
+      "title": "知识地图",
+      "contentHash": "sha256:84293c0aa4c9e20adff8305fd6f73c20b45176631c596e6bac76d73f28b4c4bf"
+    },
+    {
+      "id": "l9-fbox-030",
+      "type": "fbox",
+      "parent": "l9-k12",
+      "order": 3,
+      "anchor": "l9-fbox-030",
+      "title": "",
+      "contentHash": "sha256:da7083ca39d58f74190b7723499ac0adfa7d8f2001e1e33ab576b47d19ca262d"
+    },
+    {
+      "id": "l9-note-039",
+      "type": "note",
+      "parent": "l9-k12",
+      "order": 4,
+      "anchor": "l9-note-039",
+      "title": "注：",
+      "contentHash": "sha256:51b928fb88a02ff59c9251b981ae370656b9e5848c02e4ab373bf669b275ca5e",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-040",
+      "type": "note",
+      "parent": "l9-k12",
+      "order": 5,
+      "anchor": "l9-note-040",
+      "title": "注",
+      "contentHash": "sha256:df4a6da36246c83bcc154b53fdd773b02d5ca657e0e28d606414098406b4d854",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-fbox-031",
+      "type": "fbox",
+      "parent": "l9-k12",
+      "order": 6,
+      "anchor": "l9-fbox-031",
+      "title": "",
+      "contentHash": "sha256:312bc1aa5d8f1206039326f60b7990a659f9a81fcacdbe998f3f682fce7d87c1"
+    },
+    {
+      "id": "l9-note-041",
+      "type": "note",
+      "parent": "l9-k12",
+      "order": 7,
+      "anchor": "l9-note-041",
+      "title": "note-blue",
+      "contentHash": "sha256:87d3ba82ee81ee7e23fdf295c7b1a8f195ced002c5bd365dc456cd1d47cc4660",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k13",
+      "type": "card",
+      "parent": null,
+      "order": 13,
+      "anchor": "k13",
+      "title": "十三、反常积分的计算",
+      "contentHash": "sha256:cba51837cb92a244477a9f1555a1e2568ba6b3726e4ae2cd46f54f47c459f1e4",
+      "sourceAnchor": "k13",
+      "data": {
+        "num": "13",
+        "secLabel": "SECTION 13"
+      }
+    },
+    {
+      "id": "l9-map-009",
+      "type": "map-box",
+      "parent": "l9-k13",
+      "order": 0,
+      "anchor": "l9-map-009",
+      "title": "知识地图",
+      "contentHash": "sha256:0222d8838ddf5d7b7927d6ed85b70973f9b5a4edabac5c9320e77021fea7809d"
+    },
+    {
+      "id": "l9-note-042",
+      "type": "note",
+      "parent": "l9-k13",
+      "order": 1,
+      "anchor": "l9-note-042",
+      "title": "瑕点：",
+      "contentHash": "sha256:76ee9c5bbcb06936304b67adee7acd3c3a4bfd32a5eff412f81ca82d7244a7e6",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-043",
+      "type": "note",
+      "parent": "l9-k13",
+      "order": 2,
+      "anchor": "l9-note-043",
+      "title": "注：",
+      "contentHash": "sha256:a182e1f4dec83325de5edb6d22a5d7218749428b2f3ad762d3cef0eccde80705",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-k14",
+      "type": "card",
+      "parent": null,
+      "order": 14,
+      "anchor": "k14",
+      "title": "十四、Γ 函数",
+      "contentHash": "sha256:86c97f0cb3114baa3d6858056e8684a783d03eaf0bffcabc9afdae5e7c233865",
+      "sourceAnchor": "k14",
+      "data": {
+        "num": "14",
+        "secLabel": "SECTION 14"
+      }
+    },
+    {
+      "id": "l9-fbox-032",
+      "type": "fbox",
+      "parent": "l9-k14",
+      "order": 0,
+      "anchor": "l9-fbox-032",
+      "title": "",
+      "contentHash": "sha256:a0337dacf69a1d5de8ef3339dc599ca439156405b483e94180edf2cd810e863d"
+    },
+    {
+      "id": "l9-note-044",
+      "type": "note",
+      "parent": "l9-k14",
+      "order": 1,
+      "anchor": "l9-note-044",
+      "title": "定义：",
+      "contentHash": "sha256:55b093afe5f9f9e44cc86fa3a93af221165aaa45a27fa6c3625a03b2bd531638",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-045",
+      "type": "note",
+      "parent": "l9-k14",
+      "order": 2,
+      "anchor": "l9-note-045",
+      "title": "$\\Gamma(\\alpha)$ 的敛散性：",
+      "contentHash": "sha256:ea7995ebd0c8966d36e77205a67ee40d7e2c202dfa8e4550356c47cce1bee233",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-note-046",
+      "type": "note",
+      "parent": "l9-k14",
+      "order": 3,
+      "anchor": "l9-note-046",
+      "title": "费曼\"在积分号下求导\"：",
+      "contentHash": "sha256:a5b6541d5fffc862e111e5b2833a6e9908c621b7b5c5cd5931c526325d8da331",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-exs",
+      "type": "card",
+      "parent": null,
+      "order": 15,
+      "anchor": "exs",
+      "title": "例题精讲（29 题）",
+      "contentHash": "sha256:ce062281b632b5cbb45f655ed5e58545600fd1eb94d05e4ea1e39e9dfa1107ee",
+      "sourceAnchor": "exs",
+      "data": {
+        "num": "题",
+        "secLabel": "EXAMPLES · 例题精讲"
+      }
+    },
+    {
+      "id": "l9-e1",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 0,
+      "anchor": "e1",
+      "title": "例9.1 求不定积分 $\\displaystyle\\int \\frac{\\sqrt{x}}{\\sqrt{4-x^3}}\\,dx$",
+      "contentHash": "sha256:cac1dd4bf513d90c5f46927202a472ad5963d93ddd02e009fc918cd3a1621081",
+      "label": "例9.1 求不定积分 $\\displaystyle\\int \\frac{\\sqrt{x}}{\\sqrt{4-x^3}}\\,dx$",
+      "sourceAnchor": "e1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-001",
+      "type": "answer",
+      "parent": "l9-e1",
+      "order": 0,
+      "anchor": "l9-ans-001",
+      "title": "解析",
+      "contentHash": "sha256:b81cc5ec08b256ff2bbf0795f70bbaa2c10a92e129c1cb8c89773b2a25d9aa02",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e2",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 1,
+      "anchor": "e2",
+      "title": "例9.2 求不定积分 $\\displaystyle\\int e^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}\\cdot\\frac{1}{(\\cos\\theta+\\sin\\theta)^2}\\,d\\theta$",
+      "contentHash": "sha256:e7651f6c754840b2a7de1e90d39799d5ed7bfeac785c73374aa93b2e4a8719f4",
+      "label": "例9.2 求不定积分 $\\displaystyle\\int e^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}\\cdot\\frac{1}{(\\cos\\theta+\\sin\\theta)^2}\\,d\\theta$",
+      "sourceAnchor": "e2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-002",
+      "type": "answer",
+      "parent": "l9-e2",
+      "order": 0,
+      "anchor": "l9-ans-002",
+      "title": "解析",
+      "contentHash": "sha256:a45795f76e3e99f08271b798940b0628f66bbd2ce1a86e76ab51e0424a1fdadf",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e3",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 2,
+      "anchor": "e3",
+      "title": "例9.3 求不定积分 $\\displaystyle\\int \\sqrt{a^2-x^2}\\,dx \\quad (a>0)$",
+      "contentHash": "sha256:b0b2b92916d3b73f49fa8862003d3203b2631309cf2fc7d2881e282db9e691a6",
+      "label": "例9.3 求不定积分 $\\displaystyle\\int \\sqrt{a^2-x^2}\\,dx \\quad (a>0)$",
+      "sourceAnchor": "e3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-003",
+      "type": "answer",
+      "parent": "l9-e3",
+      "order": 0,
+      "anchor": "l9-ans-003",
+      "title": "解析",
+      "contentHash": "sha256:773240c98e07b4b8aceee82f601cf177adcc80120ca6fb2e961cda4e5f8b5369",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e4",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 3,
+      "anchor": "e4",
+      "title": "例9.4 求不定积分 $\\displaystyle\\int \\frac{xe^x}{\\sqrt{e^x-1}}\\,dx$",
+      "contentHash": "sha256:184f633cd4329c4f125fe0408a4cc92e6432de69b4541355ad8c90a6286f55c7",
+      "label": "例9.4 求不定积分 $\\displaystyle\\int \\frac{xe^x}{\\sqrt{e^x-1}}\\,dx$",
+      "sourceAnchor": "e4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-004",
+      "type": "answer",
+      "parent": "l9-e4",
+      "order": 0,
+      "anchor": "l9-ans-004",
+      "title": "解析",
+      "contentHash": "sha256:a038002d15f8c71f9772da472a35ba445f007ce8b07427a66b6230cbd72c822d",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e5",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 4,
+      "anchor": "e5",
+      "title": "例9.5 求不定积分 $\\displaystyle\\int \\frac{xe^{\\arctan x}}{(1+x^2)^{3/2}}\\,dx$",
+      "contentHash": "sha256:26cc09fe7868a7be84464f0e0efc5675fb949a6d532b3bf8c40be15937d58d01",
+      "label": "例9.5 求不定积分 $\\displaystyle\\int \\frac{xe^{\\arctan x}}{(1+x^2)^{3/2}}\\,dx$",
+      "sourceAnchor": "e5",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-005",
+      "type": "answer",
+      "parent": "l9-e5",
+      "order": 0,
+      "anchor": "l9-ans-005",
+      "title": "解析",
+      "contentHash": "sha256:fd098ad90034e9eda5ecbe44f9bcac398ff3888a069d4865db6b6b7d6fbd1fba",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-047",
+      "type": "note",
+      "parent": "l9-ans-005",
+      "order": 0,
+      "anchor": "l9-note-047",
+      "title": "注：",
+      "contentHash": "sha256:e531560e4882021dea3de603b5198992b08fd30f401b38338aa28befaacd5bcd",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-e6",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 5,
+      "anchor": "e6",
+      "title": "例9.6 设 $f(\\ln x)=\\dfrac{\\ln(1+x)}{x}$，计算 $\\displaystyle\\int f(x)\\,dx$",
+      "contentHash": "sha256:d21df8b5454e45a7408dc9cc9498465824029751afd21cefbe0b5da6309787af",
+      "label": "例9.6 设 $f(\\ln x)=\\dfrac{\\ln(1+x)}{x}$，计算 $\\displaystyle\\int f(x)\\,dx$",
+      "sourceAnchor": "e6",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-006",
+      "type": "answer",
+      "parent": "l9-e6",
+      "order": 0,
+      "anchor": "l9-ans-006",
+      "title": "解析",
+      "contentHash": "sha256:6b3635b160811b4bdb7c76d0c8aaf43fb29fd17297cd0cc3a93e98afdd6a8d9f",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e7",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 6,
+      "anchor": "e7",
+      "title": "例9.7 计算不定积分 $\\displaystyle\\int e^{2x}(\\tan x+1)^2\\,dx$",
+      "contentHash": "sha256:719e526a1a57bde9172bec8d7d85c00702190bb1aaaec3898fcb56f8a2154383",
+      "label": "例9.7 计算不定积分 $\\displaystyle\\int e^{2x}(\\tan x+1)^2\\,dx$",
+      "sourceAnchor": "e7",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-007",
+      "type": "answer",
+      "parent": "l9-e7",
+      "order": 0,
+      "anchor": "l9-ans-007",
+      "title": "解析",
+      "contentHash": "sha256:893a7e7678d8512aead579b656d9f9d8aa2ab59f6d8e349cf8ef7ca0feb1b3ae",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-048",
+      "type": "note",
+      "parent": "l9-ans-007",
+      "order": 0,
+      "anchor": "l9-note-048",
+      "title": "note-blue",
+      "contentHash": "sha256:cbcb47a74da2bc8270e3d104e1b96b0ebcd30f9dccdd214f36a3dbd4011cab1c",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-e8",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 7,
+      "anchor": "e8",
+      "title": "例9.8 求 $\\displaystyle\\int \\frac{4x^2-6x-1}{(x+1)(2x-1)^2}\\,dx$",
+      "contentHash": "sha256:5ea87ec447fa775965af1a255958c0317618c65bca01dd1f5c7ae8f36ea7958d",
+      "label": "例9.8 求 $\\displaystyle\\int \\frac{4x^2-6x-1}{(x+1)(2x-1)^2}\\,dx$",
+      "sourceAnchor": "e8",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-008",
+      "type": "answer",
+      "parent": "l9-e8",
+      "order": 0,
+      "anchor": "l9-ans-008",
+      "title": "解析",
+      "contentHash": "sha256:24508845ce8b990eb567ecbda6c1c09cdd46c2924aecab9009f3c1b2cfe22a8e",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e9",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 8,
+      "anchor": "e9",
+      "title": "例9.9 求 $\\displaystyle\\int \\frac{x}{x^3-x^2+x-1}\\,dx$",
+      "contentHash": "sha256:9dd88a9978833afe471f4012db551de68ca6d752b169c6b832868112f1a950dc",
+      "label": "例9.9 求 $\\displaystyle\\int \\frac{x}{x^3-x^2+x-1}\\,dx$",
+      "sourceAnchor": "e9",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-009",
+      "type": "answer",
+      "parent": "l9-e9",
+      "order": 0,
+      "anchor": "l9-ans-009",
+      "title": "解析",
+      "contentHash": "sha256:eac9f62bd12d591e9858e9bf44a46778142464ee12c41ac1222780f0fea0e11a",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e10",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 9,
+      "anchor": "e10",
+      "title": "例9.10 求 $\\displaystyle\\int \\frac{2x+3}{x^2-x+1}\\,dx$",
+      "contentHash": "sha256:09862d25ebf9535a4ed34a9d46140c9aa536c1d36240068b75ccc6ea65b05990",
+      "label": "例9.10 求 $\\displaystyle\\int \\frac{2x+3}{x^2-x+1}\\,dx$",
+      "sourceAnchor": "e10",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-010",
+      "type": "answer",
+      "parent": "l9-e10",
+      "order": 0,
+      "anchor": "l9-ans-010",
+      "title": "解析",
+      "contentHash": "sha256:6a7ffdba6316b79724fb1dd3efe3eb7ec49b8a0de90ae6bf396227c6f98ff530",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e11",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 10,
+      "anchor": "e11",
+      "title": "例9.11 设 $f(x)=\\dfrac{x}{x^2-2}$（$x\\geq 2$），则 $\\displaystyle\\int_{\\sqrt{2}}^{\\sqrt{3}} f(x)\\,dx = $",
+      "contentHash": "sha256:4c0138a2efb0929e50cc59438d666d895ed581221a9a52d6beae2b8b43cd6640",
+      "label": "例9.11 设 $f(x)=\\dfrac{x}{x^2-2}$（$x\\geq 2$），则 $\\displaystyle\\int_{\\sqrt{2}}^{\\sqrt{3}} f(x)\\,dx = $",
+      "sourceAnchor": "e11",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-011",
+      "type": "answer",
+      "parent": "l9-e11",
+      "order": 0,
+      "anchor": "l9-ans-011",
+      "title": "解析",
+      "contentHash": "sha256:419508c63d01e308aa4c0ff8be5b401843bc8b64c19fac0059fad434d47492da",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-049",
+      "type": "note",
+      "parent": "l9-ans-011",
+      "order": 0,
+      "anchor": "l9-note-049",
+      "title": "warn",
+      "contentHash": "sha256:b94a080d77924cecaccdeb9b19a247c92047a6a370fb4219b3b243c919bf1e8b",
+      "subtype": "warn"
+    },
+    {
+      "id": "l9-e12",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 11,
+      "anchor": "e12",
+      "title": "例9.12 $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\frac{1}{n}[\\ln(3n-2i)-\\ln(n+2i)]=$",
+      "contentHash": "sha256:9f79f140a09215741e5e2909a56d2b2d494f4b7da34743420ecdbc28950bc2e9",
+      "label": "例9.12 $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\frac{1}{n}[\\ln(3n-2i)-\\ln(n+2i)]=$",
+      "sourceAnchor": "e12",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-012",
+      "type": "answer",
+      "parent": "l9-e12",
+      "order": 0,
+      "anchor": "l9-ans-012",
+      "title": "解析",
+      "contentHash": "sha256:a816647e1170b754ed1baaf05299c434d119e7f3e2d9b7db6796bc8653057189",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e13",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 12,
+      "anchor": "e13",
+      "title": "例9.13 求 $\\displaystyle\\int_{-1}^{1} x\\sqrt{1-x^2}\\,dx$",
+      "contentHash": "sha256:904aa9d34a21bc123c7938b00257e5dfb174e25dee0786591595b6aa3892426f",
+      "label": "例9.13 求 $\\displaystyle\\int_{-1}^{1} x\\sqrt{1-x^2}\\,dx$",
+      "sourceAnchor": "e13",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-013",
+      "type": "answer",
+      "parent": "l9-e13",
+      "order": 0,
+      "anchor": "l9-ans-013",
+      "title": "解析",
+      "contentHash": "sha256:0a079b0418287fb6cd18795fde8e4fb1b3311eddd9d4e93932ebf9be2d93eb40",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-050",
+      "type": "note",
+      "parent": "l9-ans-013",
+      "order": 0,
+      "anchor": "l9-note-050",
+      "title": "若不用奇偶性：",
+      "contentHash": "sha256:58ae12d532599d81c1ccd3a54e14c317d8556caa9d27b8e3f74e3586d7760e20",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-e14",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 13,
+      "anchor": "e14",
+      "title": "例9.14 $\\displaystyle\\int_0^1 \\arcsin\\sqrt{1-x^2}\\,dx =$",
+      "contentHash": "sha256:b4b27b6cc8af2c352b110d531a2513606a200553ac59bc3830ed52469d70b787",
+      "label": "例9.14 $\\displaystyle\\int_0^1 \\arcsin\\sqrt{1-x^2}\\,dx =$",
+      "sourceAnchor": "e14",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-014",
+      "type": "answer",
+      "parent": "l9-e14",
+      "order": 0,
+      "anchor": "l9-ans-014",
+      "title": "解析",
+      "contentHash": "sha256:020b22148e5e76e71e1c3cbf5073e1f115fab8915cf296934fe1cedcdf7e0e9e",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e15",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 14,
+      "anchor": "e15",
+      "title": "例9.15 $\\displaystyle\\int_0^1 x\\arcsin\\sqrt{4x-4x^2}\\,dx = $ （重要题源）",
+      "contentHash": "sha256:a592ea8f95a6864cf3b879e1992fa9dbb9326b0916f3c3471dff0ebfc0e5adfd",
+      "label": "例9.15 $\\displaystyle\\int_0^1 x\\arcsin\\sqrt{4x-4x^2}\\,dx = $ （重要题源）",
+      "sourceAnchor": "e15",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-015",
+      "type": "answer",
+      "parent": "l9-e15",
+      "order": 0,
+      "anchor": "l9-ans-015",
+      "title": "解析",
+      "contentHash": "sha256:19b75c6ade22c6fa310a2f2a3de5ab27bfe5dc08bc132d8141e6db168a98e457",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e16",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 15,
+      "anchor": "e16",
+      "title": "例9.16 证明：若 $f(x)$ 以 $T$ 为周期，则 $\\displaystyle\\int_a^{a+T}f(x)\\,dx = \\int_0^T f(x)\\,dx$",
+      "contentHash": "sha256:c4e4202b38be99bcdef91dcab3b563ac0b60a76129619f0826ec248d53434fb8",
+      "label": "例9.16 证明：若 $f(x)$ 以 $T$ 为周期，则 $\\displaystyle\\int_a^{a+T}f(x)\\,dx = \\int_0^T f(x)\\,dx$",
+      "sourceAnchor": "e16",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-016",
+      "type": "answer",
+      "parent": "l9-e16",
+      "order": 0,
+      "anchor": "l9-ans-016",
+      "title": "解析",
+      "contentHash": "sha256:a0b2b95e7e5dff9c2ccdf564bc6c707a7e035d4a1f7b11b3da83d94dcd7399ba",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-051",
+      "type": "note",
+      "parent": "l9-ans-016",
+      "order": 0,
+      "anchor": "l9-note-051",
+      "title": "note-blue",
+      "contentHash": "sha256:b3f62ed2945809752e4c9659beb94034775b0bb1d1d8fe72b1ea3f15ee7fa2b2",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-e17",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 16,
+      "anchor": "e17",
+      "title": "例9.17 设 $f(x)$ 连续，证明 $\\displaystyle\\int_0^a f(x)\\,dx = \\int_0^a f(a-x)\\,dx$",
+      "contentHash": "sha256:e6f57a8e3ead3913cbfb563ab99a8c8167df2f524e00c32f9b4142598bf613f7",
+      "label": "例9.17 设 $f(x)$ 连续，证明 $\\displaystyle\\int_0^a f(x)\\,dx = \\int_0^a f(a-x)\\,dx$",
+      "sourceAnchor": "e17",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-017",
+      "type": "answer",
+      "parent": "l9-e17",
+      "order": 0,
+      "anchor": "l9-ans-017",
+      "title": "解析",
+      "contentHash": "sha256:678e879905275051a942762580eb7b4a75f989401310bf9e8f59d4721dae8fae",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-052",
+      "type": "note",
+      "parent": "l9-ans-017",
+      "order": 0,
+      "anchor": "l9-note-052",
+      "title": "注(1)：",
+      "contentHash": "sha256:0d183a40037a6d195b471603c7c80bca50aa0c1dee98d8ed51b2a6bdc8d2b1e3",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-map-010",
+      "type": "map-box",
+      "parent": "l9-ans-017",
+      "order": 1,
+      "anchor": "l9-map-010",
+      "title": "知识地图",
+      "contentHash": "sha256:edb32aa28fee9042cd2f734bc6c09c4b8080863d282cc787d832de29c3069975"
+    },
+    {
+      "id": "l9-e18",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 17,
+      "anchor": "e18",
+      "title": "例9.18 证明 $\\displaystyle\\int_0^\\pi xf(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$，并计算 $\\displaystyle\\int_0^\\pi \\frac{x\\sin^6 x}{1+\\cos^2 x}\\,dx$",
+      "contentHash": "sha256:b5f032718d9d58df25cb54269d1a98d703160615538edb4f931ce8b0d23336d8",
+      "label": "例9.18 证明 $\\displaystyle\\int_0^\\pi xf(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$，并计算 $\\displaystyle\\int_0^\\pi \\frac{x\\sin^6 x}{1+\\cos^2 x}\\,dx$",
+      "sourceAnchor": "e18",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-018",
+      "type": "answer",
+      "parent": "l9-e18",
+      "order": 0,
+      "anchor": "l9-ans-018",
+      "title": "解析",
+      "contentHash": "sha256:0a2d6a15194030080f88859228523f722f3f8431a7513226e7e2e1e245cb7feb",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e19",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 18,
+      "anchor": "e19",
+      "title": "例9.19 设 $f(x)=\\displaystyle\\int_1^{x^2} e^{-t^2}\\,dt$，则 $\\displaystyle\\int_0^1 xf(x)\\,dx = (\\quad)$",
+      "contentHash": "sha256:7d75c2a72a5e97fffb96aa9b42fdd754abb65d4201a7b4278c71cf9ed3c2c9a4",
+      "label": "例9.19 设 $f(x)=\\displaystyle\\int_1^{x^2} e^{-t^2}\\,dt$，则 $\\displaystyle\\int_0^1 xf(x)\\,dx = (\\quad)$",
+      "sourceAnchor": "e19",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-019",
+      "type": "answer",
+      "parent": "l9-e19",
+      "order": 0,
+      "anchor": "l9-ans-019",
+      "title": "解析",
+      "contentHash": "sha256:62163e01bf00ffc7523921088dcd1479789685e560bc28c8328428fd5ec84a53",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e20",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 19,
+      "anchor": "e20",
+      "title": "例9.20 曲线 $y=\\displaystyle\\int_0^{\\sin x} e^{-t^2}\\,dt$ 在点 $(0,0)$ 处的法线方程为",
+      "contentHash": "sha256:bb1bdaf6ba111224ade7a84de09a3e5cdeb76d98cecc710b4de781951eefb186",
+      "label": "例9.20 曲线 $y=\\displaystyle\\int_0^{\\sin x} e^{-t^2}\\,dt$ 在点 $(0,0)$ 处的法线方程为",
+      "sourceAnchor": "e20",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-020",
+      "type": "answer",
+      "parent": "l9-e20",
+      "order": 0,
+      "anchor": "l9-ans-020",
+      "title": "解析",
+      "contentHash": "sha256:817a921d25ad08cb16163a7c2be0cdb66dcf2a836b1670630c838ea4f4d601dc",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e21",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 20,
+      "anchor": "e21",
+      "title": "例9.21 $F(x)=\\displaystyle\\int_0^{2x}|\\sin x-\\sin t|\\,dt\\;(x\\geq 0)$ 在 $x\\to 0^+$ 处的二次泰勒多项式为 $a+bx+cx^2$，则 $abc=$",
+      "contentHash": "sha256:3b8e0aad1fc725146f877489f65f864e9784e1c1dcfe858fd15483aa3dee76fc",
+      "label": "例9.21 $F(x)=\\displaystyle\\int_0^{2x}|\\sin x-\\sin t|\\,dt\\;(x\\geq 0)$ 在 $x\\to 0^+$ 处的二次泰勒多项式为 $a+bx+cx^2$，则 $abc=$",
+      "sourceAnchor": "e21",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-021",
+      "type": "answer",
+      "parent": "l9-e21",
+      "order": 0,
+      "anchor": "l9-ans-021",
+      "title": "解析",
+      "contentHash": "sha256:b3e4d99817e9a219098b7bd152b81e0538e95d8560417baf0cc61216f91394db",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e22",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 21,
+      "anchor": "e22",
+      "title": "例9.22 设 $f(x)$ 可导且 $f(x)<-2xf'(x)$，则 $F(x)=\\displaystyle\\int_0^x f(x^2-t^2)\\,dt$（ ）",
+      "contentHash": "sha256:4739b7e06f18e8f9ef02f76dcf166b646a11b72a96029d9f0e8663af2287ba3b",
+      "label": "例9.22 设 $f(x)$ 可导且 $f(x)<-2xf'(x)$，则 $F(x)=\\displaystyle\\int_0^x f(x^2-t^2)\\,dt$（ ）",
+      "sourceAnchor": "e22",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-022",
+      "type": "answer",
+      "parent": "l9-e22",
+      "order": 0,
+      "anchor": "l9-ans-022",
+      "title": "解析",
+      "contentHash": "sha256:f4663eb3b9b3eb2e5d5e7687c409b86887327648b08f9a373cfacec9224ba0ef",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e23",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 22,
+      "anchor": "e23",
+      "title": "例9.23 证明：连续奇函数的一切原函数都是偶函数；连续偶函数的原函数中仅有一个是奇函数",
+      "contentHash": "sha256:6cba3d409356744bd556199aa09b49005a3c7b85550e7b82eb9f931cd15f58df",
+      "label": "例9.23 证明：连续奇函数的一切原函数都是偶函数；连续偶函数的原函数中仅有一个是奇函数",
+      "sourceAnchor": "e23",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-023",
+      "type": "answer",
+      "parent": "l9-e23",
+      "order": 0,
+      "anchor": "l9-ans-023",
+      "title": "解析",
+      "contentHash": "sha256:18ebe047c94cd2e60d2396d8b4942cfaf557d1142d13ba391ce89ebbe6b72457",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e24",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 23,
+      "anchor": "e24",
+      "title": "例9.24 设奇函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上具有连续导数，则（ ）",
+      "contentHash": "sha256:09463a2c010e9b304fb944abc64d81fca053d0016bb015b309a5ac302f66e24c",
+      "label": "例9.24 设奇函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上具有连续导数，则（ ）",
+      "sourceAnchor": "e24",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-024",
+      "type": "answer",
+      "parent": "l9-e24",
+      "order": 0,
+      "anchor": "l9-ans-024",
+      "title": "解析",
+      "contentHash": "sha256:68f44b97277f81e0a382be022266acb35e49eef112a85b57619a6d508a7c85f1",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-053",
+      "type": "note",
+      "parent": "l9-ans-024",
+      "order": 0,
+      "anchor": "l9-note-053",
+      "title": "判别练习：",
+      "contentHash": "sha256:057704cf779ceb710249395ecb8fa6e6b07949c2f2c8ebffc9c81a395347ddf3",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-e25",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 24,
+      "anchor": "e25",
+      "title": "例9.25 设 $f(x)$ 连续且以 $T$ 为周期，$F(x)=\\displaystyle\\int_0^x f(t)\\,dt$",
+      "contentHash": "sha256:d110741a18be7d0f3eaa7ce5e78ec531141e1c32eff77f524f006010e1e78bc0",
+      "label": "例9.25 设 $f(x)$ 连续且以 $T$ 为周期，$F(x)=\\displaystyle\\int_0^x f(t)\\,dt$",
+      "sourceAnchor": "e25",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-025",
+      "type": "answer",
+      "parent": "l9-e25",
+      "order": 0,
+      "anchor": "l9-ans-025",
+      "title": "解析",
+      "contentHash": "sha256:7820c87e0a398805df423360dfcf7e76cc53692e4db823dcef59681e1aa7ea6d",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-e26",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 25,
+      "anchor": "e26",
+      "title": "例9.26 计算反常积分 $\\displaystyle\\int_{-\\infty}^{+\\infty}\\frac{dx}{|x-1|\\sqrt{x^2-2x}}$",
+      "contentHash": "sha256:ec2526a6b313d80e02b3388e3af5ccdcb168a4e5ae1cd984b1aa6ebff2051420",
+      "label": "例9.26 计算反常积分 $\\displaystyle\\int_{-\\infty}^{+\\infty}\\frac{dx}{|x-1|\\sqrt{x^2-2x}}$",
+      "sourceAnchor": "e26",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-026",
+      "type": "answer",
+      "parent": "l9-e26",
+      "order": 0,
+      "anchor": "l9-ans-026",
+      "title": "解析",
+      "contentHash": "sha256:df89932a10e47863df63995ce96aec30295ca32af687382689474d2b6aa14fb1",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-054",
+      "type": "note",
+      "parent": "l9-ans-026",
+      "order": 0,
+      "anchor": "l9-note-054",
+      "title": "warn",
+      "contentHash": "sha256:c9e6bbaf94acefdd32f36164593fb4d6a10f5b00fb3dbb178ed932e16abb6b7c",
+      "subtype": "warn"
+    },
+    {
+      "id": "l9-e27",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 26,
+      "anchor": "e27",
+      "title": "例9.27 求 $\\displaystyle\\int_2^{+\\infty}\\frac{dx}{(x-1)^4\\sqrt{x^2-2x}}$",
+      "contentHash": "sha256:434cff8600869bddcd09cfc742f6f86fafe1fdd3a3be11f9cd9c4d7194c84828",
+      "label": "例9.27 求 $\\displaystyle\\int_2^{+\\infty}\\frac{dx}{(x-1)^4\\sqrt{x^2-2x}}$",
+      "sourceAnchor": "e27",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-027",
+      "type": "answer",
+      "parent": "l9-e27",
+      "order": 0,
+      "anchor": "l9-ans-027",
+      "title": "解析",
+      "contentHash": "sha256:452f5eb054c63215eb0b744a93e5eb84e4b9069ae301767172cd10ceb5f5a8c0",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-055",
+      "type": "note",
+      "parent": "l9-ans-027",
+      "order": 0,
+      "anchor": "l9-note-055",
+      "title": "注：",
+      "contentHash": "sha256:ec58b28e30839777e177406a39217f86db6b00e2c5e5dfa075143b866581af82",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-e28",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 27,
+      "anchor": "e28",
+      "title": "例9.28 计算 $I_n=\\displaystyle\\int_0^{+\\infty} x^n e^{-x}\\,dx$（$n$ 为非负整数）",
+      "contentHash": "sha256:f0ef7146228c9b1bc4af550f931ccbf8038aca5efa9987f967278ea0cfb4a553",
+      "label": "例9.28 计算 $I_n=\\displaystyle\\int_0^{+\\infty} x^n e^{-x}\\,dx$（$n$ 为非负整数）",
+      "sourceAnchor": "e28",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-028",
+      "type": "answer",
+      "parent": "l9-e28",
+      "order": 0,
+      "anchor": "l9-ans-028",
+      "title": "解析",
+      "contentHash": "sha256:73ed0899d893bb1f67e1697a4fb838655be44d148ac027a4abf39a5faab62e08",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-056",
+      "type": "note",
+      "parent": "l9-ans-028",
+      "order": 0,
+      "anchor": "l9-note-056",
+      "title": "例如：",
+      "contentHash": "sha256:251e0f8c709e186cb9e8e5d97839b8128168a714d5b4a62ad3b2646c1a89bd71",
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l9-e29",
+      "type": "example",
+      "parent": "l9-exs",
+      "order": 28,
+      "anchor": "e29",
+      "title": "例9.29 设 $f(x)=\\begin{cases}\\dfrac{x^\\alpha}{\\Gamma(\\alpha+1)}\\cdot 4\\lambda x e^{-\\lambda x^2},&x>0\\\\0,&x\\leq 0\\end{cases}$，$a$ 为正常数，则 $\\displaystyle\\int_0^{+\\infty} x^2 f(x)\\,dx=$",
+      "contentHash": "sha256:af19940cbf2deb2c5bf3129f5ff4a1b333acd5067d30d3f1c5ef2cca3aef021e",
+      "label": "例9.29 设 $f(x)=\\begin{cases}\\dfrac{x^\\alpha}{\\Gamma(\\alpha+1)}\\cdot 4\\lambda x e^{-\\lambda x^2},&x>0\\\\0,&x\\leq 0\\end{cases}$，$a$ 为正常数，则 $\\displaystyle\\int_0^{+\\infty} x^2 f(x)\\,dx=$",
+      "sourceAnchor": "e29",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      }
+    },
+    {
+      "id": "l9-ans-029",
+      "type": "answer",
+      "parent": "l9-e29",
+      "order": 0,
+      "anchor": "l9-ans-029",
+      "title": "解析",
+      "contentHash": "sha256:56cb581082b0c532aaaf20ff5e7fd7caf580e0a0956da908085b24ce45fff212",
+      "subtype": "fold"
+    },
+    {
+      "id": "l9-note-057",
+      "type": "note",
+      "parent": "l9-ans-029",
+      "order": 0,
+      "anchor": "l9-note-057",
+      "title": "注：",
+      "contentHash": "sha256:a39a29f3e508157feb079f945e2bb4dd4e93114f1a7a3bd065cb84652d238fd2",
+      "subtype": "note-blue"
+    }
+  ]
+}

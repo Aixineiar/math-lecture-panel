@@ -1,0 +1,3 @@
+- insert:
+    - id: math-lecture-panel
+      name: '@local/math-lecture-panel'

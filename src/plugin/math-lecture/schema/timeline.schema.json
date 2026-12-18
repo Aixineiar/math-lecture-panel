@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "math-lecture-panel/timeline/1.0.0",
+  "title": "时间线事件契约",
+  "description": "追加日志，一行一个事件。事件在 sidecar 写成功提交后追加，崩溃窗口内可能丢事件但不丢数据，也不留指向失败写入的幻影事件。事件参与审计对账，不参与 revision 冲突检测。",
+  "type": "object",
+  "required": ["id", "at", "kind", "op", "entryId", "summary", "source", "revision"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ev-[0-9]{6}-[0-9]{6}$",
+      "description": "段号 6 位 + 段内序号 6 位，全库唯一"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "取写回信封的 updatedAt，毫秒精度"
+    },
+    "kind": {
+      "enum": [
+        "wrongbook",
+        "bookmarks",
+        "marks",
+        "progress",
+        "collections",
+        "tags",
+        "quiz",
+        "edit-overlay",
+        "drag-overlay"
+      ]
+    },
+    "op": { "enum": ["add", "remove", "update", "restore", "grade", "save", "draw", "submit"] },
+    "entryId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "条目 id；progress 事件用讲次键（l3）"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "quiz.draw / quiz.submit 的会话 id；与 entryId 同值，仅 quiz 事件携带"
+    },
+    "lecture": { "type": "string", "pattern": "^l[0-9]+$" },
+    "blockId": { "type": "string", "pattern": "^l[0-9]+-[a-z0-9][a-z0-9-]*$" },
+    "label": { "type": "string", "maxLength": 40, "description": "显示标签快照（例3.5）" },
+    "summary": { "type": "string", "maxLength": 200, "description": "人读摘要，如「加入错题本：例3.5」" },
+    "changes": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["field", "before", "after"],
+        "additionalProperties": false,
+        "properties": {
+          "field": { "type": "string", "maxLength": 60 },
+          "before": {},
+          "after": {}
+        }
+      },
+      "description": "仅 update 与 grade 事件携带，字段级前后值"
+    },
+    "snapshot": {
+      "type": "object",
+      "description": "条目快照，add 与 remove 事件必带；UTF-8 编码不超过 2KiB，超限时截断并置 snapshotTruncated:true"
+    },
+    "snapshotTruncated": { "type": "boolean", "default": false },
+    "source": {
+      "enum": ["service", "rpc", "tool", "bridge", "client", "intent"],
+      "description": "取信封 ctx.caller；经意图队列代理执行的写入记 intent"
+    },
+    "traceId": { "type": "string", "maxLength": 40, "description": "取信封 ctx.traceId，贯穿诊断" },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "写回后的 sidecar revision，供与备份对账"
+    }
+  }
+}

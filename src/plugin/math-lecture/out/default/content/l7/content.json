@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": "1.0.0",
+  "lecture": {
+    "number": 7,
+    "key": "l7",
+    "title": "一元函数微分学的应用（三）—— 物理应用与经济应用",
+    "chapterId": "ch2",
+    "sourceFile": "第7讲 一元函数微分学的应用(三).html",
+    "outputFile": "第7讲_一元函数微分学的应用（三）—— 物理应用与经济应用.html",
+    "description": "物理应用与经济应用"
+  },
+  "hero": {
+    "watermark": "07",
+    "eyebrow": "考研数学基础 30 讲 · 高等数学分册",
+    "label": "第 7 讲",
+    "title": "一元函数微分学的应用（三）",
+    "subtitle": "物理应用与经济应用",
+    "meta": [
+      "考题：物理应用与相关变化率（数一/二）、复利与经济应用（数三）",
+      "题型：选择题、填空题、解答题",
+      "重难点：相关变化率（数一/二）"
+    ]
+  },
+  "toc": [
+    {
+      "href": "#top",
+      "cls": "",
+      "html": "总目标与考情"
+    },
+    {
+      "href": "#s0",
+      "cls": "",
+      "html": "<span class=\"ch-no\">导</span> 知识结构总览"
+    },
+    {
+      "divider": true
+    },
+    {
+      "href": "#s1",
+      "cls": "",
+      "html": "<span class=\"ch-no\">01</span> 物理应用与相关变化率"
+    },
+    {
+      "href": "#s1-1",
+      "cls": "l2",
+      "html": "1. 物理应用"
+    },
+    {
+      "href": "#s1-2",
+      "cls": "l2",
+      "html": "2. 相关变化率"
+    },
+    {
+      "href": "#e1",
+      "cls": "l4",
+      "html": "例 7.1"
+    },
+    {
+      "href": "#s2",
+      "cls": "",
+      "html": "<span class=\"ch-no\">02</span> 复利与连续复利"
+    },
+    {
+      "href": "#e2",
+      "cls": "l4",
+      "html": "例 7.2"
+    },
+    {
+      "href": "#s3",
+      "cls": "",
+      "html": "<span class=\"ch-no\">03</span> 导数的经济应用"
+    },
+    {
+      "href": "#s3-1",
+      "cls": "l2",
+      "html": "1. 经济学中常见的函数"
+    },
+    {
+      "href": "#s3-2",
+      "cls": "l2",
+      "html": "2. 边际函数与边际分析"
+    },
+    {
+      "href": "#s3-3",
+      "cls": "l2",
+      "html": "3. 弹性函数与弹性分析"
+    },
+    {
+      "href": "#e3",
+      "cls": "l4",
+      "html": "例 7.3"
+    },
+    {
+      "href": "#e4",
+      "cls": "l4",
+      "html": "例 7.4"
+    },
+    {
+      "href": "#e5",
+      "cls": "l4",
+      "html": "例 7.5"
+    },
+    {
+      "href": "#sf",
+      "cls": "",
+      "html": "<span class=\"ch-no\">式</span> 公式汇总（核心公式速查）"
+    },
+    {
+      "href": "#hw",
+      "cls": "",
+      "html": "<span class=\"ch-no\">题</span> 基础习题精练"
+    },
+    {
+      "href": "#h1",
+      "cls": "l4",
+      "html": "7.1 相关变化率"
+    },
+    {
+      "href": "#h2",
+      "cls": "l4",
+      "html": "7.2 连续复利"
+    },
+    {
+      "href": "#h3",
+      "cls": "l4",
+      "html": "7.3 相关变化率"
+    },
+    {
+      "href": "#h4",
+      "cls": "l4",
+      "html": "7.4 经济应用"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "l7-card-001",
+      "type": "card",
+      "parent": null,
+      "order": 0,
+      "anchor": "l7-card-001",
+      "title": "考题、题型、目标与重难点",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>考题、题型、目标与重难点</h2>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-tbl-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-001"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "考",
+        "secLabel": "OVERVIEW · 考情"
+      }
+    },
+    {
+      "id": "l7-tbl-001",
+      "type": "table",
+      "parent": "l7-card-001",
+      "order": 0,
+      "anchor": "l7-tbl-001",
+      "title": "表格",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<table class=\"goals mlp-goals\">\n        <tr><th>考题</th><td>物理应用与相关变化率（仅数一、数二）；复利与连续复利（仅数三）；导数的经济应用（仅数三）</td></tr>\n        <tr><th>题型</th><td>选择题、填空题、解答题</td></tr>\n        <tr><th>目标</th>\n          <td>① 了解导数的物理意义，会用导数描述一些物理量（数一/二）；<br>\n          ② 了解导数的经济意义，含边际与弹性的概念（数三）。</td></tr>\n        <tr><th>重难点</th><td>相关变化率（数一/二）</td></tr>\n      </table>"
+        }
+      ],
+      "data": {
+        "goals": true
+      }
+    },
+    {
+      "id": "l7-note-001",
+      "type": "note",
+      "parent": "l7-card-001",
+      "order": 1,
+      "anchor": "l7-note-001",
+      "title": "一句话",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>一句话</strong><p>微分学中<b>经济应用</b>较多，积分学中<b>物理应用</b>较多——不会出现过于专业的问题。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l7-s0",
+      "type": "card",
+      "parent": null,
+      "order": 1,
+      "anchor": "s0",
+      "title": "知识结构总览",
+      "sourceAnchor": "s0",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>知识结构总览</h2>\n      <p>本讲按\"数一/二 物理应用\"与\"数三 经济应用\"两条线组织：</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-map-001"
+        },
+        {
+          "k": "html",
+          "html": "\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-002"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "导",
+        "secLabel": "OVERVIEW · 总览"
+      }
+    },
+    {
+      "id": "l7-map-001",
+      "type": "map-box",
+      "parent": "l7-s0",
+      "order": 0,
+      "anchor": "l7-map-001",
+      "title": "知识地图",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <p><b>数一/二 考点：</b></p>\n        <ul>\n          <li>物理应用（速度、加速度、牛顿第二定律）</li>\n          <li>相关变化率（建立方程 → 对 $t$ 求导 → 已知求未知）</li>\n        </ul>\n        <p><b>数三 考点：</b></p>\n        <ul>\n          <li>复利与连续复利（$A_t = Ae^{rt}$、现值 $A=Re^{-rt}$）</li>\n          <li>导数的经济应用\n            <ul>\n              <li>经济学常见函数（需求、供给、成本、收益、利润）</li>\n              <li>边际函数与边际分析（$C'(Q),\\ R'(Q),\\ L'(Q)$）</li>\n              <li>弹性函数与弹性分析（需求弹性 $\\eta_d$、供给弹性 $\\eta_s$、收益弹性）</li>\n            </ul>\n          </li>\n        </ul>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-note-002",
+      "type": "note",
+      "parent": "l7-s0",
+      "order": 1,
+      "anchor": "l7-note-002",
+      "title": "引言",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>引言</strong><p>物理应用主要涉及导数的物理意义（见例 7.1、7.3）；经济应用主要涉及边际分析（见例 7.3）与弹性分析（见例 7.4、7.5）。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-s1",
+      "type": "card",
+      "parent": null,
+      "order": 2,
+      "anchor": "s1",
+      "title": "物理应用与相关变化率（仅数一、数二）",
+      "sourceAnchor": "s1",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>物理应用与相关变化率（仅数一、数二）</h2>\n      <p>导数的<b>物理意义</b>是本讲的物理应用核心——将运动学量转化为导数运算。</p>\n\n      <h3 id=\"s1-1\">1. 物理应用</h3>\n      <p><b>相关物理概念：</b></p>\n      <ul>\n        <li>① 位移对时间的变化率（速度）；</li>\n        <li>② 速度对时间的变化率（加速度）；</li>\n        <li>③ 牛顿第二定律（$F=ma$）。</li>\n      </ul>\n      <p>已知质点运动的位移 $s$ 关于时间 $t$ 的函数为 $s=s(t)$（运动方程），则：</p>\n      <ul>\n        <li><b>速度：</b><b>$v(t) = \\lim\\limits_{\\Delta t \\to 0} \\dfrac{\\Delta s}{\\Delta t} = s'(t)$</b></li>\n        <li><b>加速度：</b><b>$a(t) = \\dfrac{dv}{dt} = \\dfrac{d^2s}{dt^2} = v'(t) = s''(t)$</b></li>\n      </ul>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h3 id=\"s1-2\">2. 相关变化率</h3>\n      <p>研究 $\\dfrac{dA}{dt}, \\dfrac{dB}{dt}, \\dfrac{dC}{dt}$ 等变量对时间 $t$ 的变化率之间的关系。</p>\n      <ul>\n        <li>① 若已知 $\\dfrac{dA}{dt}, \\dfrac{dB}{dt}$，则可通过等式求 $\\dfrac{dC}{dt}$（通过已知求未知）；</li>\n        <li>② 该等式建立了各变化率之间的关系，$A, B, C$ 可以扩展为很多实际的量（如冰块质量 $m$ 对温度 $c$ 随时间 $t$ 的变化率）。</li>\n      </ul>\n      <p>若函数 $y=f(x)$ 由参数方程 $$\\begin{cases} x=x(t) \\\\ y=y(t) \\end{cases}$$ 确定且可导，则 <b>$\\dfrac{dy}{dt} = \\dfrac{dy}{dx} \\cdot \\dfrac{dx}{dt}$</b>。上式中，$\\dfrac{dy}{dt}$ 与 $\\dfrac{dx}{dt}$ 通过 $f'(x)$ 联系在一起，这种相互关联的变化率称为<b>相关变化率</b>。</p>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-fbox-001"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-e1"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "01",
+        "secLabel": "SECTION 01"
+      }
+    },
+    {
+      "id": "l7-note-003",
+      "type": "note",
+      "parent": "l7-s1",
+      "order": 0,
+      "anchor": "l7-note-003",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>① 这就是导数的物理意义。</p>\n        <p>② 加速度公式更利于解决含 $s, v$ 但不涉及 $t$ 的相关微分方程问题（将在第15讲学习）。</p>\n        <p>③ 单独出题不难，常见的是速度、位移、加速度与相关变化率的综合题，<b>难度在于和微分方程相结合</b>。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-fbox-001",
+      "type": "fbox",
+      "parent": "l7-s1",
+      "order": 1,
+      "anchor": "l7-fbox-001",
+      "title": "方法总结（涉及相关变化率问题）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">方法总结（涉及相关变化率问题）</div>\n        <p>① 建立相关变量方程；</p>\n        <p>② 两边对 $t$ 求导找出相关变化率，进而通过已知变化率求未知变化率。</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-e1",
+      "type": "example",
+      "parent": "l7-s1",
+      "order": 2,
+      "anchor": "e1",
+      "title": "例 7.1",
+      "sourceAnchor": "e1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-001"
+        }
+      ],
+      "label": "例 7.1",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n已知动点 $P$ 在曲线 $y=x^3$ 上运动，记坐标原点与点 $P$ 间的距离为 $l$。若点 $P$ 的横坐标对时间的变化率为常数 $v_0$，则当点 $P$ 运动到点 $(1,1)$ 时，$l$ 对时间的变化率是 ______。\n          "
+    },
+    {
+      "id": "l7-ans-001",
+      "type": "answer",
+      "parent": "l7-e1",
+      "order": 0,
+      "anchor": "l7-ans-001",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>由题设知 $l = \\sqrt{x^2+y^2} = \\sqrt{x^2+x^6}$，两边对 $t$ 求导：</p>\n            $$ \\frac{dl}{dt} = \\frac{2x + 6x^5}{2\\sqrt{x^2+x^6}} \\cdot \\frac{dx}{dt} $$\n            <p>当点 $P$ 运动到 $(1,1)$ 时，$x=1$，且已知 $\\dfrac{dx}{dt} = v_0$，代入得：</p>\n            $$ \\frac{dl}{dt} = \\frac{2(1) + 6(1)^5}{2\\sqrt{1^2+1^6}} \\cdot v_0 = \\frac{8}{2\\sqrt{2}} v_0 = 2\\sqrt{2}v_0 $$\n            "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-004"
+        },
+        {
+          "k": "html",
+          "html": "\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$2\\sqrt{2}v_0$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-note-004",
+      "type": "note",
+      "parent": "l7-ans-001",
+      "order": 0,
+      "anchor": "l7-note-004",
+      "title": "方法总结",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>方法总结</strong><p>涉及相关变化率问题：①建立相关变量方程；②求导找出相关变化率，进而通过已知变化率求未知变化率。</p>"
+        }
+      ],
+      "subtype": "meth"
+    },
+    {
+      "id": "l7-s2",
+      "type": "card",
+      "parent": null,
+      "order": 3,
+      "anchor": "s2",
+      "title": "复利与连续复利（仅数三）",
+      "sourceAnchor": "s2",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>复利与连续复利（仅数三）</h2>\n      <p><b>复利计算基础公式：</b><b>$A_m = A(1+r)^m$</b>（$A$ 为本金，$r$ 为每期利率，$m$ 为总期数，$A_m$ 为余额）</p>\n      <ol>\n        <li><b>一年支付1次：</b>$t$ 年后余额 $A_t = A(1+r)^t$</li>\n        <li><b>一年支付 $n$ 次：</b>$t$ 年后余额 $A_t = A\\!\\left(1+\\dfrac{r}{n}\\right)^{nt}$</li>\n        <li><b>连续复利（$n \\to \\infty$）：</b><b>$A_t = \\lim\\limits_{n \\to \\infty} A\\!\\left(1+\\dfrac{r}{n}\\right)^{nt} = Ae^{rt}$</b></li>\n      </ol>\n      <p><b>现值公式：</b>若 $t$ 年后的未来值为 $R$，则其现值 $A$ 为 <b>$A = Re^{-rt}$</b></p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-e2"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "02",
+        "secLabel": "SECTION 02"
+      }
+    },
+    {
+      "id": "l7-note-005",
+      "type": "note",
+      "parent": "l7-s2",
+      "order": 0,
+      "anchor": "l7-note-005",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>① 考试时要弄清楚①，②，③三种情况，题目会明确告知。</p>\n        <p>② 掌握至此即可，无须深入学习。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-e2",
+      "type": "example",
+      "parent": "l7-s2",
+      "order": 1,
+      "anchor": "e2",
+      "title": "例 7.2",
+      "sourceAnchor": "e2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-002"
+        }
+      ],
+      "label": "例 7.2",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n设某酒厂有一批新酿的好酒，如果现在（假定 $t=0$）就售出，总收入为 $R_0$ 元；如果窖藏起来，待来日按陈酒价格出售，$t$ 年末总收入为 $R = R_0 e^{\\frac{2}{5}\\sqrt{t}}$。假定银行的年利率 $r$ 为 $6\\%$，并以连续复利计息，若 $t_0$ 年售出可使总收入的现值最大，则窖藏的时间 $t_0 = $ ______。\n          "
+    },
+    {
+      "id": "l7-ans-002",
+      "type": "answer",
+      "parent": "l7-e2",
+      "order": 0,
+      "anchor": "l7-ans-002",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>碰到应用题，找到关系式、定义式、约束式。先写定义式（现值），再代入关系式，最后按照一元函数求最值的方法，找到驻点即为所求。</div>\n<p><b>解：</b>根据连续复利公式，这批酒在窖藏 $t$ 年末售出时总收入 $R$ 的现值为 $A(t) = Re^{-rt}$。</p>\n            <p>代入关系式 $R = R_0 e^{\\frac{2}{5}\\sqrt{t}}$，得：</p>\n            $$ A(t) = R_0 e^{\\frac{2}{5}\\sqrt{t} - rt} $$\n            <p>令 $A'(t) = A(t) \\left( \\dfrac{2}{5} \\cdot \\dfrac{1}{2\\sqrt{t}} - r \\right) = 0$，得驻点 $\\dfrac{1}{5\\sqrt{t}} = r$，即 $\\sqrt{t} = \\dfrac{1}{5r}$，故 $t_0 = \\dfrac{1}{25r^2}$。</p>\n            <p>当 $0 \\lt t \\lt \\dfrac{1}{25r^2}$ 时，$A'(t) \\gt 0$；当 $t \\gt \\dfrac{1}{25r^2}$ 时，$A'(t) \\lt 0$。</p>\n            "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-006"
+        },
+        {
+          "k": "html",
+          "html": "\n            <p>于是 $t_0 = \\dfrac{1}{25r^2}$ 是极大值点亦是最大值点。当约束式 $r=6\\% = 0.06$ 时，$t_0 = \\dfrac{1}{25 \\times 0.0036} = \\dfrac{1}{0.09} \\approx 11$（年）。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$11$（年）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-note-006",
+      "type": "note",
+      "parent": "l7-ans-002",
+      "order": 0,
+      "anchor": "l7-note-006",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>一元连续函数中唯一极值点就是最值点。</p>"
+        }
+      ],
+      "subtype": "tip"
+    },
+    {
+      "id": "l7-s3",
+      "type": "card",
+      "parent": null,
+      "order": 4,
+      "anchor": "s3",
+      "title": "导数的经济应用（仅数三）",
+      "sourceAnchor": "s3",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>导数的经济应用（仅数三）</h2>\n      <p>导数的<b>经济意义</b>是本讲经济应用的核心——边际分析与弹性分析。</p>\n\n      <h3 id=\"s3-1\">1. 经济学中常见的函数</h3>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-007"
+        },
+        {
+          "k": "html",
+          "html": "\n      <ul>\n        <li><b>(1) 需求函数：</b>$Q=Q(p)$，一般为单调减少函数。</li>\n        <li><b>(2) 供给函数：</b>$q=q(p)$，一般为单调增加函数。</li>\n        <li><b>(3) 成本函数：</b>$C=C(Q) = C_1 + C_2(Q)$（固定成本+可变成本）。平均成本 $\\bar{C} = \\dfrac{C(Q)}{Q}$。</li>\n        <li><b>(4) 收益(入)函数：</b>$R=R(Q) = pQ$。</li>\n        <li><b>(5) 利润函数：</b>$L=L(Q) = R(Q) - C(Q)$。</li>\n      </ul>\n\n      <h3 id=\"s3-2\">2. 边际函数与边际分析</h3>\n      <p>在经济学中，若函数 $f(x)$ 可导，则称 $f'(x)$ 为 $f(x)$ 的<b>边际函数</b>。$f'(x_0)$ 称为在 $x_0$ 点的<b>边际值</b>。</p>\n      <p><b>经济意义：</b>由 $\\Delta y \\approx dy$，即 $f(x_0+\\Delta x)-f(x_0) \\approx f'(x_0)\\Delta x$。取 $\\Delta x = 1$，得 $f(x_0+1)-f(x_0) \\approx f'(x_0)$。</p>\n      <p>即在 $x_0$ 点，当 $x$ 改变一个单位时，函数 $f(x)$ 近似改变 $f'(x_0)$ 个单位。</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-008"
+        },
+        {
+          "k": "html",
+          "html": "\n      <ul>\n        <li><b>边际成本：</b><b>$MC = C'(Q)$</b></li>\n        <li><b>边际收益：</b><b>$MR = R'(Q)$</b></li>\n        <li><b>边际利润：</b><b>$ML = L'(Q)$</b></li>\n      </ul>\n\n      <h3 id=\"s3-3\">3. 弹性函数与弹性分析</h3>\n      <p>因变量对自变量变化的反应的灵敏度，称为弹性。设 $y=f(x)$ 可导：</p>\n      <ul>\n        <li><b>弹性函数：</b><b>$\\eta = \\lim\\limits_{\\Delta x \\to 0} \\dfrac{\\Delta y / y}{\\Delta x / x} = \\dfrac{x}{y} y'$</b></li>\n        <li><b>点弹性：</b><b>$\\eta(x_0) = \\dfrac{x_0}{f(x_0)} f'(x_0)$</b></li>\n      </ul>\n      <p><b>经济意义：</b>在 $x_0$ 处，当自变量 $x$ 改变 $1\\%$ 时，因变量 $y$ 将改变 $\\eta\\%$。</p>\n\n      <h4>(1) 需求的价格弹性</h4>\n      <p>$\\eta_d = \\dfrac{p}{Q} Q'(p)$。一般需求函数单调减，$Q'(p)\\lt 0$，故 $\\eta_d \\lt 0$。</p>\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-note-009"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      <h4>(2) 供给的价格弹性</h4>\n      <p>$\\eta_s = \\dfrac{p}{q} q'(p)$。一般供给函数单调增，$q'(p)\\gt 0$，故 $\\eta_s \\gt 0$。</p>\n\n      <h4>(3) 收益的价格弹性</h4>\n      <p>$\\eta_R = \\dfrac{p}{R} R'(p)$。</p>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-fbox-002"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-e3"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-e4"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      \n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-e5"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "03",
+        "secLabel": "SECTION 03"
+      }
+    },
+    {
+      "id": "l7-note-007",
+      "type": "note",
+      "parent": "l7-s3",
+      "order": 0,
+      "anchor": "l7-note-007",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>如无特殊情况说明，<b>需求与供给函数以价格 $p$ 为自变量</b>，<b>成本、收益与利润函数以产量 $Q$ 为自变量</b>。常求：欲望与能力的统一（价格增加购买力下降）。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-note-008",
+      "type": "note",
+      "parent": "l7-s3",
+      "order": 1,
+      "anchor": "l7-note-008",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong><p>在实际问题中，经常略去\"近似\"二字。$f'(x_0)$ 的符号反映自变量与因变量的改变是同向 ($\\gt 0$) 还是反向 ($\\lt 0$)。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-note-009",
+      "type": "note",
+      "parent": "l7-s3",
+      "order": 2,
+      "anchor": "l7-note-009",
+      "title": "注",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "<strong>注</strong>若题设要求 $\\eta \\gt 0$，则取绝对值 $\\eta = -\\dfrac{p}{Q} Q'(p)$。\n\n        <p><b>经济意义：</b>当价格为 $p$ 时，若提价(降价) $1\\%$，则需求量将减少(增加) $|\\eta|\\%$。</p>"
+        }
+      ],
+      "subtype": "note-blue"
+    },
+    {
+      "id": "l7-fbox-002",
+      "type": "fbox",
+      "parent": "l7-s3",
+      "order": 3,
+      "anchor": "l7-fbox-002",
+      "title": "核心结论（收益与需求弹性的关系）",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">核心结论（收益与需求弹性的关系）</div>\n        <p><b>$R(p) = p \\cdot Q(p)$</b>，两边对 $p$ 求导：</p>\n        $$ \\frac{dR}{dp} = Q + p Q' = Q \\left( 1 + \\frac{p}{Q} Q' \\right) $$\n        <p>若定义需求弹性为正数 $\\eta = -\\dfrac{p}{Q}Q'$，则有<b>重要结论</b>：</p>\n        $$ \\frac{dR}{dp} = Q(1 - \\eta) $$\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-e3",
+      "type": "example",
+      "parent": "l7-s3",
+      "order": 4,
+      "anchor": "e3",
+      "title": "例 7.3",
+      "sourceAnchor": "e3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-003"
+        }
+      ],
+      "label": "例 7.3",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n设生产某商品的固定成本为 $60000$ 元，可变成本为 $20$ 元/件，价格函数为 $p = 60 - \\dfrac{Q}{1000}$（$p$ 是单价，单位：元；$Q$ 是销量，单位：件）。已知产销平衡，求：\n        <p>(1) 该商品的边际利润函数；</p>\n        <p>(2) 当 $p=50$ 元时的边际利润，并解释其经济意义；</p>\n        <p>(3) 使得利润最大的单价 $p$。</p>\n          "
+    },
+    {
+      "id": "l7-ans-003",
+      "type": "answer",
+      "parent": "l7-e3",
+      "order": 0,
+      "anchor": "l7-ans-003",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①先写利润函数，再对 $Q$ 求导得到边际利润；②代入价格函数求 $Q$，再代入 $L'(Q)$；③令 $L'(Q)=0$，解出 $Q$ 再代入价格函数求 $p$。</div>\n<p><b>解：</b>(1) 成本函数 $C(Q) = 60000 + 20Q$，收益函数 $R(Q) = pQ = 60Q - \\dfrac{Q^2}{1000}$。</p>\n            <p>利润函数 $L(Q) = R(Q) - C(Q) = -\\dfrac{Q^2}{1000} + 40Q - 60000$。</p>\n            <p>故该商品的边际利润函数 $L'(Q) = -\\dfrac{Q}{500} + 40$。</p>\n            <p>(2) 当 $p=50$ 元时，代入价格函数解得销量 $Q=10000$ 件。</p>\n            <p>$L'(10000) = -\\dfrac{10000}{500} + 40 = 20$（元）。</p>\n            <p><b>经济意义：</b>销售第 $10001$ 件商品所得利润为 $20$ 元。</p>\n            <p>(3) 令 $L'(Q) = -\\dfrac{Q}{500} + 40 = 0$，得 $Q=20000$ 件。且 $L''(20000) \\lt 0$，故当 $Q=20000$ 件时利润最大。</p>\n            <p>此时单价 $p = 60 - \\dfrac{20000}{1000} = 40$（元）。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>(1) $L'(Q) = -\\dfrac{Q}{500} + 40$；(2) $L'(10000) = 20$ 元；(3) $p = 40$ 元。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-e4",
+      "type": "example",
+      "parent": "l7-s3",
+      "order": 5,
+      "anchor": "e4",
+      "title": "例 7.4",
+      "sourceAnchor": "e4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-004"
+        }
+      ],
+      "label": "例 7.4",
+      "data": {
+        "difficulty": "hard",
+        "stars": "★★★"
+      },
+      "bodyHtml": "\n设某商品需求量 $Q$ 是价格 $p$ 的单调减少函数：$Q=Q(p)$，其中需求弹性 $\\eta = \\dfrac{2p^2}{192-p^2}\\ (\\eta\\gt 0)$。\n        <p>(1) 设 $R=R(p)$ 为总收益函数，证明 $\\dfrac{dR}{dp} = Q(1-\\eta)$；</p>\n        <p>(2) 当 $p=6$ 时，求总收益对价格的弹性，并说明其经济意义。</p>\n          "
+    },
+    {
+      "id": "l7-ans-004",
+      "type": "answer",
+      "parent": "l7-e4",
+      "order": 0,
+      "anchor": "l7-ans-004",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<div class=\"analysis mlp-analysis\"><b>分析：</b>①写出 $R(p)$，再对 $p$ 求导，代入 $\\eta$ 即可；②写出弹性公式，代入 $\\eta$ 即可。<br>\n            <span>*注：已说明若无说明，则以 $Q$ 为自变量；本题以 $p$ 为自变量。第一问结论可作为后续题目的结论用。</span></div>\n<p><b>解：(1) 证明：</b>由题设得 $R(p) = p Q(p)$，两边对 $p$ 求导，得：</p>\n            $$ \\frac{dR}{dp} = Q + p \\frac{dQ}{dp} = Q \\left( 1 + \\frac{p}{Q} \\frac{dQ}{dp} \\right) $$\n            <p>因为需求弹性定义为正数 $\\eta = -\\dfrac{p}{Q} \\dfrac{dQ}{dp}$，代入上式即得：</p>\n            $$ \\frac{dR}{dp} = Q(1-\\eta) $$\n            <p><b>(2)</b> 总收益对价格的弹性为：</p>\n            $$ E_R = \\frac{p}{R} \\frac{dR}{dp} = \\frac{p}{pQ} Q(1-\\eta) = 1-\\eta $$\n            <p>代入 $\\eta = \\dfrac{2p^2}{192-p^2}$，得：</p>\n            $$ E_R = 1 - \\frac{2p^2}{192-p^2} = \\frac{192-3p^2}{192-p^2} $$\n            <p>当 $p=6$ 时，$E_R = \\dfrac{192 - 3 \\times 36}{192 - 36} = \\dfrac{84}{156} \\approx 0.54$。</p>\n            <p><b>经济意义：</b>当 $p=6$ 时，若价格上涨 $1\\%$，则总收益将增加 $0.54\\%$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>(1) 证明见下；(2) $E_R \\approx 0.54$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-e5",
+      "type": "example",
+      "parent": "l7-s3",
+      "order": 6,
+      "anchor": "e5",
+      "title": "例 7.5",
+      "sourceAnchor": "e5",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-005"
+        }
+      ],
+      "label": "例 7.5",
+      "data": {
+        "difficulty": "medium",
+        "stars": "★★"
+      },
+      "bodyHtml": "\n设某商品需求量 $Q$ 对价格 $P$ 的弹性为 $\\eta(\\eta\\gt 0)$，$R$ 为收益，则（ ）\n        <p>(A) 当 $\\eta\\lt 1$，$\\Delta P\\gt 0$ 时，$\\Delta R\\gt 0$</p>\n        <p>(B) 当 $\\eta\\lt 1$，$\\Delta P\\lt 0$ 时，$\\Delta R\\gt 0$</p>\n        <p>(C) 当 $\\eta\\gt 1$，$\\Delta P\\gt 0$ 时，$\\Delta R\\gt 0$</p>\n        <p>(D) 当 $\\eta\\gt 1$，$\\Delta P\\lt 0$ 时，$\\Delta R\\lt 0$</p>\n          "
+    },
+    {
+      "id": "l7-ans-005",
+      "type": "answer",
+      "parent": "l7-e5",
+      "order": 0,
+      "anchor": "l7-ans-005",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>由 $\\dfrac{dR}{dp} = Q(1-\\eta)$ 可知：</p>\n            <ul>\n              <li>当 $\\eta \\lt 1$ 时，$\\dfrac{dR}{dp} \\gt 0$。即 $\\Delta P \\gt 0$ 时，$\\Delta R \\gt 0$。（收益随价格上涨而增加）</li>\n              <li>当 $\\eta \\gt 1$ 时，$\\dfrac{dR}{dp} \\lt 0$。即 $\\Delta P \\gt 0$ 时，$\\Delta R \\lt 0$。</li>\n            </ul>\n            <p>对比选项，(A) 完全符合。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>选 (A)。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-sf",
+      "type": "card",
+      "parent": null,
+      "order": 5,
+      "anchor": "sf",
+      "title": "核心公式速查",
+      "sourceAnchor": "sf",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>核心公式速查</h2>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-fbox-003"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-fbox-004"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-fbox-005"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-fbox-006"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-fbox-007"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-fbox-008"
+        },
+        {
+          "k": "html",
+          "html": "\n    "
+        }
+      ],
+      "data": {
+        "num": "式",
+        "secLabel": "FORMULAS · 公式速查"
+      }
+    },
+    {
+      "id": "l7-fbox-003",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 0,
+      "anchor": "l7-fbox-003",
+      "title": "① 导数的物理意义",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">① 导数的物理意义</div>\n        <p>速度 <b>$v(t)=s'(t)$</b>；加速度 <b>$a(t)=v'(t)=s''(t)$</b>；牛顿第二定律 $F=ma$</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-fbox-004",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 1,
+      "anchor": "l7-fbox-004",
+      "title": "② 相关变化率",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">② 相关变化率</div>\n        <p><b>$\\dfrac{dy}{dt} = \\dfrac{dy}{dx} \\cdot \\dfrac{dx}{dt}$</b>（链式法则）</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-fbox-005",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 2,
+      "anchor": "l7-fbox-005",
+      "title": "③ 复利与连续复利",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">③ 复利与连续复利</div>\n        <p>一年 $n$ 次：<b>$A_t = A\\!\\left(1+\\dfrac{r}{n}\\right)^{nt}$</b>；连续复利：<b>$A_t = Ae^{rt}$</b></p>\n        <p>现值公式：<b>$A = Re^{-rt}$</b></p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-fbox-006",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 3,
+      "anchor": "l7-fbox-006",
+      "title": "④ 边际函数",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">④ 边际函数</div>\n        <p>边际成本 <b>$MC=C'(Q)$</b>；边际收益 <b>$MR=R'(Q)$</b>；边际利润 <b>$ML=L'(Q)$</b></p>\n        <p>经济意义：<b>$f(x_0+1)-f(x_0) \\approx f'(x_0)$</b></p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-fbox-007",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 4,
+      "anchor": "l7-fbox-007",
+      "title": "⑤ 弹性函数",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑤ 弹性函数</div>\n        <p>弹性 <b>$\\eta = \\dfrac{x}{y} y'$</b>；点弹性 <b>$\\eta(x_0) = \\dfrac{x_0}{f(x_0)} f'(x_0)$</b></p>\n        <p>需求弹性 <b>$\\eta_d = \\dfrac{p}{Q}Q'(p) \\lt 0$</b>（取绝对值后为正）</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-fbox-008",
+      "type": "fbox",
+      "parent": "l7-sf",
+      "order": 5,
+      "anchor": "l7-fbox-008",
+      "title": "⑥ 收益与需求弹性的关系",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n        <div class=\"ftitle mlp-ftitle\">⑥ 收益与需求弹性的关系</div>\n        <p><b>$\\dfrac{dR}{dp} = Q(1-\\eta)$</b>（其中 $\\eta = -\\dfrac{p}{Q}Q'$ 为正数）</p>\n      "
+        }
+      ]
+    },
+    {
+      "id": "l7-hw",
+      "type": "card",
+      "parent": null,
+      "order": 6,
+      "anchor": "hw",
+      "title": "基础习题精练",
+      "sourceAnchor": "hw",
+      "content": [
+        {
+          "k": "html",
+          "html": "\n      <h2>基础习题精练</h2>\n      <p>以下 4 道习题覆盖本讲核心方法，建议独立完成后对照答案。</p>\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-h1"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-h2"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-h3"
+        },
+        {
+          "k": "html",
+          "html": "\n\n      "
+        },
+        {
+          "k": "child",
+          "id": "l7-h4"
+        },
+        {
+          "k": "html",
+          "html": "\n    \n        <div class=\"signature\">整理自《考研数学基础 30 讲 · 高等数学分册》第 7 讲</div>\n      "
+        }
+      ],
+      "data": {
+        "num": "题",
+        "secLabel": "EXERCISES · 习题精练"
+      }
+    },
+    {
+      "id": "l7-h1",
+      "type": "example",
+      "parent": "l7-hw",
+      "order": 0,
+      "anchor": "h1",
+      "title": "习题 7.1",
+      "sourceAnchor": "h1",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-006"
+        }
+      ],
+      "label": "习题 7.1",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数一、数二）质点 $P$ 沿抛物线 $x=y^2\\ (y\\gt 0)$ 移动，$P$ 的横坐标 $x$ 对时间的变化率为 $5\\text{ cm/s}$。当 $x=9$ 时，点 $P$ 到原点 $O$ 的距离对时间的变化率为 ______。\n          "
+    },
+    {
+      "id": "l7-ans-006",
+      "type": "answer",
+      "parent": "l7-h1",
+      "order": 0,
+      "anchor": "l7-ans-006",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>点 $P$ 到原点 $O$ 的距离 $s = \\sqrt{x^2+y^2}$。因为 $x=y^2$，所以 $s = \\sqrt{x^2+x}$。</p>\n        <p>两边对 $t$ 求导：$\\dfrac{ds}{dt} = \\dfrac{2x+1}{2\\sqrt{x^2+x}} \\cdot \\dfrac{dx}{dt}$。</p>\n        <p>当 $x=9$ 时，$\\dfrac{dx}{dt} = 5$，代入得：</p>\n        $$ \\frac{ds}{dt} = \\frac{2(9)+1}{2\\sqrt{9^2+9}} \\times 5 = \\frac{19}{2\\sqrt{90}} \\times 5 = \\frac{95}{6\\sqrt{10}} \\text{ (cm/s)} $$\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{95}{6\\sqrt{10}}\\text{ cm/s}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-h2",
+      "type": "example",
+      "parent": "l7-hw",
+      "order": 1,
+      "anchor": "h2",
+      "title": "习题 7.2",
+      "sourceAnchor": "h2",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-007"
+        }
+      ],
+      "label": "习题 7.2",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数三）设某产品的需求函数为 $Q=Q(P)$，需求的价格弹性为 $\\epsilon$，$0\\lt\\epsilon\\lt 1$。已知产品收益 $R$ 对价格的边际为 $s$，且产销平衡，则产品的产量应是 ______（用 $s, \\epsilon$ 的函数表示）。\n          "
+    },
+    {
+      "id": "l7-ans-007",
+      "type": "answer",
+      "parent": "l7-h2",
+      "order": 0,
+      "anchor": "l7-ans-007",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>需求的价格弹性定义为正数 $\\epsilon = -\\dfrac{P}{Q}Q'$，因此 $P Q' = -\\epsilon Q$。</p>\n        <p>收益函数 $R = PQ$，它对价格的边际为 $s = \\dfrac{dR}{dP} = Q + P Q'$。</p>\n        <p>代入 $P Q' = -\\epsilon Q$，得 $s = Q - \\epsilon Q = Q(1-\\epsilon)$。</p>\n        <p>所以产量 $Q = \\dfrac{s}{1-\\epsilon}$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$Q = \\dfrac{s}{1-\\epsilon}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-h3",
+      "type": "example",
+      "parent": "l7-hw",
+      "order": 2,
+      "anchor": "h3",
+      "title": "习题 7.3",
+      "sourceAnchor": "h3",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-008"
+        }
+      ],
+      "label": "习题 7.3",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数一、数二）甲车以 $24\\text{ km/h}$ 的速度向北行驶，同时正东 $10\\text{ km}$ 处乙车以 $20\\text{ km/h}$ 的速度向东行驶。从这一时刻起经过 $1$ 小时后，求两车间的距离对时间的变化率。\n          "
+    },
+    {
+      "id": "l7-ans-008",
+      "type": "answer",
+      "parent": "l7-h3",
+      "order": 0,
+      "anchor": "l7-ans-008",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b>设甲车最初在原点 $O$ 处，乙车在 $C$ 处，$OC=10\\text{ km}$。在 $t$ 小时后，甲在 $A$ 点，乙在 $B$ 点。</p>\n        <p>设 $AB=s$，$OA=x$，$CB=y$，则 $s = \\sqrt{x^2+(y+10)^2}$，即 $s^2 = x^2 + (y+10)^2$。</p>\n        <p>两边对 $t$ 求导：$2s \\dfrac{ds}{dt} = 2x \\dfrac{dx}{dt} + 2(y+10) \\dfrac{dy}{dt}$。</p>\n        <p>已知 $\\dfrac{dx}{dt} = 24$，$\\dfrac{dy}{dt} = 20$。当 $t=1$ 时，$x=24$，$y=20$。</p>\n        <p>此时 $s = \\sqrt{24^2 + (20+10)^2} = \\sqrt{576 + 900} = \\sqrt{1476} = 6\\sqrt{41}$。</p>\n        <p>代入求导式：$6\\sqrt{41} \\dfrac{ds}{dt} = 24 \\times 24 + 30 \\times 20 = 576 + 600 = 1176$。</p>\n        <p>解得 $\\dfrac{ds}{dt} = \\dfrac{1176}{6\\sqrt{41}} = \\dfrac{196}{\\sqrt{41}} \\approx 30.6\\text{ (km/h)}$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>$\\dfrac{196}{\\sqrt{41}} \\approx 30.6\\text{ km/h}$。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    },
+    {
+      "id": "l7-h4",
+      "type": "example",
+      "parent": "l7-hw",
+      "order": 3,
+      "anchor": "h4",
+      "title": "习题 7.4",
+      "sourceAnchor": "h4",
+      "content": [
+        {
+          "k": "child",
+          "id": "l7-ans-009"
+        }
+      ],
+      "label": "习题 7.4",
+      "data": {
+        "difficulty": "",
+        "stars": ""
+      },
+      "bodyHtml": "\n（仅数三）已知某企业的总收入函数为 $R=26x-2x^2-4x^3$，总成本函数为 $C=8x+x^2$，其中 $x$ 表示产品的产量，求利润函数、边际收入函数、边际成本函数以及企业获得最大利润时的产量和最大利润。\n          "
+    },
+    {
+      "id": "l7-ans-009",
+      "type": "answer",
+      "parent": "l7-h4",
+      "order": 0,
+      "anchor": "l7-ans-009",
+      "title": "解析",
+      "sourceAnchor": null,
+      "content": [
+        {
+          "k": "html",
+          "html": "\n<p><b>解：</b></p>\n        <ul>\n          <li><b>利润函数：</b>$L = R - C = (26x-2x^2-4x^3) - (8x+x^2) = -4x^3 - 3x^2 + 18x$</li>\n          <li><b>边际收入函数：</b>$MR = R' = 26 - 4x - 12x^2$</li>\n          <li><b>边际成本函数：</b>$MC = C' = 8 + 2x$</li>\n        </ul>\n        <p>求最大利润：令 $L' = -12x^2 - 6x + 18 = 0$，化简得 $2x^2 + x - 3 = 0$。</p>\n        <p>解得 $x=1$ 或 $x=-1.5$（舍去负值）。</p>\n        <p>又 $L'' = -24x - 6$，当 $x=1$ 时，$L''(1) = -30 \\lt 0$，可知当 $x=1$ 时 $L$ 取得极大值。</p>\n        <p>因为 $x\\gt 0$ 时 $L(x)$ 只有一个极大值，故此极大值就是最大值。</p>\n        <p>最大利润 $L(1) = -4(1) - 3(1) + 18(1) = 11$。</p>\n              <div class=\"answer-box mlp-answer-box\"><span class=\"ans-badge mlp-ans-badge\">答案</span><p>利润函数 $L = -4x^3 - 3x^2 + 18x$；最大利润为 $11$（产量为 $1$ 时）。</p></div>\n            "
+        }
+      ],
+      "subtype": "fold"
+    }
+  ],
+  "missingFigures": []
+}
