@@ -4,8 +4,8 @@ DeepSeek Harness（DSH）的高数讲义面板插件：单包双半，同一个�
 
 ## 安装
 
-- DeepSeek Harness：`>=0.3.0-alpha.1 <0.4.0-0`；Node.js：`>=22.7`。
-- DSH 侧栏 **插件（Plugins）** → **添加插件（Add plugin）**，输入 `@aixineiar/math-lecture`（可带版本，如 `@aixineiar/math-lecture@0.2.0`），确认后安装；或使用 DSH CLI：
+- DeepSeek Harness：`^0.4.0-alpha.1`（DSH 0.4.x；0.3.0 起不再支持 DSH 0.3.x）；Node.js：`>=22.7`。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+- DSH 侧栏 **插件（Plugins）** → **添加插件（Add plugin）**，输入 `@aixineiar/math-lecture`（可带版本，如 `@aixineiar/math-lecture@0.3.0`），确认后安装；或使用 DSH CLI：
 
   ```sh
   dsh plugin --profile <profile> add @aixineiar/math-lecture

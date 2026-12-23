@@ -478,9 +478,11 @@ function createApi(ctx) {
     waiters.forEach((resolve) => resolve());
   }
   function svc() {
-    /* 运行时命名空间无法写进静态 inject，用 ctx.get 按服务名读取，取不到再退回 ctx.remote */
+    /* 运行时命名空间无法写进静态 inject，用 ctx.get 按关联服务键读取
+     * （DSH 0.4.0-alpha.1 / Cordis 4.2 起为 remote:<namespace>），取不到再退回 ctx.remote。
+     * ctx.remote.mathLecture 属性访问写法保持不变；旧的 remote.<namespace> 键已按升级指南迁移。 */
     try {
-      const mounted = typeof ctx.get === 'function' ? ctx.get('remote.mathLecture') : undefined;
+      const mounted = typeof ctx.get === 'function' ? ctx.get('remote:mathLecture') : undefined;
       if (mounted) return mounted;
     } catch {
       /* ctx.get 自身异常：走下面的后备路径（ctx.remote） */

@@ -584,14 +584,14 @@ gate(
   filesAll,
 );
 gate(
-  'peer/engines pinning (DSH 0.3.0 compat values)',
+  'peer/engines pinning (DSH 0.4.0-alpha.1 compat values)',
   pkg.peerDependencies &&
-    pkg.peerDependencies['@deepseek-ai/cordis'] === '~4.2.0-alpha.4' &&
-    pkg.peerDependencies['@deepseek-ai/dsh-typert-protocol'] === '0.3.0-alpha.1' &&
+    pkg.peerDependencies['@deepseek-ai/cordis'] === '~4.2.2-alpha.3' &&
+    pkg.peerDependencies['@deepseek-ai/dsh-typert-protocol'] === '0.4.0-alpha.1' &&
     pkg.peerDependencies.zod === '~4.6.6' &&
     pkg.engines &&
     pkg.engines.node === '>=22.7' &&
-    pkg.engines.dsh === '>=0.3.0-alpha.1 <0.4.0-0',
+    pkg.engines.dsh === '^0.4.0-alpha.1',
 );
 gate(
   'dependencies katex/node-html-parser',

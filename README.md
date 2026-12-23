@@ -39,15 +39,15 @@
 ## 环境与兼容性
 
 - **Node.js**：`>=22.7`（根包与插件包一致）。
-- **DeepSeek Harness**：`>=0.3.0-alpha.1 <0.4.0-0`（DSH 0.3.x，声明在 `src/plugin/math-lecture/package.json` 的 `engines.dsh`）。
+- **DeepSeek Harness**：`^0.4.0-alpha.1`（DSH 0.4.x，声明在 `src/plugin/math-lecture/package.json` 的 `engines.dsh`；0.3.0 起不再支持 DSH 0.3.x，变更见 [CHANGELOG](src/plugin/math-lecture/CHANGELOG.md)）。
 - Host 半需要宿主的 `typertGateway` 服务；Client 半声明了 Web 平台并注入 `@deepseek-ai/dsh-client-ui-sidebar`。
-- 运行依赖：插件包依赖 `katex`、`node-html-parser`；peer 声明 `@deepseek-ai/cordis`、`@deepseek-ai/dsh-typert-protocol`、`zod`。构建所需依赖由仓库根 `package.json` 管理。
+- 运行依赖：插件包依赖 `katex`、`node-html-parser`；peer 声明 `@deepseek-ai/cordis`（`~4.2.2-alpha.3`）、`@deepseek-ai/dsh-typert-protocol`（`0.4.0-alpha.1`）、`zod`（`~4.6.6`）。构建所需依赖由仓库根 `package.json` 管理。
 
 ## 安装与运行
 
 ### 从 npm 安装（推荐）
 
-在 DSH 侧栏的 **插件（Plugins）** 页点 **添加插件（Add plugin）**，输入包名 `@aixineiar/math-lecture`（可带版本，如 `@aixineiar/math-lecture@0.2.0`），确认后安装。或使用 DSH CLI：
+在 DSH 侧栏的 **插件（Plugins）** 页点 **添加插件（Add plugin）**，输入包名 `@aixineiar/math-lecture`（可带版本，如 `@aixineiar/math-lecture@0.3.0`），确认后安装。或使用 DSH CLI：
 
 ```sh
 dsh plugin --profile <profile> add @aixineiar/math-lecture

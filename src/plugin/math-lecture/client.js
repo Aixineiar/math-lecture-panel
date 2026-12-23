@@ -31,7 +31,7 @@ window.__ModuleLoader__.load({
      * 尚未构建时它保持占位符，resolveBuildStamp 退回上一行手写基线（6622045·lazy4 是历史基线，不随 HEAD 改写）。 */
     const BUILD_STAMP_PLACEHOLDER = '__MLP_BUILD_STAMP__';
     // prettier-ignore
-    const BUILD_STAMP_INJECT = "fe9f49d";
+    const BUILD_STAMP_INJECT = "4ba2b60";
     function resolveBuildStamp(raw) {
       const value = typeof raw === 'string' ? raw.trim() : '';
       if (!value || value === BUILD_STAMP_PLACEHOLDER) return BUILD_STAMP;
@@ -4104,9 +4104,11 @@ boot();
         waiters.forEach((resolve) => resolve());
       }
       function svc() {
-        /* 运行时命名空间无法写进静态 inject，用 ctx.get 按服务名读取，取不到再退回 ctx.remote */
+        /* 运行时命名空间无法写进静态 inject，用 ctx.get 按关联服务键读取
+         * （DSH 0.4.0-alpha.1 / Cordis 4.2 起为 remote:<namespace>），取不到再退回 ctx.remote。
+         * ctx.remote.mathLecture 属性访问写法保持不变；旧的 remote.<namespace> 键已按升级指南迁移。 */
         try {
-          const mounted = typeof ctx.get === 'function' ? ctx.get('remote.mathLecture') : undefined;
+          const mounted = typeof ctx.get === 'function' ? ctx.get('remote:mathLecture') : undefined;
           if (mounted) return mounted;
         } catch {
           /* ctx.get 自身异常：走下面的后备路径（ctx.remote） */
